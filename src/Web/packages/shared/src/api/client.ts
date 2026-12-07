@@ -1,3 +1,4 @@
+import i18n from 'i18next'
 import type { ProblemDetails } from './types'
 
 export class ApiError extends Error {
@@ -58,7 +59,8 @@ function buildUrl(path: string, query?: RequestOptions['query']): string {
 
 /** fetch against the gateway: bearer token, JSON/multipart bodies, RFC 7807 errors as ApiError. */
 export async function apiFetch(path: string, { method = 'GET', body, query, auth = true, signal }: RequestOptions = {}): Promise<Response> {
-  const headers: Record<string, string> = { Accept: 'application/json' }
+  // The reader's language: lists sort localized names in it.
+  const headers: Record<string, string> = { Accept: 'application/json', ...(i18n.language ? { 'Accept-Language': i18n.language } : {}) }
   if (auth) {
     const token = await tokenProvider()
     if (token) headers.Authorization = `Bearer ${token}`

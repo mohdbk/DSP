@@ -1,3 +1,4 @@
+using Dsp.Platform.Domain.Localization;
 using Dsp.Platform.Application.Lists;
 
 namespace Dsp.Access.Application.Roles;
@@ -15,7 +16,7 @@ public static class AccessLists
     public static readonly ListSpec<RoleDto> Roles = new ListSpec<RoleDto>()
         .Search((q, text) => q.Where(r => r.Code.Contains(text, StringComparison.OrdinalIgnoreCase) || r.Name.Values.Values.Any(v => v.Contains(text, StringComparison.OrdinalIgnoreCase))))
         .Sort("code", r => r.Code)
-        .Sort("name", r => r.Name.Get("en"))
+        .Sort("name", r => RequestLanguage.Pick(r.Name))
         .Sort("assignmentCount", r => r.AssignmentCount)
         .DefaultSort("code")
         .FilterBool("isSystem", r => r.IsSystem)

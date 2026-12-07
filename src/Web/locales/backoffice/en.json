@@ -347,7 +347,8 @@
     "workflowInactive": "deactivated",
     "workflowUnknown": "not published",
     "workflowInactiveHint": "This workflow is deactivated; the service cannot be published with it.",
-    "workflowUnknownHint": "This workflow has not been published in the Service Studio; the service cannot be published with it."
+    "workflowUnknownHint": "This workflow has not been published in the Service Studio; the service cannot be published with it.",
+    "rules": "Terms"
   },
   "studio": {
     "statuses": "Statuses ({{count}})",
@@ -1986,5 +1987,22 @@
     "choose": "Choose a staff member",
     "pickerHint": "Not in the list? Add them under Administration, Staff directory.",
     "leader": "Team leader {{n}}"
+  },
+  "rules": {
+    "title": "Terms for applying",
+    "lead": "Conditions the answers must meet before the application can be submitted.",
+    "how": "Each term is checked when the applicant continues to review, and again when the application is submitted or resubmitted after a correction. If it is not met, the applicant sees your message beside the fields it tests and cannot submit. Use terms for things that would otherwise be rejected after review.",
+    "legend": "Terms",
+    "message": "Message to the applicant",
+    "messageHint": "Shown when the term is not met. Say what is needed, e.g. \"You need at least 3 years of experience.\"",
+    "conditions": "Conditions",
+    "field": "Form field",
+    "fieldHint": "Path of the field in the form, e.g. renewal/years.",
+    "summary": "When these conditions do not hold, the applicant sees: \"{{message}}\"",
+    "tryLabel": "Try the terms",
+    "tryHint": "Sample answers as JSON, e.g. { \"renewal\": { \"years\": 0 } }. Not saved.",
+    "tryPassed": "These answers meet every term.",
+    "tryFailed": "Not met: {{messages}}",
+    "externalNote": "Applications for this service are made on another platform, so terms are checked there."
   }
 }

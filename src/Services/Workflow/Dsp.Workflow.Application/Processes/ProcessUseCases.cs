@@ -53,7 +53,7 @@ internal sealed class ListProcessesHandler(IProcessRepository processes, Languag
         var spec = new ListSpec<ProcessSummaryDto>()
             .Search((q, text) => q.Where(p => p.Id.Contains(text, StringComparison.OrdinalIgnoreCase)
                 || p.Name.Values.Values.Any(v => v.Contains(text, StringComparison.OrdinalIgnoreCase))))
-            .Sort("name", p => p.Name.Get(languages.Default, languages.Fallbacks))
+            .Sort("name", p => p.Name.Get(RequestLanguage.Current, languages.Fallbacks))
             .Sort("id", p => p.Id)
             .Sort("updatedAt", p => p.UpdatedAt)
             .DefaultSort("name")

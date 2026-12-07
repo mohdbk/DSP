@@ -423,6 +423,10 @@ aegov-footer {
 aegov-header.dsp-sheen {
   background-color: var(--color-whitely-50);
   border-bottom: 1px solid var(--color-whitely-300);
+  /* The header's view-transition-name makes it a stacking context, which would trap its drawer and menus (z-index
+     50+) beneath later page content that forms its own (animated cards, carousels). Lift the whole header above the
+     page; it is a flex item of the layout, so z-index applies without positioning it. */
+  z-index: 40;
 }
 
 /* Sticky AEGOV header: the navigation row sticks (offset measured by the portal layout, sub-pixel exact). */

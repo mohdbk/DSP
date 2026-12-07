@@ -67,6 +67,13 @@ public static class WebDefaults
             return next(context);
         });
 
+        // Lists sort localized names in the reader's language (sent by the apps as Accept-Language).
+        app.Use((context, next) =>
+        {
+            RequestLanguage.Set(context.Request.Headers.AcceptLanguage.ToString());
+            return next(context);
+        });
+
         app.UseAuthentication();
         app.UseAuthorization();
         app.MapEndpointModules();

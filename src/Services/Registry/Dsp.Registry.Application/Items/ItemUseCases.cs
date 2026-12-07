@@ -158,7 +158,7 @@ internal sealed class ListItemTypesHandler(IRegistryItemTypeRepository types, IL
         .Search((q, text) => q.Where(t => t.Code.Contains(text, StringComparison.OrdinalIgnoreCase) || t.NumberPrefix.Contains(text, StringComparison.OrdinalIgnoreCase)
             || t.Name.Values.Values.Any(v => v.Contains(text, StringComparison.OrdinalIgnoreCase))))
         .Sort("code", t => t.Code)
-        .Sort("name", t => t.Name.Get("en"))
+        .Sort("name", t => RequestLanguage.Pick(t.Name))
         .Sort("numberPrefix", t => t.NumberPrefix)
         .DefaultSort("code")
         .FilterBool("isActive", t => t.IsActive)

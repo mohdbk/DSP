@@ -1,5 +1,6 @@
 // ---- server-side lists: the hook (UI-free; the back office DataTable and the portal both use it) ----
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 import { applyListPatch, fromSearchParams, toSearchParams, type ListQuery, type ListQueryPatch, type ListResult } from './listQuery'
 
@@ -84,7 +85,9 @@ export function useServerList<T>(
   }, [])
 
   // Loading: abort the stale request, keep the previous page until the new one arrives.
-  const requestKey = `${key}|${JSON.stringify(query)}`
+  // The language is part of the request (localized names sort in it): switching reloads.
+  const { i18n } = useTranslation()
+  const requestKey = `${key}|${i18n.language}|${JSON.stringify(query)}`
   const [nonce, setNonce] = useState(0)
   const [state, setState] = useState<{ data?: ListResult<T>; error?: unknown; settledFor?: string }>({})
   const fetcherRef = useRef(fetcher)

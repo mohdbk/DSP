@@ -43,7 +43,7 @@ public static class StaffLists
         .Search((q, text) => q.Where(s => s.UserId.Contains(text, StringComparison.OrdinalIgnoreCase)
             || (s.Email != null && s.Email.Contains(text, StringComparison.OrdinalIgnoreCase))
             || s.Name.Values.Values.Any(v => v.Contains(text, StringComparison.OrdinalIgnoreCase))))
-        .Sort("name", s => s.Name.Get("en"))
+        .Sort("name", s => RequestLanguage.Pick(s.Name))
         .Sort("userId", s => s.UserId)
         .Sort("lastSeenAt", s => s.LastSeenAt)
         .Sort("createdAt", s => s.CreatedAt)

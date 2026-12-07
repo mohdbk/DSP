@@ -1,3 +1,4 @@
+using Dsp.Platform.Domain.Localization;
 using Dsp.Notifications.Domain.Notifications;
 using Dsp.Platform.Application.Lists;
 
@@ -18,7 +19,7 @@ public static class NotificationLists
     public static readonly ListSpec<NotificationTypeAdminDto> Types = new ListSpec<NotificationTypeAdminDto>()
         .Search((q, text) => q.Where(t => t.Code.Contains(text, StringComparison.OrdinalIgnoreCase) || t.Name.Values.Values.Any(v => v.Contains(text, StringComparison.OrdinalIgnoreCase))))
         .Sort("code", t => t.Code)
-        .Sort("name", t => t.Name.Get("en"))
+        .Sort("name", t => RequestLanguage.Pick(t.Name))
         .DefaultSort("code")
         .FilterBool("isActive", t => t.IsActive)
         .FilterBool("isSystem", t => t.IsSystem)

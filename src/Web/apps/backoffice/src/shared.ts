@@ -21,4 +21,5 @@ export { formParts, humanizeKey, profileFieldTitle, profileProperties, profileVa
 // ---- server-side lists ----
 export { PAGE_SIZES, activeFilterCount, applyListPatch, emptyListQuery, fromSearchParams, listQuery, sortDirection, toListParams, toSearchParams, toggleSort } from '../../../packages/shared/src/lib/listQuery'
 export { useServerList } from '../../../packages/shared/src/lib/useServerList'
+export { failedRules } from '../../../packages/shared/src/lib/submissionRules'
 export { fetchAll, fetchList, listLocally, processUsagesApi, queueAdminApi, taskInboxApi } from '../../../packages/shared/src/api/endpoints'

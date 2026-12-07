@@ -328,7 +328,7 @@ internal sealed class ListCertificateTemplatesHandler(ICertificateTemplateReposi
     private static readonly ListSpec<CertificateTemplateDto> Spec = new ListSpec<CertificateTemplateDto>()
         .Search((q, text) => q.Where(t => t.Code.Contains(text, StringComparison.OrdinalIgnoreCase) || t.Name.Values.Values.Any(v => v.Contains(text, StringComparison.OrdinalIgnoreCase))))
         .Sort("code", t => t.Code)
-        .Sort("name", t => t.Name.Get("en"))
+        .Sort("name", t => RequestLanguage.Pick(t.Name))
         .Sort("updatedAt", t => t.UpdatedAt)
         .DefaultSort("code")
         .FilterBool("isActive", t => t.IsActive)

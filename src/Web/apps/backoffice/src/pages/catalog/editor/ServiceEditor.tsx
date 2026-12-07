@@ -20,11 +20,12 @@ import { useCrumbLabel } from '@/layout/crumbs-context'
 import { DocumentsTab, FaqsTab, FeesTab, StepsTab } from './ContentTabs'
 import { FormTab } from './FormTab'
 import { GeneralTab } from './GeneralTab'
+import { RulesTab } from './RulesTab'
 import { newServiceDocument } from './utils'
 import { VersionsTab } from './VersionsTab'
 
 type Busy = 'save' | 'publish' | 'discard' | 'toggle'
-const TABS = ['general', 'fees', 'documents', 'steps', 'faqs', 'form', 'versions'] as const
+const TABS = ['general', 'fees', 'documents', 'steps', 'faqs', 'form', 'rules', 'versions'] as const
 type Tab = (typeof TABS)[number]
 
 /** Server field errors keyed by document path ("documentGroups[0].documents[1].name"), whatever the server's casing. */
@@ -50,7 +51,8 @@ function tabOf(path: string): Tab {
   if (path.startsWith('documentGroups')) return 'documents'
   if (path.startsWith('steps')) return 'steps'
   if (path.startsWith('faqs')) return 'faqs'
-  if (path.startsWith('application.form')) return 'form'
+  if (path.startsWith('application.form') || path.startsWith('application/form')) return 'form'
+  if (path.startsWith('application/rules')) return 'rules'
   return 'general'
 }
 
@@ -212,6 +214,9 @@ function Editor({ service, onSaved }: { service?: AdminService; onSaved: (s: Adm
         </TabsContent>
         <TabsContent value="form" className="mt-2">
           <FormTab doc={doc} onChange={setDoc} />
+        </TabsContent>
+        <TabsContent value="rules" className="mt-2">
+          <RulesTab doc={doc} onChange={setDoc} errors={fieldErrors} />
         </TabsContent>
         <TabsContent value="versions" className="mt-2">
           <VersionsTab service={service} />

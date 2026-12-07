@@ -28,6 +28,10 @@ the server:
 Response: `{ items, page, pageSize, totalCount, facets?: { <field>: [{ value, count }] } }`. Unknown sort, filter or
 facet fields are refused with 400, and the message lists the allowed ones (`errors["sort"]`, `errors["f.<field>"]`).
 
+Localized names (`L`) sort in the reader's language: the apps send `Accept-Language` with the UI language on every call
+(first language taken, e.g. `ar`), falling back to English where a name lacks that language. Names that are only
+stored as JSON in SQL tables (an application's service or applicant name) are not sortable.
+
 Each list declares its fields in a `ListSpec` (Application layer). Large lists run in SQL; small ones are built in
 memory on the server with the same rules. The fields are listed in each module's `*Lists` class. Only
 `/api/localization/languages` (the language settings document) and command results such as `/tasks/bulk` are not
@@ -78,10 +82,21 @@ A service has an immutable history of **versions** (`Draft → Published → Ret
       "schema":   { /* JSON Schema draft-07 for the application data */ },
       "uiSchema": { /* RJSF ui schema; bilingual via "ui:title": L, "ui:description": L, "ui:enumNames": {"en": [...], "ar": [...]} */ }
     },
-    "workflow": { "definitionId": "dsp-default-approval" }             // Elsa workflow definition; omitted → platform default
+    "workflow": { "definitionId": "dsp-default-approval" },            // Elsa workflow definition; omitted → platform default
+    "rules": [                                                          // terms checked before submission (optional, ≤ 20)
+      { "conditions": [ { "field": "renewal/years", "operator": "greaterThanOrEqual", "value": "2" } ],  // 1–10
+        "match": "all",                                                 // all (default) | any
+        "message": { "en": "Renewals must be for at least 2 years.", "ar": "يجب أن تكون مدة التجديد سنتين على الأقل." } }
+    ]
   }
 }
 ```
+
+`application.rules` are the service's terms: each rule's conditions (form field paths, the same operators and
+comparisons as process conditions) must hold, otherwise the applicant sees its message beside the fields it tests.
+The portal checks them before review; Applications checks them again at submission and resubmission with the version
+the application was submitted under. Saving checks that every field exists in the form, every message is complete in
+the required languages, and values are given where the operator needs one.
 
 Every leaf of `application.form.schema` is searchable by staff unless the property has `"x-dsp-searchable": false`.
 
@@ -135,10 +150,10 @@ Statuses: `Submitted`, `PendingPayment`, `UnderReview`, `ReturnedForCorrection`,
 
 | Method | Path | Body → Response |
 |---|---|---|
-| POST | `/api/applications` | `{ serviceId, data: object, organizationId?, registryItemId? }` → 201 `{ id, referenceNumber, status }` — `data` is validated against the published version's `form.schema`. With `organizationId` the citizen applies on behalf of an organisation they may act for **for this service**; with `registryItemId` the application is about an item they (or that organisation) hold. Both are checked with the Registry using the citizen's own token (400 with the reason when not allowed) |
+| POST | `/api/applications` | `{ serviceId, data: object, organizationId?, registryItemId? }` → 201 `{ id, referenceNumber, status }` — `data` is validated against the published version's `form.schema`. With `organizationId` the citizen applies on behalf of an organisation they may act for **for this service**; with `registryItemId` the application is about an item they (or that organisation) hold. Both are checked with the Registry using the citizen's own token (400 with the reason when not allowed). Unmet terms (`application.rules`) → 400 with `code: "Applications.RulesNotMet"`, `failedRules: [index…]` (into the rules, for the message in the reader's language) and `errors` keyed by field path |
 | GET | `/api/applications/mine` | → `ApplicationSummary[]` |
 | GET | `/api/applications/{id}` | → `ApplicationDetail` |
-| PUT | `/api/applications/{id}/data` | `{ data }` → 204 — only while `ReturnedForCorrection`; resubmits and resumes the workflow |
+| PUT | `/api/applications/{id}/data` | `{ data }` → 204 — only while `ReturnedForCorrection`; resubmits and resumes the workflow. The terms of the version it was submitted under apply (400 `Applications.RulesNotMet` as above); `ApplicationDetail.form.rules` carries them |
 | POST | `/api/applications/{id}/cancel` | → 204 — only before a decision |
 
 **Applications made for an organisation** are shared with its representatives: `/mine` lists them for every current

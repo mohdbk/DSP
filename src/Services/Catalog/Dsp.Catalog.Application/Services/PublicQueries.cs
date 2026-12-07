@@ -16,7 +16,7 @@ public sealed record ListPublicServicesQuery(ListRequest List) : IQuery<ListPage
 public static class ServiceLists
 {
     public static string Language(LanguageSettings languages) =>
-        System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName is { Length: 2 } lang && languages.Supported.Any(l => l.Code == lang) ? lang : languages.Default;
+        RequestLanguage.Current is { Length: > 0 } lang && languages.Supported.Any(l => l.Code == lang) ? lang : languages.Default;
 
     public static ListSpec<ServiceSummaryDto> Public(LanguageSettings languages)
     {
