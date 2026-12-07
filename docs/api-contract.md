@@ -482,6 +482,8 @@ type AuditEntryDetail = Omit<AuditEntry, "changeCount"|"subjects"> & { traceId?:
 | Method | Path | Auth | Body → Response |
 |---|---|---|---|
 | GET | `/api/localization/languages` | *(public, cacheable)* | `{ default, languages: [{ code, nativeName, englishName, dir: "ltr"\|"rtl", isRequired }], required: string[] }` — enabled languages in display order |
+| GET | `/api/localization/currencies` | *(public, max-age 60)* | `{ default, currencies: [{ code, names: L, units: L, decimals }] }` — enabled currencies in display order; amounts without a currency use `default` |
+| GET · POST · PUT `/{code}` · DELETE `/{code}` | `/api/localization/admin/currencies` | `localization.view` / `localization.edit` | `{ code, names: L, units: L, decimals (0–3), isEnabled, isDefault, sortOrder }`. Rules: one default, which stays enabled and cannot be deleted |
 | GET | `/api/localization/resources/{namespace}/{lang}` | *(public, ETag/304, max-age 60)* | flat `{ key: text }` for i18next; namespaces `shared`, `portal`, `backoffice`, `notifications`. Missing keys are omitted (client falls back) |
 | GET | `/api/localization/admin/languages` | `localization.view` | all languages incl. disabled: `{ code, nativeName, englishName, direction, isEnabled, isRequired, isDefault, sortOrder }[]` |
 | POST · PUT `/{code}` | `/api/localization/admin/languages` | `localization.edit` | same shape → language. Rules: one default; default is enabled + required; required ⇒ enabled |

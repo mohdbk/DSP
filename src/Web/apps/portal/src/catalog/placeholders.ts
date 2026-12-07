@@ -20,7 +20,7 @@ export function placeholderServices(count = 8): ServiceSummary[] {
     summary: l(summary),
     topic: { slug: 'placeholder', name: l('Topic name') },
     audiences: ['individuals', 'businesses', 'government'],
-    feeSummary: { type: 'fixed', amount: 750, currency: 'AED' },
+    feeSummary: { type: 'fixed', amount: 750, currency: '' },
     processingTime: { value: 5, unit: 'workingDays' },
     channels: [],
     isMostRequested: i < 5,

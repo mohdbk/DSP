@@ -1,0 +1,62 @@
+using Dsp.Localization.Domain.Currencies;
+using Dsp.Platform.Domain.Localization;
+
+namespace Dsp.Localization.Domain.Tests;
+
+public class CurrencyTests
+{
+    private static CurrencyDetails Details(bool enabled = true, int decimals = 2, string unitEn = "AED") =>
+        new(LocalizedText.Of(("en", "UAE dirham"), ("ar", "درهم إماراتي")), LocalizedText.Of(("en", unitEn), ("ar", " ")), decimals, enabled, 1);
+
+    [Fact]
+    public void Codes_are_three_letters_and_stored_upper_case()
+    {
+        Assert.Equal("AED", Currency.Create(" aed ", Details()).Value.Code);
+        Assert.True(Currency.Create("AE", Details()).IsFailure);
+        Assert.True(Currency.Create("AED1", Details()).IsFailure);
+    }
+
+    [Fact]
+    public void Blank_unit_texts_are_dropped_and_names_are_required()
+    {
+        var aed = Currency.Create("AED", Details()).Value;
+        Assert.Equal(["en"], aed.Units.Values.Keys);
+
+        var nameless = Currency.Create("USD", Details() with { Names = LocalizedText.Of(("en", "  ")) });
+        Assert.True(nameless.IsFailure);
+        Assert.Contains("names", nameless.Error.Details!.Keys);
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(4)]
+    public void Decimals_are_0_to_3(int decimals) =>
+        Assert.True(Currency.Create("AED", Details(decimals: decimals)).IsFailure);
+
+    [Fact]
+    public void The_default_stays_enabled_and_cannot_be_deleted()
+    {
+        var aed = Currency.Create("AED", Details()).Value;
+        var usd = Currency.Create("USD", Details()).Value;
+        Assert.True(CurrencySet.MakeDefault([aed, usd], aed).IsSuccess);
+
+        Assert.True(aed.Update(Details(enabled: false)).IsFailure);
+        Assert.True(CurrencySet.CanDelete(aed).IsFailure);
+        Assert.True(CurrencySet.CanDelete(usd).IsSuccess);
+        Assert.True(CurrencySet.Validate([aed, usd]).IsSuccess);
+    }
+
+    [Fact]
+    public void Only_an_enabled_currency_can_become_the_default_and_there_is_exactly_one()
+    {
+        var aed = Currency.Create("AED", Details()).Value;
+        var off = Currency.Create("USD", Details(enabled: false)).Value;
+
+        Assert.True(CurrencySet.MakeDefault([aed, off], off).IsFailure);
+        Assert.True(CurrencySet.Validate([aed, off]).IsFailure); // none yet
+
+        CurrencySet.MakeDefault([aed, off], aed);
+        Assert.True(aed.IsDefault);
+        Assert.False(off.IsDefault);
+    }
+}

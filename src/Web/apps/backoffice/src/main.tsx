@@ -1,4 +1,4 @@
-import { AppAuthProvider, createUserManager, initDisplaySettings, initI18n, loadLanguageConfig } from '@/shared'
+import { AppAuthProvider, createUserManager, initDisplaySettings, initI18n, loadCurrencyConfig, loadLanguageConfig } from '@/shared'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, RouterProvider } from 'react-router'
@@ -10,7 +10,7 @@ import { DEV_TOKEN_KEY } from './devPersonas'
 import './index.css'
 
 // Languages from GET /api/localization/languages; bundled strings are the fallback for the Localization service.
-await loadLanguageConfig()
+await Promise.all([loadLanguageConfig(), loadCurrencyConfig()])
 initI18n({ namespace: 'backoffice', locales: { ar, en }, storageKey: 'dsp.backoffice.lang', titleKey: 'app.name' })
 // Light/dark preference (class "dark" on <html>), shared with the user menu's theme switch.
 initDisplaySettings()

@@ -17,6 +17,15 @@ internal sealed class LanguageRepository(LocalizationDbContext db) : ILanguageRe
     public void Remove(Language language) => db.Languages.Remove(language);
 }
 
+internal sealed class CurrencyRepository(LocalizationDbContext db) : ICurrencyRepository
+{
+    public async Task<IReadOnlyList<Dsp.Localization.Domain.Currencies.Currency>> ListAsync(CancellationToken cancellationToken) => await db.Currencies.ToListAsync(cancellationToken);
+
+    public void Add(Dsp.Localization.Domain.Currencies.Currency currency) => db.Currencies.Add(currency);
+
+    public void Remove(Dsp.Localization.Domain.Currencies.Currency currency) => db.Currencies.Remove(currency);
+}
+
 internal sealed class TranslationRepository(LocalizationDbContext db) : ITranslationRepository
 {
     public Task<TranslationEntry?> GetAsync(string @namespace, string key, CancellationToken cancellationToken) =>

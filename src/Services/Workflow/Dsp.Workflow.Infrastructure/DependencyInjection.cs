@@ -1,3 +1,4 @@
+using Dsp.Platform.Infrastructure.Http;
 using Dsp.Platform.Infrastructure.Validation;
 using Dsp.Platform.Infrastructure.Messaging;
 using Dsp.Platform.Infrastructure.Persistence;
@@ -29,6 +30,7 @@ public static class DependencyInjection
         builder.Services.AddScoped<IRestConnectorRepository, RestConnectorRepository>();
         builder.Services.AddScoped<IStepResultStore, StepResultStore>();
         builder.AddReferenceLists(); // reasons officers pick for a decision
+        builder.AddCurrencies(); // payment requests fall back to the default currency
         builder.Services.AddHttpClient(Connectors.HttpRestCaller.ClientName);
         builder.Services.AddScoped<IRestCaller, Connectors.HttpRestCaller>();
         builder.Services.AddHostedService<WorkflowClockService>();

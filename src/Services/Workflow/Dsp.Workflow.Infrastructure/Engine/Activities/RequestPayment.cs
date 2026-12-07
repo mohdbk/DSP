@@ -20,7 +20,7 @@ public class RequestPayment : CodeActivity
     {
         var amount = context.Get(Amount)
             ?? decimal.Parse(WorkflowInputs.Get(context, WorkflowInputKeys.Fee) ?? "0", NumberStyles.Number, CultureInfo.InvariantCulture);
-        var currency = context.Get(Currency) is { Length: > 0 } c ? c : WorkflowInputs.Get(context, WorkflowInputKeys.Currency) ?? "AED";
+        var currency = await PaymentCurrency.ResolveAsync(context, context.Get(Currency));
 
         if (amount <= 0)
         {

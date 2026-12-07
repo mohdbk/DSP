@@ -86,5 +86,6 @@ export function initI18n(options: { namespace: string; locales: Record<string, R
   return i18n
 }
 
+export { getCurrencyConfig, loadCurrencyConfig, setCurrencyConfig, useCurrencyConfig, type CurrencyConfig, type CurrencyInfo } from './currencies'
 export { FALLBACK_LANGUAGES, dirOf, getLanguageConfig, loadLanguageConfig, setLanguageConfig, useLanguageConfig, type LanguageConfig, type LanguageInfo } from './languages'
 export { unflatten } from './runtimeResources'

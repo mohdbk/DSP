@@ -3,6 +3,7 @@ using Dsp.Catalog.Infrastructure.Persistence;
 using Dsp.Catalog.Infrastructure.Schema;
 using Dsp.Platform.Infrastructure.Messaging;
 using Dsp.Platform.Infrastructure.Persistence;
+using Dsp.Platform.Infrastructure.Http;
 using Dsp.Platform.Infrastructure.Validation;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -18,6 +19,7 @@ public static class DependencyInjection
         builder.AddDspSqlServer<CatalogDbContext>(DatabaseResource);
         builder.AddDspMessaging<CatalogDbContext>("catalog", typeof(DependencyInjection).Assembly);
         builder.AddReferenceLists(); // applicant types and channels are codes of reference lists
+        builder.AddCurrencies(); // fee currencies must be enabled
         builder.Services.AddScoped<IServiceRepository, ServiceRepository>();
         builder.Services.AddScoped<ITopicRepository, TopicRepository>();
         builder.Services.AddScoped<ISearchSynonymRepository, SearchSynonymRepository>();

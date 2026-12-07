@@ -18,6 +18,7 @@ export {
 export { RequireAuth } from './auth/RequireAuth'
 export { AuthCallback } from './auth/AuthCallback'
 export { DspAuthProvider } from './auth/DspAuthProvider'
+export { getCurrencyConfig, loadCurrencyConfig, setCurrencyConfig, useCurrencyConfig, type CurrencyConfig, type CurrencyInfo } from './i18n'
 export { initI18n, FALLBACK_LANGUAGES, dirOf, getLanguageConfig, loadLanguageConfig, setLanguageConfig, useLanguageConfig, type LanguageConfig, type LanguageInfo } from './i18n'
 export { useLocale, pickL } from './i18n/useLocale'
 export { AppProviders } from './components/AppProviders'

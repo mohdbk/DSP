@@ -20,7 +20,7 @@ import type {
   RecordVerification,
   RepresentativeInput,
   TransferOwnershipInput,
-  AdminLanguage,
+  AdminCurrency, AdminLanguage,
   TranslationItem,
   TranslationQuery,
   TranslationStat,
@@ -348,6 +348,9 @@ export const localizationApi = {
   createLanguage: (lang: AdminLanguage) => apiJson<AdminLanguage>('/localization/admin/languages', { method: 'POST', body: toLanguageInput(lang) }),
   updateLanguage: (code: string, lang: AdminLanguage) => apiJson<AdminLanguage>(`/localization/admin/languages/${enc(code)}`, { method: 'PUT', body: toLanguageInput(lang) }),
   deleteLanguage: (code: string) => apiJson<void>(`/localization/admin/languages/${enc(code)}`, { method: 'DELETE' }),
+  createCurrency: (c: AdminCurrency) => apiJson<AdminCurrency>('/localization/admin/currencies', { method: 'POST', body: c }),
+  updateCurrency: (code: string, c: AdminCurrency) => apiJson<AdminCurrency>(`/localization/admin/currencies/${enc(code)}`, { method: 'PUT', body: c }),
+  deleteCurrency: (code: string) => apiJson<void>(`/localization/admin/currencies/${enc(code)}`, { method: 'DELETE' }),
   translations: (q: TranslationQuery, signal?: AbortSignal) =>
     apiJson<PagedResult<TranslationItem>>('/localization/admin/translations', { signal, query: { 'f.namespace': q.namespace, q: q.q, 'f.missing': q.missing, page: q.page ?? 1, pageSize: q.pageSize ?? 50 } }),
   saveTranslation: (namespace: string, key: string, values: Record<string, string>) =>

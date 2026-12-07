@@ -11,7 +11,8 @@ import { printPart } from '../lib/print'
 export function PaymentReview({ app, amount, currency, payer, open, busy, onClose, onConfirm }: {
   app: ApplicationDetail
   amount: number
-  currency: string
+  /** Empty or missing: the default currency. */
+  currency?: string
   payer: string
   open: boolean
   busy: boolean

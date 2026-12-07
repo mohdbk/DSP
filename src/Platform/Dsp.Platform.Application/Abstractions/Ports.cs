@@ -53,6 +53,17 @@ public interface IReferenceLists
     Task<IReadOnlyList<ReferenceListItem>?> ActiveItemsAsync(string listCode, CancellationToken cancellationToken);
 }
 
+/// <summary>
+/// The currencies amounts may be in (Localization module, managed in the back office): the enabled codes and the default.
+/// </summary>
+public interface ICurrencies
+{
+    /// <summary>Enabled currency codes and the default; null when the Localization module cannot be reached.</summary>
+    Task<CurrencySettings?> GetAsync(CancellationToken cancellationToken);
+}
+
+public sealed record CurrencySettings(string Default, IReadOnlySet<string> Enabled);
+
 /// <summary>One active item of a reference list.</summary>
 public sealed record ReferenceListItem(string Code, IReadOnlyDictionary<string, string> Labels);
 

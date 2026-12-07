@@ -29,7 +29,8 @@ public sealed class CatalogService : AggregateRoot<Guid>
     public string Audiences { get; private set; } = string.Empty; // "|individuals|businesses|" for simple LIKE filtering
     public FeeType FeeType { get; private set; }
     public decimal FeeAmount { get; private set; }
-    public string Currency { get; private set; } = "AED";
+    /// <summary>ISO 4217 code of the fee; empty for the default currency.</summary>
+    public string Currency { get; private set; } = string.Empty;
     public bool IsMostRequested { get; private set; }
     public string? Icon { get; private set; }
     public ApplicationMode ApplicationMode { get; private set; }

@@ -128,7 +128,7 @@ export default function ApplicationDetail() {
   const canManage = app?.canManage !== false
   const canCancel = !!app && canManage && !FINAL_STATUSES.has(app.status)
   const amount = data?.payment?.amount ?? app?.amountDue
-  const currency = data?.payment?.currency ?? app?.currency ?? 'AED'
+  const currency = data?.payment?.currency || app?.currency || undefined // none: the default currency
   const mustPay = !!app && app.paymentStatus === 'Pending' && canManage && !FINAL_STATUSES.has(app.status)
   const mustCorrect = !!app && app.status === 'ReturnedForCorrection' && canManage
 

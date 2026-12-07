@@ -132,7 +132,7 @@ public class CollectPayment : Activity
             return;
         }
 
-        var currency = context.Get(Currency) is { Length: > 0 } c ? c : WorkflowInputs.Get(context, WorkflowInputKeys.Currency) ?? "AED";
+        var currency = await PaymentCurrency.ResolveAsync(context, context.Get(Currency));
         var applicationId = WorkflowInputs.ApplicationId(context);
 
         await ActivityMessaging.PublishAsync(context, PaymentRequests.Create(context, amount, currency));

@@ -12,7 +12,7 @@ export { createUserManager, displayName, formatEmiratesId, getClaimValues } from
 export { AppAuthProvider } from '../../../packages/shared/src/auth/AppAuthProvider'
 export { useAuthMode } from '../../../packages/shared/src/auth/authMode'
 export { devSignIn } from '../../../packages/shared/src/auth/devAuthCore'
-export { initI18n, loadLanguageConfig } from '../../../packages/shared/src/i18n'
+export { getCurrencyConfig, initI18n, loadCurrencyConfig, loadLanguageConfig, useCurrencyConfig, type CurrencyInfo } from '../../../packages/shared/src/i18n'
 export { useLocale } from '../../../packages/shared/src/i18n/useLocale'
 export { useAsync } from '../../../packages/shared/src/lib/useAsync'
 export { useDebouncedValue } from '../../../packages/shared/src/lib/useDebouncedValue'

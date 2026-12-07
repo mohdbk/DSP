@@ -17,6 +17,7 @@ public static class DependencyInjection
         builder.AddDspMessaging<LocalizationDbContext>("localization");
         builder.Services.AddScoped<ILanguageRepository, LanguageRepository>();
         builder.Services.AddScoped<ITranslationRepository, TranslationRepository>();
+        builder.Services.AddScoped<ICurrencyRepository, CurrencyRepository>();
         return builder;
     }
 }

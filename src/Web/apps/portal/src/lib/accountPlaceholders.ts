@@ -18,7 +18,7 @@ export function placeholderApplications(count = 4): ApplicationSummary[] {
     serviceName: l(serviceNames[i % serviceNames.length]),
     status: 'UnderReview',
     paymentStatus: 'NotRequired',
-    currency: 'AED',
+    currency: '',
     submittedAt: hoursAgo(24 * (i + 1)),
     updatedAt: hoursAgo(24 * (i + 1)),
   }))

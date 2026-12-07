@@ -135,19 +135,19 @@ rejection reasons — managed in the back office instead of repeated inside each
   validates against them.
 - Not for business data: entities, records and applications keep their own tables.
 
-### 3d. Currencies and the Dirham symbol (to do)
+### 3d. Currencies — done 2026-12-07; Dirham sign still to do
 
-Currencies become configuration, managed in the back office like languages:
-
-- **Currency** (ISO 4217 code, names per language, symbol, minor units, display order, active flag, one default). AED
-  is the seeded default. Fees, payments and receipts keep storing the code; nothing hard-codes `'AED'` (today the
-  portal falls back to it in `ApplicationDetail` and `formatMoney` formats by code alone).
-- Published to the apps like the language config, so `formatMoney` picks up symbol, minor units and placement per
-  language without a code change.
-- **Dirham symbol:** render the new UAE Dirham sign with [pooyagolchian/dirham](https://github.com/pooyagolchian/dirham)
-  wherever AED is shown (portal, back office, receipts, certificates). Compare it with AEGOV's `currency-symbol`
-  pattern first, and keep the AEGOV one if it covers the need (AEGOV compliance). Keep a text fallback ("AED") for
-  screen readers, plain-text emails and SMS.
+- ✅ **Currency** table in the Localization module (ISO 4217 code, name and unit text per language, decimals, order,
+  enabled, exactly one default; AED seeded). Back office → Languages and translations → Currencies.
+- ✅ Published to the apps (`GET /api/localization/currencies`, loaded at start like the languages); `formatMoney` writes
+  every amount from it (AEGOV pattern via the `common.money` text: "AED 1,500" / "1,500 درهم"). No `'AED'` literals
+  left in the apps; a missing currency means the default.
+- ✅ The catalogue refuses a paid fee without an enabled currency; the service editor picks from the enabled currencies.
+  Workflow payment requests fall back to the default currency from the settings.
+- **Dirham sign (to do):** needs the official Central Bank artwork (SVG) in the repo; the AEGOV tools gave the
+  `currency-symbol` pattern's headings but no rule text. Then: render the sign beside AED amounts on screen with the
+  text kept for screen readers, plain-text emails and SMS. Compare with
+  [pooyagolchian/dirham](https://github.com/pooyagolchian/dirham) and the AEGOV pattern before choosing.
 
 ### 3b. Registry follow-ups
 
@@ -187,6 +187,8 @@ Requested 2026-12-07. One consistent way to check data and explain problems, in 
 - **Design of error messages:** one component per app for the summary, field errors, toasts and page-level failures
   (AEGOV in the portal, shadcn in the back office), reviewed for tone (AEGOV error-message guidance), contrast and
   screen-reader announcements.
+- A request body that does not match the endpoint (e.g. a missing wrapper object) returns 500 today; it should be a
+  400 that says what was expected.
 - An audit of every form and action in both apps against the above.
 
 ### 4b. Language in the address (to do)

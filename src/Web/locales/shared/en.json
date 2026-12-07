@@ -25,7 +25,6 @@
     "noValue": "—",
     "skipToContent": "Skip to main content",
     "listSeparator": ", ",
-    "amount": "AED {{amount}}",
     "optional": "(optional)",
     "previous": "Previous",
     "next": "Next",
@@ -33,7 +32,8 @@
     "reload": "Reload page",
     "errorCode": "Error code: {{code}}",
     "networkTitle": "We could not connect to the service",
-    "networkText": "Check your internet connection and try again. Nothing you entered has been lost."
+    "networkText": "Check your internet connection and try again. Nothing you entered has been lost.",
+    "money": "{{unit}} {{amount}}"
   },
   "auth": {
     "login": "Log in",

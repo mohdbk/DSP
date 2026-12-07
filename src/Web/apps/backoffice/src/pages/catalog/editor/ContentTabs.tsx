@@ -13,7 +13,7 @@ interface TabProps {
 }
 
 export function FeesTab({ doc, onChange, errors = {} }: TabProps) {
-  const { t } = useLocale()
+  const { t, currencies, currencyName, defaultCurrency } = useLocale()
   const emptyL = useEmptyL()
   const fees = doc.fees
   const setFees = (patch: Partial<ServiceDocument['fees']>) => onChange({ ...doc, fees: { ...fees, ...patch } })
@@ -33,7 +33,21 @@ export function FeesTab({ doc, onChange, errors = {} }: TabProps) {
           ]}
         />
         <TextInput id="fee-amount" label={t('editor.amount')} type="number" isDisabled={fees.summary.type === 'none'} value={fees.summary.amount?.toString() ?? ''} onChange={(v) => setFees({ summary: { ...fees.summary, amount: v ? Number(v) || 0 : undefined } })} />
-        <TextInput id="fee-currency" label={t('editor.currency')} isRequired value={fees.summary.currency} onChange={(currency) => setFees({ summary: { ...fees.summary, currency: currency.toUpperCase() } })} dir="ltr" />
+        <SelectInput
+          id="fee-currency"
+          label={t('editor.currency')}
+          hint={t('editor.currencyHint')}
+          isRequired={fees.summary.type !== 'none'}
+          isDisabled={fees.summary.type === 'none'}
+          value={fees.summary.currency || defaultCurrency}
+          onChange={(currency) => setFees({ summary: { ...fees.summary, currency } })}
+          error={errors['fees/summary/currency'] ?? errors['fees.summary.currency']}
+          options={[
+            ...currencies.map((c) => ({ value: c.code, label: `${c.code} · ${currencyName(c.code)}` })),
+            // A stored code that is no longer enabled stays visible so the editor can change it.
+            ...(fees.summary.currency && !currencies.some((c) => c.code === fees.summary.currency) ? [{ value: fees.summary.currency, label: `${fees.summary.currency} · ${t('editor.currencyDisabled')}` }] : []),
+          ]}
+        />
       </FormSection>
       <FormSection>
         <ListEditor

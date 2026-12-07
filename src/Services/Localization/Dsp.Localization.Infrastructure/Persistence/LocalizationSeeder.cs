@@ -1,5 +1,6 @@
 using System.Reflection;
 using System.Text.Json;
+using Dsp.Localization.Domain.Currencies;
 using Dsp.Localization.Domain.Languages;
 using Dsp.Localization.Domain.Translations;
 using Dsp.Platform.Domain.Localization;
@@ -27,6 +28,17 @@ public static class LocalizationSeeder
             var en = Language.Create("en", new LanguageDetails("English", "English", TextDirection.Ltr, true, true, 2)).Value;
             LanguageSet.MakeDefault([ar, en], ar);
             db.Languages.AddRange(ar, en);
+        }
+
+        if (!await db.Currencies.AnyAsync(cancellationToken))
+        {
+            // AEGOV currency pattern: "AED 1,500" / "1,500 درهم".
+            var aed = Currency.Create("AED", new CurrencyDetails(
+                LocalizedText.Of(("en", "UAE dirham"), ("ar", "درهم إماراتي")),
+                LocalizedText.Of(("en", "AED"), ("ar", "درهم")),
+                Decimals: 2, IsEnabled: true, SortOrder: 1)).Value;
+            CurrencySet.MakeDefault([aed], aed);
+            db.Currencies.Add(aed);
         }
 
         // namespace → key → language → text

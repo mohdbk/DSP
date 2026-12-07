@@ -78,7 +78,8 @@ public sealed partial record ServiceDocument
         var feeNode = root["fees"]?["summary"];
         var feeType = Enum.TryParse<FeeType>(feeNode?["type"]?.GetValue<string>(), true, out var ft) ? ft : FeeType.None;
         var feeAmount = feeNode?["amount"]?.GetValue<decimal>() ?? 0m;
-        var currency = feeNode?["currency"]?.GetValue<string>()?.ToUpperInvariant() ?? "AED";
+        // Empty when the document names none: amounts are then shown in the default currency (Localization settings).
+        var currency = feeNode?["currency"]?.GetValue<string>()?.Trim().ToUpperInvariant() ?? string.Empty;
         if (feeType != FeeType.None && feeAmount <= 0) errors["fees/summary/amount"] = ["A fee amount is required for fixed/from fees."];
         if (feeAmount < 0) errors["fees/summary/amount"] = ["Fees cannot be negative."];
 

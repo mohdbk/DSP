@@ -71,7 +71,7 @@ internal sealed class GetServiceVersionHandler(IServiceRepository services) : IQ
 // ---------- Commands ----------
 
 /// <summary>Validates a raw document: JSON shape, topic exists, form schema is a valid JSON Schema, code/slug unique.</summary>
-internal sealed class DocumentValidator(IServiceRepository services, ITopicRepository topics, IJsonSchemaChecker schemaChecker, LanguageSettings languages, IReferenceLists referenceLists)
+internal sealed class DocumentValidator(IServiceRepository services, ITopicRepository topics, IJsonSchemaChecker schemaChecker, LanguageSettings languages, IReferenceLists referenceLists, ICurrencies currencies)
 {
     /// <summary>Document fields that hold codes of a reference list.</summary>
     private static readonly (string Field, string List, string What)[] ListFields =
@@ -107,6 +107,19 @@ internal sealed class DocumentValidator(IServiceRepository services, ITopicRepos
             if (unknown.Count > 0)
             {
                 listErrors[field] = [$"Not an active {what} in the \"{list}\" reference list: {string.Join(", ", unknown)}."];
+            }
+        }
+
+        // A paid fee needs an enabled currency (Administration → Languages and translations → Currencies).
+        if (h.FeeType != FeeType.None && await currencies.GetAsync(cancellationToken) is { } money)
+        {
+            if (h.Currency.Length == 0)
+            {
+                listErrors["fees/summary/currency"] = ["Choose the currency of the fee."];
+            }
+            else if (!money.Enabled.Contains(h.Currency))
+            {
+                listErrors["fees/summary/currency"] = [$"{h.Currency} is not an enabled currency. Enabled: {string.Join(", ", money.Enabled.Order(StringComparer.Ordinal))}."];
             }
         }
 

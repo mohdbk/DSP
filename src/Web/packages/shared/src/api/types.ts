@@ -529,6 +529,17 @@ export interface AssignmentInput {
 /* ------------------------------------------------------------------ Localization (admin) */
 
 /** GET /api/localization/admin/languages item (POST/PUT send `direction: 'Ltr' | 'Rtl'` instead of `dir`). */
+/** A currency as the back office manages it (Localization service). */
+export interface AdminCurrency {
+  code: string
+  names: L
+  units: L
+  decimals: number
+  isEnabled: boolean
+  isDefault: boolean
+  sortOrder: number
+}
+
 export interface AdminLanguage {
   code: string
   nativeName: string

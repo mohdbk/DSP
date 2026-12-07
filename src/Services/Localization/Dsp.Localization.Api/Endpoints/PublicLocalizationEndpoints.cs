@@ -17,6 +17,12 @@ internal sealed class PublicLocalizationEndpoints : IEndpointModule
             return (await handler.Handle(new GetPublicLanguagesQuery(), ct)).ToHttp();
         });
 
+        group.MapGet("/currencies", async (HttpContext http, IQueryHandler<GetPublicCurrenciesQuery, CurrenciesDto> handler, CancellationToken ct) =>
+        {
+            http.Response.Headers.CacheControl = "public, max-age=60";
+            return (await handler.Handle(new GetPublicCurrenciesQuery(), ct)).ToHttp();
+        });
+
         group.MapGet("/resources/{ns}/{lang}", async (string ns, string lang, HttpContext http, IQueryHandler<GetResourceQuery, ResourceDto> handler, CancellationToken ct) =>
         {
             var result = await handler.Handle(new GetResourceQuery(ns, lang), ct);

@@ -1,6 +1,7 @@
 import { useCallback, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { L } from '../api/types'
+import { useCurrencyConfig } from './currencies'
 import { dirOf, useLanguageConfig } from './languages'
 
 /** Text of a localised value for `lang`: current, then default language, then English, then the first non-empty. */
@@ -13,6 +14,7 @@ export function pickL(value: L | null | undefined, lang: string, fallback: strin
 export function useLocale() {
   const { t, i18n } = useTranslation()
   const config = useLanguageConfig()
+  const money = useCurrencyConfig()
   const lang = i18n.language
   /** BCP 47 locale for Intl (language + UAE region). */
   const locale = `${lang}-AE`
@@ -55,14 +57,32 @@ export function useLocale() {
   /** Locale-aware list ("Website, Smart app" / "الموقع، التطبيق"). */
   const formatList = useCallback((items: string[]) => new Intl.ListFormat(locale, { style: 'short', type: 'unit' }).format(items.filter(Boolean)), [locale])
 
-  /** AEGOV currency pattern from the locale file ("AED 1,500" / "1,500 درهم"); no decimals for whole amounts. */
+  /**
+   * AEGOV currency pattern ("AED 1,500" / "1,500 درهم"): the unit and decimals come from the currency settings (back office →
+   * Languages and translations → Currencies), the order from the `common.money` text of the language. No currency (or an
+   * empty one) means the default currency; an unknown code is shown as is. Whole amounts have no decimals.
+   */
   const formatMoney = useCallback(
-    (amount: number, currency = 'AED') => {
+    (amount: number, currency?: string | null) => {
       if (!amount) return t('common.free')
-      const n = new Intl.NumberFormat(locale, { minimumFractionDigits: Number.isInteger(amount) ? 0 : 2, maximumFractionDigits: 2, numberingSystem: 'latn' }).format(amount)
-      return currency === 'AED' ? t('common.amount', { amount: n }) : `${currency} ${n}`
+      const code = (currency || money.default || '').toUpperCase()
+      const info = money.currencies.find((c) => c.code === code)
+      const decimals = info?.decimals ?? 2
+      const n = new Intl.NumberFormat(locale, { minimumFractionDigits: Number.isInteger(amount) ? 0 : decimals, maximumFractionDigits: decimals, numberingSystem: 'latn' }).format(amount)
+      const unit = (info && (info.units[lang] || info.units[config.default])) || code
+      return unit ? t('common.money', { amount: n, unit }) : n
     },
-    [locale, t],
+    [locale, t, money, lang, config.default],
+  )
+
+  /** Full name of a currency in the reader's language ("UAE dirham"); the code when unknown. */
+  const currencyName = useCallback(
+    (code?: string | null) => {
+      const c = (code || money.default || '').toUpperCase()
+      const info = money.currencies.find((x) => x.code === c)
+      return (info && pickL(info.names, lang, config.default)) || c
+    },
+    [money, lang, config.default],
   )
 
   const setLanguage = useCallback((code: string) => void i18n.changeLanguage(code), [i18n])
@@ -73,5 +93,5 @@ export function useLocale() {
     if (other) void i18n.changeLanguage(other.code)
   }, [config.languages, i18n, lang])
 
-  return { t, lang, locale, dir, languages: config.languages, defaultLanguage: config.default, requiredLanguages: config.required, l, formatDate, formatDateTime, formatNumber, formatList, formatMoney, setLanguage, toggleLanguage }
+  return { t, lang, locale, dir, languages: config.languages, defaultLanguage: config.default, requiredLanguages: config.required, l, formatDate, formatDateTime, formatNumber, formatList, formatMoney, currencyName, defaultCurrency: money.default, currencies: money.currencies, setLanguage, toggleLanguage }
 }

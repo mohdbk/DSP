@@ -40,7 +40,7 @@ internal sealed class CatalogHttpClient(HttpClient http) : ICatalogClient
         }
 
         var currency = document.TryGetProperty("fees", out var f) && f.TryGetProperty("summary", out var s) && s.TryGetProperty("currency", out var c)
-            ? c.GetString() ?? "AED" : "AED";
+            ? c.GetString() ?? string.Empty : string.Empty; // empty: the default currency, resolved where the amount is charged
 
         return new ServiceSnapshot(
             root.GetProperty("id").GetGuid(),

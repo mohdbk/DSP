@@ -351,7 +351,9 @@
     "rules": "Terms",
     "eligibleHint": "Tick everyone this service is for. The list is managed under Reference data → Applicant types.",
     "eligibleNote": "Conditions on who can apply (optional)",
-    "eligibleNoteHint": "Only for conditions the types above cannot express, e.g. \"within 90 days of publication\"."
+    "eligibleNoteHint": "Only for conditions the types above cannot express, e.g. \"within 90 days of publication\".",
+    "currencyHint": "Managed under Languages and translations → Currencies.",
+    "currencyDisabled": "no longer enabled"
   },
   "studio": {
     "statuses": "Statuses ({{count}})",
@@ -2059,5 +2061,27 @@
   "referenceChecklist": {
     "loadError": "The list could not be loaded. Try again later.",
     "inactive": "No longer in the list"
+  },
+  "currencies": {
+    "title": "Currencies",
+    "lead": "Currencies that fees and payments can be in. Every amount in the portal and back office is written from these settings.",
+    "add": "Add currency",
+    "edit": "Edit currency",
+    "currency": "Currency",
+    "example": "Example",
+    "decimals": "Decimal places",
+    "decimalsHint": "Used for amounts that are not whole; whole amounts show none.",
+    "code": "Code",
+    "codeHint": "Three-letter ISO 4217 code, e.g. AED.",
+    "names": "Name",
+    "namesHint": "The full name, e.g. \"UAE dirham\". Read out by screen readers and shown in lists.",
+    "units": "Written beside amounts",
+    "unitsHint": "Per language, e.g. \"AED\" in English and \"درهم\" in Arabic. Languages left empty show the code.",
+    "enabledHint": "Disabled currencies cannot be chosen for new fees; amounts already in them still show.",
+    "defaultHint": "Used when a fee or payment names no currency. Exactly one currency is the default.",
+    "rules": "One currency is the default; it stays enabled and cannot be deleted.",
+    "none": "No currencies yet",
+    "deleteTitle": "Delete this currency?",
+    "deleteConfirm": "{{code}} will no longer be offered. Amounts already stored in {{code}} will show the code only. Disable it instead to keep its names."
   }
 }

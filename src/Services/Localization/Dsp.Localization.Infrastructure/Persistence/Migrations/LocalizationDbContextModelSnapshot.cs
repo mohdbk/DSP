@@ -23,6 +23,46 @@ namespace Dsp.Localization.Infrastructure.Persistence.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Dsp.Localization.Domain.Currencies.Currency", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(3)
+                        .HasColumnType("nchar(3)")
+                        .HasColumnName("Code")
+                        .IsFixedLength();
+
+                    b.Property<int>("Decimals")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDefault")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Names")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Units")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Currencies", "localization", t =>
+                        {
+                            t.HasCheckConstraint("CK_Currencies_NamesIsJson", "ISJSON([Names]) = 1");
+
+                            t.HasCheckConstraint("CK_Currencies_UnitsIsJson", "ISJSON([Units]) = 1");
+                        });
+                });
+
             modelBuilder.Entity("Dsp.Localization.Domain.Languages.Language", b =>
                 {
                     b.Property<string>("Id")

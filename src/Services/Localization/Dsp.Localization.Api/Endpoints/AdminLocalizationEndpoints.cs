@@ -37,6 +37,24 @@ internal sealed class AdminLocalizationEndpoints : IEndpointModule
                 (await h.Handle(new DeleteLanguageCommand(code), ct)).ToHttp(_ => TypedResults.NoContent()))
             .RequirePermission(Permissions.Localization.Edit);
 
+        // ---- Currencies ----
+        group.MapGet("/currencies", (ListQuery list, IListExecutor lists, IQueryHandler<ListAdminCurrenciesQuery, IReadOnlyList<AdminCurrencyDto>> h, CancellationToken ct) =>
+                h.Handle(new ListAdminCurrenciesQuery(), ct).ToListHttpAsync(CurrencyMapping.List, list, lists, ct))
+            .RequirePermission(Permissions.Localization.View);
+
+        group.MapPost("/currencies", async (CurrencyInput input, ICommandHandler<SaveCurrencyCommand, AdminCurrencyDto> h, CancellationToken ct) =>
+                (await h.Handle(new SaveCurrencyCommand(input.Code ?? string.Empty, input, IsNew: true), ct))
+                    .ToHttp(c => TypedResults.Created($"/api/localization/admin/currencies/{c.Code}", c)))
+            .RequirePermission(Permissions.Localization.Edit);
+
+        group.MapPut("/currencies/{code}", async (string code, CurrencyInput input, ICommandHandler<SaveCurrencyCommand, AdminCurrencyDto> h, CancellationToken ct) =>
+                (await h.Handle(new SaveCurrencyCommand(code, input, IsNew: false), ct)).ToHttp())
+            .RequirePermission(Permissions.Localization.Edit);
+
+        group.MapDelete("/currencies/{code}", async (string code, ICommandHandler<DeleteCurrencyCommand, Unit> h, CancellationToken ct) =>
+                (await h.Handle(new DeleteCurrencyCommand(code), ct)).ToHttp(_ => TypedResults.NoContent()))
+            .RequirePermission(Permissions.Localization.Edit);
+
         // ---- Translations ----
         group.MapGet("/translations", async (ListQuery list, IQueryHandler<SearchTranslationsQuery, ListPage<TranslationDto>> h, CancellationToken ct) =>
                 (await h.Handle(new SearchTranslationsQuery(list.Request), ct)).ToHttp())

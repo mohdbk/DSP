@@ -8,7 +8,7 @@ export function useServiceFormat() {
   const fee = useCallback(
     (summary: FeeSummary | undefined) => {
       if (!summary || summary.type === 'none' || !summary.amount) return t('card.noFee')
-      const amount = formatMoney(summary.amount, summary.currency || 'AED')
+      const amount = formatMoney(summary.amount, summary.currency)
       return summary.type === 'from' ? t('card.fromFee', { amount }) : amount
     },
     [t, formatMoney],

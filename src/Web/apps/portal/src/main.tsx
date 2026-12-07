@@ -1,4 +1,4 @@
-import { AppAuthProvider, AppProviders, createUserManager, initDisplaySettings, initI18n, loadLanguageConfig } from '@dsp/shared'
+import { AppAuthProvider, AppProviders, createUserManager, initDisplaySettings, initI18n, loadCurrencyConfig, loadLanguageConfig } from '@dsp/shared'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { RouterProvider, createBrowserRouter } from 'react-router'
@@ -12,7 +12,7 @@ import './index.css'
 
 // Enabled languages come from GET /api/localization/languages (fallback: ar + en). Bundled UI strings
 // (src/Web/locales/portal/{lang}.json) are the fallback; the Localization service overrides them at runtime.
-await loadLanguageConfig()
+await Promise.all([loadLanguageConfig(), loadCurrencyConfig()])
 initI18n({ namespace: 'portal', locales: { ar, en }, storageKey: 'dsp.portal.lang' })
 initDisplaySettings({ dark: false }) // the portal has no dark appearance
 

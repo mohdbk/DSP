@@ -1,4 +1,4 @@
-import type { L, ServiceDocument } from '@/shared'
+import { getCurrencyConfig, type L, type ServiceDocument } from '@/shared'
 
 export const toCsv = (values: Array<string | number> | undefined) => (values ?? []).join(', ')
 
@@ -21,7 +21,7 @@ export function newServiceDocument(emptyL: () => L): ServiceDocument {
     topic: '',
     audiences: ['individuals'],
     serviceType: 'procedural',
-    fees: { summary: { type: 'none', currency: 'AED' }, groups: [], fines: [] },
+    fees: { summary: { type: 'none', currency: getCurrencyConfig().default }, groups: [], fines: [] },
     channels: ['website'],
     requirements: [],
     documentGroups: [],
