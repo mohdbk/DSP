@@ -88,13 +88,17 @@ export function Fact({ label, icon: Glyph, children, tone, valueKey }: { label: 
     mounted.current = true
   }, [])
   return (
+    // aegov-card moves its children into its own inner element, so React must never add or remove direct children of the
+    // card: one stable wrapper, and the keyed value (re-mounted when it changes, for the swap-in) lives inside it.
     <AegovCard appearance="solid" variant={tone === 'action' ? 'primary' : 'neutral-min'} borderWidth={1} className="enter block">
-      <p className="flex items-center gap-2 text-sm text-aeblack-500">
-        {Glyph && <Glyph aria-hidden="true" className="size-4 shrink-0 text-primary-700" />}
-        {label}
-      </p>
-      <div key={key} className={cn('mt-1.5 text-lg leading-snug font-bold text-aeblack-800 tabular-nums', mounted.current && key !== undefined && 'swap-in')}>
-        {children}
+      <div>
+        <p className="flex items-center gap-2 text-sm text-aeblack-500">
+          {Glyph && <Glyph aria-hidden="true" className="size-4 shrink-0 text-primary-700" />}
+          {label}
+        </p>
+        <div key={key} className={cn('mt-1.5 text-lg leading-snug font-bold text-aeblack-800 tabular-nums', mounted.current && key !== undefined && 'swap-in')}>
+          {children}
+        </div>
       </div>
     </AegovCard>
   )

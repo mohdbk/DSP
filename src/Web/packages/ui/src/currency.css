@@ -28,3 +28,8 @@
   line-height: 1;
   font-style: normal;
 }
+
+/* A field where the sign is typed (back office → Currencies): the app fonts lack U+20C3, so the Dirham face draws it. */
+.dsp-symbol-input input {
+  font-family: "Dirham", var(--font-sans, ui-sans-serif), sans-serif;
+}

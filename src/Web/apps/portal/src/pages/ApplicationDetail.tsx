@@ -57,7 +57,7 @@ async function load(id: string, signal: AbortSignal): Promise<Bundle> {
 
 export default function ApplicationDetail() {
   const { id = '' } = useParams()
-  const { t, l, formatDate, formatDateTime, formatMoney, money, tNode } = useLocale()
+  const { t, l, formatDate, formatDateTime, money, tNode } = useLocale()
   const { data, error, loading, reload } = useAsync((signal) => load(id, signal), id)
   const [polls, setPolls] = useState(0)
   const [busy, setBusy] = useState<'pay' | 'cancel'>()
@@ -136,14 +136,16 @@ export default function ApplicationDetail() {
   const steps = (a: Detail, payment: Payment | null): Step[] => {
     const at = (s: ApplicationStatus) => [...a.history].reverse().find((h) => h.status === s)?.at
     const decided = a.status === 'Approved' || a.status === 'Rejected'
+    // Step descriptions are plain text inside the AEGOV component (no slot): no amounts there, as the Dirham sign could not
+    // be sized to the numerals (CBUAE guideline). The amount is on the fee card and in the payment callout.
     const list: Step[] = [{ key: 'submitted', label: t('track.stepSubmitted'), state: 'completed', icon: 'check', description: formatDate(a.submittedAt) }]
     const payDue = a.paymentStatus === 'Pending' && !FINAL_STATUSES.has(a.status)
     if (a.paymentStatus !== 'NotRequired') {
       list.push(
         a.paymentStatus === 'Paid'
-          ? { key: 'payment', label: t('track.stepPayment'), state: 'completed', icon: 'check', description: [amount ? formatMoney(amount, currency) : '', payment?.paidAt ? formatDate(payment.paidAt) : ''].filter(Boolean).join(' · ') }
+          ? { key: 'payment', label: t('track.stepPayment'), state: 'completed', icon: 'check', description: payment?.paidAt ? t('track.paidOn', { date: formatDate(payment.paidAt) }) : undefined }
           : payDue
-            ? { key: 'payment', label: t('track.stepPayment'), state: 'active', icon: 'clock', description: amount ? t('track.payToContinue', { amount: formatMoney(amount, currency) }) : t('details.paymentPreparing') }
+            ? { key: 'payment', label: t('track.stepPayment'), state: 'active', icon: 'clock', description: amount ? t('track.payToContinue') : t('details.paymentPreparing') }
             : { key: 'payment', label: t('track.stepPayment'), state: 'pending' },
       )
     }

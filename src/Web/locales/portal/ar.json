@@ -827,7 +827,7 @@
     "approved": "تمت الموافقة",
     "notApproved": "لم تتم الموافقة",
     "cancelled": "أُلغي",
-    "payToContinue": "ادفع {{amount}} للمتابعة",
+    "payToContinue": "ادفع الرسوم للمتابعة",
     "correctionNeeded": "أُعيد إليك للتصحيح",
     "withOfficer": "يقوم موظف بمراجعة طلبك",
     "decisionNote": "سنبلغك عند صدور القرار",
@@ -841,7 +841,8 @@
       "Cancelled": "أُلغي"
     },
     "payTitle": "الدفع مطلوب",
-    "payText": "ادفع {{amount}} لنتمكن من متابعة معالجة طلبك."
+    "payText": "ادفع {{amount}} لنتمكن من متابعة معالجة طلبك.",
+    "paidOn": "دُفعت في {{date}}"
   },
   "header": {
     "mainSite": "الموقع الرئيسي",

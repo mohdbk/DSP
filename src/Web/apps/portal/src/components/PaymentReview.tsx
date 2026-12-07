@@ -19,10 +19,9 @@ export function PaymentReview({ app, amount, currency, payer, open, busy, onClos
   onClose: () => void
   onConfirm: () => void
 }) {
-  const { t, l, formatMoney, money: moneyNode } = useLocale()
+  const { t, l, money: moneyNode, tNode } = useLocale()
   const service = useAsync((signal) => (open ? catalog.service(app.serviceId, signal) : Promise.resolve(null)), `pay-review:${app.serviceId}:${open}`)
   const lines = (service.data?.document.fees.groups ?? []).flatMap((g) => g.items.map((it) => ({ label: l(it.label), amount: it.amount })))
-  const money = formatMoney(amount, currency)
   return (
     <AegovModal isOpen={open} label={t('payReview.title')} size="base" onAegovModalClose={onClose}>
       <div className="flex flex-col gap-5">
@@ -65,7 +64,7 @@ export function PaymentReview({ app, amount, currency, payer, open, busy, onClos
           </AegovButton>
           <AegovButton isLoading={busy} onAegovButtonClick={onConfirm}>
             <CreditCardIcon className="size-5" />
-            {t('payReview.confirm', { amount: money })}
+            <span>{tNode('payReview.confirm', { amount: moneyNode(amount, currency) })}</span>
           </AegovButton>
         </div>
       </div>

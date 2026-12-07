@@ -21,19 +21,10 @@ function initials(name: string) {
 
 function useAccount() {
   const auth = useAuth()
-  const { t, lang } = useLocale()
-  const { pathname } = useLocation()
+  const { lang } = useLocale()
   const name = displayName(auth.user, lang)
   const email = typeof auth.user?.profile.email === 'string' ? auth.user.profile.email : undefined
-  const links = [
-    { href: '/applications', Icon: TrayIcon, label: t('nav.myApplications') },
-    { href: '/notifications', Icon: BellIcon, label: t('nav.notifications') },
-    { href: '/entities', Icon: BuildingsIcon, label: t('entitiesX.nav') },
-    { href: '/licences', Icon: IdCardIcon, label: t('account.records') },
-    { href: '/certificates', Icon: CertificateIcon, label: t('certificatesX.nav') },
-  ]
-  const currentHref = links.find((l) => pathname.startsWith(l.href))?.href
-  return { auth, name, email, links, currentHref }
+  return { auth, name, email }
 }
 
 function Avatar({ name, size = 'sm' }: { name: string; size?: 'sm' | 'lg' }) {
@@ -48,12 +39,13 @@ function Avatar({ name, size = 'sm' }: { name: string; size?: 'sm' | 'lg' }) {
   )
 }
 
-/** Profile card, account links and sign out: the account dropdown and the drawer share it (the drawer adds notifications). */
-function AccountPanel({ withNotifications = false }: { withNotifications?: boolean }) {
+/**
+ * The user dropdown (and the drawer's account block): who is signed in and Sign out. The account's pages (applications,
+ * entities, records, certificates) are in the main navigation; profile and settings items will join this panel.
+ */
+function AccountPanel() {
   const { t } = useLocale()
-  const { auth, name, email, links: allLinks, currentHref } = useAccount()
-  // The header's bell covers notifications; only the phone drawer (no bell there) lists them.
-  const links = withNotifications ? allLinks : allLinks.filter((l) => l.href !== '/notifications')
+  const { auth, name, email } = useAccount()
   return (
     <div className="flex flex-col gap-1">
       <div className="mb-1 flex items-center gap-3 rounded-lg bg-aeblack-50 px-3 py-2.5">
@@ -63,28 +55,12 @@ function AccountPanel({ withNotifications = false }: { withNotifications?: boole
           {email && <p className="truncate text-sm text-aeblack-500" dir="ltr">{email}</p>}
         </div>
       </div>
-      {links.map(({ href, Icon, label }) => (
-        <AegovLink
-          key={href}
-          href={href}
-          isBold={false}
-          aria-current={href === currentHref ? 'page' : undefined}
-          extraClass={cn('flex! min-h-10 items-center gap-3 rounded-lg px-2 py-1 no-underline! hover:bg-aeblack-50', href === currentHref ? 'bg-primary-50 font-semibold text-primary-800!' : 'text-aeblack-800!')}
-        >
-          <span aria-hidden="true" className="grid size-7 place-items-center rounded-lg bg-primary-50 text-primary-700">
-            <Icon className="size-4" />
-          </span>
-          {label}
-        </AegovLink>
-      ))}
-      <div className="mt-1 border-t border-aeblack-100 pt-1">
-        <AegovButton className="menu-row menu-row-danger" appearance="link" variant="neutral-max" size="sm" isFull isBold={false} onAegovButtonClick={() => void auth.signoutRedirect()}>
-          <span aria-hidden="true" className="grid size-7 place-items-center rounded-lg bg-aered-50 text-aered-700">
-            <SignOutIcon className="size-4" />
-          </span>
-          {t('auth.logout')}
-        </AegovButton>
-      </div>
+      <AegovButton className="menu-row menu-row-danger" appearance="link" variant="neutral-max" size="sm" isFull isBold={false} onAegovButtonClick={() => void auth.signoutRedirect()}>
+        <span aria-hidden="true" className="grid size-7 place-items-center rounded-lg bg-aered-50 text-aered-700">
+          <SignOutIcon className="size-4" />
+        </span>
+        {t('auth.logout')}
+      </AegovButton>
     </div>
   )
 }
@@ -166,7 +142,16 @@ export function PortalHeader() {
   const { pathname } = useLocation()
   // AEGOV workaround: aegov-navbar-item doesn't clear aria-current (its active styling) when isActive turns false
   // on the item that owns a dropdown, so the navbar is remounted whenever the active section changes.
-  const section = pathname === '/' ? 'home' : pathname.startsWith('/services') ? 'services' : 'other'
+  // Signed in, the account's pages join Home and Services in the main navigation (notifications stay on the bell).
+  const accountLinks = auth.isAuthenticated
+    ? [
+        { href: '/applications', Icon: TrayIcon, label: t('nav.myApplications') },
+        { href: '/entities', Icon: BuildingsIcon, label: t('entitiesX.nav') },
+        { href: '/licences', Icon: IdCardIcon, label: t('account.records') },
+        { href: '/certificates', Icon: CertificateIcon, label: t('certificatesX.nav') },
+      ]
+    : []
+  const section = pathname === '/' ? 'home' : pathname.startsWith('/services') ? 'services' : (accountLinks.find((l) => pathname.startsWith(l.href))?.href ?? 'other')
   const navKey = `${auth.isAuthenticated ? 'in' : 'out'}-${section}`
 
   // Search palette: header button, Ctrl/⌘ + K, or "/" when not typing in a field. Focus returns to where it was.
@@ -255,6 +240,14 @@ export function PortalHeader() {
               </div>
             </AegovDropdown>
           </AegovNavbarItem>
+          {accountLinks.map(({ href, Icon, label }) => (
+            <AegovNavbarItem key={href} href={href} isActive={section === href}>
+              <span slot="icon-start">
+                <Icon className="size-5" weight={section === href ? 'fill' : 'regular'} />
+              </span>
+              {label}
+            </AegovNavbarItem>
+          ))}
         </AegovNavbar>
         </div>
         <div slot="secondary-actions" className="flex items-center gap-3">
@@ -273,6 +266,8 @@ export function PortalHeader() {
               {[
                 { href: '/', label: t('nav.home'), Icon: HomeIcon, active: section === 'home' },
                 { href: '/services', label: t('nav.services'), Icon: SquaresIcon, active: section === 'services' },
+                ...accountLinks.map((l) => ({ ...l, active: section === l.href })),
+                ...(auth.isAuthenticated ? [{ href: '/notifications', label: t('nav.notifications'), Icon: BellIcon, active: pathname.startsWith('/notifications') }] : []),
               ].map(({ href, label, Icon, active }) => (
                 <li key={href}>
                   <AegovLink href={href} isBold={false} aria-current={active ? 'page' : undefined} extraClass={cn(drawerRow, active ? 'bg-primary-50 font-semibold text-primary-800!' : 'text-aeblack-800! hover:bg-aeblack-50')}>
@@ -287,7 +282,7 @@ export function PortalHeader() {
             <LanguageSwitch />
             <AccessibilityLink className="inline-flex min-h-10 items-center gap-2 rounded-lg px-3 font-semibold text-aeblack-800! no-underline! hover:bg-aeblack-50" />
           </div>
-          {auth.isAuthenticated ? <AccountPanel withNotifications /> : <AccountArea placement="drawer" />}
+          {auth.isAuthenticated ? <AccountPanel /> : <AccountArea placement="drawer" />}
         </div>
       </AegovHeader>
       <SearchPalette open={searchOpen} onClose={closeSearch} />

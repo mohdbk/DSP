@@ -94,7 +94,7 @@ export function PortalLayout() {
   useStickyHeaderOffset()
   return (
     <PageTitleProvider routes={TITLES}>
-    <div className="flex min-h-screen flex-col bg-whitely-200 print:bg-white">
+    <div className="flex min-h-screen flex-col bg-whitely-200 print:bg-whitely-50">
       {/* Skip link: first focusable element, visible on focus, AA in both appearances (the AEGOV banner's own
           skip link renders gold-600 text inside its shadow root at 4.3:1, which can't be restyled). */}
       <a

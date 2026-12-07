@@ -190,15 +190,17 @@ export function Currencies({ canEdit }: { canEdit: boolean }) {
               </div>
               <LField id="cur-names" label={t('currencies.names')} hint={t('currencies.namesHint')} isRequired value={editing.value.names} onChange={(names) => set({ names })} error={fieldErrors.names} />
               <LField id="cur-units" label={t('currencies.units')} hint={t('currencies.unitsHint')} value={editing.value.units} onChange={(units) => set({ units })} error={fieldErrors.units} />
-              <TextInput
-                id="cur-symbol"
-                label={t('currencies.symbol')}
-                hint={t('currencies.symbolHint')}
-                value={editing.value.symbol ?? ''}
-                onChange={(symbol) => set({ symbol: symbol || null })}
-                error={fieldErrors.symbol}
-                className="max-w-48"
-              />
+              <div className="grid gap-4 md:grid-cols-3">
+                <TextInput
+                  id="cur-symbol"
+                  label={t('currencies.symbol')}
+                  value={editing.value.symbol ?? ''}
+                  onChange={(symbol) => set({ symbol: symbol || null })}
+                  error={fieldErrors.symbol}
+                  className="dsp-symbol-input"
+                />
+                <p className="self-end text-xs text-muted-foreground md:col-span-2 md:pb-2">{t('currencies.symbolHint')}</p>
+              </div>
               <div className="grid gap-3 md:grid-cols-2">
                 <SwitchRow id="cur-enabled" label={t('l10n.enabled')} hint={t('currencies.enabledHint')} checked={editing.value.isEnabled} onChange={(isEnabled) => set({ isEnabled, ...(isEnabled ? {} : { isDefault: false }) })} />
                 <SwitchRow id="cur-default" label={t('l10n.default')} hint={t('currencies.defaultHint')} checked={editing.value.isDefault} onChange={(isDefault) => set({ isDefault })} />

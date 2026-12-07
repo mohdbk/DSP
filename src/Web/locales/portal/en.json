@@ -812,7 +812,7 @@
     "approved": "Approved",
     "notApproved": "Not approved",
     "cancelled": "Cancelled",
-    "payToContinue": "Pay {{amount}} to continue",
+    "payToContinue": "Pay the fee to continue",
     "correctionNeeded": "Returned to you for correction",
     "withOfficer": "An officer is reviewing your application",
     "decisionNote": "We will notify you when a decision is made",
@@ -826,7 +826,8 @@
       "Cancelled": "Cancelled"
     },
     "payTitle": "Payment required",
-    "payText": "Pay {{amount}} so we can continue processing your application."
+    "payText": "Pay {{amount}} so we can continue processing your application.",
+    "paidOn": "Paid on {{date}}"
   },
   "header": {
     "mainSite": "Main site",
