@@ -62,7 +62,7 @@ export function ProblemAlert({
                   {e.href ? (
                     <a
                       href={e.href}
-                      className="underline underline-offset-2"
+                      className="rounded-sm underline decoration-current/40 decoration-1 underline-offset-4 transition-colors hover:decoration-current focus-visible:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destructive"
                       onClick={(ev) => {
                         const id = e.href!.slice(1)
                         // A field in several languages has one input per language (`${id}-en`): go to the first.

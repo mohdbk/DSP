@@ -234,7 +234,8 @@ export function ErrorListTemplate({ errors, schema, uiSchema }: ErrorListProps) 
               {id ? (
                 <a
                   href={`#${id}`}
-                  className="underline underline-offset-2 hover:no-underline"
+                  // The callout's own red (as its title), not the site's link colour: the links belong to the error box.
+                  className="rounded-sm text-inherit underline decoration-current/40 decoration-1 underline-offset-4 transition-colors hover:decoration-current focus-visible:decoration-current"
                   onClick={(ev) => {
                     const el = document.getElementById(id) ?? document.querySelector<HTMLElement>(`[field-id="${id}"]`)
                     if (!el) return

@@ -70,6 +70,17 @@ export function SchemaForm<T = Record<string, unknown>>({ schema, uiSchema, lang
   const [formContext] = useState<{ files: Record<string, File> }>(() => ({ files: {} }))
   // Fields with "x-dsp-list" take their choices from back-office reference lists, labelled in the current language.
   const resolved = useResolvedSchema(schema, lang)
+  // Errors show for a field once it was left, and for every field once the form was submitted, not for fields the
+  // reader has not reached yet (validation on blur checks the whole form).
+  const visited = useRef(new Set<string>())
+  const submitted = useRef(false)
+  const shown = (property: string | undefined) => {
+    if (submitted.current || !property) return true
+    const id = `root${property.replace(/\./g, '_')}`
+    for (const v of visited.current) if (v === id || v.startsWith(`${id}_`)) return true
+    return false
+  }
+
   // Messages are translated when shown: after a language switch, show the ones on screen again in the new language.
   const form = useRef<{ state: { errors?: unknown[] }; validateForm: () => boolean } | null>(null)
   const shownIn = useRef(lang)
@@ -84,6 +95,8 @@ export function SchemaForm<T = Record<string, unknown>>({ schema, uiSchema, lang
   }
 
   return (
+    // Capture runs before the form's own submit handler validates.
+    <div className="contents" onSubmitCapture={() => (submitted.current = true)}>
     <ThemedForm
       ref={form as never}
       showErrorList="top"
@@ -98,9 +111,14 @@ export function SchemaForm<T = Record<string, unknown>>({ schema, uiSchema, lang
       uiSchema={withUaePatterns(resolved.schema, translatedUi as UiSchema)}
       validator={validator}
       formContext={formContext}
-      transformErrors={(errors) => localizeErrors(errors, lang)}
+      transformErrors={(errors) => localizeErrors(errors.filter((e) => shown(e.property)), lang)}
+      onBlur={(id, value) => {
+        visited.current.add(id)
+        props.onBlur?.(id, value)
+      }}
       onSubmit={(e) => onSubmit?.(e.formData as T, formContext.files, e as IChangeEvent<T>)}
       className={`flex flex-col gap-6 ${props.className ?? ''}`}
     />
+    </div>
   )
 }

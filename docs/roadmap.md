@@ -194,12 +194,14 @@ Requested 2026-12-07. One consistent way to check data and explain problems, in 
 - ✅ Portal: alerts use the app's translated title; form fields report every keystroke (nothing typed is lost on a
   language switch); messages already shown are shown again in the new language after a switch.
 
+- ✅ Forms show a field's errors once it was left, and every error once submitted (not errors for fields not reached).
+- ✅ Error-summary links take the error box's red (portal and back office), with a light underline that turns solid on
+  hover/focus.
+
 **To do:**
 
 - Move the other modules' 108 `Error.Validation` sites (54 files) to `FieldErrors`/`Message`, module by module, with
   Arabic texts; until then their English messages still show (unchanged).
-- A form shows errors for every field as soon as one field is left (RJSF `liveValidate` validates the whole form): show
-  a field's errors only once it was visited or the form was submitted.
 - Client checks match the server's: e.g. a currency's name is required in the required languages (settings) by the form
   but in only one by the server; the server should follow the language settings.
 - Server field paths map onto the right fields everywhere, including nested lists (documents, fees, rules, form fields).
