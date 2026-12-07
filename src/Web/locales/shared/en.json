@@ -1,0 +1,123 @@
+{
+  "common": {
+    "loading": "Loading…",
+    "free": "Free",
+    "fee": "Fee",
+    "back": "Back",
+    "cancel": "Cancel",
+    "save": "Save",
+    "retry": "Retry",
+    "refresh": "Refresh",
+    "home": "Home",
+    "view": "View",
+    "edit": "Edit",
+    "remove": "Remove",
+    "add": "Add",
+    "yes": "Yes",
+    "no": "No",
+    "all": "All",
+    "errorTitle": "Something went wrong",
+    "notFound": "Page not found",
+    "notFoundText": "The page you are looking for does not exist or has been moved.",
+    "goHome": "Go to the home page",
+    "required": "required",
+    "download": "Download",
+    "noValue": "—",
+    "skipToContent": "Skip to main content",
+    "listSeparator": ", ",
+    "amount": "AED {{amount}}",
+    "optional": "(optional)",
+    "previous": "Previous",
+    "next": "Next",
+    "errorText": "This page stopped working because of an unexpected error. Reload the page to try again. Your submitted applications are not affected.",
+    "reload": "Reload page",
+    "errorCode": "Error code: {{code}}",
+    "networkTitle": "We could not connect to the service",
+    "networkText": "Check your internet connection and try again. Nothing you entered has been lost."
+  },
+  "auth": {
+    "login": "Log in",
+    "logout": "Log out",
+    "signingIn": "Signing you in…",
+    "redirecting": "Redirecting to the login page…",
+    "error": "We could not sign you in",
+    "tryAgain": "Try again",
+    "welcome": "Welcome, {{name}}"
+  },
+  "lang": {
+    "switchTo": "العربية",
+    "switchLabel": "Switch to Arabic",
+    "switchHint": "switch the site to {{name}}",
+    "label": "Language"
+  },
+  "status": {
+    "Submitted": "Submitted",
+    "PendingPayment": "Pending payment",
+    "UnderReview": "Under review",
+    "ReturnedForCorrection": "Returned for correction",
+    "Approved": "Approved",
+    "Rejected": "Rejected",
+    "Cancelled": "Cancelled"
+  },
+  "paymentStatus": {
+    "NotRequired": "Not required",
+    "Pending": "Pending",
+    "Paid": "Paid",
+    "Failed": "Failed"
+  },
+  "devAuth": {
+    "badge": "Development sign-in",
+    "title": "Development sign-in",
+    "lead": "The identity provider is not used in this environment. Choose a test persona; a development token is issued by the local gateway.",
+    "signInAs": "Sign in as {{name}}",
+    "failed": "Could not get a development token"
+  },
+  "a11y": {
+    "button": "Accessibility",
+    "title": "Display settings",
+    "appearance": "Appearance",
+    "light": "Light",
+    "dark": "Dark",
+    "auto": "Auto",
+    "contrast": "Contrast",
+    "standard": "Standard",
+    "high": "High",
+    "textSize": "Text size",
+    "done": "Done",
+    "motion": "Motion",
+    "motionAuto": "Standard",
+    "motionReduce": "Reduce",
+    "options": "Accessibility options",
+    "close": "Close display settings"
+  },
+  "fieldType": {
+    "text": "Text",
+    "number": "Number",
+    "date": "Date",
+    "select": "Dropdown list",
+    "textarea": "Long text",
+    "email": "Email",
+    "tel": "Phone number"
+  },
+  "entity": {
+    "name": "Ministry of Economy and Tourism",
+    "logoAlt": "Ministry of Economy and Tourism"
+  },
+  "formParts": {
+    "entity": "Entity details (identifiers, name and profile)",
+    "representative": "Role and authorisation",
+    "termsAccepted": "Declaration"
+  },
+  "problem": {
+    "Upload": {
+      "Malware": {
+        "title": "This file can't be accepted",
+        "detail": "Our security check rejected the file. Check that it is the right document, save it again as a new PDF or image, and upload that copy."
+      },
+      "ScanUnavailable": {
+        "title": "Files can't be uploaded right now",
+        "detail": "We check every file for viruses before accepting it, and the check isn't available at the moment. Please try again in a few minutes. Nothing you entered has been lost."
+      }
+    }
+  }
+}

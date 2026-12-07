@@ -1,0 +1,139 @@
+{
+  "code": "CONSUMER-COMPLAINTS-2",
+  "slug": "consumer-complaints-2",
+  "name": {
+    "en": "Resolve Consumers Complaints",
+    "ar": "حل شكاوى المستهلكين"
+  },
+  "summary": {
+    "en": "This service allows receiving consumer complaints, taking the necessary measures thereto, or referring the same to the concerned authorities.",
+    "ar": "تتيح هذه الخدمة تلقي شكاوى المستهلكين واتخاذ الإجراءات بشأنها أو إحالتها للجهات المختصة."
+  },
+  "description": {
+    "en": "This service allows receiving consumer complaints, taking the necessary measures thereto, or referring the same to the concerned authorities.",
+    "ar": "تتيح هذه الخدمة تلقي شكاوى المستهلكين واتخاذ الإجراءات بشأنها أو إحالتها للجهات المختصة."
+  },
+  "topic": "consumer-protection",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "All customers",
+    "ar": "جميع الافراد"
+  },
+  "processingTime": {
+    "value": 8,
+    "unit": "workingDays",
+    "note": {
+      "en": "8 working days",
+      "ar": "8 ايام عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "none"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "Complaints shall be received from all emirates except Abu Dhabi, Dubai, and Ajman. The customer shall submit the complaint to the economic departments of each emirate.",
+      "ar": "يتم استقبال الشكاوى من جميع إمارات الدولة باستثناء إمارة ابوظبي، دبي وعجمان. حيث يمكن للمتعامل تقديم الشكوى في الدوائر الاقتصادية الخاصة بكل إمارة."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "DEFENDANT-S-DATA",
+          "name": {
+            "en": "Defendant's data.",
+            "ar": "بيانات المشتكي ضده."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-SUMMARY-OF-THE-COMPLAINT-SUBMITTED",
+          "name": {
+            "en": "A summary of the complaint submitted.",
+            "ar": "ملخص عن الشكوى المقدمة."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-COMPLAINT-DOCUMENTS",
+          "name": {
+            "en": "A copy of the complaint documents (purchase invoice or contracts, etc.).",
+            "ar": "نسخة من مستندات الشكوى (فاتورة الشراء او العقود وغيرها)."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach documents.",
+        "ar": "تعبئة بيانات الطلب وارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Resolve the complaint amicably, otherwise the complaint shall be referred to the competent courts.",
+        "ar": "حل الشكوى بشكل ودي، وإذا لم يتم حل الشكوى ودياً يتم احاله الشكوى الى المحكمة المختصة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Inform the complainant of the procedures undertaken regarding the complaint and its outcomes through the system.",
+        "ar": "إبلاغ المشتكي بالإجراءات المتخذة فيما يتعلق بالشكوى ونتائجها عبر النظام."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": true,
+  "icon": "consumer",
+  "searchKeywords": {
+    "en": [
+      "Consumer Protection and Commercial Control"
+    ],
+    "ar": [
+      "حماية المستهلك والرقابة التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/cpcc/ConsumerComplaints",
+    "requiresLogin": true
+  }
+}

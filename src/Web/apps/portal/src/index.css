@@ -1,0 +1,6 @@
+@import "@dsp/ui/theme.css";
+
+/* Portal canvas (reference: warm cream background). */
+body {
+  background-color: var(--color-canvas);
+}

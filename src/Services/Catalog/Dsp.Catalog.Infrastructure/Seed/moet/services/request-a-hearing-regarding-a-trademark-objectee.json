@@ -1,0 +1,142 @@
+{
+  "code": "REQUEST-A-HEARING-REGARDING-A-TRADEMARK-OBJECTEE",
+  "slug": "request-a-hearing-regarding-a-trademark-objectee",
+  "name": {
+    "en": "Request a Hearing Regarding a Trademark - Objectee",
+    "ar": "تحديد جلسة استماع - المعترض ضده"
+  },
+  "summary": {
+    "en": "This service allows the customer to submit a request for holding a hearing to consider the statements of the objected against, regarding registration of a trademark.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب لتحديد جلسة سماع أقوال من قبل المعترض ضده أو صاحب طلب التسجيل للرد على الاعتراض الوارد على طلب تسجيل علامة تجارية."
+  },
+  "description": {
+    "en": "This service allows the customer to submit a request for holding a hearing to consider the statements of the objected against, regarding registration of a trademark.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب لتحديد جلسة سماع أقوال من قبل المعترض ضده أو صاحب طلب التسجيل للرد على الاعتراض الوارد على طلب تسجيل علامة تجارية."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals",
+    "ar": "الشركات والمؤسسات والأفراد"
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 350,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "350 AED",
+              "ar": "رسوم الخدمه 350 درهم ."
+            },
+            "amount": 350
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه ."
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "N-A",
+          "name": {
+            "en": "N/A",
+            "ar": "لايوجد"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Log in using your digital ID.",
+        "ar": "تسجيل الدخول بإستخدام الهوية الرقمية"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Select the service from the e-services menu.",
+        "ar": "إختيار الخدمة من قائمة الخدمات الالكترونية"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the service fee (AED 350).",
+        "ar": "دفع رسوم تقديم الخدمة (350 درهم إماراتي)."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Download the certificate from the workspace (Outputs).",
+        "ar": "تحميل الشهادة من مساحة العمل (المخرجات)."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/ProcessApplication.aspx?Action=New&WFID=158&CategoryID=4",
+    "requiresLogin": true
+  }
+}

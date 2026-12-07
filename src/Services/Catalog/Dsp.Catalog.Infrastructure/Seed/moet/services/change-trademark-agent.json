@@ -1,0 +1,134 @@
+{
+  "code": "CHANGE-TRADEMARK-AGENT",
+  "slug": "change-trademark-agent",
+  "name": {
+    "en": "Change Trademark Agent",
+    "ar": "تغيير وكيل تسجيل علامة"
+  },
+  "summary": {
+    "en": "This service enables submitting a request for the purpose of changing the trademark registration agent.",
+    "ar": "تتيح هذه الخدمة تقديم طلب بغرض تغيير وكيل تسجيل العلامة التجارية."
+  },
+  "description": {
+    "en": "This service enables submitting a request for the purpose of changing the trademark registration agent.",
+    "ar": "تتيح هذه الخدمة تقديم طلب بغرض تغيير وكيل تسجيل العلامة التجارية."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals.",
+    "ar": "الشركات والمؤسسات والأفراد."
+  },
+  "processingTime": {
+    "value": 5,
+    "unit": "workingDays",
+    "note": {
+      "en": "5 Working Days.",
+      "ar": "5 أيام عمل ."
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 1100,
+      "currency": "AED"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعة"
+  },
+  "requirements": [
+    {
+      "en": "The trademark must be registered and valid.",
+      "ar": "أن تكون العلامة التجارية مسجلة وسارية المفعول."
+    },
+    {
+      "en": "Note:",
+      "ar": "تنويه:"
+    },
+    {
+      "en": "Changes in agents will be published in the Trademarks Bulletin.",
+      "ar": "يتم النشر عن تغيير الوكيل في نشرة العلامات التجارية."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-THE-LEGAL-POWER-OF-ATTORNEY-IF",
+          "name": {
+            "en": "A copy of the legal power of attorney, if submitted through a registration agent, duly authenticated and certified and translated into Arabic.",
+            "ar": "نسخة من وكالة قانونية للوكيل الجديد موثقة ومصدقة حسب الاصول."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data",
+        "ar": "تعبئة بيانات الطلب وارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Electronic payment",
+        "ar": "دفع رسوم الخدمة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The application is referred to the competent department for consideration and the applicant is officially notified of the decision.",
+        "ar": "التأكد من صحة البيانات المدخلة والمستندات المرفقة وارسال رسالة للمتعامل لاستيفاء النواقص (ان وجدت)."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/ProcessApplication.aspx?Action=New&WFID=61&CategoryID=4",
+    "requiresLogin": true
+  }
+}

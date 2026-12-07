@@ -1,0 +1,199 @@
+{
+  "code": "REGISTRATION-OF-PRIVATE-JOINT-STOCK-COMPANY-1",
+  "slug": "registration-of-private-joint-stock-company-1",
+  "name": {
+    "en": "Registration of Private Joint Stock Company",
+    "ar": "قيد الشركات المساهمة الخاصة"
+  },
+  "summary": {
+    "en": "This service allows submitting a request to establish a private joint stock company. According to the certificate of incorporation, an economic license is issued by the competent Department of Economic Development in the relevant Emirate. The company is then registered in the Register of Private Joint Stock Companies with the Ministry of Economy and a registration certificate is issued accordingly.",
+    "ar": "تتيح هذه الخدمة تقديم طلب لتأسيس شركة مساهمة خاصة وبموجب شهادة التأسيس يتم إصدار رخصة اقتصادية من دائرة التنمية الإقتصادية المختصة في الإمارة المعنية ومن ثم يتم قيد الشركة في سجل الشركات المساهمة الخاصة لدى وزارة الإقتصاد واصدار شهادة قيد تبعاً لذلك."
+  },
+  "description": {
+    "en": "This service allows submitting a request to establish a private joint stock company. According to the certificate of incorporation, an economic license is issued by the competent Department of Economic Development in the relevant Emirate. The company is then registered in the Register of Private Joint Stock Companies with the Ministry of Economy and a registration certificate is issued accordingly.",
+    "ar": "تتيح هذه الخدمة تقديم طلب لتأسيس شركة مساهمة خاصة وبموجب شهادة التأسيس يتم إصدار رخصة اقتصادية من دائرة التنمية الإقتصادية المختصة في الإمارة المعنية ومن ثم يتم قيد الشركة في سجل الشركات المساهمة الخاصة لدى وزارة الإقتصاد واصدار شهادة قيد تبعاً لذلك."
+  },
+  "topic": "private-joint-stock-companies",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Private joint stock companies",
+    "ar": "شركات المساهمه الخاصة"
+  },
+  "processingTime": {
+    "value": 3,
+    "unit": "workingDays",
+    "note": {
+      "en": "3 working day",
+      "ar": "3 أيام عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 15000,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "Service fee: AED 15,000",
+              "ar": "رسوم الخدمة: 15,000 درهم إماراتي."
+            },
+            "amount": 15000
+          },
+          {
+            "label": {
+              "en": "Fees for establishing a Private Joint Stock Company: AED 7,500. In case of in-kind shares valuation, an additional AED 3,500 fee shall be paid.",
+              "ar": "رسوم تأسيس شركة مساهمة خاصة: 7,500 درهم إماراتي (في حال وجود تقييم لحصص عينية يتم دفع رسوم 3,500 درهم إماراتي إضافية)."
+            },
+            "amount": 7500
+          },
+          {
+            "label": {
+              "en": "Fees for registering a Private Joint Stock Company in the Companies Register: AED 7,500",
+              "ar": "رسوم قيد شركة مساهمة خاصة في سجل الشركات: 7,500 درهم إماراتي."
+            },
+            "amount": 7500
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "The company's capital shall not be less than AED 5,000,000 unless the company's activity requires higher capital.",
+      "ar": "يشترط ألا يقل رأس مال الشركة عن 5,000,000 درهم إماراتي ما لم يتطلب نشاط الشركة رأس مال أعلى."
+    },
+    {
+      "en": "The date, time, and place of the meeting of the Constituent Assembly shall be specified.",
+      "ar": "يجب تحديد تاريخ ووقت ومكان اجتماع الجمعية التأسيسية."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "REQUIRED-DOCUMENTS",
+          "name": {
+            "en": "First Stage:\nEconomic feasibility study on the establishment of the company expected profits and economic feasibility.\nA bank certificate stating the deposit of the entire capital, which must not be less than five million dirhams unless the company's activity requires higher capital.\nA copy of the certificate of reservation of the company's trade name issued by the competent authority.\nA copy of the undertaking by the founders to complete the procedures for registration.\nA copy of the approval of other concerned authorities in the State in the event that the company's activity is subject to those authorities (if any).\nA copy of the no-objection of the Department of Economic Development in the relevant Emirate to approve the establishment of the company.\nA copy of the Draft Articles of Association.\nA copy of the Draft Memorandum of Association.\nA copy of the CVs and IDs of the founders/shareholders.\nA copy of valid business IDs or licenses of the founders/shareholders.\nA copy of the identities and attestations of members of the Board of Directors.\nSecond Stage:\nA copy of the Articles of Association duly authenticated by a notary.\nA copy of the Memorandum of Association duly authenticated by a notary.\nA copy of the meeting minutes.\nThird Stage:\nA copy of the economic license.",
+            "ar": "المرحلة الأولى:\nنسخة من دراسة جدوى إقتصادية بشأن تأسيس الشركة والأرباح المتوقعة والجدوى الإقتصادية.\nنسخة من شهادة بنكية تفيد بإيداع كامل رأس المال والذي يجب ألا يقل عن 5,000,000 درهم إماراتي ما لم يتطلب نشاط الشركة رأس مال أعلى.\nنسخة من شهادة حجز الاسم التجاري للشركة تكون صادرة من السلطة المختصة.\nنسخة من شهادة عدم ممانعة السلطة المختصة بشأن تأسيس الشركة.\nنسخة من تعهد المؤسسين بإتمام إجراءات القيد.\nنسخة من موافقة الجهات المعنية الأخرى في الدولة في حال خضوع نشاط الشركة لتلك الجهات (ان وجدت).\nنسخة من عدم ممناعة دائرة التنمية الإقتصادية في الإمارة المعنية للموافقة على تأسيس الشركة.\nنسخة من مسودة النظام الأساسي.\nنسخة من مسودة عقد التأسيس.\nنسخة من السيرة الذاتية للمؤسسين / المساهمين.\nنسخة من هويات أو رخص تجارية سارية للمؤسسين / المساهمين.\nنسخة من هويات وإقرارات أعضاء مجلس الإدارة.\nالمرحلة الثانية:\nنسخة من النظام الأساسي موثق لدى كاتب العدل.\nنسخة من عقد التأسيس موثق لدى كاتب العدل.\nنسخة من محضر الأجتماع.\nالمرحلة الثالثة:\nنسخة من الرخصة الاقتصادية"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach documents.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Audit & review by the Ministry.",
+        "ar": "المراجعة والتدقيق من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Ensure that the Ministry attends the meeting.",
+        "ar": "تأكيد حضور الاجتماع من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Submit the requirements for establishing the system.",
+        "ar": "تقديم متطلبات التأسيس على النظام."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Audit & review by the Ministry.",
+        "ar": "المراجعة والتدقيق من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Issue a certificate of establishment of a joint stock company automatically.",
+        "ar": "دفع رسوم التأسيس واصدار شهادة تأسيس شركة مساهمة خاصة تلقائيا."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Submit the requirements for registration on the system.",
+        "ar": "تقديم متطلبات القيد على النظام."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Audit & review by the Ministry.",
+        "ar": "المراجعة والتدقيق من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the registration fee and Issue a registration certificate automatically.",
+        "ar": "دفع رسوم القيد و اصدار شهادة القيد تلقائيا."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": true,
+  "icon": "company",
+  "searchKeywords": {
+    "en": [
+      "Private Joint Stock Companies"
+    ],
+    "ar": [
+      "الشركات المساهمة الخاصة"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/pjs/Issuance",
+    "requiresLogin": true
+  }
+}

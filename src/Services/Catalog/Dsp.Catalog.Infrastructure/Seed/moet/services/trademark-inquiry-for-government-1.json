@@ -1,0 +1,115 @@
+{
+  "code": "TRADEMARK-INQUIRY-FOR-GOVERNMENT-1",
+  "slug": "trademark-inquiry-for-government-1",
+  "name": {
+    "en": "Trademark Inquiry for Government",
+    "ar": "استعلام عن العلامات التجارية - حكومي"
+  },
+  "summary": {
+    "en": "This service is only provided to relevant government entities and allows them to submit a request inquiring about trademarks.",
+    "ar": "تم توفير هذه الخدمة للجهات الحكومية ذات رابط الاكتروني مع سجل العلامات التجارية فقط، وتتيح لها تقديم طلباتها للاستعلام عن العلامات التجارية."
+  },
+  "description": {
+    "en": "This service is only provided to relevant government entities and allows them to submit a request inquiring about trademarks.",
+    "ar": "تم توفير هذه الخدمة للجهات الحكومية ذات رابط الاكتروني مع سجل العلامات التجارية فقط، وتتيح لها تقديم طلباتها للاستعلام عن العلامات التجارية."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "government"
+  ],
+  "serviceType": "informational",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals",
+    "ar": "الشركات والمؤسسات والأفراد"
+  },
+  "processingTime": {
+    "unit": "instant",
+    "note": {
+      "en": "Immediate",
+      "ar": "فوري"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "none"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "N-A",
+          "name": {
+            "en": "N/A",
+            "ar": "لا يوجد"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data",
+        "ar": "تعبئه بيانات الطلب"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Receive the results of the inquiry at the same time",
+        "ar": "إستلام نتيجه الإستعلام فورا ."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/ProcessApplication.aspx?Action=New&WFID=6&CategoryID=4",
+    "requiresLogin": true
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "code": "REQUEST-TO-ADD-BRANCHES-OF-FOREIGN-AUDITING-COMPAN",
+  "slug": "request-to-add-branches-of-foreign-auditing-companies-in-the-auditors-register",
+  "name": {
+    "en": "Add branches to auditors register - Foreign Companies",
+    "ar": "إضافة فرع مكتب محاسبة أجنبي"
+  },
+  "summary": {
+    "en": "This service allows branches of foreign companies registered in the auditors' register to add a new branch.",
+    "ar": "تتيح هذه الخدمة السماح لفرع مكاتب المحاسبة الأجنبي الحاصل على ترخيص مهني بإضافة فرع جديد"
+  },
+  "description": {
+    "en": "This service allows branches of foreign companies registered in the auditors' register to add a new branch.",
+    "ar": "تتيح هذه الخدمة السماح لفرع مكاتب المحاسبة الأجنبي الحاصل على ترخيص مهني بإضافة فرع جديد"
+  },
+  "topic": "auditing-accounts",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Branches of foreign companies to audit accounts",
+    "ar": "فرع مكتب المحاسبة الأجنبي"
+  },
+  "processingTime": {
+    "value": 30,
+    "unit": "workingDays",
+    "note": {
+      "en": "30 working days",
+      "ar": "يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "from",
+      "amount": 100,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 100.",
+              "ar": "100 درهم إماراتي."
+            },
+            "amount": 100
+          },
+          {
+            "label": {
+              "en": "Registration the foreign companies for three years: AED 45,000.",
+              "ar": "رسوم ترخيص مهني لفرع مكتب محاسبة أجنبي : 45,000 درهم إماراتي لمدة ثلاث سنوات."
+            },
+            "amount": 45000
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "على مدار الساعة"
+  },
+  "requirements": [
+    {
+      "en": "The license shall be valid in their country of nationality, and they shall have practiced the profession therein for a period of not less than ten years.",
+      "ar": "أن يكون لمكتب المحاسبة الأجنبي ترخيصا ساريا في الدولة التي يحمل جنسيتها"
+    },
+    {
+      "en": "Every branch thereof in the country shall have an authorized representative registered at the register of the auditors for physical persons practicing the profession in the country according to the provisions of this law.",
+      "ar": "أن يكون لكل فرع لمكتب المحاسبة في الدولة ممثل مفوض من قبلها ومرخص كمحاسب قانوني في الدولة ."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "REQUIRED-DOCUMENTS",
+          "name": {
+            "en": "A letter stating that the concerned Commercial Registration Department has no objection to proceeding with the registration procedures.\nA copy of the memorandum of association and the articles of association of the parent foreign auditing company, translated into Arabic language and duly attested.\nA certificate of the parent company practicing the profession of auditing in its original domicile, in accordance with the period stipulated in the law. To view the legislation and laws, click here.\nA letter from the parent company naming the representatives of the branches to be registered, the authorized signatories thereof, and the place of their work in the UAE.\nA copy of the registration certificates for the branches of the foreign auditing company in the UAE, to be valid and issued by the register of foreign companies.\nA copy of the valid trade license of all the branches of the company, issued by the concerned authorities.\nA valid copy of professional indemnity insurance policies entered into with one of the insurance companies operating in the Emirates.\nA copy of the authorized signatures of the auditors who are representing the branches of the foreign auditing company.\nA copy of valid certificates for the registration of representatives of the company's branches in the auditors' register of natural practitioners.",
+            "ar": "نسخة من عقد تأسيس مكتب المحاسبة الأم ونظامه الأساسي مترجماً الى اللغة العربية، ومصدقاً حسب الأصول.\nشهادة مزاولة المكتب الأم لمهنة المحاسبة والتدقيق في موطنها الأصلي، وفقا للمدة المنصوص عليها في المرسوم القانون.\nكتاب من الشركة الأم يحدد أسماء ممثلي الفروع المطلوب ترخيصها، المفوضين بالتوقيع عنها وأماكن عملهم في الدولة.\nنسخة سارية المفعول عن الرخص التجارية الصادرة لفروع المكتب من السلطات المختصة.\nنسخة سارية المفعول من وثيقة عقد التامين ضد المسؤولية عن الاخطاء المهنية مبرم مع احدى شركات التامين العاملة بالدولة."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application form and attach the required documents.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the application fee (AED 100).",
+        "ar": "دفع رسوم تقديم الطلب (100 درهم إماراتي)."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "The application will be reviewed by the Ministry.",
+        "ar": "مراجعة الطلب من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the professional license fee and the certificate will be issued automatically.",
+        "ar": "دفع رسوم الترخيص المهني وإصدار الشهاده تلقائيا"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12,
+    17
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "audit",
+  "searchKeywords": {
+    "en": [
+      "Auditing Accounts",
+      "Add branches to auditors register"
+    ],
+    "ar": [
+      "مدققي الحسابات",
+      "اضافة فروع لقيد مدقق حسابات"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/auditor/foreignCompanyaddbranch",
+    "requiresLogin": true
+  }
+}

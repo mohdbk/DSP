@@ -1,0 +1,113 @@
+{
+  "code": "REQUEST-TO-CANCEL-A-FOREIGN-BRANCH",
+  "slug": "request-to-cancel-a-foreign-branch",
+  "name": {
+    "en": "Foreign Entity branch cancellation",
+    "ar": "إلغاء قيد فرع شركة أجنبية"
+  },
+  "summary": {
+    "en": "This service allows the entity to cancel its registration from the foreign entities Register at the Ministry.",
+    "ar": "تتيح هذه الخدمة للمنشأة بإلغاء قيدها من سجل الشركات الأجنبية في الوزارة."
+  },
+  "description": {
+    "en": "This service allows the entity to cancel its registration from the foreign entities Register at the Ministry.",
+    "ar": "تتيح هذه الخدمة للمنشأة بإلغاء قيدها من سجل الشركات الأجنبية في الوزارة."
+  },
+  "topic": "foreign-company-branches",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Foreign companies",
+    "ar": "المنشأت الأجنبية"
+  },
+  "processingTime": {
+    "value": 1,
+    "unit": "workingDays",
+    "note": {
+      "en": "One working day",
+      "ar": "يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "none"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "على مدار الساعة"
+  },
+  "requirements": [
+    {
+      "en": "Cancellation of the trade license by the competent authority is required before canceling the registration of a branch of a foreign establishment with the ministry.",
+      "ar": "يشترط إلغاء الرخصة الإقتصادية في السلطة المختصة قبل إلغاء قيد فرع الشركة الأجنبية في الوزارة"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "ATTACH-A-CERTIFICATE-CONFIRMING-THE",
+          "name": {
+            "en": "Attach a certificate confirming the cancellation of the establishment's commercial registration with the competent economic authority.",
+            "ar": "إرفاق شهادة بما تفيد بالغاء السجل التجاري للشركة في السلطة الإقتصادية المختصة."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the required information and attach the necessary documents",
+        "ar": "تعبئة البيانات وإرفاق المستندات المطلوبة"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "The decision to cancel the branch of a foreign establishment will be issued automatically",
+        "ar": "إصدار قرار إلغاء فرع شركة أجنبية تلقائيا"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "global",
+  "searchKeywords": {
+    "en": [
+      "Branches Of Foreign Company"
+    ],
+    "ar": [
+      "فروع الشركات الأجنبية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/Foreign/Cancel",
+    "requiresLogin": true
+  }
+}

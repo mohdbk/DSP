@@ -1,0 +1,139 @@
+{
+  "code": "COMMERCIAL-AGENCY-INQUIRY",
+  "slug": "commercial-agency-inquiry",
+  "name": {
+    "en": "Enquire About Commercial Agency",
+    "ar": "الإستعلام عن قيد وكالة تجارية"
+  },
+  "summary": {
+    "en": "This service allows submitting an inquiry request for registration in the Commercial Agencies Register:\n- In the event of inquiring about the registration of an unregistered commercial agency, the search result will be received;\n- In case of inquiring about the registration of a registered commercial agency, an extract of the data request is requested from the Commercial Agencies Register at the Ministry of Economy.",
+    "ar": "تتيح هذه الخدمة تقديم طلب استعلام عن وجود قيد في سجل الوكالات التجارية:\n- في حال الإستعلام عن قيد وكالة تجارية غير مقيدة يتم استلام نتيجة البحث.\n- في حال الإستعلام عن قيد وكالة تجارية مقيدة، بالإمكان التقديم على طلب مستخرج بالبيانات من سجل الوكالات التجارية في وزارة الاقتصاد."
+  },
+  "description": {
+    "en": "This service allows submitting an inquiry request for registration in the Commercial Agencies Register:\n- In the event of inquiring about the registration of an unregistered commercial agency, the search result will be received;\n- In case of inquiring about the registration of a registered commercial agency, an extract of the data request is requested from the Commercial Agencies Register at the Ministry of Economy.",
+    "ar": "تتيح هذه الخدمة تقديم طلب استعلام عن وجود قيد في سجل الوكالات التجارية:\n- في حال الإستعلام عن قيد وكالة تجارية غير مقيدة يتم استلام نتيجة البحث.\n- في حال الإستعلام عن قيد وكالة تجارية مقيدة، بالإمكان التقديم على طلب مستخرج بالبيانات من سجل الوكالات التجارية في وزارة الاقتصاد."
+  },
+  "topic": "commercial-agencies",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "informational",
+  "eligibleApplicants": {
+    "en": "All categories",
+    "ar": "جميع الفئات"
+  },
+  "processingTime": {
+    "unit": "instant",
+    "note": {
+      "en": "Immediate",
+      "ar": "فوري"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 150,
+      "currency": "AED"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "N-A",
+          "name": {
+            "en": "N/A",
+            "ar": "لا يوجد"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Choose search type (Principal name or trade name).",
+        "ar": "إختيار نوع البحث (إسم الموكل التجاري أو الإسم التجاري)."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fee.",
+        "ar": "دفع رسوم الخدمة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach documents.",
+        "ar": "تعبئة البيانات للبحث و إختيار الوكالة التجارية وإسم المنتج."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Receive the query result.",
+        "ar": "عرض نتيجة الإستعلام."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "In the event that the agency is registered, an extract request shall be submitted after paying the fee of AED 150 (additional).",
+        "ar": "في حال كانت الوكالة مقيدة يتم تقديم طلب مستخرج بعد دفع الرسوم 150درهم اماراتي (الاضافية)."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": true,
+  "icon": "agency",
+  "searchKeywords": {
+    "en": [
+      "Commercial Agencies"
+    ],
+    "ar": [
+      "الوكالات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/Agencies/Inquiry",
+    "requiresLogin": true
+  }
+}

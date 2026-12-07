@@ -1,0 +1,149 @@
+{
+  "code": "REQUEST-TO-MOVE-NATURAL-PERSONS-TO-THE-REGISTER-OF",
+  "slug": "request-to-move-natural-persons-to-the-register-of-non-practicing-auditors",
+  "name": {
+    "en": "Request for temporary suspension of professional license - Chartered Accountant",
+    "ar": "طلب الوقف المؤقت لترخيص مهني - محاسب قانوني"
+  },
+  "summary": {
+    "en": "This service allows certified public accountants licensed by the ministry to temporarily suspend their professional license.",
+    "ar": "تتيح هذه الخدمة السماح للمحاسبين القانونيين الحاصلين على ترخيص مهني من الوزارة بوقف ترخيصهم المهني مؤقتا"
+  },
+  "description": {
+    "en": "This service allows certified public accountants licensed by the ministry to temporarily suspend their professional license.",
+    "ar": "تتيح هذه الخدمة السماح للمحاسبين القانونيين الحاصلين على ترخيص مهني من الوزارة بوقف ترخيصهم المهني مؤقتا"
+  },
+  "topic": "auditing-accounts",
+  "audiences": [
+    "individuals"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Chartered Accountants holding a professional license from the Ministry",
+    "ar": "المحاسبون القانونيون الحاصلون على ترخيص مهني من الوزارة"
+  },
+  "processingTime": {
+    "value": 1,
+    "unit": "workingDays",
+    "note": {
+      "en": "One working days",
+      "ar": "يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 100,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 100",
+              "ar": "100 درهم إماراتي."
+            },
+            "amount": 100
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "The accounting firm must submit a request for temporary suspension within a period not exceeding 30 days from the date of any reason or impediment to its practice of the profession.",
+      "ar": "يجب أن يقدم مكتب المحاسبة طلب الوقف المؤقت خلال مده لا تزيد عن 30 يوم من تاريخ حدوث اي سبب او مانع من مزاولته للمهنة"
+    },
+    {
+      "en": "When the professional license of the accounting firm is temporarily suspended, all professional licenses of certified public accountants practicing through it are suspended until the professional license of the accounting firm is reactivated.",
+      "ar": "عند وقف الترخيص المهني لمكتب المحاسبة مؤقتاً، توقف جميع التراخيص المهنية للمحاسبين القانونيين المزاولين للمهنة من خلاله لحين إعادة تفعيل الترخيص المهني لمكتب المحاسبة."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-LETTER-FROM-THE-CHARTERED-ACCOUNTANT",
+          "name": {
+            "en": "A letter from the chartered accountant explaining the reasons for requesting a temporary suspension.",
+            "ar": "كتاب من المحاسب القانوني يوضح أسباب طلب الوقف المؤقت ."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Complete the application form and attach the required documents.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The Ministry will review the application.",
+        "ar": "مراجعة الطلب من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fees and issue the professional license (temporarily suspended).",
+        "ar": "دفع الرسوم وإصدار الترخيص المهني (موقوف مؤقتا)"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12,
+    17
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "audit",
+  "searchKeywords": {
+    "en": [
+      "Auditing Accounts",
+      "Move Auditors Register - Natural Person"
+    ],
+    "ar": [
+      "مدققي الحسابات",
+      "نقل قيد مدقق حسابات - الافراد"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/auditor/individualauditormovetononpractitioner",
+    "requiresLogin": true
+  }
+}

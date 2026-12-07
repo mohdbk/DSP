@@ -1,0 +1,163 @@
+{
+  "code": "REQUEST-TO-MOVE-NATURAL-PERSONS-FROM-NON-PRACTICIN",
+  "slug": "request-to-move-natural-persons-from-non-practicing-auditors-to-the-auditors-register",
+  "name": {
+    "en": "Request to lift the temporary suspension of a professional license - Chartered Accountant",
+    "ar": "طلب رفع الوقف المؤقت لترخيص مهني - محاسب قانوني"
+  },
+  "summary": {
+    "en": "This service allows Charetered Accountants whose professional licenses have been temporarily suspended to have the suspension lifted.",
+    "ar": "تتيح هذه الخدمة السماح للمحاسبين القانونيين الموقوف ترخيصهم المهني مؤقتا برفع الوقف المؤقت"
+  },
+  "description": {
+    "en": "This service allows Charetered Accountants whose professional licenses have been temporarily suspended to have the suspension lifted.",
+    "ar": "تتيح هذه الخدمة السماح للمحاسبين القانونيين الموقوف ترخيصهم المهني مؤقتا برفع الوقف المؤقت"
+  },
+  "topic": "auditing-accounts",
+  "audiences": [
+    "individuals"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Chartered Accountants with a temporarily suspended professional license",
+    "ar": "المحاسبون القانونيون الحاصلون على ترخيص مهني موقوف مؤقتا"
+  },
+  "processingTime": {
+    "value": 1,
+    "unit": "workingDays",
+    "note": {
+      "en": "One working days",
+      "ar": "يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 100,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 100",
+              "ar": "100 درهم إماراتي"
+            },
+            "amount": 100
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "Meeting all professional licensing requirements and validity of all documents",
+      "ar": "إستيفاء كافة شروط الترخيص المهني وسريان جميع المستندات"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "CERTIFICATE-OF-GOOD-CONDUCT",
+          "name": {
+            "en": "Certificate of good conduct.",
+            "ar": "شهادة حسن السيرة والسلوك."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "PROFESSIONAL-MALPRACTICE-INSURANCE",
+          "name": {
+            "en": "Professional malpractice insurance policy in the name of the accounting firm where he works.",
+            "ar": "وثيقة تأمين ضد الاخطاء المهنية باسم مكتب المحاسبة الذي يعمل فيه."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "VALID-PROFESSIONAL-CERTIFICATION",
+          "name": {
+            "en": "Valid professional certification.",
+            "ar": "شهادة الزمالة سارية المفعول"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Complete the application form and attach the required documents.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The Ministry will review the application.",
+        "ar": "مراجعة الطلب من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fees and issue the professional license .",
+        "ar": "دفع الرسوم وإصدار الترخيص المهني"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12,
+    17
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "audit",
+  "searchKeywords": {
+    "en": [
+      "Auditing Accounts",
+      "Move Auditors Register - Natural Person"
+    ],
+    "ar": [
+      "مدققي الحسابات",
+      "نقل قيد مدقق حسابات - الافراد"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/auditor/individualauditormovetopractitioner",
+    "requiresLogin": true
+  }
+}

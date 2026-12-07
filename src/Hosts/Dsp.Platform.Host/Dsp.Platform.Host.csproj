@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- Modular monolith host: Platform capabilities every portal and module relies on: languages and UI text, back-office access, portal content, notifications. -->
+  <PropertyGroup>
+    <!-- Module projects are runnable services too; their own appsettings must not overwrite the host's. -->
+    <ErrorOnDuplicatePublishOutputFiles>false</ErrorOnDuplicatePublishOutputFiles>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Services/Localization/Dsp.Localization.Api/Dsp.Localization.Api.csproj" />
+    <ProjectReference Include="../../Services/Access/Dsp.Access.Api/Dsp.Access.Api.csproj" />
+    <ProjectReference Include="../../Services/Content/Dsp.Content.Api/Dsp.Content.Api.csproj" />
+    <ProjectReference Include="../../Services/Reference/Dsp.Reference.Api/Dsp.Reference.Api.csproj" />
+    <ProjectReference Include="../../Services/Notifications/Dsp.Notifications.Api/Dsp.Notifications.Api.csproj" />
+    <ProjectReference Include="../../Platform/Dsp.Platform.Web/Dsp.Platform.Web.csproj" />
+    <ProjectReference Include="../../Aspire/Dsp.ServiceDefaults/Dsp.ServiceDefaults.csproj" />
+  </ItemGroup>
+</Project>

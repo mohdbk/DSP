@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <InternalsVisibleTo Include="Dsp.Catalog.Domain.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Dsp.Catalog.Domain/Dsp.Catalog.Domain.csproj" />
+    <ProjectReference Include="../../../../src/Platform/Dsp.Platform.Application/Dsp.Platform.Application.csproj" />
+    <ProjectReference Include="../../../../src/Platform/Dsp.Contracts/Dsp.Contracts.csproj" />
+  </ItemGroup>
+</Project>

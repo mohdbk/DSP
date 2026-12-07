@@ -1,0 +1,156 @@
+{
+  "code": "REQUEST-TO-CANCEL-THE-REGISTRATION-OF-NATURAL-PERS",
+  "slug": "request-to-cancel-the-registration-of-natural-persons-from-the-auditors-register",
+  "name": {
+    "en": "Cancellation of a professional license - Chartered Accountant",
+    "ar": "الغاء ترخيص مهني - محاسب قانوني"
+  },
+  "summary": {
+    "en": "This service allows auditors registered to request cancellation of their registration in the Register.",
+    "ar": "تتيح هذه الخدمة السماح للمحاسبين القانونيين بطلب الغاء ترخيصهم المهني"
+  },
+  "description": {
+    "en": "This service allows auditors registered to request cancellation of their registration in the Register.",
+    "ar": "تتيح هذه الخدمة السماح للمحاسبين القانونيين بطلب الغاء ترخيصهم المهني"
+  },
+  "topic": "auditing-accounts",
+  "audiences": [
+    "individuals"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Chartered Accountant with a professional license",
+    "ar": "المحاسب القانوني الحاصل على ترخيص مهني"
+  },
+  "processingTime": {
+    "value": 1,
+    "unit": "workingDays",
+    "note": {
+      "en": "one working days",
+      "ar": "يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 1000,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 1,000.",
+              "ar": "1,000 درهم إماراتي."
+            },
+            "amount": 1000
+          }
+        ]
+      }
+    ],
+    "fines": [
+      {
+        "text": {
+          "en": "Late renewal of registration in the Register of Practicing Auditors: AED 200 per month of delay, up to a maximum of AED 2,000 per year.",
+          "ar": "التأخر عن الموعد المحدد لتجديد القيد في سجل مدققي الحسابات المزاولين 200 درهم إماراتي عن كل شهر تأخير وبحد أقصى 2,000 درهم إماراتي لكل سنة."
+        },
+        "amounts": [
+          200,
+          2000
+        ]
+      }
+    ]
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "على مدار الساعة"
+  },
+  "requirements": [
+    {
+      "en": "A request explaining the reasons for requesting the cancellation of the professional license must be submitted.",
+      "ar": "أن يتم تقديم طلب موضح به الأسباب لطلب إلغاء الترخيص المهني ."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "MEMO-OF-REASONS-FOR-THE-CANCELLATION",
+          "name": {
+            "en": "Memo of reasons for the cancellation request",
+            "ar": "مذكرة بأسباب طلب الإلغاء"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application form and attach the required documents.",
+        "ar": "تعبئة بيانات الطلب و إرفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The application will be reviewed by the Ministry.",
+        "ar": "مراجعة الطلب من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Automatically issue a license cancellation certificate.",
+        "ar": "إصدار شهادة إلغاء الترخيص تلقائيا."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12,
+    17
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "audit",
+  "searchKeywords": {
+    "en": [
+      "Auditing Accounts",
+      "Cancel Auditor Register"
+    ],
+    "ar": [
+      "مدققي الحسابات",
+      "إلغاء قيد مدقق حسابات"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/auditor/IndividualAuditorCancellation",
+    "requiresLogin": true
+  }
+}

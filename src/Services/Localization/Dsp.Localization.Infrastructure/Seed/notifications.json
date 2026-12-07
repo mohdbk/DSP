@@ -1,0 +1,98 @@
+{
+  "status.Submitted.title": {
+    "en": "Application received",
+    "ar": "تم استلام الطلب"
+  },
+  "status.Submitted.body": {
+    "en": "Your application {reference} for {service} has been received.",
+    "ar": "تم استلام طلبك رقم {reference} لخدمة {service}."
+  },
+  "status.Submitted.noteSuffix": {
+    "en": "",
+    "ar": ""
+  },
+  "status.PendingPayment.title": {
+    "en": "Payment required",
+    "ar": "مطلوب سداد الرسوم"
+  },
+  "status.PendingPayment.body": {
+    "en": "Payment required — {service} ({reference}).",
+    "ar": "مطلوب سداد الرسوم — {service} ({reference})."
+  },
+  "status.PendingPayment.noteSuffix": {
+    "en": " Note: {note}",
+    "ar": " ملاحظة: {note}"
+  },
+  "status.UnderReview.title": {
+    "en": "Application under review",
+    "ar": "الطلب قيد المراجعة"
+  },
+  "status.UnderReview.body": {
+    "en": "Application under review — {service} ({reference}).",
+    "ar": "الطلب قيد المراجعة — {service} ({reference})."
+  },
+  "status.UnderReview.noteSuffix": {
+    "en": " Note: {note}",
+    "ar": " ملاحظة: {note}"
+  },
+  "status.ReturnedForCorrection.title": {
+    "en": "Action required: correct your application",
+    "ar": "مطلوب إجراء: تعديل الطلب"
+  },
+  "status.ReturnedForCorrection.body": {
+    "en": "Action required: correct your application — {service} ({reference}).",
+    "ar": "مطلوب إجراء: تعديل الطلب — {service} ({reference})."
+  },
+  "status.ReturnedForCorrection.noteSuffix": {
+    "en": " Note: {note}",
+    "ar": " ملاحظة: {note}"
+  },
+  "status.Approved.title": {
+    "en": "Application approved",
+    "ar": "تمت الموافقة على الطلب"
+  },
+  "status.Approved.body": {
+    "en": "Application approved — {service} ({reference}).",
+    "ar": "تمت الموافقة على الطلب — {service} ({reference})."
+  },
+  "status.Approved.noteSuffix": {
+    "en": " Note: {note}",
+    "ar": " ملاحظة: {note}"
+  },
+  "status.Rejected.title": {
+    "en": "Application rejected",
+    "ar": "تم رفض الطلب"
+  },
+  "status.Rejected.body": {
+    "en": "Application rejected — {service} ({reference}).",
+    "ar": "تم رفض الطلب — {service} ({reference})."
+  },
+  "status.Rejected.noteSuffix": {
+    "en": " Note: {note}",
+    "ar": " ملاحظة: {note}"
+  },
+  "status.Cancelled.title": {
+    "en": "Application cancelled",
+    "ar": "تم إلغاء الطلب"
+  },
+  "status.Cancelled.body": {
+    "en": "Application cancelled — {service} ({reference}).",
+    "ar": "تم إلغاء الطلب — {service} ({reference})."
+  },
+  "status.Cancelled.noteSuffix": {
+    "en": " Note: {note}",
+    "ar": " ملاحظة: {note}"
+  },
+  "status.*.title": {
+    "en": "Application updated",
+    "ar": "تم تحديث الطلب"
+  },
+  "status.*.body": {
+    "en": "Application updated — {service} ({reference}).",
+    "ar": "تم تحديث الطلب — {service} ({reference})."
+  },
+  "status.*.noteSuffix": {
+    "en": " Note: {note}",
+    "ar": " ملاحظة: {note}"
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "code": "REQUEST-FOR-REGISTERING-A-PLEDGE",
+  "slug": "request-for-registering-a-pledge",
+  "name": {
+    "en": "Registering a Pledge of Industrial Property",
+    "ar": "تسجيل تعهد ملكية صناعية"
+  },
+  "summary": {
+    "en": "This service allow (Anybody) can apply for registering a Pledge of a registered Industrial Property",
+    "ar": "تتيح هذه الخدمة تسجيل التعهد في الوزارة للملكية الصناعية المسجلة"
+  },
+  "description": {
+    "en": "This service allow (Anybody) can apply for registering a Pledge of a registered Industrial Property",
+    "ar": "تتيح هذه الخدمة تسجيل التعهد في الوزارة للملكية الصناعية المسجلة"
+  },
+  "topic": "industrial-property",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "pledger or pledgee",
+    "ar": "المالك أو وكيل تسجيل الملكية الصناعية أو المتعهد اليه"
+  },
+  "processingTime": {
+    "value": 14,
+    "unit": "workingDays",
+    "note": {
+      "en": "14 working days",
+      "ar": "14 يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "from",
+      "amount": 200,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 400 for (legal persons)",
+              "ar": "400 درهم اماراتي (الشركات و الافراد )"
+            },
+            "amount": 400
+          },
+          {
+            "label": {
+              "en": "AED 200 for (natural persons and small and medium-sized companies, small and medium-sized enterprises , and academic institutions )",
+              "ar": "200 درهم اماراتي( الاكاديميين و الشركات الصغيرة و المتوسطة و المؤسسات الاكاديمية)"
+            },
+            "amount": 200
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "24 ساعة"
+  },
+  "requirements": [
+    {
+      "en": "Registred IP.",
+      "ar": "ملكية صناعية مسجلة"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "EVIDENCE-OF-PLEDGE",
+          "name": {
+            "en": "Evidence of Pledge.",
+            "ar": "دليل التعهد"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Choose the service from the list of E- services",
+        "ar": "اختيار الخدمة من قائمة الخدمات الالكترونية"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Sign in with UAE PASS.",
+        "ar": "تسجيل الدخول باستخدام الهوية الرقمية."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Applicant searches for the required application using “Application Number”. (Mandatory)",
+        "ar": "يقوم مقدم الطلب بالبحث عن الطلب باستخدام رقم الطلب"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "System displays application matching searching criteria and user selects the intended application",
+        "ar": "يعرض النظام الطلب"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Applicant enters the name(s) of the Pledgee(s) and Pledger(s) .",
+        "ar": "يقوم مقدم الطلب بادخال اسم (اسماء) المعتهد له (المرخصين) و المتعهد"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Applicant attaches evidence of pledge.",
+        "ar": "يرفق مقدم الطلب اثبات التعهد"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Applicant attaches Supporting Document.",
+        "ar": "يرفق مقدم الطلب الوثائق الداعمة (ان وجدت)"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "applicant submits the registering Pledge request.",
+        "ar": "يقدم مقدم الطلب طلب تسجيل التعهد"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the FeesAED 400 for (legal persons) AED 200 for (natural persons and small and medium-sized companies, small and medium-sized enterprises , and academic institutions )\"",
+        "ar": "دفع الرسوم المستحقة:( 200 درهم اماراتي( الافراد و الاكاديميين و الشركات الصغيرة و المتوسطة و المؤسسات الاكاديمية) - 400 درهم اماراتي (الشركات )\""
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Receiving notification once the request is approved.",
+        "ar": "اخطار المتعامل بأنه تم قبول الطلب"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Pledge is recorded in the registry.",
+        "ar": "تسجيل التعهد"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "patent",
+  "searchKeywords": {
+    "en": [
+      "Industrial Property"
+    ],
+    "ar": [
+      "الملكية الصناعية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/patent/RegisterPledge",
+    "requiresLogin": true
+  }
+}

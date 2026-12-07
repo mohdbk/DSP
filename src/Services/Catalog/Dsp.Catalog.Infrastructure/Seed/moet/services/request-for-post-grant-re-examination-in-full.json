@@ -1,0 +1,187 @@
+{
+  "code": "REQUEST-FOR-POST-GRANT-RE-EXAMINATION-IN-FULL",
+  "slug": "request-for-post-grant-re-examination-in-full",
+  "name": {
+    "en": "Request for Post-Grant Re-Examination in Full",
+    "ar": "إعادة الفحص بعد المنح كلياً"
+  },
+  "summary": {
+    "en": "This service allows customers to request the cancellation of registered patent, utility model or industrial design in full to the Ministry as per the federal IP laws and executive regulations",
+    "ar": "تتيح هذه الخدمة لمقدمي الطلبات تقديم طلب إلغاء براءة اختراع مسجلة أو شهادة منفعة أو تصميم صناعي كليا إلى الوزارة وفقاً لقانون ولائحته التنفيذية."
+  },
+  "description": {
+    "en": "This service allows customers to request the cancellation of registered patent, utility model or industrial design in full to the Ministry as per the federal IP laws and executive regulations",
+    "ar": "تتيح هذه الخدمة لمقدمي الطلبات تقديم طلب إلغاء براءة اختراع مسجلة أو شهادة منفعة أو تصميم صناعي كليا إلى الوزارة وفقاً لقانون ولائحته التنفيذية."
+  },
+  "topic": "industrial-property",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Any third party (within 90 days from publication date) or Concerned party with substantial interest (after 90 days from publication date)",
+    "ar": "أي طرف ثالث (خلال 90 يومًا من تاريخ النشر) أو طرف معني له مصلحة (بعد 90 يومًا من تاريخ النشر)"
+  },
+  "processingTime": {
+    "unit": "days",
+    "note": {
+      "en": "7 months from the service request date",
+      "ar": "7 أشهر من تاريخ التقديم"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "from",
+      "amount": 2500,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 5,000 AED for natural persons and legal persons",
+              "ar": "5,000 درهم إماراتي (الافراد والشركات)"
+            },
+            "amount": 5000
+          },
+          {
+            "label": {
+              "en": "AED 2,500 AED for SMEs and Academia",
+              "ar": "2,500 درهم إماراتي (الشركات الصغيرة والمتوسطة أو المؤسسات الصغرة والمتوسطة والمؤسسات الاكاديمية)"
+            },
+            "amount": 2500
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "24 ساعة"
+  },
+  "requirements": [
+    {
+      "en": "Any third party can request post-grant re-examination seeking cancelation of the registration in full within 90 days from the publication date.",
+      "ar": "يمكن لأي طرف ثالث أن يطلب إعادة الفحص بعد المنح سعياً لإلغاء التسجيل كليا خلال 90 يوماً من تاريخ النشر."
+    },
+    {
+      "en": "A concerned party with substantial interest can request post-grant re-examination seeking cancellation of the registration in full after 90 days from publication date.",
+      "ar": "يمكن للطرف المعني الذي لديه مصلحة كبيرة أن يطلب إعادة الفحص بعد المنح سعياً لإلغاء التسجيل كليا بعد 90 يوماً من تاريخ النشر."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "THE-PETITIONER-SHALL-SUBMIT-THE-REASON",
+          "name": {
+            "en": "The petitioner shall submit the reason to cancel the registration in full with supporting evidence.",
+            "ar": "يجب على مقدم الطلب تقديم سبب إلغاء التسجيل الكلي مع الأدلة المؤيدة له."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Login to MOE website.",
+        "ar": "اختيار الخدمة من قائمة الخدمات الالكترونية"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Choose the PGE service from the list of services",
+        "ar": "تسجيل الدخول باستخدام الهوية الرقمية"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Choose the PGE in full and fill in the request data including the reason to cancel",
+        "ar": "اختر الخدمة واملأ بيانات الطلب بما في ذلك سبب الإلغاء"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Attach supporting documents",
+        "ar": "أرفق المستندات الداعمة"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Electronic payment",
+        "ar": "الدفع الإلكتروني (5000 درهم اماراتي (الافراد والشركات) - 2500 درهم اماراتي (الشركات الصغيرة والمتوسطة أو المؤسسات الصغرة والمتوسطة والمؤسسات الاكاديمية)"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Legal Examination of the request and Re-examination of the registration by the collegial body of examiners",
+        "ar": "الفحص القانوني للطلب وإعادة فحص التسجيل من قبل هيئة الفاحصين الجماعية"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Decision by the collegial body (dismiss, cancel in full, cancel in part, or keep valid)",
+        "ar": "قرار الهيئة الجماعية (الفصل، الإلغاء الجزئي، أو الإبقاء على سريانه)"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Delivery of the result to the relevant parties",
+        "ar": "تسليم النتيجة للجهات ذات العلاقة"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "patent",
+  "searchKeywords": {
+    "en": [
+      "Industrial Property"
+    ],
+    "ar": [
+      "الملكية الصناعية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/patent/RequestForPostGrantReExamination",
+    "requiresLogin": true
+  }
+}

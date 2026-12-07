@@ -1,0 +1,183 @@
+{
+  "code": "REGISTER-COMMERCIAL-AGENCY",
+  "slug": "register-commercial-agency",
+  "name": {
+    "en": "Register Commercial Agency",
+    "ar": "قيد وكالة تجارية"
+  },
+  "summary": {
+    "en": "This service enables customers to register Emirati companies as exclusive agents in the Ministry of Economy's commercial agencies register.",
+    "ar": "تتيح هذه الخدمة للمتعاملين تسجيل الشركات الإماراتية كوكلاء حصريين في سجل الوكالات التجارية في وزارة الاقتصاد."
+  },
+  "description": {
+    "en": "This service enables customers to register Emirati companies as exclusive agents in the Ministry of Economy's commercial agencies register.",
+    "ar": "تتيح هذه الخدمة للمتعاملين تسجيل الشركات الإماراتية كوكلاء حصريين في سجل الوكالات التجارية في وزارة الاقتصاد."
+  },
+  "topic": "commercial-agencies",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "National corporations and companies",
+    "ar": "الشركات المحلية"
+  },
+  "processingTime": {
+    "value": 4,
+    "unit": "workingDays",
+    "note": {
+      "en": "4 working days",
+      "ar": "4 أيام عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 7500,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "7,500 AED",
+              "ar": "7,500 درهم إماراتي."
+            },
+            "amount": 7500
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "The agent shall be a UAE national (institution or company 100% by UAE nationals, or a public shareholding company owned by UAE nationals of at least 51%.",
+      "ar": "يجب أن يكون الوكيل عبارة عن منشأة ملاكها مواطنين بنسبة 100% أو شركة مساهمة عامة مملوكة لمواطنين بنسبة لا تقل عن 51%."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-A-VALID-TRADE-LICENSE",
+          "name": {
+            "en": "A copy of a valid trade license.",
+            "ar": "نسخة من رخصة تجارية سارية المفعول."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "AGENCY-DISTRIBUTION-OR-EXCLUSIVE",
+          "name": {
+            "en": "Agency, distribution, or exclusive representation contract with an agent - certified and validated before the official authorities (If the signature is inside the UAE, the signature shall be certified in the presence of the Parties before the Notary or if the signature is outside the UAE, the signature shall be documented by the notary or the concerned authority of the UAE and certified by the foreign country concerned, the embassy of the UAE and the UAE Ministry of Foreign Affairs), accompanied by a legal translation in Arabic, if drafted in a foreign language (provided that the contract states the name of both parties, their domiciles, exclusivity, location of activities, products, and services, commercial product names, approval for contract registration, contract term, documentation, and certification).",
+            "ar": "نسخة من عقد الوكالة أو توزيع أو تمثيل حصري مع موكل ويكون موثقاً ومصدقاً أمام الجهات الرسمية (اذا كان التوقيع داخل الدولة يتم تصديقه بحضور الطرفين أمام كاتب العدل أما اذا كان التوقيع خارج الدولة يتم التوثيق لدى كاتب العدل أو الجهة المختصة بالدولة والتصديق لدى خارجية البلد المعني وسفارة الامارات ووزارة الخارجية الاماراتية) ومرفق معه ترجمة قانونية بالعربية إذا كان بلغة أجنبية (على أن يتضمن العقد اسم الطرفين، العنوان، الحصرية، منطقة نشاط الوكالة، المنتجات والخدمات، الاسم التجاري للمنتجات، الموافقة على تسجيل العقد في سجل الوكالات بوزارة الاقتصاد، مدة العقد)."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-LETTER-OF-APPROVED",
+          "name": {
+            "en": "A copy of the letter of approved signature of the authorized managing owner or a copy of the letter of approval of the signature form of the partners.",
+            "ar": "نسخة من كتاب اعتماد توقيع المالك (المدير المخول بالتوقيع) أو نسخة من كتاب اعتماد نموذج توقيع الشركاء."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-MEMORANDUM-OF-ASSOCIATION",
+          "name": {
+            "en": "A copy of the Memorandum of Association of the entity (when registering for the first time).",
+            "ar": "نسخة من عقد التأسيس للمنشأة (عند تسجيل القيد لأول مرة)."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the required information and attach the necessary documents.",
+        "ar": "تعبئة البيانات وارفاق المستندات المطلوبه ."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Verify the accuracy of the entered data and attached documents, and send a message to the applicant to address any missing information.",
+        "ar": "التأكد من صحة البيانات المدخلة والمستندات المرفقة وارسال رسالة للمتعامل لإستيفاء النواقص (ان وجدت)."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Accept or reject the application and send a notification to the establishment through the electronic system.",
+        "ar": "قبول الطلب أو رفضه مع إرسال رسالة إلى المنشأة من خلال النظام الإلكتروني."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Pay the fees after application approval.",
+        "ar": "سداد الرسوم بعد الموافقه على الطلب ."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Issue the certificate automatically.",
+        "ar": "إصدار الشهادة تلقائيا."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "agency",
+  "searchKeywords": {
+    "en": [
+      "Commercial Agencies"
+    ],
+    "ar": [
+      "الوكالات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/Agencies/Issuance",
+    "requiresLogin": true
+  }
+}

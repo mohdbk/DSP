@@ -1,0 +1,160 @@
+{
+  "code": "REQUEST-TO-CANCEL-THE-REGISTRATION-OF-FOREIGN-AUDI",
+  "slug": "request-to-cancel-the-registration-of-foreign-auditing-branches-in-the-auditors-register",
+  "name": {
+    "en": "Cancellation of a professional license - branch of foreign accounting firm",
+    "ar": "الغاء ترخيص مهني - فرع مكتب محاسبة أجنبي"
+  },
+  "summary": {
+    "en": "This service allows branches of foreign accounting firms to request the cancellation of their professional license.",
+    "ar": "تتيح هذه الخدمة السماح لفروع مكاتب المحاسبة الأجنبية بطلب الغاء ترخيصهم المهني"
+  },
+  "description": {
+    "en": "This service allows branches of foreign accounting firms to request the cancellation of their professional license.",
+    "ar": "تتيح هذه الخدمة السماح لفروع مكاتب المحاسبة الأجنبية بطلب الغاء ترخيصهم المهني"
+  },
+  "topic": "auditing-accounts",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Branch of foreign accounting firms holding a professional license",
+    "ar": "فرع مكاتب المحاسبة الأجنبي الحاصل على ترخيص مهني"
+  },
+  "processingTime": {
+    "value": 1,
+    "unit": "workingDays",
+    "note": {
+      "en": "One Working Day",
+      "ar": "يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 2000,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 2,000.",
+              "ar": "2,000 درهم إماراتي."
+            },
+            "amount": 2000
+          }
+        ]
+      }
+    ],
+    "fines": [
+      {
+        "text": {
+          "en": "Late renewal fee for auditing firms and offices: AED 2,000 per month of delay, up to a maximum of AED 20,000 per year.",
+          "ar": "التأخر عن تجديد قيد مكاتب وشركات مدققي الحسابات: 2,000 درهم إماراتي عن كل شهر تأخير وبحد أقصى 20,000 درهم إماراتي في السنة الواحدة."
+        },
+        "amounts": [
+          2000,
+          20000
+        ]
+      }
+    ]
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "على مدار الساعة"
+  },
+  "requirements": [
+    {
+      "en": "A request explaining the reasons for the deregistration request, approved by the parent firm, must be submitted.",
+      "ar": "أن يتم تقديم طلب موضح به الأسباب لطلب الغاء الترخيص معتمد من الشركة الأم."
+    },
+    {
+      "en": "The company must continue to adhere to its obligation to maintain records, files, and data related to its clients for a period of no less than ten years, starting from the last financial year in which their accounts were audited.",
+      "ar": "الإستمرار بالالتزام بواجب حفظ السجلات والملفات والبيانات المتعلقة بعملائه لفترة لا تقل عن عشر سنوات اعتبارا من آخر سنة مالية دقق فيها حساباتهم."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "MEMO-OF-REASONS-FOR-THE-CANCELLATION",
+          "name": {
+            "en": "Memo of reasons for the cancellation request",
+            "ar": "مذكرة بأسباب طلب الإلغاء"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application form and attach the required documents.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The application will be reviewed by the Ministry.",
+        "ar": "مراجعة الطلب من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Automatically issue a license cancellation certificate.",
+        "ar": "إصدار شهادة إلغاء الترخيص تلقائيا."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12,
+    17
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "audit",
+  "searchKeywords": {
+    "en": [
+      "Auditing Accounts",
+      "Cancel Auditor Register"
+    ],
+    "ar": [
+      "مدققي الحسابات",
+      "إلغاء قيد مدقق حسابات"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/auditor/ForeignCompanycancelation",
+    "requiresLogin": true
+  }
+}

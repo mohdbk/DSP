@@ -1,0 +1,186 @@
+{
+  "code": "REGISTER-BRANCH-OF-FOREIGN-ESTABLISHMENT-1",
+  "slug": "register-branch-of-foreign-establishment-1",
+  "name": {
+    "en": "Foreign Entity Branch Registration",
+    "ar": "قيد فرع شركة أجنبية"
+  },
+  "summary": {
+    "en": "This service allows for the issuance of an official certificate confirming the registration of a branch of a foreign establishment with the Ministry of Economy and Tourism, and it is used to prove the branch’s legal status to government and private entities.",
+    "ar": "تتيح هذه الخدمة إصدار شهادة رسمية تُثبت قيد فرع شركة أجنبية لدى وزارة الإقتصاد والسياحة، وتُستخدم لإثبات الوضع القانوني للفرع أمام الجهات الحكومية والخاصة."
+  },
+  "description": {
+    "en": "This service allows for the issuance of an official certificate confirming the registration of a branch of a foreign establishment with the Ministry of Economy and Tourism, and it is used to prove the branch’s legal status to government and private entities.",
+    "ar": "تتيح هذه الخدمة إصدار شهادة رسمية تُثبت قيد فرع شركة أجنبية لدى وزارة الإقتصاد والسياحة، وتُستخدم لإثبات الوضع القانوني للفرع أمام الجهات الحكومية والخاصة."
+  },
+  "topic": "foreign-company-branches",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Foreign Companies.",
+    "ar": "الشركات الأجنبية"
+  },
+  "processingTime": {
+    "value": 1,
+    "unit": "workingDays",
+    "note": {
+      "en": "One working day",
+      "ar": "يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "from",
+      "amount": 3500,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 3,500 is the initial approval fee for registering a branch of a foreign establishment.",
+              "ar": "3500 درهم رسوم شهادة الموافقة المبدئية لقيد فرع شركة أجنبيه ."
+            },
+            "amount": 3500
+          },
+          {
+            "label": {
+              "en": "AED 7,500 is the registration fee.",
+              "ar": "7500 درهم رسوم القيد ."
+            },
+            "amount": 7500
+          }
+        ]
+      }
+    ],
+    "fines": [
+      {
+        "text": {
+          "en": "A fine of AED 100,000 will be imposed as an administrative penalty if the establishment fails to register with the Ministry of Economy and Tourism within one month of the license issuance date.",
+          "ar": "يتم فرض رسوم غرامه بقيمه 100,000 درهم إماراتي كجزاء إداري في حال عدم تقييد الشركة في وزارة الإقتصاد والسياحه بعد شهر من تاريخ إصدار الرخصه ."
+        },
+        "amounts": [
+          100000
+        ]
+      }
+    ]
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "على مدار الساعة"
+  },
+  "requirements": [
+    {
+      "en": "The establishment must submit an application for registration as a foreign establishment within one month of the license issuance date from the competent authority.",
+      "ar": "يتعين على الشركة تقديم طلب قيد شركة أجنبيه خلال شهر من تاريخ إصدار الرخصه من السلطه المختصه ."
+    },
+    {
+      "en": "Note:",
+      "ar": "تنويه :"
+    },
+    {
+      "en": "It must be ensured that the establishment does not have branches registered with the Ministry to guarantee that all branches within the country are linked to a single registration number.",
+      "ar": "يجب التأكد من أنه ليس للشركة فروع مقيده لدى الوزاره وذلك لضمان ربط فروع الشركة في الدوله برقم قيد واحد ."
+    },
+    {
+      "en": "If the application is returned to the applicant by the Ministry for missing information three consecutive times, or if the missing information is not provided within 30 working days of the application date, the application will be automatically closed, and the applicant must reapply for the service.",
+      "ar": "في حال تم إرجاع الطلب إلى المتعامل من قبل الوزاره لإستيفاء النواقص لثلاث مرات متتاليه , أو إذا لم يتم إستيفاء النواقص خلال 30 يوم عمل من تاريخ تقديم الطلب , يتم إغلاق الطلب تلقائيا , ويتعين على المتعامل إعاده التقديم على الخدمه من جديد ."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-THE-ECONOMIC-LICENSE-ISSUED-BY",
+          "name": {
+            "en": "A copy of the economic license issued by the competent authority.",
+            "ar": "نسخه من الرخصه الإقتصاديه صادرة من السلطة المختصة."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "THE-PARENT-COMPANY-S-COMMERCIAL",
+          "name": {
+            "en": "The parent company's commercial registration/official certificate from the parent company, duly certified.",
+            "ar": "السجل التجاري للشركه الأم / شهاده رسميه من الشركه الأم مصدقه حسب الأصول ."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-LETTER-OF-APPOINTMENT-FROM-AN-AUDITING",
+          "name": {
+            "en": "A letter of appointment from an auditing firm registered with the Ministry of Economy and Tourism to audit the annual financial statements, excluding representative offices.",
+            "ar": "كتاب تعيين من مكتب مدققين حسابات مقيد لدى وزارة الإقتصاد والسياحه للتدقيق على الميزانيه السنويه , ما عدى مكاتب التمثيل ."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach the required documents.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Verify the accuracy of the entered data and the attached documents, and either approve or reject the application, with a message sent to the establishment explaining the reasons for rejection in order to complete the missing requirements.",
+        "ar": "التأكد من صحة البيانات المدخلة والمستندات المرفقة وقبول الطلب أو رفضه مع إرسال رسالة إلى المنشأة توضح أسباب الرفض لاستيفاء النواقص"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Payment of service fees and issuance of registration certificate automatically.",
+        "ar": "دفع رسوم الخدمه وإصدار شهاده القيد تلقائيا"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "global",
+  "searchKeywords": {
+    "en": [
+      "Branches Of Foreign Company"
+    ],
+    "ar": [
+      "فروع الشركات الأجنبية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/Foreign/Issuance",
+    "requiresLogin": true
+  }
+}

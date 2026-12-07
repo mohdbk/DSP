@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="MailKit" />
+    <PackageReference Include="Microsoft.Extensions.Http" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Dsp.Notifications.Application/Dsp.Notifications.Application.csproj" />
+    <ProjectReference Include="../../../../src/Platform/Dsp.Platform.Infrastructure/Dsp.Platform.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

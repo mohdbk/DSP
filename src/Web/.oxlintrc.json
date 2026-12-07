@@ -1,0 +1,130 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "react",
+    "typescript",
+    "oxc"
+  ],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": [
+      "warn",
+      {
+        "allowConstantExport": true
+      }
+    ],
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": [
+              "lucide-react",
+              "lucide",
+              "react-icons",
+              "react-icons/*",
+              "@heroicons/*",
+              "@tabler/icons-react",
+              "@fortawesome/*",
+              "react-feather",
+              "@radix-ui/react-icons",
+              "@iconify/*",
+              "phosphor-react",
+              "@remixicon/*",
+              "@primer/octicons-react",
+              "@carbon/icons-react",
+              "react-bootstrap-icons",
+              "@ant-design/icons"
+            ],
+            "message": "Phosphor icons only (@phosphor-icons/react via @dsp/ui icons) - docs/frontend-standards.md \u00a73"
+          },
+          {
+            "group": [
+              "react-aria-components",
+              "react-aria",
+              "@react-aria/*",
+              "@react-stately/*",
+              "react-stately",
+              "tailwindcss-react-aria-components",
+              "@headlessui/*",
+              "@mui/*",
+              "@chakra-ui/*",
+              "@mantine/*",
+              "@ariakit/*",
+              "antd",
+              "react-bootstrap"
+            ],
+            "message": "Forbidden UI library (portal: AEGOV; back office: shadcn/ui on Radix) - docs/frontend-standards.md \u00a71"
+          }
+        ]
+      }
+    ]
+  },
+  "ignorePatterns": [
+    "dist",
+    "node_modules"
+  ],
+  "overrides": [
+    {
+      "files": [
+        "apps/portal/**",
+        "packages/**",
+        "**/apps/portal/**",
+        "**/packages/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "lucide-react",
+                  "lucide",
+                  "react-icons",
+                  "react-icons/*",
+                  "@heroicons/*",
+                  "@tabler/icons-react",
+                  "@fortawesome/*",
+                  "react-feather",
+                  "@radix-ui/react-icons",
+                  "@iconify/*",
+                  "phosphor-react",
+                  "@remixicon/*",
+                  "@primer/octicons-react",
+                  "@carbon/icons-react",
+                  "react-bootstrap-icons",
+                  "@ant-design/icons"
+                ],
+                "message": "Phosphor icons only (@phosphor-icons/react via @dsp/ui icons) - docs/frontend-standards.md \u00a73"
+              },
+              {
+                "group": [
+                  "react-aria-components",
+                  "react-aria",
+                  "@react-aria/*",
+                  "@react-stately/*",
+                  "react-stately",
+                  "tailwindcss-react-aria-components",
+                  "@headlessui/*",
+                  "@mui/*",
+                  "@chakra-ui/*",
+                  "@mantine/*",
+                  "@ariakit/*",
+                  "antd",
+                  "react-bootstrap",
+                  "@radix-ui/*",
+                  "radix-ui",
+                  "shadcn",
+                  "@base-ui/*",
+                  "@base-ui-components/*"
+                ],
+                "message": "Portal/packages: use AEGOV components (@aegov/designsystem-react) - docs/frontend-standards.md \u00a71"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

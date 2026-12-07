@@ -1,0 +1,154 @@
+{
+  "code": "TO-WHOM-IT-MAY-CONCERN-CERTIFICATE-OF-PRIVATE-JOIN",
+  "slug": "to-whom-it-may-concern-certificate-of-private-joint-stock-company",
+  "name": {
+    "en": "To Whom It May Concern Certificate of Private Joint Stock Company",
+    "ar": "شهادة لمن يهمه الأمر للشركات المساهمة الخاصة"
+  },
+  "summary": {
+    "en": "This service allows customers to submit their applications to obtain a To Whom It May Concern certificate for private joint stock companies regarding the structure of the company's shareholders or the formation of the Board of Directors.",
+    "ar": "تتيح هذه الخدمة للمتعاملين تقديم طلباتهم للحصول على شهادة لمن يهمه الأمر للشركات المساهمة الخاصة بشأن هيكل مساهمي الشركة أو تشكيل أعضاء مجلس الإدارة."
+  },
+  "description": {
+    "en": "This service allows customers to submit their applications to obtain a To Whom It May Concern certificate for private joint stock companies regarding the structure of the company's shareholders or the formation of the Board of Directors.",
+    "ar": "تتيح هذه الخدمة للمتعاملين تقديم طلباتهم للحصول على شهادة لمن يهمه الأمر للشركات المساهمة الخاصة بشأن هيكل مساهمي الشركة أو تشكيل أعضاء مجلس الإدارة."
+  },
+  "topic": "private-joint-stock-companies",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Private joint stock companies - or agents thereof",
+    "ar": "شركات المساهمه الخاصة - أو وكلاؤها"
+  },
+  "processingTime": {
+    "unit": "instant",
+    "note": {
+      "en": "Instant Service",
+      "ar": "خدمة فورية"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 50,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 50",
+              "ar": "رسوم الخدمة: 50 درهم إماراتي."
+            },
+            "amount": 50
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "ATTACH-A-COPY-OF-THE-GENERAL-ASSEMBLY",
+          "name": {
+            "en": "Attach a copy of the General Assembly meeting minutes related to the formation of the Board of Directors, in the event that a “To Whom It May Concern” certificate regarding the Board members is requested",
+            "ar": "ارفاق نسخة من محضر الجمعية العمومية المتعلق بتشكيل أعضاء مجلس الإدارة في حال طلب شهادة لمن يهمه الأمر بأعضاء مجلس الإدارة."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "ATTACH-A-COPY-OF-AN-UPDATED-CERTIFICATE",
+          "name": {
+            "en": "Attach a copy of an updated certificate issued by the Share Registry Keeper listing the shareholders, dated no more than one month prior, in the event that a “To Whom It May Concern” certificate specifying the names of the shareholders is requested",
+            "ar": "ارفاق نسخة من شهادة محدثة صادرة من أمين سجل الأسهم بقائمة المساهمين بحد أقصى شهر في حال طلب شهادة لمن يهمه الأمر توضح أسماء المساهمين."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach documents.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Payment of fees",
+        "ar": "دفع الرسوم ."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Audit & review by the Ministry.",
+        "ar": "المراجعة والتدقيق من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Issue a registration certificate automatically.",
+        "ar": "اصدار الشهادة تلقائيا."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "company",
+  "searchKeywords": {
+    "en": [
+      "Private Joint Stock Companies"
+    ],
+    "ar": [
+      "الشركات المساهمة الخاصة"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/pjs/ToWhom",
+    "requiresLogin": true
+  }
+}

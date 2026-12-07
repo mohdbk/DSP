@@ -1,0 +1,137 @@
+{
+  "code": "RENEWAL-OF-PRIVATE-JOINT-STOCK-COMPANY-REGISTRATIO",
+  "slug": "renewal-of-private-joint-stock-company-registration-1",
+  "name": {
+    "en": "Renewal of Private Joint Stock Company Registration",
+    "ar": "تجديد قيد الشركات المساهمة الخاصة"
+  },
+  "summary": {
+    "en": "This service allows customers to submit their requests for renewing the registration of private joint stock companies.",
+    "ar": "تتيح هذه الخدمة للمتعاملين تقديم طلباتهم لتجديد قيد الشركات المساهمة الخاصة."
+  },
+  "description": {
+    "en": "This service allows customers to submit their requests for renewing the registration of private joint stock companies.",
+    "ar": "تتيح هذه الخدمة للمتعاملين تقديم طلباتهم لتجديد قيد الشركات المساهمة الخاصة."
+  },
+  "topic": "private-joint-stock-companies",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Private joint stock companies - or agents thereof",
+    "ar": "شركات المساهمه الخاصة - أو وكلاؤها"
+  },
+  "processingTime": {
+    "unit": "instant",
+    "note": {
+      "en": "Immediate service, government companies excluded",
+      "ar": "خدمة فورية , بإستثناء الشركات الحكوميه."
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "none"
+    },
+    "fines": [
+      {
+        "text": {
+          "en": "A delay fine valued at AED 500 shall be imposed monthly, at a maximum of AED 5000 per annum, if the renewal is requested the following day after the expiration of the registration or renewal certificate with the Ministry of Economy. If the expiration date falls on an official holiday, the delay fine shall be computed starting at the end of the day following the expiration or the official holiday, as the case may be.",
+          "ar": "يتم فرض غرامة تأخير بقيمة 500 درهم إماراتي شهرياً وبحد أقصى 5,000 درهم إماراتي سنوياً في حالة تقديم طلب التجديد في اليوم التالي من انتهاء تاريخ شهادة القيد / تجديد القيد في السجل لدى وزارة الاقتصاد، مع مراعاة أنه إذا صادف تاريخ انتهاء القيد عطلة رسمية فتحسب غرامة التأخير ابتداءً من نهاية اليوم التالي لانتهاء القيد أو العطلة الرسمية بحسب الأحوال."
+        },
+        "amounts": [
+          500,
+          5000
+        ]
+      }
+    ]
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-THE-SHAREHOLDERS-DATA-LIST",
+          "name": {
+            "en": "A copy of the shareholders’ data list, updated and certified by the company’s share registry keeper (the certificate issuance date must coincide with the date of submitting the registration renewal application, with a maximum difference of one month). If the company is government-owned and exempt from the provisions relating to the share registry keeper, a copy of the company’s Articles of Association must be attached",
+            "ar": "نسخة من قائمة بيانات المساهمين محدثة ومعتمدة من أمين سجل الأسهم للشركة (يكون تاريخ إصدار الشهادة متزامن مع تاريخ تقديم طلب تجديد القيد بحد اقصى شهر) وفي حال كانت الشركة حكومية ومستثناه من احكام امين سجل الاسهم يتم ارفاق نسخة من النظام الاساسي للشركة."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach documents.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fee (if any).",
+        "ar": "دفع الرسوم (ان وجدت)."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Audit & review by the Ministry.",
+        "ar": "المراجعة والتدقيق من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Issue a registration certificate automatically.",
+        "ar": "اصدار شهادة القيد تلقائيا."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "company",
+  "searchKeywords": {
+    "en": [
+      "Private Joint Stock Companies"
+    ],
+    "ar": [
+      "الشركات المساهمة الخاصة"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/pjs/Renewal",
+    "requiresLogin": true
+  }
+}

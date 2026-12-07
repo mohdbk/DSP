@@ -1,0 +1,162 @@
+{
+  "code": "REQUEST-TO-MERGE-OR-ACQUISITION-FOREIGN-COMPANIES",
+  "slug": "request-to-merge-or-acquisition-foreign-companies",
+  "name": {
+    "en": "Merge (or acquisition) foreign Entity",
+    "ar": "إندماج أو إستحواذ لفروع شركة أجنبية"
+  },
+  "summary": {
+    "en": "This service allows the merger or acquisition of one entity with another entity.",
+    "ar": "تتيح هذه الخدمة إندماج أو إستحواذ شركة مع شركة أخرى."
+  },
+  "description": {
+    "en": "This service allows the merger or acquisition of one entity with another entity.",
+    "ar": "تتيح هذه الخدمة إندماج أو إستحواذ شركة مع شركة أخرى."
+  },
+  "topic": "foreign-company-branches",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Foreign Companies",
+    "ar": "الشركات الأجنبية"
+  },
+  "processingTime": {
+    "value": 3,
+    "unit": "workingDays",
+    "note": {
+      "en": "3 working days",
+      "ar": "3 أيام عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "from",
+      "amount": 7500,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 7,500 for the main branch.",
+              "ar": "7,500 درهم إماراتي للفرع الرئيسي."
+            },
+            "amount": 7500
+          },
+          {
+            "label": {
+              "en": "Amendment fee of AED 1,500 shall be charged per branch. In the event that a new bank guarantee is submitted, the previous bank guarantee shall be issued.",
+              "ar": "يتم تحصيل رسوم التعديل 1,500 درهم إماراتي لكل فرع."
+            },
+            "amount": 1500
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعة"
+  },
+  "requirements": [
+    {
+      "en": "It is required to amend the commercial license with the relevant local authority before submitting the application.",
+      "ar": "يشترط إجراء تعديل الرخصه التجاريه لدى الجهه المحليه المختصه قبل تقديم الطلب"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "LICENCE-ISSUED-BY-THE-COMPETENT",
+          "name": {
+            "en": "Licence issued by the Competent Authority following the merger or acquisition.",
+            "ar": "رخصة من السلطة المختصة بعد الاندماج والاستحواذ"
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-CERTIFICATE-OR-AN-OFFICIAL",
+          "name": {
+            "en": "A copy of the certificate or an official extract issued by the Competent Authority in the country of origin evidencing the sale or acquisition, duly attested in accordance with the applicable legal procedures and translated into Arabic by a certified legal translator, provided that the document has been issued within one (1) Gregorian year prior to the submission date.",
+            "ar": "نسخة من شهادة أو مستخرج من الجهة المختصة في الدولة الأم تفيد بالبيع / استحواذ مصدق حسب الأصول ومترجم إلى اللغة العربية من مترجم قانوني معتمد على ألا يتجاوز تاريخ إصدارها سنة ميلادية واحدة."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach the required documents",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Verify the accuracy of the entered data and attached documents, and send a message to the applicant requesting any missing information",
+        "ar": "التأكد من صحة البيانات المدخلة والمستندات المرفقة وارسال رسالة للمتعامل لاستيفاء النواقص (ان وجدت)"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "If the application is rejected, a message will be sent to the establishment through the electronic system explaining the reasons for the rejection",
+        "ar": "في حالة رفض الطلب يتم ارسال رسالة الى الشركة من خلال النظام الالكتروني يوضح اسباب الرفض"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "If approved, the registration certificate for branches and representative offices will be issued automatically",
+        "ar": "في حالة الموافقة سيتم إصدار شهادة القيد للفروع ومكاتب التمثيل تلقائيا"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "global",
+  "searchKeywords": {
+    "en": [
+      "Branches Of Foreign Company"
+    ],
+    "ar": [
+      "فروع الشركات الأجنبية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/Foreign/Merge",
+    "requiresLogin": true
+  }
+}

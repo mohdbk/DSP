@@ -1,0 +1,311 @@
+{
+  "code": "REGISTERING-AN-INDUSTRIAL-DESIGN",
+  "slug": "registering-an-industrial-design",
+  "name": {
+    "en": "Registering an Industrial Design",
+    "ar": "تسجيل تصميم صناعي"
+  },
+  "summary": {
+    "en": "This service allows customers to submit an official request to the department to obtain an industrial design, to protect the industrial property rights of the shape, pattern, color, or combination of these in a two- or three-dimensional article, producing an aesthetic impression. The patent certificate is granted for 20 years. You can apply for this service by individuals, companies, or an agent's office through the website.",
+    "ar": "تتيح هذه الخدمة للمتعاملين تقديم طلب رسمي للحصول على التصميم الصناعي لحماية حقوق الملكية الفكرية اي تكوين زخرفي أو جمالي ثنائي أو ثلاثي الابعاد، يعطي تصميماً خاصا يمكن استخدامه كمنتج صناعي أو حرفي. تمنح شهادة براءة الاختراع لمدة 20 سنة. يمكن التقديم على هذه الخدمة من خلال الأفراد، الشركات أو مكتب وكيل عن طريق الموقع الإلكتروني."
+  },
+  "description": {
+    "en": "This service allows customers to submit an official request to the department to obtain an industrial design, to protect the industrial property rights of the shape, pattern, color, or combination of these in a two- or three-dimensional article, producing an aesthetic impression. The patent certificate is granted for 20 years. You can apply for this service by individuals, companies, or an agent's office through the website.",
+    "ar": "تتيح هذه الخدمة للمتعاملين تقديم طلب رسمي للحصول على التصميم الصناعي لحماية حقوق الملكية الفكرية اي تكوين زخرفي أو جمالي ثنائي أو ثلاثي الابعاد، يعطي تصميماً خاصا يمكن استخدامه كمنتج صناعي أو حرفي. تمنح شهادة براءة الاختراع لمدة 20 سنة. يمكن التقديم على هذه الخدمة من خلال الأفراد، الشركات أو مكتب وكيل عن طريق الموقع الإلكتروني."
+  },
+  "topic": "industrial-property",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Individuals and companies",
+    "ar": "الأفراد والشركات."
+  },
+  "processingTime": {
+    "unit": "days",
+    "note": {
+      "en": "6 months from the date of submitting the application until the completion of the examination if all the submitted documents were correct and all requirments are met\n2 months from the date of paying registration fees until the publication of the design",
+      "ar": "6 أشهر من تاريخ تقديم الطلب حتى استكمال الفحص القانوني في حال ان جميع الوثائق المودعة صحيحة ومكتملة\n2 أشهر من تاريخ دفع رسوم التسجيل حتى النشر."
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "from",
+      "amount": 100,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 1,000 for (individuals, small and medium enterprises, and academic institutions).",
+              "ar": "1,000 درهم إماراتي (للأفراد والشركات الصغيرة والمتوسطة والمؤسسات الاكاديمية)."
+            },
+            "amount": 1000
+          },
+          {
+            "label": {
+              "en": "AED 2,000 for (companies).",
+              "ar": "2,000 درهم إماراتي (الشركات)."
+            },
+            "amount": 2000
+          },
+          {
+            "label": {
+              "en": "AED 400 for (individuals, small and medium enterprises, and academic institutions).",
+              "ar": "400 درهم إماراتي (للأفراد والشركات الصغيرة والمتوسطة أو المؤسسات الصغرة والمتوسطة والمؤسسات الاكاديمية)."
+            },
+            "amount": 400
+          },
+          {
+            "label": {
+              "en": "AED 800 for (companies).",
+              "ar": "800 درهم إماراتي (الشركات)."
+            },
+            "amount": 800
+          },
+          {
+            "label": {
+              "en": "AED 5,000 for (individuals and companies).",
+              "ar": "5,000 درهم إماراتي (للأفراد والشركات)."
+            },
+            "amount": 5000
+          },
+          {
+            "label": {
+              "en": "AED 2,500 for (small and medium-sized companies, small and medium-sized enterprises, and academic institutions).",
+              "ar": "2,500 درهم إماراتي (الشركات الصغيرة والمتوسطة أو المؤسسات الصغرة والمتوسطة والمؤسسات الاكاديمية)."
+            },
+            "amount": 2500
+          },
+          {
+            "label": {
+              "en": "AED 500 for (individuals, small and medium enterprises, and academic institutions).",
+              "ar": "500 درهم إماراتي (للأفراد والشركات الصغيرة والمتوسطة أو المؤسسات الصغرة والمتوسطة والمؤسسات الاكاديمية)."
+            },
+            "amount": 500
+          },
+          {
+            "label": {
+              "en": "AED 1,000 for (companies).",
+              "ar": "1000 درهم إماراتي (الشركات)."
+            },
+            "amount": 1000
+          },
+          {
+            "label": {
+              "en": "AED 100 for (individuals, small and medium enterprises, and academic institutions).",
+              "ar": "100 درهم إماراتي (للأفراد والشركات الصغيرة والمتوسطة أو المؤسسات الصغرة والمتوسطة والمؤسسات الاكاديمية)."
+            },
+            "amount": 100
+          },
+          {
+            "label": {
+              "en": "AED 200 for (companies).",
+              "ar": "200 درهم إماراتي (الشركات)."
+            },
+            "amount": 200
+          },
+          {
+            "label": {
+              "en": "AED 500 for (individuals, small and medium enterprises, and academic institutions).",
+              "ar": "500 درهم إماراتي (للأفراد والشركات الصغيرة والمتوسطة أو المؤسسات الصغرة والمتوسطة والمؤسسات الاكاديمية)."
+            },
+            "amount": 500
+          },
+          {
+            "label": {
+              "en": "AED 1,000 for (companies).",
+              "ar": "1,000 درهم إماراتي (الشركات)."
+            },
+            "amount": 1000
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "24 ساعة."
+  },
+  "requirements": [
+    {
+      "en": "The industrial design shall be new.",
+      "ar": "يجب أن يكون التصميم الصناعي جديداً."
+    },
+    {
+      "en": "The industrial design shall not be commercially exploited if it violates public order or morals.",
+      "ar": "لا يجوز الاستغلال التجاري للتصميم الصناعي إذا كان فيه إخلال بالنظام العام أو الاداب العامة."
+    },
+    {
+      "en": "The industrial design is new unless it has been disclosed to the public, by publication, use, or any other method, before the filing date.",
+      "ar": "يعد التصميم الصناعي جديدا ما لم يكن قد تم الكشف عنه للجمهور، عن طريق النشر أو الاستخدام أو أي طريقة اخرى، قبل تاريخ إيداع الطلب."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "REQUIRED-DOCUMENTS",
+          "name": {
+            "en": "Documents required for individuals\nMandatory\nDesign drawings (Arabic and English).\nRepresentative drawing.\nDescription of the design.\nPower of Attorney (for residents outside the UAE).\nOptional\nOther documents (if any).\nDocuments required for companies\nMandatory\nDesign drawings (Arabic and English).\nRepresentative drawing.\nDescription of the design.\nDeed of Assignment.\nPower of Attorney (for companies registered outside the UAE).\nA copy of the valid trade license.\nA copy of the Memorandum of Association.\nOptional\nOther documents (if any).",
+            "ar": "الوثائق المطلوبة للأفراد\nوثائق إلزامية:\n- رسومات التصميم (اللغة العربية والانجليزية).\n- الرسم التمثيلي.\n- الوصف للتصميم.\n- الوكالة القانونية (للمقيمون خارج الدولة).\n- وثائق اختيارية:\n- وثائق أخرى (إن وجدت).\nالوثائق المطلوبة للشركات\nوثائق إلزامية:\n- رسومات التصميم (اللغة العربية والانجليزية).\n- الرسم التمثيلي.\n- الوصف للتصميم.\n- مستند التنازل.\n- الوكالة القانونية (للمقيمون خارج الدولة).\n- نسخة من رخصة تجارية سارية المفعول.\n- نسخة من عقد التأسيس.\nوثائق اختيارية:\n- وثائق أخرى (إن وجدت)."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Choose the service from the list of E-Services.",
+        "ar": "اختيار الخدمة من قائمة الخدمات الالكترونية."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Sign in with UAE PASS.",
+        "ar": "تسجيل الدخول باستخدام الهوية الرقمية."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Review the applicant's data by the Department to accept the request.",
+        "ar": "مراجعة بيانات مقدم الطلب من قبل الأدارة لقبول الطلب."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach documents.",
+        "ar": "تعبئة بيانات الطلب وارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fee.",
+        "ar": "دفع رسوم الخدمة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Conduct the formality examination.",
+        "ar": "اجراء الفحص الشكلي."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Ensure the correctness of the entered data and attached documents and send a message to the customer to complete the missing data (if any).",
+        "ar": "التأكد من صحة البيانات المدخلة والمستندات المرفقة وارسال رسالة للمتعامل لاستيفاء النواقص (إن وجدت)."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Legal examination procedure.",
+        "ar": "اجراء الفحص القانوني."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Ensure the accuracy of the entered data and attached documents, and send a message to the client to fulfill any deficiencies (if any).",
+        "ar": "التأكد من صحة البيانات المدخلة والمستندات المرفقة وارسال رسالة للمتعامل لاستيفاء النواقص (إن وجدت)."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Conduct the substantive examination by the technical examiner",
+        "ar": "إجراء الفحص الموضوعي من قبل الفاحص الفني."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Submit the research and examination report according to the technical examiner.",
+        "ar": "إصدار تقرير البحث والفحص وفق الفاحص الفني"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the publication fees.",
+        "ar": "إيداع ودفع رسوم النشر."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Register the Industrial Design.",
+        "ar": "تسجيل التصميم الصناعي."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Publish the patent by the Department.",
+        "ar": "النشر من قبل الأدارة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "If the application meets all the conditions, the certificate will be issued.",
+        "ar": "وفي حال استيفاء الطلب لجميع الشروط يتم اصدار الشهادة."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    9
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "patent",
+  "searchKeywords": {
+    "en": [
+      "Industrial Property"
+    ],
+    "ar": [
+      "الملكية الصناعية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/PATENT/ApplyForIndustrialDesign",
+    "requiresLogin": true
+  }
+}

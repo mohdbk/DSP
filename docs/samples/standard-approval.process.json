@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "standard-approval",
+  "name": { "en": "Standard approval", "ar": "الموافقة القياسية" },
+  "description": {
+    "en": "Payment when a fee is due, then officer review with approve, reject or return for correction.",
+    "ar": "الدفع عند وجود رسوم، ثم مراجعة الموظف بالموافقة أو الرفض أو الإعادة للتعديل."
+  },
+  "start": "fee-due",
+  "steps": [
+    {
+      "type": "condition",
+      "id": "fee-due",
+      "label": { "en": "Fee due?", "ar": "هل توجد رسوم؟" },
+      "condition": { "fact": "fee", "operator": "greaterThan", "value": "0" },
+      "then": "pending-payment",
+      "else": "under-review"
+    },
+    { "type": "status", "id": "pending-payment", "status": "PendingPayment", "next": "pay" },
+    { "type": "payment", "id": "pay", "next": "under-review" },
+    { "type": "status", "id": "under-review", "status": "UnderReview", "next": "review" },
+    {
+      "type": "task",
+      "id": "review",
+      "title": { "en": "Review application", "ar": "مراجعة الطلب" },
+      "instructions": {
+        "en": "Check the application data and documents, then decide.",
+        "ar": "تحقق من بيانات الطلب والمستندات ثم اتخذ القرار."
+      },
+      "queue": "officer",
+      "dueInHours": 72,
+      "outcomes": [
+        { "code": "Approve", "label": { "en": "Approve", "ar": "موافقة" }, "style": "primary", "next": "approved" },
+        { "code": "Reject", "label": { "en": "Reject", "ar": "رفض" }, "requiresNote": true, "style": "danger", "next": "rejected" },
+        { "code": "ReturnForCorrection", "label": { "en": "Return for correction", "ar": "إعادة للتعديل" }, "requiresNote": true, "next": "returned" }
+      ]
+    },
+    { "type": "status", "id": "approved", "status": "Approved", "includeTaskNote": true },
+    { "type": "status", "id": "rejected", "status": "Rejected", "includeTaskNote": true },
+    { "type": "status", "id": "returned", "status": "ReturnedForCorrection", "includeTaskNote": true, "next": "wait-resubmission" },
+    { "type": "waitForResubmission", "id": "wait-resubmission", "next": "under-review" }
+  ]
+}

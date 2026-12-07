@@ -1,0 +1,191 @@
+{
+  "code": "REQUEST-FOR-REGISTERING-A-LICENSE",
+  "slug": "request-for-registering-a-license",
+  "name": {
+    "en": "Registering a License",
+    "ar": "تسجيل ترخيص الملكية الصناعية"
+  },
+  "summary": {
+    "en": "Through this service a UAE resident applicant can request for Registering a License.",
+    "ar": "تتيح هذه الخدمة المرخص له من الاستفادة من حقوق الملكية الصناعية الخاصة صاحب الترخيص"
+  },
+  "description": {
+    "en": "Through this service a UAE resident applicant can request for Registering a License.",
+    "ar": "تتيح هذه الخدمة المرخص له من الاستفادة من حقوق الملكية الصناعية الخاصة صاحب الترخيص"
+  },
+  "topic": "industrial-property",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Individuals and companies",
+    "ar": "الأفراد والشركات"
+  },
+  "processingTime": {
+    "value": 14,
+    "unit": "workingDays",
+    "note": {
+      "en": "14 Working days",
+      "ar": "14 يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "from",
+      "amount": 200,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 400 for (legal persons)",
+              "ar": "400 درهم اماراتي (الشركات )"
+            },
+            "amount": 400
+          },
+          {
+            "label": {
+              "en": "AED 200 for (natural persons and small and medium-sized companies, small and medium-sized enterprises , and academic institutions )",
+              "ar": "200 درهم اماراتي (الافراد و الاكاديميين و الشركات الصغيرة و المتوسطة و المؤسسات الاكاديمية)"
+            },
+            "amount": 200
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "Registered Industrial Property is valid",
+      "ar": "ملكية صناعية سارية"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "LICENSE-CONTRACT-COPY",
+          "name": {
+            "en": "License Contract Copy",
+            "ar": "نسخة من عقد الترخيص"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "البحث عن الطلب بإستخدام رقم الطلب",
+        "ar": "البحث عن الطلب بإستخدام رقم الطلب"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "The system displays the application",
+        "ar": "يقوم النظام بعرض الطلب"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Enter the name(s) of the licensee(s) and the licensee",
+        "ar": "ادخال اسم (اسماء) المرخص له (المرخصين) والمرخص"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Attach a copy of the license agreement",
+        "ar": "إرفاق نسخة من عقد الترخيص"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Attach supporting documents (if any)",
+        "ar": "إرفاق الوثائق الداعمة (ان وجدت)"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Submit the license registration application",
+        "ar": "تقديم طلب تسجيل الترخيص"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the applicable fees: (AED 200 (Individuals, Academics, SMEs, and Academic Institutions) - AED 400 (Companies)",
+        "ar": "دفع الرسوم المستحقة: ( 200 درهم اماراتي (الافراد و الاكاديميين و الشركات الصغيرة و المتوسطة و المؤسسات الاكاديمية) - 400 درهم اماراتي (الشركات )"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Notify the applicant of application acceptance",
+        "ar": "اخطار المتعامل بقبول الطلب"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "License registration",
+        "ar": "تسجيل الترخيص"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "patent",
+  "searchKeywords": {
+    "en": [
+      "Industrial Property"
+    ],
+    "ar": [
+      "الملكية الصناعية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/patent/RegisterLicense",
+    "requiresLogin": true
+  }
+}

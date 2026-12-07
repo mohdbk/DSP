@@ -1,0 +1,187 @@
+{
+  "code": "LICENCE-USE-OF-TRADEMARK",
+  "slug": "licence-use-of-trademark",
+  "name": {
+    "en": "Licence use of Trademark",
+    "ar": "ترخيص استعمال علامة تجارية"
+  },
+  "summary": {
+    "en": "This service allows the trademark owner to license to a person or more, the use of the trademark for all or some of the products or services for which the trademark is registered.",
+    "ar": "تتيح هذه الخدمة لمالك العلامة أن يرخص لشخص أو أكثر باستعمال العلامة عن كل أو بعض المنتجات أو الخدمات المسجلة عنها العلامة."
+  },
+  "description": {
+    "en": "This service allows the trademark owner to license to a person or more, the use of the trademark for all or some of the products or services for which the trademark is registered.",
+    "ar": "تتيح هذه الخدمة لمالك العلامة أن يرخص لشخص أو أكثر باستعمال العلامة عن كل أو بعض المنتجات أو الخدمات المسجلة عنها العلامة."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals",
+    "ar": "الشركات والمؤسسات والأفراد."
+  },
+  "processingTime": {
+    "value": 2,
+    "unit": "workingDays",
+    "note": {
+      "en": "Two working days",
+      "ar": "يومين عمل ."
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 2000,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 1250 service fee",
+              "ar": "رسوم الخدمه 1,250 درهم ."
+            },
+            "amount": 1250
+          },
+          {
+            "label": {
+              "en": "AED 750 Publication Fee in the Official Trademark Bulletin",
+              "ar": "750 درهم إماراتي رسوم النشر في نشرة العلامات التجارية."
+            },
+            "amount": 750
+          },
+          {
+            "label": {
+              "en": "Total AED 2000",
+              "ar": "المجموع 2000 درهم"
+            },
+            "amount": 2000
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-THE-POWER-OF-ATTORNEY-IF",
+          "name": {
+            "en": "A copy of the power of attorney, if submitted through a registration agent, duly notarized and certified, and translated into Arabic.",
+            "ar": "نسخه من الوكاله القانونيه في حال تقديمها عن طريق وكيل تسجيل موثقه ومصدقه حسب الأصول ومترجمه باللغه العربيه ."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-LICENSE-AGREEMENT-DULY",
+          "name": {
+            "en": "A copy of the license agreement, duly notarized and certified.",
+            "ar": "نسخة من عقد الترخيص موثق ومصدق حسب الأصول."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Select the service from the list of e-services.",
+        "ar": "اختيار الخدمة من قائمة الخدمات الالكترونية."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Log in using your digital ID.",
+        "ar": "تسجيل الدخول باستخدام الهوية الرقمية."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Attach the required documents.",
+        "ar": "ارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the service fee of AED 2000.",
+        "ar": "دفع رسوم الخدمة (2,000 رهم إماراتي)."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Verify the attached documents and send a message to the customer to address any missing information.",
+        "ar": "التأكد من صحة المستندات المرفقة وارسال رسالة للمتعامل لاستيفاء النواقص (ان وجدت)."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The certificate will be issued automatically.",
+        "ar": "إصدار الشهادة تلقائيا ."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/ProcessApplication.aspx?Action=New&WFID=56&CategoryID=4",
+    "requiresLogin": true
+  }
+}

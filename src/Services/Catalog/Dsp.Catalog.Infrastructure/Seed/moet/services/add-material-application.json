@@ -1,0 +1,131 @@
+{
+  "code": "ADD-MATERIAL-APPLICATION",
+  "slug": "add-material-application",
+  "name": {
+    "en": "Amendment of Certificate of Intellectual Works Rights Registration",
+    "ar": "تعديل شهادة تسجيل حقوق المصنفات الفكرية"
+  },
+  "summary": {
+    "en": "Amendment to the certificate of registration of intellectual property rights, provided that the amendments are not substantial, noting that the status of the applicant cannot be changed.",
+    "ar": "تعديل على شهادة تسجيل حقوق مصنفات فكرية على أن لا تكون التعديلات جوهرية , مع العلم بأنه لا يمكن تغير صفه مقدم الطلب ."
+  },
+  "description": {
+    "en": "Amendment to the certificate of registration of intellectual property rights, provided that the amendments are not substantial, noting that the status of the applicant cannot be changed.",
+    "ar": "تعديل على شهادة تسجيل حقوق مصنفات فكرية على أن لا تكون التعديلات جوهرية , مع العلم بأنه لا يمكن تغير صفه مقدم الطلب ."
+  },
+  "topic": "intellectual-works",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals",
+    "ar": "الشركات والمؤسسات والأفراد."
+  },
+  "processingTime": {
+    "value": 1,
+    "unit": "workingDays",
+    "note": {
+      "en": "1 working day",
+      "ar": "يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "none"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "A certificate of registration of intellectual work rights issued by the Ministry shall be provided.",
+      "ar": "وجود شهادة تسجيل حقوق مصنف فكري صادرة من الوزارة."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "DOCUMENTS-AND-DOCUMENTS-DEMONSTRATE-THE",
+          "name": {
+            "en": "Documents and documents demonstrate the occurrence of the change or amendment.",
+            "ar": "المستندات والوثائق التي تثبت حدوث التغيير أو التعديل."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Enter the data to be modified.",
+        "ar": "إدخال البيانات المراد تعديلها."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "State the reason for the modification.",
+        "ar": "ذكر سبب التعديل."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Review and audit by the ministry.",
+        "ar": "التدقيق والمراجعه من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The updated certificate will be issued automatically.",
+        "ar": "إصدار الشهادة المحدثة تلقائيًا."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    9
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "copyright",
+  "searchKeywords": {
+    "en": [
+      "Intellectual Works"
+    ],
+    "ar": [
+      "المصنفات الفكرية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/IP/IPAmendment",
+    "requiresLogin": true
+  }
+}

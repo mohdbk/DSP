@@ -1,0 +1,145 @@
+{
+  "code": "INTERNATIONAL-TRADEMARK-REGISTRATION-MADRID-PROTOC",
+  "slug": "international-trademark-registration-madrid-protocol",
+  "name": {
+    "en": "International trademark registration (Madrid Protocol)",
+    "ar": "تسجيل العلامات التجارية الدولية ( بروتوكول مدريد)"
+  },
+  "summary": {
+    "en": "This service enables holders registered in the Ministry to deposit electronically to request the registration of an international trademark by Madrid, where when a single request and payment of a single set of fees, you can obtain the protection in more than 125 States, and this system facilitates the modification of the wallet of the global trademark or its renewal or expansion through a single central system, Once the Ministry receives the request electronically via the link, the Ministry endorsed the request and sends it to the WIPO directly to give it to the States to be registered therein.",
+    "ar": "تمكن هذه الخدمة مستخدميها المسجلين في الوزارة من الإيداع إلكترونيًا لطلب تسجيل علامة تجارية دولية من قبل مدريد، حيث عند طلب واحد ودفع مجموعة واحدة من الرسوم يمكنهم الحصول على الحماية في أكثر من 125 دولة، وهذا النظام يسهل تعديل محفظة العلامة التجارية العالمية أو تجديدها أو توسيعها من خلال نظام مركزي واحد، بمجرد أن تتلقى الوزارة الطلب إلكترونيًا عبر الرابط، تصادق الوزارة على الطلب وترسله إلى الويبو مباشرة التي تقوم بإرساله إلى الدول المطلوب التسجيل فيها."
+  },
+  "description": {
+    "en": "This service enables holders registered in the Ministry to deposit electronically to request the registration of an international trademark by Madrid, where when a single request and payment of a single set of fees, you can obtain the protection in more than 125 States, and this system facilitates the modification of the wallet of the global trademark or its renewal or expansion through a single central system, Once the Ministry receives the request electronically via the link, the Ministry endorsed the request and sends it to the WIPO directly to give it to the States to be registered therein.",
+    "ar": "تمكن هذه الخدمة مستخدميها المسجلين في الوزارة من الإيداع إلكترونيًا لطلب تسجيل علامة تجارية دولية من قبل مدريد، حيث عند طلب واحد ودفع مجموعة واحدة من الرسوم يمكنهم الحصول على الحماية في أكثر من 125 دولة، وهذا النظام يسهل تعديل محفظة العلامة التجارية العالمية أو تجديدها أو توسيعها من خلال نظام مركزي واحد، بمجرد أن تتلقى الوزارة الطلب إلكترونيًا عبر الرابط، تصادق الوزارة على الطلب وترسله إلى الويبو مباشرة التي تقوم بإرساله إلى الدول المطلوب التسجيل فيها."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, institutions and individuals holders of trademarks in the country",
+    "ar": "الشركات والمؤسسات والأفراد أصحاب العلامات في الدولة."
+  },
+  "processingTime": {
+    "value": 20,
+    "unit": "days",
+    "note": {
+      "en": "20 days for delivery to the international office (for orders from within the country)",
+      "ar": "20 يوم لإرسال الطلب للمكتب الدولي (للطلبات من داخل الدولة)."
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 400,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "Converting the national brand to an international one costs 400 dirhams.",
+              "ar": "تحويل العلامه الوطنيه إلى دوليه 400 درهم"
+            },
+            "amount": 400
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "Local companies, individuals and institutions from within the country must have a trademark registration application or a registered trademark.",
+      "ar": "الشركات المحلية والأفراد والمؤسسات من داخل الدولة يجب أن يكون لديهم طلب تسجيل علامة تجارية أو علامة تجارية مسجلة."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-THE-TRADEMARK-REGISTRATION",
+          "name": {
+            "en": "A copy of the trademark registration certificate.",
+            "ar": "نسخة من شهادة تسجيل علامة التجارية."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "DETAILS-OF-THE-LOCAL-APPLICATION-FOR-THE",
+          "name": {
+            "en": "Details of the local application for the trademark in progress.",
+            "ar": "بيانات الطلب المحلي لعلامة قيد الإجراء."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Select the service from the smart services menu (this will take you to an external link).",
+        "ar": "اختيار الخدمة من قائمة الخدمات الذكية (ستقودك لموقع خارجي الرابط)."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application form, submit your request, and pay the fees through the WIPO website.",
+        "ar": "تعبئة بيانات الطلب والتقديم ودفع الرسوم من خلال موقع الويبو."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://efiling.madrid.wipo.int/iwa",
+    "requiresLogin": true
+  }
+}

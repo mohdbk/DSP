@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Dsp.Reference.Domain/Dsp.Reference.Domain.csproj" />
+    <ProjectReference Include="../../../../src/Platform/Dsp.Platform.Application/Dsp.Platform.Application.csproj" />
+    <ProjectReference Include="../../../../src/Platform/Dsp.Contracts/Dsp.Contracts.csproj" />
+  </ItemGroup>
+</Project>

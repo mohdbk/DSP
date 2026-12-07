@@ -1,0 +1,338 @@
+{
+  "code": "DSP-SMOKE-TEST",
+  "slug": "dsp-smoke-test",
+  "name": {
+    "en": "[Test] Certificate Equivalency",
+    "ar": "[اختبار] معادلة الشهادات"
+  },
+  "summary": {
+    "en": "Get a school certificate issued outside the UAE recognised as equivalent.",
+    "ar": "اعتماد معادلة شهادة مدرسية صادرة من خارج الدولة."
+  },
+  "description": {
+    "en": "This service allows students and parents to request the equivalency of school certificates issued by schools outside the UAE.",
+    "ar": "تتيح هذه الخدمة للطلاب وأولياء الأمور طلب معادلة الشهادات المدرسية الصادرة من مدارس خارج الدولة."
+  },
+  "topic": "customer-service",
+  "audiences": [
+    "individuals"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Students and parents",
+    "ar": "الطلاب وأولياء الأمور"
+  },
+  "processingTime": {
+    "value": 5,
+    "unit": "workingDays",
+    "note": {
+      "en": "After complete documents are received",
+      "ar": "بعد استلام المستندات كاملة"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 150,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "Equivalency certificate",
+              "ar": "شهادة المعادلة"
+            },
+            "amount": 150
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "على مدار الساعة"
+  },
+  "requirements": [
+    {
+      "en": "The certificate must be attested by the competent authorities in the issuing country.",
+      "ar": "يجب تصديق الشهادة من الجهات المختصة في دولة الإصدار."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required documents",
+        "ar": "المستندات المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "PASSPORT",
+          "name": {
+            "en": "Passport copy",
+            "ar": "نسخة جواز السفر"
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "CERTIFICATE",
+          "name": {
+            "en": "Attested certificate",
+            "ar": "الشهادة المصدقة"
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "TRANSCRIPT",
+          "name": {
+            "en": "Academic transcript",
+            "ar": "كشف الدرجات"
+          },
+          "mandatory": false,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Log in with UAE PASS and fill in the application.",
+        "ar": "سجّل الدخول بالهوية الرقمية واملأ الطلب."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Upload the required documents and pay the fees.",
+        "ar": "حمّل المستندات المطلوبة وادفع الرسوم."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The application is reviewed.",
+        "ar": "تتم مراجعة الطلب."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The equivalency certificate is issued electronically.",
+        "ar": "تصدر شهادة المعادلة إلكترونياً."
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "en": "Electronic equivalency certificate",
+      "ar": "شهادة معادلة إلكترونية"
+    }
+  ],
+  "legalBasis": [],
+  "termsAndConditions": {
+    "en": "The applicant is responsible for the accuracy of the information provided.",
+    "ar": "مقدم الطلب مسؤول عن صحة البيانات المقدمة."
+  },
+  "faqs": [
+    {
+      "question": {
+        "en": "How long is the certificate valid?",
+        "ar": "ما مدة صلاحية الشهادة؟"
+      },
+      "answer": {
+        "en": "It does not expire.",
+        "ar": "لا تنتهي صلاحيتها."
+      }
+    }
+  ],
+  "relatedServices": [],
+  "sdgs": [
+    4
+  ],
+  "contact": {
+    "phone": "80051115",
+    "email": "info@example.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "certificate",
+  "searchKeywords": {
+    "en": [
+      "equivalency",
+      "recognition"
+    ],
+    "ar": [
+      "معادلة",
+      "اعتماد"
+    ]
+  },
+  "application": {
+    "mode": "internal",
+    "externalUrl": null,
+    "requiresLogin": true,
+    "form": {
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "required": [
+          "student",
+          "certificate"
+        ],
+        "properties": {
+          "student": {
+            "type": "object",
+            "required": [
+              "fullName",
+              "dateOfBirth"
+            ],
+            "properties": {
+              "fullName": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 200
+              },
+              "dateOfBirth": {
+                "type": "string",
+                "format": "date"
+              },
+              "emiratesId": {
+                "type": "string",
+                "pattern": "^784-?[0-9]{4}-?[0-9]{7}-?[0-9]$"
+              }
+            }
+          },
+          "certificate": {
+            "type": "object",
+            "required": [
+              "country",
+              "grade",
+              "graduationDate"
+            ],
+            "properties": {
+              "country": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "schoolName": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "grade": {
+                "type": "string",
+                "enum": [
+                  "10",
+                  "11",
+                  "12"
+                ]
+              },
+              "graduationDate": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 2000,
+            "x-dsp-searchable": false
+          }
+        }
+      },
+      "uiSchema": {
+        "student": {
+          "ui:title": {
+            "en": "Student",
+            "ar": "الطالب"
+          },
+          "fullName": {
+            "ui:title": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          "dateOfBirth": {
+            "ui:title": {
+              "en": "Date of birth",
+              "ar": "تاريخ الميلاد"
+            },
+            "ui:widget": "date"
+          },
+          "emiratesId": {
+            "ui:title": {
+              "en": "Emirates ID",
+              "ar": "رقم الهوية"
+            },
+            "ui:placeholder": "784-XXXX-XXXXXXX-X"
+          }
+        },
+        "certificate": {
+          "ui:title": {
+            "en": "Certificate",
+            "ar": "الشهادة"
+          },
+          "country": {
+            "ui:title": {
+              "en": "Issuing country",
+              "ar": "دولة الإصدار"
+            }
+          },
+          "schoolName": {
+            "ui:title": {
+              "en": "School name",
+              "ar": "اسم المدرسة"
+            }
+          },
+          "grade": {
+            "ui:title": {
+              "en": "Grade",
+              "ar": "الصف"
+            },
+            "ui:enumNames": {
+              "en": [
+                "Grade 10",
+                "Grade 11",
+                "Grade 12"
+              ],
+              "ar": [
+                "الصف العاشر",
+                "الصف الحادي عشر",
+                "الصف الثاني عشر"
+              ]
+            }
+          },
+          "graduationDate": {
+            "ui:title": {
+              "en": "Graduation date",
+              "ar": "تاريخ التخرج"
+            },
+            "ui:widget": "date"
+          }
+        },
+        "notes": {
+          "ui:title": {
+            "en": "Notes",
+            "ar": "ملاحظات"
+          },
+          "ui:widget": "textarea"
+        }
+      }
+    },
+    "workflow": {
+      "definitionId": "dsp-default-approval"
+    }
+  }
+}

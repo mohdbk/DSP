@@ -1,0 +1,182 @@
+{
+  "code": "TRUE-COPY-OF-PRIVATE-JOINT-STOCK-COMPANY-DOCUMENTS",
+  "slug": "true-copy-of-private-joint-stock-company-documents",
+  "name": {
+    "en": "True Copy of Private Joint Stock Company Documents",
+    "ar": "نسخة طبق الأصل من مستندات الشركات المساهمة الخاصة"
+  },
+  "summary": {
+    "en": "This service allows customers to submit their requests for a true copy of the Memorandum of Association and/or Articles of Association of Private Joint Stock Companies.",
+    "ar": "تتيح هذه الخدمة للمتعاملين تقديم طلباتهم للحصول على نسخة طبق الأصل من عقد تأسيس و / أو النظام الأساسي للشركات المساهمة الخاصة."
+  },
+  "description": {
+    "en": "This service allows customers to submit their requests for a true copy of the Memorandum of Association and/or Articles of Association of Private Joint Stock Companies.",
+    "ar": "تتيح هذه الخدمة للمتعاملين تقديم طلباتهم للحصول على نسخة طبق الأصل من عقد تأسيس و / أو النظام الأساسي للشركات المساهمة الخاصة."
+  },
+  "topic": "private-joint-stock-companies",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Private joint stock companies",
+    "ar": "شركات المساهمه الخاصة"
+  },
+  "processingTime": {
+    "value": 1,
+    "unit": "workingDays",
+    "note": {
+      "en": "1 working day",
+      "ar": "يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 50,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 50",
+              "ar": "رسوم الخدمة: 50 درهم إمارتي."
+            },
+            "amount": 50
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-THE-VALID-TRADE-LICENSE-OF-THE",
+          "name": {
+            "en": "A copy of the valid trade license of the company",
+            "ar": "نسخة من الرخصة التجارية سارية للشركة."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-REQUEST-SIGNED-BY-THE",
+          "name": {
+            "en": "A copy of the request signed by the Chairman of the Board of Directors of the company requesting true copies of the company's documents and specifying those documents.",
+            "ar": "طلب موقع من رئيس مجلس إدارة الشركة يفيد الحصول على نسخ طبق الأصل من مستندات الشركة وتحديد تلك المستندات."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-MINUTES-OF-THE-MEETING-OF",
+          "name": {
+            "en": "A copy of the minutes of the meeting of the annual general assembly for the last financial year.",
+            "ar": "نسخة من محضر الجمعية العمومية السنوي عن أخر سنة مالية."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-APPROVAL-OF-THE-CONCERNED",
+          "name": {
+            "en": "A copy of the approval of the concerned authorities in the event that the company's activity is subject to those authorities (if any).",
+            "ar": "موافقة الجهات المعنية في حال كان نشاط الشركة يخضع لتلك الجهات (إن وجدت)."
+          },
+          "mandatory": false,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-APPROVED-MEMORANDUM-OF",
+          "name": {
+            "en": "A copy of the approved Memorandum of Association and/or Articles of Association, as the case may be.",
+            "ar": "نسخة من عقد التأسيس و / أو النظام الأساسي المعتمد حسب الأحوال."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach documents.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Payment of fees",
+        "ar": "دفع الرسوم ."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Audit & review by the Ministry.",
+        "ar": "المراجعة والتدقيق من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Issue a registration certificate automatically.",
+        "ar": "اصدار الشهادة تلقائيا."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "company",
+  "searchKeywords": {
+    "en": [
+      "Private Joint Stock Companies"
+    ],
+    "ar": [
+      "الشركات المساهمة الخاصة"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/pjs/DocumentCopy",
+    "requiresLogin": true
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "code": "AMEND-TRADEMARK-OWNER-INFORMATION-1",
+  "slug": "amend-trademark-owner-information-1",
+  "name": {
+    "en": "Amend Trademark Owner Information",
+    "ar": "تعديل بيانات مالك العلامة التجارية"
+  },
+  "summary": {
+    "en": "Through this service, the customer can submit a request for changing the name, title, occupation or nationality of the owner; or his chosen domicile for correspondences and documents relating to registration.",
+    "ar": "يمكن للمتعامل من خلال هذه الخدمة تقديم طلب لتغيير اسم ولقب المالك أو مهنته أو جنسيته، أو تغيير العنوان المختار للمراسلات والمكاتبات والوثائق المتعلقة بالتسجيل."
+  },
+  "description": {
+    "en": "Through this service, the customer can submit a request for changing the name, title, occupation or nationality of the owner; or his chosen domicile for correspondences and documents relating to registration.",
+    "ar": "يمكن للمتعامل من خلال هذه الخدمة تقديم طلب لتغيير اسم ولقب المالك أو مهنته أو جنسيته، أو تغيير العنوان المختار للمراسلات والمكاتبات والوثائق المتعلقة بالتسجيل."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals.",
+    "ar": "الشركات والمؤسسات والأفراد."
+  },
+  "processingTime": {
+    "value": 10,
+    "unit": "workingDays",
+    "note": {
+      "en": "10 working days",
+      "ar": "10 أيام عمل ."
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 1100,
+      "currency": "AED"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه ."
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-THE-POWER-OF-ATTORNEY-IF",
+          "name": {
+            "en": "A copy of the power of attorney, if submitted through a registration agent, duly notarized and certified, and translated into Arabic.",
+            "ar": "نسخه من الوكاله القانونيه في حال تقديمها عن طريق وكيل تسجيل موثقه ومصدقه حسب الأصول ومترجمه باللغه العربيه ."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "DOCUMENTATION-PROVING-THE-CHANGE-IN-THE",
+          "name": {
+            "en": "Documentation proving the change in the owner's details.",
+            "ar": "المستند الدال على تعديل بيانات المالك ."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application data and attach the required documents.",
+        "ar": "تعبئه بيانات الطلب وإرفاق المستندات المطلوبه ."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Payment of fees.",
+        "ar": "سداد الرسوم ."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Verify the accuracy of the entered data and attached documents and send a message to the customer to fill in the shortcomings (if any).",
+        "ar": "التأكد من صحة البيانات المدخله والمستندات المرفقه وإرساله رساله للمتعامل لإستيفاء النواقص ( إن وجدت ) ."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Electronic payment (in case of fees)",
+        "ar": "دفع رسوم الخدمة (1,100 درهم إماراتي)."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The application is referred to the competent department for consideration and the applicant is officially notified of the decision.",
+        "ar": "التأكد من صحة البيانات المدخلة والمستندات المرفقة وارسال رسالة للمتعامل لاستيفاء النواقص (ان وجدت)."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/ProcessApplication.aspx?Action=New&WFID=57&CategoryID=4",
+    "requiresLogin": true
+  }
+}

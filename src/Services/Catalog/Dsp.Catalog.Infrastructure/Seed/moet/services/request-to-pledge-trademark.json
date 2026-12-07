@@ -1,0 +1,159 @@
+{
+  "code": "REQUEST-TO-PLEDGE-TRADEMARK",
+  "slug": "request-to-pledge-trademark",
+  "name": {
+    "en": "Pledge Trademark",
+    "ar": "رهن علامة تجارية"
+  },
+  "summary": {
+    "en": "This service allows the pledgee to submit a request to pledge a trademark, in accordance with the procedures and conditions for trademark ownership transfer.",
+    "ar": "تتيح هذه الخدمة للدائن المرتهن تقديم طلب رهن علامة تجارية."
+  },
+  "description": {
+    "en": "This service allows the pledgee to submit a request to pledge a trademark, in accordance with the procedures and conditions for trademark ownership transfer.",
+    "ar": "تتيح هذه الخدمة للدائن المرتهن تقديم طلب رهن علامة تجارية."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals",
+    "ar": "الشركات والمؤسسات والأفراد."
+  },
+  "processingTime": {
+    "value": 1,
+    "unit": "workingDays",
+    "note": {
+      "en": "work day",
+      "ar": "يوم عمل ."
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 2000,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 1,250 for the application.",
+              "ar": "1,250 درهم للطلب ."
+            },
+            "amount": 1250
+          },
+          {
+            "label": {
+              "en": "AED 750 for publication in the trademarks bulletin (total AED 2,000).",
+              "ar": "750 درهم للنشر في نشرة العلامات التجارية ( بمجموع 2000 درهم )"
+            },
+            "amount": 2000
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "The mortgage will be published in the trademarks bulletin provided that the trademark is registered and valid.",
+      "ar": "يتم النشر عن الرهن في نشرة العلامات التجارية على أن تكون العلامه التجاريه مسجله وساريه المفعول ."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-THE-POWER-OF-ATTORNEY-IF",
+          "name": {
+            "en": "A copy of the power of attorney, if submitted through a registration agent, duly notarized and certified, and translated into Arabic.",
+            "ar": "نسخة من الوكالة القانونية في حال تقديمها عن طريق وكيل تسجيل موثقه ومصدقه حسب الأصول مترجمه باللغه العربيه ."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-MORTGAGE-DOCUMENT-DULY",
+          "name": {
+            "en": "A copy of the mortgage document, duly notarized and certified.",
+            "ar": "نسخة من المستند الدال على الرهن موثق ومصدق حسب الاصول"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application form and attach the required documents",
+        "ar": "تعبئه بيانات الطلب وإرفاق المستندات المطلوبه ."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fees.",
+        "ar": "سداد الرسوم ."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Ensure the accuracy of the entered data and attached documents. A message will be sent to the applicant to address any missing information",
+        "ar": "التأكد من صحة البيانات المدخله والمستندات المرفقه وعليه سيتم إرسال رساله للمتعامل وذلك لإستيفاء النواقص ( إن وجدت )"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/ProcessApplication.aspx?Action=New&WFID=54&CategoryID=4",
+    "requiresLogin": true
+  }
+}

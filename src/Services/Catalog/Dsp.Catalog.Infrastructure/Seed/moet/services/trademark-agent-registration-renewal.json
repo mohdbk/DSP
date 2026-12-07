@@ -1,0 +1,181 @@
+{
+  "code": "TRADEMARK-AGENT-REGISTRATION-RENEWAL",
+  "slug": "trademark-agent-registration-renewal",
+  "name": {
+    "en": "Trademark Agent Registration Renewal",
+    "ar": "تجديد قيد وكيل تسجيل العلامات التجارية"
+  },
+  "summary": {
+    "en": "This service allows the customer to submit a request for renewing a trademark registration agent in the registry, as per terms and conditions.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب بغرض تجديد قيد مزاولة نشاط وكيل تسجيل علامات تجارية في سجل الوكلاء حسب الشروط والأحكام."
+  },
+  "description": {
+    "en": "This service allows the customer to submit a request for renewing a trademark registration agent in the registry, as per terms and conditions.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب بغرض تجديد قيد مزاولة نشاط وكيل تسجيل علامات تجارية في سجل الوكلاء حسب الشروط والأحكام."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals",
+    "ar": "الشركات والمؤسسات والأفراد"
+  },
+  "processingTime": {
+    "value": 2,
+    "unit": "workingDays",
+    "note": {
+      "en": "Two working days",
+      "ar": "يومين عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 7500,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "Renewal of registration for a branch of a foreign company as a trademark registration agent: AED 7,500.",
+              "ar": "رسوم الخدمه 7500 درهم."
+            },
+            "amount": 7500
+          }
+        ]
+      }
+    ],
+    "fines": [
+      {
+        "text": {
+          "en": "fines:",
+          "ar": "الغرامات :"
+        },
+        "amounts": []
+      },
+      {
+        "text": {
+          "en": "Late renewal of trademark agent registration for a sole proprietorship: AED 300 per month of delay, up to a maximum of AED 3,000 annually.",
+          "ar": "التأخر عن تجديد قيد وكيل علامات تجاريه لمؤسسه فرديه 300 درهم عن كل شهر تأخير , وبحد أقصى 3000 درهم سنوي ."
+        },
+        "amounts": [
+          300,
+          3000
+        ]
+      },
+      {
+        "text": {
+          "en": "Late renewal of trademark agent registration for a national company: AED 500 per month of delay, up to a maximum of AED 5,000 annually.",
+          "ar": "التأخر عن تجديد قيد وكيل علامات تجاريه لشركه وطنيه 500 درهم عن كل شهر تأخير , وبحد أقصى 5000 درهم سنوي ."
+        },
+        "amounts": [
+          500,
+          5000
+        ]
+      },
+      {
+        "text": {
+          "en": "Late renewal of trademark agent registration for a national company: AED 1,000 per month of delay, up to a maximum of AED 10,000 annually.",
+          "ar": "التأخير عن تجديد قيد وكيل علامات تجاريه لشركه وطنيه 1000 درهم عن كل شهر تأخير , وبحد أقصى 10000 درهم سنوي ."
+        },
+        "amounts": [
+          1000,
+          10000
+        ]
+      }
+    ]
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "REQUIRED-DOCUMENTS",
+          "name": {
+            "en": "Trade license.\nCertificate of completion of the training course",
+            "ar": "• الرخصة التجارية\n• شهادة إجتياز الدوره التدريبيه"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application form and attach the required documents.",
+        "ar": "تعبئة بيانات الطلب وإرفاق المستندات المطلوبه"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fees.",
+        "ar": "سداد الرسوم ."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Issuance of the certificate.",
+        "ar": "إصدار الشهاده ."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/ProcessApplication.aspx?Action=New&WFID=150&CategoryID=4",
+    "requiresLogin": true
+  }
+}

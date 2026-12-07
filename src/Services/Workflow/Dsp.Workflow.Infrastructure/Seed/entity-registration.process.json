@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "entity-registration",
+  "name": { "en": "Entity registration review", "ar": "مراجعة تسجيل الجهة" },
+  "description": { "en": "Reviews entity registrations started from the citizen's profile; on approval the entity is registered with the applicant as its main representative.", "ar": "مراجعة طلبات تسجيل الجهات المقدمة من الملف الشخصي؛ عند الموافقة تُسجّل الجهة ويكون مقدم الطلب ممثلها الرئيسي." },
+  "start": "under-review",
+  "steps": [
+    { "type": "status", "id": "under-review", "status": "UnderReview", "next": "review", "position": { "x": 0, "y": 0 } },
+    {
+      "type": "task", "id": "review", "queue": "officer", "position": { "x": 0, "y": 140 },
+      "title": { "en": "Review entity registration", "ar": "مراجعة تسجيل الجهة" },
+      "instructions": { "en": "Check the identifiers, the profile, the registrant's role and the authorisation letter.", "ar": "تحقق من بيانات التعريف والملف ودور مقدم الطلب وخطاب التفويض." },
+      "sla": { "due": { "amount": 3, "unit": "workingDays" }, "warnBefore": { "amount": 4, "unit": "workingHours" } },
+      "outcomes": [
+        { "code": "Approve", "label": { "en": "Approve", "ar": "موافقة" }, "style": "primary", "next": "register" },
+        { "code": "Return", "label": { "en": "Return for correction", "ar": "إعادة للتعديل" }, "style": "secondary", "requiresNote": false, "reasonList": "correction-reasons", "reasonsRequired": true, "selectFields": true, "next": "returned" },
+        { "code": "Reject", "label": { "en": "Reject", "ar": "رفض" }, "style": "danger", "requiresNote": false, "reasonList": "rejection-reasons", "reasonsRequired": true, "next": "rejected" }
+      ]
+    },
+    { "type": "registry", "id": "register", "action": "registerEntity", "next": "notify", "position": { "x": -260, "y": 300 } },
+    {
+      "type": "notification", "id": "notify", "next": "approved", "position": { "x": -260, "y": 440 },
+      "title": { "en": "Entity registered", "ar": "تم تسجيل الجهة" },
+      "body": { "en": "Your registration was approved. You can now apply for services on its behalf from your profile.", "ar": "تمت الموافقة على طلب التسجيل. يمكنك الآن التقدم بطلب الخدمات نيابة عنها من ملفك الشخصي." }
+    },
+    { "type": "status", "id": "approved", "status": "Approved", "position": { "x": -260, "y": 580 } },
+    { "type": "status", "id": "returned", "status": "ReturnedForCorrection", "includeTaskNote": true, "next": "resubmit", "position": { "x": 0, "y": 300 } },
+    { "type": "waitForResubmission", "id": "resubmit", "timeout": { "amount": 10, "unit": "workingDays" }, "onTimeout": "cancelled", "next": "under-review", "position": { "x": 0, "y": 440 } },
+    { "type": "status", "id": "cancelled", "status": "Cancelled", "position": { "x": 0, "y": 580 } },
+    { "type": "status", "id": "rejected", "status": "Rejected", "includeTaskNote": true, "position": { "x": 260, "y": 300 } }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "code": "UNREGISTERED-TRADEMARKS-CANCELLATION",
+  "slug": "unregistered-trademarks-cancellation",
+  "name": {
+    "en": "Unregistered Trademarks Cancellation",
+    "ar": "إلغاء علامة تجارية غير مسجلة"
+  },
+  "summary": {
+    "en": "This service allows submitting a request for the purpose of cancelling an unregistered trademark.",
+    "ar": "تتيح هذه الخدمة تقديم طلب بغرض إلغاء علامة تجارية غير مسجلة."
+  },
+  "description": {
+    "en": "This service allows submitting a request for the purpose of cancelling an unregistered trademark.",
+    "ar": "تتيح هذه الخدمة تقديم طلب بغرض إلغاء علامة تجارية غير مسجلة."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals.",
+    "ar": "الشركات والمؤسسات والأفراد."
+  },
+  "processingTime": {
+    "value": 1,
+    "unit": "workingDays",
+    "note": {
+      "en": "One Working Day.",
+      "ar": "يوم عمل واحد."
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "none"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-THE-POWER-OF-ATTORNEY-IF",
+          "name": {
+            "en": "A copy of the power of attorney, if submitted through a registration agent, duly notarized and certified, and translated into Arabic",
+            "ar": "نسخه من الوكالة القانونية في حال تقديمها عن طريق وكيل تسجيل موثقه ومصدقه حسب الأصول ومترجمه باللغه العربيه ."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "AN-OFFICIAL-LETTER-EXPLAINING-THE-REASON",
+          "name": {
+            "en": "An official letter explaining the reason for cancellation",
+            "ar": "رسالة رسمية توضح سبب الإلغاء"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application form and attach the required documents.",
+        "ar": "تعبئه بيانات الطلب وإرفاق المستندات المطلوبه"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The application will be accepted or rejected, and the applicant will be notified via email.",
+        "ar": "قبول الطلب أو رفضه مع إرسال رسالة إلى المتعامل من خلال البريد الإلكتروني."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The application will be forwarded to the relevant department for review, and the applicant will be officially notified of the decision.",
+        "ar": "تحويل الطلب إلى القسم المختص للبت فيه وإبلاغ مقدم الطلب رسمياً بالقرار."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/ProcessApplication.aspx?Action=New&WFID=63&CategoryID=4",
+    "requiresLogin": true
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "code": "INQUIRY-OF-REGISTERED-PRIVATE-JOINT-STOCK-COMPANY",
+  "slug": "inquiry-of-registered-private-joint-stock-company",
+  "name": {
+    "en": "Inquiry of Registered Private Joint Stock Company",
+    "ar": "الإستعلام عن قيد الشركات المساهمة الخاصة"
+  },
+  "summary": {
+    "en": "This service allows customers to submit their requests to inquire about the registration of private joint stock companies with the ministry.",
+    "ar": "تتيح هذه الخدمة للمتعاملين تقديم طلباتهم للإستعلام عن قيد الشركات المساهمة الخاصة لدى الوزارة."
+  },
+  "description": {
+    "en": "This service allows customers to submit their requests to inquire about the registration of private joint stock companies with the ministry.",
+    "ar": "تتيح هذه الخدمة للمتعاملين تقديم طلباتهم للإستعلام عن قيد الشركات المساهمة الخاصة لدى الوزارة."
+  },
+  "topic": "private-joint-stock-companies",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "informational",
+  "eligibleApplicants": {
+    "en": "Private joint stock companies",
+    "ar": "شركات المساهمه الخاصة"
+  },
+  "processingTime": {
+    "unit": "instant",
+    "note": {
+      "en": "Immediatly",
+      "ar": "فوري"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "none"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "N-A",
+          "name": {
+            "en": "N/A",
+            "ar": "لا يوجد."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data.",
+        "ar": "تعبئة بيانات الطلب."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Receive the research results automatically.",
+        "ar": "استلام نتيجة البحث تلقائيا."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "company",
+  "searchKeywords": {
+    "en": [
+      "Private Joint Stock Companies"
+    ],
+    "ar": [
+      "الشركات المساهمة الخاصة"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/pjs/InquiryReport",
+    "requiresLogin": true
+  }
+}

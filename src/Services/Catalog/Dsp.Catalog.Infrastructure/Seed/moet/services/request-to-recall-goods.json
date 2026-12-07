@@ -1,0 +1,195 @@
+{
+  "code": "REQUEST-TO-RECALL-GOODS",
+  "slug": "request-to-recall-goods",
+  "name": {
+    "en": "Request to recall goods",
+    "ar": "طلب استدعاء السلع الغير مطابقة للمواصفات"
+  },
+  "summary": {
+    "en": "This service allows submitting a request to recall goods, following up on recalls of defective or dangerous goods submitted by the supplier, the concerned party, or the relevant authority in the country, in the country of origin, or any other country, and working on implementing the recalls within the country.",
+    "ar": "تتيح هذه الخدمة تقديم طلب استدعاء السلع ومتابعة عمليات استدعاء السلع المعيبة أو الخطيرة والمقدمة عن طريق المزود أو الجهة المعنية أو الجهة ذات العلاقة في الدولة أو في بلد المنشأ أو أي دولة أخرى، والعمل على تنفيذ عمليات الاستدعاء داخل الدولة."
+  },
+  "description": {
+    "en": "This service allows submitting a request to recall goods, following up on recalls of defective or dangerous goods submitted by the supplier, the concerned party, or the relevant authority in the country, in the country of origin, or any other country, and working on implementing the recalls within the country.",
+    "ar": "تتيح هذه الخدمة تقديم طلب استدعاء السلع ومتابعة عمليات استدعاء السلع المعيبة أو الخطيرة والمقدمة عن طريق المزود أو الجهة المعنية أو الجهة ذات العلاقة في الدولة أو في بلد المنشأ أو أي دولة أخرى، والعمل على تنفيذ عمليات الاستدعاء داخل الدولة."
+  },
+  "topic": "consumer-protection",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies",
+    "ar": "الشركات"
+  },
+  "processingTime": {
+    "value": 3,
+    "unit": "workingDays",
+    "note": {
+      "en": "3 working days",
+      "ar": "3 ايام عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "none"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "FIRST-STAGE",
+          "name": {
+            "en": "First Stage:",
+            "ar": "المرحلة الأولى:"
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-VEHICLE-IDENTIFICATION",
+          "name": {
+            "en": "A copy of the vehicle identification number (chassis number) or a copy of the barcode numbers for goods.",
+            "ar": "نسخة من رقم قاعدة المركبة (رقم الشاسيه) أو نسخة من ارقام الباركود للسلع."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "PROPOSED-PUBLICATION-ADVERTISEMENT-OF",
+          "name": {
+            "en": "Proposed publication advertisement of the recall (publication in at least two local daily magazines, one of which is in Arabic, and publication in all websites and social media of the supplier or the Concerned Authority within (24) twenty-four hours of the discovery of the defect).",
+            "ar": "اعلان النشر المقترح للاستدعاء (الإعلان في صحيفتين محليتين يوميتين على الأقل على أن تكون إحداهما باللغة العربية والإعلان في كافة المواقع الإلكترونية ووسائل التواصل الاجتماعي التابعة للمزود أو للسلطة المختصة خلال (24) أربع وعشرين ساعة من اكتشاف العيب)."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-MANUFACTURER-S",
+          "name": {
+            "en": "A copy of the manufacturer's notification letter to the supplier.",
+            "ar": "نسخة من رسالة اخطار المصنع للمزود."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "SECOND-STAGE",
+          "name": {
+            "en": "Second Stage:",
+            "ar": "المرحلة الثانية:"
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-PUBLISHED-ADVERTISEMENT",
+          "name": {
+            "en": "A copy of the published advertisement.",
+            "ar": "نسخة من الاعلان المنشور."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-FINAL-REPORT-OF-THE-DATA-OF-GOODS",
+          "name": {
+            "en": "A final report of the data of goods recalled in accordance with Cabinet Resolution No. (66) of 2023 Concerning the Executive Regulations of Federal Law No. (15) of 2020 Concerning Consumer Protection.",
+            "ar": "تقرير نهائي ببيانات السلع التي تم استردادها وفقا لقرار مجلس الوزراء رقم (66) لسنة 2023 بشأن اللائحة التنفيذية للقانون الاتحادي رقم (15) لسنة 2020 في شأن حماية المستهلك."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data.",
+        "ar": "تعبئة بيانات الطلب وارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Check the Recall documents and ensure that the required data is provided.",
+        "ar": "التدقيق على طلب الاستدعاء والتأكد من توفير البيانات المطلوبة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Send the approval document to the applicant or request to amend the documents, if necessary.",
+        "ar": "ارسال المستند بالموافقة لمقدم الطلب أو طلب التعديل على مستندات الاستدعاء (إن وجدت)."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "After receiving approval from the Department, the Recall shall be published in the newspapers by the applicant and a copy of the published announcement shall be provided to the Department.",
+        "ar": "بعد تلقي الموافقة من الإدارة يتم نشر الاستدعاء في الصحف من قبل مقدم الطلب وتوفير نسخة من الإعلان المنشور للإدارة في النظام."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Provide a report to the Department showing that all customers have received recall procedures.",
+        "ar": "توفير تقرير للإدارة يوضح تلقي جميع العملاء لإجراءات الاستدعاء."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Close the procedure if the report shows that all customers received the recall service.",
+        "ar": "اغلاق الاجراء في حالة اكتمال التقرير الخاص بتلقي جميع العملاء لخدمة الاستدعاء."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "consumer",
+  "searchKeywords": {
+    "en": [
+      "Consumer Protection and Commercial Control"
+    ],
+    "ar": [
+      "حماية المستهلك والرقابة التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/cpcc/Recall",
+    "requiresLogin": true
+  }
+}

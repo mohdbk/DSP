@@ -1,0 +1,235 @@
+{
+  "code": "REGISTER-TRADEMARK",
+  "slug": "register-trademark",
+  "name": {
+    "en": "Register Trademark",
+    "ar": "قيد علامة تجارية"
+  },
+  "summary": {
+    "en": "This service enables the registration of a new trademark, whereby the registration application is examined and reviewed to verify that the trademark to be registered is not identical or similar to one previously registered or requested from the Ministry of Economy. For trademarks related to the control or examination of certain products, the department shall verify the minister's approval of the same.",
+    "ar": "تتيح هذه الخدمة تسجيل علامة تجارية جديدة، حيث يتم فحص طلب التسجيل ومراجعته والتأكد من أن العلامة المطلوب تسجيلها ليست مطابقة أو مشابهة لعلامة سبق تسجيلها أو سبق تقديم طلب بشأن تسجيلها في الوزارة."
+  },
+  "description": {
+    "en": "This service enables the registration of a new trademark, whereby the registration application is examined and reviewed to verify that the trademark to be registered is not identical or similar to one previously registered or requested from the Ministry of Economy. For trademarks related to the control or examination of certain products, the department shall verify the minister's approval of the same.",
+    "ar": "تتيح هذه الخدمة تسجيل علامة تجارية جديدة، حيث يتم فحص طلب التسجيل ومراجعته والتأكد من أن العلامة المطلوب تسجيلها ليست مطابقة أو مشابهة لعلامة سبق تسجيلها أو سبق تقديم طلب بشأن تسجيلها في الوزارة."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals.",
+    "ar": "الشركات والمؤسسات والأفراد."
+  },
+  "processingTime": {
+    "value": 20,
+    "unit": "workingDays",
+    "note": {
+      "en": "20 working Days to study and issue a decision on the application",
+      "ar": "20 يوم عمل للدراسة وإصدار القرار حول الطلب."
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "from",
+      "amount": 750,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 750 (Regular Examination)",
+              "ar": "750 درهم إماراتي (الفحص العادي)"
+            },
+            "amount": 750
+          },
+          {
+            "label": {
+              "en": "AED 2,250 (Expedited Examination within one business day)",
+              "ar": "2250 درهم إماراتي (الفحص السريع خلال يوم عمل)"
+            },
+            "amount": 2250
+          },
+          {
+            "label": {
+              "en": "AED 750",
+              "ar": "750 درهم إماراتي"
+            },
+            "amount": 750
+          },
+          {
+            "label": {
+              "en": "AED 5,000 for Trademark Registration",
+              "ar": "5000 درهم إماراتي لتسجيل العلامة التجارية"
+            },
+            "amount": 5000
+          },
+          {
+            "label": {
+              "en": "AED 7,500 for Quality Mark Registration",
+              "ar": "7500 درهم إماراتي لتسجيل علامة الجودة"
+            },
+            "amount": 7500
+          }
+        ]
+      }
+    ],
+    "fines": [
+      {
+        "text": {
+          "en": "Fines will be imposed in the following cases:",
+          "ar": "تفرض غرامات وفق الحالات التالية:"
+        },
+        "amounts": []
+      },
+      {
+        "text": {
+          "en": "1- If the publication fee is not paid within 30 days of receiving the acceptance decision, a penalty of AED 100 per month will be applied, up to a maximum of AED 1,000 per year, calculated for any partial month.",
+          "ar": "1. في حال تأخيرعن سداد رسوم النشربعد 30 يوم من تاريخ استلام قرار القبول، يتم احتساب 100 درهم إماراتي شهرياً، وبحد أقصى 1,000 درهم إماراتي سنوياً ويحسب جزء الشهر كاملاً."
+        },
+        "amounts": [
+          100,
+          1000
+        ]
+      },
+      {
+        "text": {
+          "en": "2- If the final registration fee is not paid within 30 days of the objection period ending, a penalty of AED 1,000 per month will be applied, up to a maximum of AED 10,000 per year, calculated for any partial month.",
+          "ar": "2. في حال تأخيرعن سداد رسوم التسجيل النهائي بعد 30 يوم من تاريخ انتهاء فترة الاعتراض، يتم احتساب 1,000 درهم إماراتي شهرياً، وبحد أقصى 10,000 درهم إماراتي سنوياً ويحسب جزء الشهر كاملاً."
+        },
+        "amounts": [
+          1000,
+          10000
+        ]
+      }
+    ]
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "على مدار الساعة"
+  },
+  "requirements": [
+    {
+      "en": "If the trademark owner is located outside the country, the application must be submitted through a registration agent, and a notarized and legally translated power of attorney must be attached.",
+      "ar": "في حال كان صاحب العلامة التجارية من خارج الدولة يجب تقديم الطلب عن طريق وكيل تسجيل علامة تجارية مقيد لدى وزارة الاقتصاد وإرفاق الوكالة القانونية مصدقة ومترجمة ترجمة قانونية باللغة العربية."
+    },
+    {
+      "en": "Applicants can apply for the expedited (one-day) examination by paying the application fee of AED 2,250.",
+      "ar": "يمكن للمتعامل التقدم على الفحص السريع ( اليوم الواحد ) من خلال دفع رسوم تقديم الطلب الفحص السريع 2250 درهم."
+    },
+    {
+      "en": "If the application is rejected, the trademark owner has the right to appeal the decision to the Appeals Committee within 30 days of being notified of the decision via the provided link.",
+      "ar": "في حال رفض الطلب يحق لصاحب العلامة التظلم على قرار الادارة امام لجنة التظلمات خلال 30 يوم من تاريخ ابلاغه بالقرار من خلال الرابط."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "REQUIRED-DOCUMENTS",
+          "name": {
+            "en": "Core Required Documents:\nA copy of the trademark.\nA copy of the trade license (if the applicant is a company or institution).\nA duly certified and notarized power of attorney (if the application is submitted through a registered trademark agent, whether the trademark owner is located inside or outside the country).\nAdditional Mandatory Documents Depending on the Type of Trademark:\n1. Goods and Services Trademark:\nA copy of the trade license, if the application is submitted by a company or establishment.\n2. Control and Inspection (Quality Mark):\nA copy of the applicant entity’s Articles of Association, including any amendments, if it includes the following:\n- A declaration stating that the mark will be used by parties other than the applicant (non-owner).\n- A declaration confirming that the certification mark certifies the quality, characteristics, or other features of goods or services and does not indicate the commercial source of such goods or services.\n- Documents specifying the standards and criteria applied by the applicant entity to monitor the use of the mark and demonstrate that the applicant operates an approved quality assessment program.\n- A certificate identifying the characteristics of the certified goods or services or those intended to be certified.\n- All documents must be duly notarized, legalized, and translated into Arabic by a certified legal translator.\n3. Geographical Indication (For Government Entities Only):\nThe product specification document.\nThe official decree, law, or legal instrument establishing the applicant entity.\n4. Temporary Protection of a Trademark at Exhibitions:\nName of the exhibitor or trademark owner.\nExhibition details, including the official opening date and duration.\nA statement specifying the goods or services for which trademark protection is requested, including their classification.\n5. Collective Mark:\nA copy of the applicant entity’s Articles of Association, including amendments, provided that it includes:\n- A statement identifying the persons authorized to use the mark and their relationship with the applicant.\n- A document outlining the conditions governing the use of the collective mark for goods and services.\n- A declaration confirming that the applicant entity exercises or will exercise adequate control over the use of the mark by its members.\n- Documentation explaining the criteria and procedures for granting membership within the entity",
+            "ar": "الوثائق الأساسية:\nصورة من العلامة التجارية.\nنسخة من الرخصة التجارية (في حال كان مقدم الطلب شركة أو مؤسسة).\nالوكالة القانونية المصدقة والموثقة حسب الاصول (في حال تقديم الطلب عن طريق وكيل تسجيل علامات تجارية مقيد في سجل العلامات (إذا كان صاحب العلامة من داخل او خارج الدولة.\nوثائق إضافية إلزامية حسب نوع العلامة:\nسلع وخدمات:\n- نسخة من الرخصة التجارية إذا تم تقديم الطلب باسم شركة او مؤسسة.\nرقابة وفحص (علامة الجودة):\n- نسخة من نظام التأسيسي للجهة طالبة التسجيل مع التعديلات التي قد تكون أدخلت عليه على ان يشتمل على:\n- إقرار بان العلامة سيتم استخدامها من طرف او أطراف غير مقدم الطلب (غير المالك)\n- إقرار بأن العلامة الجماعية تصادق على جودة ونوعيات أو مزايا السلع او الخدمات وبأنها لا تشير إلى مصدر السلع أو الخدمات.\n- مستندات تحدد المواصفات والمعايير التي تطبقها جهة إيداع الطلب في سبيل مراقبة استعمال العلامة وتثبت أن جهة الطلب تمارس برنامجاً معتمداً لتقييم الجودة.\n- شهادة تبين مزايا السلع او الخدمات المصادق عليها أو المطلوب المصادقة عليها.\n- أن تكون كافة المستندات موثقة ومصدقة حسب الأصول ومترجمة للغة العربية.\nالمؤشر الجغرافي (للجهات الحكومية فقط):\n- الشروط الخاصة بالمنتج.\n- قرار أو قانون انشاء الجهة (مقدمة الطلب).\nالحماية المؤقتة للعلامة التجارية في المعارض:\n- اسم العارض أو ملاك العلامة.\n- بيانات المعرض وتاريخ الافتتاح الرسمي ومدته\n- بيان السلع او الخدمات المطلوب حماية العلامة عنها وفئتها.\nالعلامة الجماعية:\n- نسخة من النظام التأسيسي للجهة طالبة التسجيل مع تعديلاته على ان يشمل على:\n- بيان بفئة الأشخاص الذين من حقهم استعمال العلامة وعلاقتهم بمودع الطلب.\n- وثيقة توضح شروط استعمال العلامة الجماعية للسلع والخدمات.\n- قرار بأن مودع الطلب يقوم او سيقوم بإجراء رقابة صارمة كافية على استعمال العلامة من قبل الأعضاء التابعين له.\n- كفية تأهيل الأعضاء للعضوية في تلك الجهة."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application details and attach the required documents.",
+        "ar": "تعبئة بيانات الطلب وارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the examination fee (AED 750).",
+        "ar": "دفع رسوم الفحص (750 درهم إمارتي)."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The application will be reviewed by the relevant department for a decision, and the applicant will be officially notified of the decision within 20 days from the date of submission.",
+        "ar": "دراسة الطلب من قبل القسم المختص للبت فيه وإبلاغ مقدم الطلب رسمياً بالقرار خلال 20 يوماً من تاريخ إيداع الطلب."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "If the application is approved, the applicant will be notified of the approval decision and is required to pay AED 750 as the fee for publishing the trademark in the official trademark bulletin.",
+        "ar": "في حال قبول الطلب يتم اخطار المتعامل بقرار القبول ويلتزم المتعامل بسداد 750 درهم إماراتي رسوم نشر العلامة في النشرة الرسمية للعلامات التجارية."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The approved trademarks will be published in the official trademark bulletin,",
+        "ar": "نشر العلامات المقبولة في النشرة الرسمية للعلامات التجارية،"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "A 30-day objection period shall be calculated from the date of issuance of the trademark bulletin.",
+        "ar": "يتم احتساب فترة اعتراض مدتها 30 يومًا اعتبارًا من تاريخ إصدار نشرة العلامات التجارية."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "After the objection period ends, the final registration fee of AED 5,000 must be paid, and the trademark registration certificate will be issued within 30 days from the end of the objection period.",
+        "ar": "بعد انتهاء فترة الاعتراض، يجب دفع الرسوم النهائية للتسجيل والبالغة 5000 درهم إماراتي، وإصدار شهادة تسجيل العلامة خلال 30 يومًا من نهاية فترة الاعتراض."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/CategoryServices.aspx?CategoryID=4#",
+    "requiresLogin": true
+  }
+}

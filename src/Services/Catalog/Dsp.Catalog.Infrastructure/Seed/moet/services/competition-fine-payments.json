@@ -1,0 +1,115 @@
+{
+  "code": "COMPETITION-FINE-PAYMENTS",
+  "slug": "competition-fine-payments",
+  "name": {
+    "en": "Competition Fine Payments",
+    "ar": "دفع غرامات المنافسة"
+  },
+  "summary": {
+    "en": "This service enables natural and legal persons to pay penalties and/or administrative fines imposed by the Ministry of Economy & Tourism for violations of the provisions of Federal Decree-Law No. (36) of 2023 Regulating Competition and its implementing regulations, following the issuance of the relevant violation notice or decision",
+    "ar": "تتيح هذه الخدمة الافراد والشركات سداد الغرامات الإدارية الصادرة عن وزارة الاقتصاد والسياحة نتيجة مخالفة أحكام المرسوم بقانون اتحادي رقم (36) لسنة 2023 في شأن تنظيم المنافسة ولائحته التنفيذية، وذلك بعد صدور إشعار المخالفة أو القرار الإداري ذي الصلة."
+  },
+  "description": {
+    "en": "This service enables natural and legal persons to pay penalties and/or administrative fines imposed by the Ministry of Economy & Tourism for violations of the provisions of Federal Decree-Law No. (36) of 2023 Regulating Competition and its implementing regulations, following the issuance of the relevant violation notice or decision",
+    "ar": "تتيح هذه الخدمة الافراد والشركات سداد الغرامات الإدارية الصادرة عن وزارة الاقتصاد والسياحة نتيجة مخالفة أحكام المرسوم بقانون اتحادي رقم (36) لسنة 2023 في شأن تنظيم المنافسة ولائحته التنفيذية، وذلك بعد صدور إشعار المخالفة أو القرار الإداري ذي الصلة."
+  },
+  "topic": "competition",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Company",
+    "ar": "الشركات"
+  },
+  "processingTime": {
+    "unit": "instant",
+    "note": {
+      "en": "Immediate",
+      "ar": "فوري"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "none"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "على مدار الساعة"
+  },
+  "requirements": [
+    {
+      "en": "Payment of the fine does not prejudice any other legal obligations arising from the violation in accordance with the applicable legislation",
+      "ar": "لا يترتب على سداد الغرامة الإدارية الإخلال بأي التزامات قانونية أخرى ناشئة عن المخالفة وفقاً للتشريعات السارية."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "TRADE-LICENSE",
+          "name": {
+            "en": "Trade license",
+            "ar": "الرخصة التجارية"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach documents.",
+        "ar": "تعبئة بيانات الطلب وارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the Fins",
+        "ar": "دفع الغرامة واستلام الايصال."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "legal",
+  "searchKeywords": {
+    "en": [
+      "Competition Services"
+    ],
+    "ar": [
+      "خدمات المنافسة"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/CategoryServices.aspx?CategoryID=30",
+    "requiresLogin": true
+  }
+}

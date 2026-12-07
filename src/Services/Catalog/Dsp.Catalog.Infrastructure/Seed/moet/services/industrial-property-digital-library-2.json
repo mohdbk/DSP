@@ -1,0 +1,55 @@
+{
+  "code": "INDUSTRIAL-PROPERTY-DIGITAL-LIBRARY-2",
+  "slug": "industrial-property-digital-library-2",
+  "name": {
+    "en": "Industrial Property Digital Library",
+    "ar": "المكتبة الرقمية للملكية الصناعية"
+  },
+  "summary": {
+    "en": "Through this service a UAE resident applicant can request for Industrial Property Digital Library.",
+    "ar": "من خلال هذه الخدمة يمكن لمقدم الطلب المقيم في دولة الإمارات المكتبة الرقمية للملكية الصناعية."
+  },
+  "description": {
+    "en": "Through this service a UAE resident applicant can request for Industrial Property Digital Library.",
+    "ar": "من خلال هذه الخدمة يمكن لمقدم الطلب المقيم في دولة الإمارات المكتبة الرقمية للملكية الصناعية."
+  },
+  "topic": "industrial-property",
+  "audiences": [],
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "24 ساعة"
+  },
+  "requirements": [],
+  "documentGroups": [],
+  "steps": [],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "patent",
+  "searchKeywords": {
+    "en": [
+      "Industrial Property"
+    ],
+    "ar": [
+      "الملكية الصناعية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/patent/IPDL",
+    "requiresLogin": false
+  }
+}

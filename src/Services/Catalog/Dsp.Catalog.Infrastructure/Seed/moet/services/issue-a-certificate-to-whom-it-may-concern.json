@@ -1,0 +1,143 @@
+{
+  "code": "ISSUE-A-CERTIFICATE-TO-WHOM-IT-MAY-CONCERN",
+  "slug": "issue-a-certificate-to-whom-it-may-concern",
+  "name": {
+    "en": "A certificate to whom it may concern to registered auditors",
+    "ar": "شهادة لمن يهمه الأمر لمدققي الحسابات"
+  },
+  "summary": {
+    "en": "This service allows licensed Chartered Accountants to request a certificate of authorization to submit to the competent authority to open an accounting office/branch of an accounting office",
+    "ar": "تتيح هذه الخدمة السماح للمحاسبين القانونيين الحاصلين على ترخيص مهني بطلب شهادة لمن يهمه الأمر لتقديمها للسلطة المختصة لفتح مكتب محاسبة / فرع مكتب محاسبة"
+  },
+  "description": {
+    "en": "This service allows licensed Chartered Accountants to request a certificate of authorization to submit to the competent authority to open an accounting office/branch of an accounting office",
+    "ar": "تتيح هذه الخدمة السماح للمحاسبين القانونيين الحاصلين على ترخيص مهني بطلب شهادة لمن يهمه الأمر لتقديمها للسلطة المختصة لفتح مكتب محاسبة / فرع مكتب محاسبة"
+  },
+  "topic": "auditing-accounts",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Chartered Accountant / Accounting Firm / Accounting Firm Branch",
+    "ar": "المحاسب القانوني / مكتب المحاسبة / فرع مكتب المحاسبة"
+  },
+  "processingTime": {
+    "value": 1,
+    "unit": "workingDays",
+    "note": {
+      "en": "One working day",
+      "ar": "يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 50,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "Request fees: AED 50.",
+              "ar": "رسوم الطلب: 50 درهم إماراتي."
+            },
+            "amount": 50
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعة"
+  },
+  "requirements": [
+    {
+      "en": "The applicant must be a Chartered Accountant holding a professional license.",
+      "ar": "ان يكون مقدم الطلب محاسب قانوني حاصل على ترخيص مهني ."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "INITIAL-APPROVAL-FROM-THE-COMPETENT",
+          "name": {
+            "en": "Initial approval from the competent authority",
+            "ar": "موافقة مبدئية من السلطة المختصة"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach documents.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Audit & review by the Ministry.",
+        "ar": "تدقيق ومراجعة من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the request fees and Issue a certificate",
+        "ar": "دفع الرسوم واصدار الشهادة تلقائيا"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    17
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "audit",
+  "searchKeywords": {
+    "en": [
+      "Auditing Accounts"
+    ],
+    "ar": [
+      "مدققي الحسابات"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/auditor/GeneralLettersIssuingACertificate",
+    "requiresLogin": true
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "@dsp/shared",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "sideEffects": false,
+  "description": "API client, contract types, OIDC helpers and i18n (ar/en, RTL) shared by the DSP web apps",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "oxlint -c ../../.oxlintrc.json src"
+  },
+  "dependencies": {
+    "@dsp/ui": "*",
+    "i18next": "^27.2.10",
+    "oidc-client-ts": "^3.5.0",
+    "react-i18next": "^18.0.3",
+    "react-oidc-context": "^3.3.1",
+    "@aegov/designsystem-react": "^4.0.4",
+    "@aegov/designsystem": "^4.0.4"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router": "^8.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "oxlint": "^1.94.0",
+    "typescript": "~7.0.2"
+  }
+}

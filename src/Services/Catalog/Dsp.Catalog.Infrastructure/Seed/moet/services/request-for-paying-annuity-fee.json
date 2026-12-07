@@ -1,0 +1,196 @@
+{
+  "code": "REQUEST-FOR-PAYING-ANNUITY-FEE",
+  "slug": "request-for-paying-annuity-fee",
+  "name": {
+    "en": "Paying Annuity Fee",
+    "ar": "دفع الرسوم السنوية"
+  },
+  "summary": {
+    "en": "Annual fees can be paid through this service, to maintain their industrial property rights,from application date until expiry date",
+    "ar": "يمكن دفع الرسوم السنوية من خلال هذه الخدمة للحفاظ على حقوق الملكية الصناعية الخاصة بهم من تاريخ تقديم الطلب حتى تاريخ الانتهاء."
+  },
+  "description": {
+    "en": "Annual fees can be paid through this service, to maintain their industrial property rights,from application date until expiry date",
+    "ar": "يمكن دفع الرسوم السنوية من خلال هذه الخدمة للحفاظ على حقوق الملكية الصناعية الخاصة بهم من تاريخ تقديم الطلب حتى تاريخ الانتهاء."
+  },
+  "topic": "industrial-property",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Individuals and companies",
+    "ar": "الأفراد والشركات"
+  },
+  "processingTime": {
+    "unit": "instant",
+    "note": {
+      "en": "Immediately",
+      "ar": "فوري"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "from",
+      "amount": 100,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 100 for (natural persons, SMEs , and academia)",
+              "ar": "100 درهم إماراتي للأفراد والمؤسسات الصغيرة والمتوسطة والمؤسسات الأكاديمية."
+            },
+            "amount": 100
+          },
+          {
+            "label": {
+              "en": "AED 200 for( legal persons)",
+              "ar": "200 درهم إماراتي للشركات."
+            },
+            "amount": 200
+          },
+          {
+            "label": {
+              "en": "AED 500 for (natural persons, SMEs , and academia)",
+              "ar": "500 درهم إماراتي للأفراد والمؤسسات الصغيرة والمتوسطة والمؤسسات الأكاديمية."
+            },
+            "amount": 500
+          },
+          {
+            "label": {
+              "en": "AED 1000 for( legal persons)",
+              "ar": "1000 درهم إماراتي للشركات."
+            },
+            "amount": 1000
+          },
+          {
+            "label": {
+              "en": "AED 1,250 for (natural persons, SMEs , and academia)",
+              "ar": "1250 درهم إماراتي للأفراد والمؤسسات الصغيرة والمتوسطة والمؤسسات الأكاديمية."
+            },
+            "amount": 1250
+          },
+          {
+            "label": {
+              "en": "AED 2,500 for( legal persons)",
+              "ar": "2500 درهم إماراتي للشركات."
+            },
+            "amount": 2500
+          },
+          {
+            "label": {
+              "en": "AED 2,000 for (natural persons, SMEs , and academia)",
+              "ar": "2000 درهم إماراتي للأفراد والشركات الصغيرة والمتوسطة والمؤسسات الأكاديمية."
+            },
+            "amount": 2000
+          },
+          {
+            "label": {
+              "en": "AED 4,000 for(legal persons)",
+              "ar": "4000 درهم إماراتي للشركات."
+            },
+            "amount": 4000
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "24 ساعة"
+  },
+  "requirements": [
+    {
+      "en": "The annual fee is calculated from application date",
+      "ar": "يتم احتساب الرسوم السنوية من تاريخ إيداع الطلب"
+    },
+    {
+      "en": "For the national phase of Patent Cooperation Treaty (PCT) application, it is calculated retroactively from the international filing date.",
+      "ar": "بالنسبة للمرحلة الوطنية لطلب معاهدة التعاون بشأن البراءات (PCT) يتم احتساب الرسوم السنوية من تاريخ الإيداع الدولي."
+    },
+    {
+      "en": "Late charges are imposed after the three month grace period; and are charged monthly 200 for individuals and 400 for companies (up to AED 2,000 for individuals and AED 4,000 for companies).",
+      "ar": "يتم فرض رسوم التأخير بعد فترة السماح البالغة ثلاثة (3) أشهر، يتم تحصيلها شهرياً 200 درهم للافراد و 400 درهم للشركات (حتى 2000 درهم للفرد و 4000 درهم للشركات)."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "N-A",
+          "name": {
+            "en": "N/A",
+            "ar": "لا يوجد"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Choose application number",
+        "ar": "اختيار رقم الطلب."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Choose the period they want to pay",
+        "ar": "اختيار مدة الحماية المراد دفعها."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay indicated money",
+        "ar": "دفع الرسوم المستحقة."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "patent",
+  "searchKeywords": {
+    "en": [
+      "Industrial Property"
+    ],
+    "ar": [
+      "الملكية الصناعية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/Patent/AnnuityFees",
+    "requiresLogin": true
+  }
+}

@@ -1,0 +1,20 @@
+<Project Sdk="Aspire.AppHost.Sdk/13.6.5">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <UserSecretsId>dsp-apphost-6c1f0e2a</UserSecretsId>
+    <NoWarn>$(NoWarn);ASPIRE010</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.SqlServer" />
+    <PackageReference Include="Aspire.Hosting.RabbitMQ" />
+    <PackageReference Include="Aspire.Hosting.JavaScript" />
+    <PackageReference Include="CommunityToolkit.Aspire.Hosting.MailPit" />
+    <PackageReference Include="CommunityToolkit.Aspire.Hosting.Minio" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Hosts/Dsp.Platform.Host/Dsp.Platform.Host.csproj" />
+    <ProjectReference Include="../../Hosts/Dsp.Delivery.Host/Dsp.Delivery.Host.csproj" />
+    <ProjectReference Include="../../Services/Workflow/Dsp.Workflow.Api/Dsp.Workflow.Api.csproj" />
+    <ProjectReference Include="../../Gateway/Dsp.Gateway/Dsp.Gateway.csproj" />
+  </ItemGroup>
+</Project>

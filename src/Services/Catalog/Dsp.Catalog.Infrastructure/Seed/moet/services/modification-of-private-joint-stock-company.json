@@ -1,0 +1,154 @@
+{
+  "code": "MODIFICATION-OF-PRIVATE-JOINT-STOCK-COMPANY",
+  "slug": "modification-of-private-joint-stock-company",
+  "name": {
+    "en": "Amend Registration of Private Joint Stock Companies",
+    "ar": "تعديل قيد الشركات المساهمة الخاصة"
+  },
+  "summary": {
+    "en": "This service allows the declaration of amendments to the Articles of Association and the company's registration data. The amendment certificate is issued, reflecting changes to the members of the board and the formation of positions. Pursuant to the amendment certificate, the company can modify the trade license and commercial registration with the Department of Economic Development in the relevant emirate.",
+    "ar": "تتيح هذه الخدمة إشهار التعديلات على النظام الأساسي وبيانات قيد الشركة، وتصدر شهادة تعديل بذلك والتعديل على أعضاء مجلس الإدارة وإعادة تشكيل العضوية في مجلس الإدارة، وبموجب شهادة التعديل تتمكن الشركة من تعديل الرخصة التجارية والسجل التجاري لدى دائرة التنمية الإقتصادية في الإمارة المعنية."
+  },
+  "description": {
+    "en": "This service allows the declaration of amendments to the Articles of Association and the company's registration data. The amendment certificate is issued, reflecting changes to the members of the board and the formation of positions. Pursuant to the amendment certificate, the company can modify the trade license and commercial registration with the Department of Economic Development in the relevant emirate.",
+    "ar": "تتيح هذه الخدمة إشهار التعديلات على النظام الأساسي وبيانات قيد الشركة، وتصدر شهادة تعديل بذلك والتعديل على أعضاء مجلس الإدارة وإعادة تشكيل العضوية في مجلس الإدارة، وبموجب شهادة التعديل تتمكن الشركة من تعديل الرخصة التجارية والسجل التجاري لدى دائرة التنمية الإقتصادية في الإمارة المعنية."
+  },
+  "topic": "private-joint-stock-companies",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Private joint stock companies",
+    "ar": "شركات المساهمه الخاصة"
+  },
+  "processingTime": {
+    "value": 2,
+    "unit": "workingDays",
+    "note": {
+      "en": "2 working days",
+      "ar": "2 يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "none"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "A general assembly meeting shall be held to approve amendments to the Memorandum of Association and Articles of Association and the amendment to the Directors.",
+      "ar": "يجب عقد اجتماع جمعية عمومية لإقرار التعديلات على عقد التأسيس والنظام الأساسي والتعديل على أعضاء مجلس الإدارة"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-THE-MINUTES-OF-THE-GENERAL",
+          "name": {
+            "en": "A copy of the minutes of the General Assembly meeting stating the approval of the amendments and the change in the formation of the Board of Directors.",
+            "ar": "نسخة من محضر اجتماع الجمعية العمومية يفيد إقرار التعديلات وتغيير تشكيل أعضاء مجلس الإدارة."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-APPENDIX-OF-THE-AMENDMENT",
+          "name": {
+            "en": "A copy of the appendix of the Amendment of the Memorandum of Association, duly authenticated.",
+            "ar": "نسخة من ملحق تعديل عقد التأسيس موثق حسب الأصول."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-APPENDIX-OF-THE-AMENDMENT-2",
+          "name": {
+            "en": "A copy of the appendix of the Amendment of the Articles of Association approved by the Chairman of the Board of Directors.",
+            "ar": "نسخة من ملحق تعديل النظام الأساسي معتمد من رئيس مجلس الإدارة."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-LIST-OF-SHAREHOLDERS-DATA",
+          "name": {
+            "en": "A copy of the list of shareholders' data approved by the company's shares registrar in the event that the amendments relate to the company's capital or ownership in it.",
+            "ar": "نسخة من قائمة بيانات المساهمين معتمدة من أمين سجل الأسهم للشركة في حال كانت التعديلات تتعلق برأسمال الشركة أو الملكية فيها."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach documents.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fee (if any).",
+        "ar": "دفع رسوم (ان وجدت)."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Audit & review by the Ministry.",
+        "ar": "المراجعة والتدقيق من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Issue a registration certificate automatically.",
+        "ar": "اصدار الشهادة تلقائيا."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "company",
+  "searchKeywords": {
+    "en": [
+      "Private Joint Stock Companies"
+    ],
+    "ar": [
+      "الشركات المساهمة الخاصة"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/pjs/Amendment",
+    "requiresLogin": true
+  }
+}

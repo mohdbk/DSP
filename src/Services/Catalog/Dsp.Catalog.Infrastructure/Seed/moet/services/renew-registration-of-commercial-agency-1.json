@@ -1,0 +1,151 @@
+{
+  "code": "RENEW-REGISTRATION-OF-COMMERCIAL-AGENCY-1",
+  "slug": "renew-registration-of-commercial-agency-1",
+  "name": {
+    "en": "Renew Registration of Commercial Agency",
+    "ar": "تجديد قيد وكالة تجارية"
+  },
+  "summary": {
+    "en": "This service allows the customer to renew the agency.",
+    "ar": "تتيح هذه الخدمة تجديد قيد الوكالة التجارية."
+  },
+  "description": {
+    "en": "This service allows the customer to renew the agency.",
+    "ar": "تتيح هذه الخدمة تجديد قيد الوكالة التجارية."
+  },
+  "topic": "commercial-agencies",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Owners of commercial agencies registered in the MoE's commercial agencies registry.",
+    "ar": "أصحاب الوكالات المقيدة في سجل الوكالات التجارية في وزارة الاقتصاد."
+  },
+  "processingTime": {
+    "value": 1,
+    "unit": "workingDays",
+    "note": {
+      "en": "One working day.",
+      "ar": "يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 3000,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 3,000",
+              "ar": "3,000 درهم إماراتي."
+            },
+            "amount": 3000
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-A-VALID-TRADE-LICENSE",
+          "name": {
+            "en": "A copy of a valid trade license.",
+            "ar": "نسخة من الرخصة التجارية سارية المفعول."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-APPROVED-SIGNATURE-OF-THE",
+          "name": {
+            "en": "A copy of the approved signature of the authorized agent or authorized signatory.",
+            "ar": "نسخة من اعتماد توقيع الوكيل أو المدير المخول بالتوقيع."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application form and attach the required documents.",
+        "ar": "تعبئه بيانات الطلب وإرفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fees after application approval.",
+        "ar": "سداد الرسوم بعد الموافقه على الطلب"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The certificate will be issued automatically.",
+        "ar": "إصدار الشهادة تلقائيًا."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "agency",
+  "searchKeywords": {
+    "en": [
+      "Commercial Agencies"
+    ],
+    "ar": [
+      "الوكالات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/Agencies/Renewal",
+    "requiresLogin": true
+  }
+}

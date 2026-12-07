@@ -1,0 +1,150 @@
+{
+  "code": "TRADEMARK-LOGO-MODIFICATION-2",
+  "slug": "trademark-logo-modification-2",
+  "name": {
+    "en": "Trademark Logo Modification",
+    "ar": "تعديل شكل العلامة"
+  },
+  "summary": {
+    "en": "This service allows the customer to request modification or addition to the trademark logo, such that does not fundamentally impact its identity.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب بغرض إدخال أي تعديل أو إضافة على شكل العلامة المسجلة بحيث لا يمس ذاتيتها مساساً جوهرياً."
+  },
+  "description": {
+    "en": "This service allows the customer to request modification or addition to the trademark logo, such that does not fundamentally impact its identity.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب بغرض إدخال أي تعديل أو إضافة على شكل العلامة المسجلة بحيث لا يمس ذاتيتها مساساً جوهرياً."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals",
+    "ar": "الشركات والمؤسسات والأفراد."
+  },
+  "processingTime": {
+    "value": 5,
+    "unit": "workingDays",
+    "note": {
+      "en": "5 working days",
+      "ar": "40 يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 1100,
+      "currency": "AED"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "The trademark must be registered and valid.",
+      "ar": "أن تكون العلامه التجاريه مسجله وسارية المفعول ."
+    },
+    {
+      "en": "The amendment must not be a material change that fundamentally alters the trademark's identity.",
+      "ar": "يشترط أن لا يكون التعديل جوهري يمس ذاتية العلامة التجارية مساساً جوهرياً ."
+    },
+    {
+      "en": "There is a 30-day objection period from the date of publication in the Trademarks Gazette.",
+      "ar": "يكون هناك فترة اعتراض مدتها 30 يوم من تاريخ النشر في نشرة العلامات التجارية."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-THE-POWER-OF-ATTORNEY-IF",
+          "name": {
+            "en": "A copy of the power of attorney, if submitted through a registration agent, duly notarized and certified, and translated into Arabic.",
+            "ar": "نسخه من الوكاله القانونيه في حال تقديمها عن طريق وكيل تسجيل موثقه ومصدقه حسب الأصول ومترجمه باللغه العربيه ."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-AMENDED-TRADEMARK",
+          "name": {
+            "en": "A copy of the amended trademark.",
+            "ar": "نسخة من صورة العلامة المعدلة."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application data and attach the required documents.",
+        "ar": "تعبئة بيانات الطلب وإرفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Payment of fees.",
+        "ar": "سداد الرسوم"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Verify the accuracy of the entered data and attached documents and send a message to the customer to fill in the shortcomings (if any).",
+        "ar": "التأكد من صحة البيانات المدخلة والمستندات المرفقة وارسال رسالة للمتعامل لإستيفاء النواقص (ان وجدت)."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Accept or reject the request and send a message to the customer via email.",
+        "ar": "قبول الطلب أو رفضه مع إرسال رسالة إلى المتعامل من خلال البريد الإلكتروني."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/ProcessApplication.aspx?Action=New&WFID=58&CategoryID=4",
+    "requiresLogin": true
+  }
+}

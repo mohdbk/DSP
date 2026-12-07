@@ -1,0 +1,142 @@
+{
+  "code": "TO-WHOM-IT-MAY-CONCERN-CERTIFICATE-REGISTERED-TRAD",
+  "slug": "to-whom-it-may-concern-certificate-registered-trademark",
+  "name": {
+    "en": "To Whom It May Concern Certificate - Registered Trademark",
+    "ar": "إصدار شهادة لمن يهمه الأمر - علامة مسجلة"
+  },
+  "summary": {
+    "en": "This service allows the customer to submit a request for issuing To Whom It May Concern Certificate for a registered trademark.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب بغرض إصدار شهادة لمن يهمه الأمر لعلامة تجارية مسجلة."
+  },
+  "description": {
+    "en": "This service allows the customer to submit a request for issuing To Whom It May Concern Certificate for a registered trademark.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب بغرض إصدار شهادة لمن يهمه الأمر لعلامة تجارية مسجلة."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals",
+    "ar": "الشركات والمؤسسات والأفراد"
+  },
+  "processingTime": {
+    "unit": "instant",
+    "note": {
+      "en": "instant",
+      "ar": "فوري"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 150,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "150 AED",
+              "ar": "رسوم الخدمه 150 درهم ."
+            },
+            "amount": 150
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "N-A",
+          "name": {
+            "en": "N/A",
+            "ar": "لا يوجد"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application form",
+        "ar": "تعبئه بيانات الطلب"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the service fee (150 AED)",
+        "ar": "دفع رسوم تقديم الخدمة (150 درهم )"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Download the certificate from the workspace (outputs)",
+        "ar": "تحميل الشهادة من مساحة العمل (المخرجات)"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/ProcessApplication.aspx?Action=New&WFID=163&CategoryID=4",
+    "requiresLogin": true
+  }
+}

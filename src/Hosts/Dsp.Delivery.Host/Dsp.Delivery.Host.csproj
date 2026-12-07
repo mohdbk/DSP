@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- Modular monolith host: Citizen journey: service catalogue, applications, documents, payments and the registry. -->
+  <PropertyGroup>
+    <!-- Module projects are runnable services too; their own appsettings must not overwrite the host's. -->
+    <ErrorOnDuplicatePublishOutputFiles>false</ErrorOnDuplicatePublishOutputFiles>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Services/Catalog/Dsp.Catalog.Api/Dsp.Catalog.Api.csproj" />
+    <ProjectReference Include="../../Services/Applications/Dsp.Applications.Api/Dsp.Applications.Api.csproj" />
+    <ProjectReference Include="../../Services/Documents/Dsp.Documents.Api/Dsp.Documents.Api.csproj" />
+    <ProjectReference Include="../../Services/Payments/Dsp.Payments.Api/Dsp.Payments.Api.csproj" />
+    <ProjectReference Include="../../Services/Registry/Dsp.Registry.Api/Dsp.Registry.Api.csproj" />
+    <ProjectReference Include="../../Platform/Dsp.Platform.Web/Dsp.Platform.Web.csproj" />
+    <ProjectReference Include="../../Aspire/Dsp.ServiceDefaults/Dsp.ServiceDefaults.csproj" />
+  </ItemGroup>
+</Project>

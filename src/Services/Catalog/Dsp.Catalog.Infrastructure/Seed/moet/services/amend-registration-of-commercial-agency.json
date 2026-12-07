@@ -1,0 +1,143 @@
+{
+  "code": "AMEND-REGISTRATION-OF-COMMERCIAL-AGENCY",
+  "slug": "amend-registration-of-commercial-agency",
+  "name": {
+    "en": "Amend Registration of Commercial Agency",
+    "ar": "تعديل قيد وكالة تجارية"
+  },
+  "summary": {
+    "en": "This service allows submitting a request to amend the Commercial Agency Registration and issuing an updated certificate.",
+    "ar": "تتيح هذه الخدمة تقديم طلب بغرض التعديل على قيد الوكالة التجارية وإصدار شهادة محدثة بذلك."
+  },
+  "description": {
+    "en": "This service allows submitting a request to amend the Commercial Agency Registration and issuing an updated certificate.",
+    "ar": "تتيح هذه الخدمة تقديم طلب بغرض التعديل على قيد الوكالة التجارية وإصدار شهادة محدثة بذلك."
+  },
+  "topic": "commercial-agencies",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "National corporations and companies",
+    "ar": "الشركات المحلية"
+  },
+  "processingTime": {
+    "value": 3,
+    "unit": "workingDays",
+    "note": {
+      "en": "3 Working Days",
+      "ar": "3 أيام عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "none"
+    },
+    "fines": [
+      {
+        "text": {
+          "en": "Delay fine for failure to update the commercial agents register for more than (60) days from the date of the amendment: 100 dirhams for each month of delay, with a maximum of 1000 dirhams per week.",
+          "ar": "غرامة تأخير عن عدم تحديث بيانات الوكالة في سجل الوكالات التجارية بما يزيد عن (60) يوماً من تاريخ إجراء التعديل: 100 درهم إماراتي عن كل شهر تأخير و بحد أقصى 1,000 درهم إماراتي سنوياً."
+        },
+        "amounts": [
+          100,
+          1000
+        ]
+      }
+    ]
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "PREVIOUS-AND-CURRENT-TRADE-LICENSE",
+          "name": {
+            "en": "Previous and current trade license.",
+            "ar": "الرخصة التجارية السابقة والحالية."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "DOCUMENTS-INDICATING-THE-REQUIRED",
+          "name": {
+            "en": "Documents indicating the required amendment in the Agency.",
+            "ar": "الوثائق الدالة على التعديل المطلوب في الوكالة."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application form and attach the required documents.",
+        "ar": "تعبئه بيانات الطلب وإرفاق المستندات المطلوبه"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Verify the accuracy of the information and send a message to the applicant to complete any missing information (if applicable).",
+        "ar": "التأكد من صحة البيانات و إرسال رساله للمتعامل وذلك لإستكمال البيانات الناقصة (إن وجدت)."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay any applicable fines and Certificate will be issued automatically.",
+        "ar": "سداد رسوم الغرامة (إن وجدت) وإصدار الشهاده تلقائيا ."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "agency",
+  "searchKeywords": {
+    "en": [
+      "Commercial Agencies"
+    ],
+    "ar": [
+      "الوكالات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/Agencies/Amendment",
+    "requiresLogin": true
+  }
+}

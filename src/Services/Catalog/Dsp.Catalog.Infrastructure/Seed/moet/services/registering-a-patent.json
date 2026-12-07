@@ -1,0 +1,215 @@
+{
+  "code": "REGISTERING-A-PATENT",
+  "slug": "registering-a-patent",
+  "name": {
+    "en": "Registering a Patent",
+    "ar": "تسجيل براءة اختراع"
+  },
+  "summary": {
+    "en": "This service allows customers to submit an official request to the department for a patent. The patent certificate is granted for 20 years and a maximum of 50 claims. You can apply for this service by individuals, companies, or an agent’s office through the website.",
+    "ar": "تتيح هذه الخدمة للمتعاملين تقديم طلب رسمي للادارة للحصول على براءة اختراع.\nتمنح شهادة براءة الاختراع لمدة 20 سنة وبحد اقصى 50 عنصر حماية.\nيمكن التقديم على هذه الخدمة من خلال الأفراد، الشركات أو مكتب وكيل عن طريق الموقع الإلكتروني."
+  },
+  "description": {
+    "en": "This service allows customers to submit an official request to the department for a patent. The patent certificate is granted for 20 years and a maximum of 50 claims. You can apply for this service by individuals, companies, or an agent’s office through the website.",
+    "ar": "تتيح هذه الخدمة للمتعاملين تقديم طلب رسمي للادارة للحصول على براءة اختراع.\nتمنح شهادة براءة الاختراع لمدة 20 سنة وبحد اقصى 50 عنصر حماية.\nيمكن التقديم على هذه الخدمة من خلال الأفراد، الشركات أو مكتب وكيل عن طريق الموقع الإلكتروني."
+  },
+  "topic": "industrial-property",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Individuals and companies",
+    "ar": "الأفراد والشركات"
+  },
+  "processingTime": {
+    "unit": "days",
+    "note": {
+      "en": "(2) months from the date of submitting the application until the completion of the legal examination if all the submitted documents were correct\n(18) months from the date of paying examination fees until the date of receiving the examination results\n(2) months from the date of paying registration fees until the publication of the patent",
+      "ar": "(2) شهر من تاريخ تقديم الطلب حتى إتمام الفحص القانوني إذا كانت جميع المستندات المقدمة صحيحة .\n(18) شهر من تاريخ دفع رسوم الفحص حتى تاريخ استلام نتائج الفحص .\n(2) شهر من تاريخ دفع رسوم التسجيل حتى نشر براءة الاختراع ."
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "from",
+      "amount": 400,
+      "currency": "AED"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعة"
+  },
+  "requirements": [
+    {
+      "en": "Mandatory documents (full description, claims, and drawings if any) shall be attached – in Arabic or English– with the request. If the optional documents are not submitted, the Applicant shall be given 90 days to submit the missing documents after the notification.\nThe Applicant shall pay a penalty fee to reactivate the application once within 9 months.\nSubmitted applications shall undergo the legal examination for submitted documents and substantive examination by the Department to ensure that all patent requirements are met.\nThe applicant may request an Express Examination on the first substantive Examination.\nThe applicant may object and file a grievance against the inspector’s rejection decision within 60 days of the decision.\nThe third party may file a post-grant re-examination within 90 days from publication date.\nBasic requirements for acquiring patent rights:\n- The invention must be industrially viable\n- The invention must be new; it must not be known to the public before the filing date.\n- The invention must involve an inventive step.\n- The specifications must be drafted clearly with sufficient technical disclosure so that an ordinary person may understand the invention. The maximum number of claims is 50.",
+      "ar": "يجب إرفاق المستندات الإلزامية (الوصف الكامل، والمطالبات، والرسومات إن وجدت) بالطلب باللغة العربية أو الإنجليزية , وفي حال عدم تقديم المستندات الاختيارية، يُمنح مقدم الطلب مهلة 90 يومًا لتقديم المستندات الناقصة بعد الإخطار.\nيتعين على مقدم الطلب دفع غرامة لإعادة تفعيل الطلب مرة واحدة خلال 9 أشهر.\nتخضع الطلبات المقدمة لفحص قانوني للمستندات المقدمة وفحص موضوعي من قبل الإدارة للتأكد من استيفاء جميع متطلبات براءة الاختراع.\nيجوز لمقدم الطلب طلب فحص سريع للفحص الموضوعي الأول.\nيجوز لمقدم الطلب الاعتراض على قرار الرفض الصادر عن المفتش وتقديم تظلم بشأنه خلال 60 يومًا من تاريخ القرار.\nيجوز للطرف الثالث تقديم طلب إعادة فحص بعد منح البراءة خلال 90 يومًا من تاريخ النشر.\nالمتطلبات الأساسية للحصول على حقوق براءة الاختراع:\nيجب أن يكون الاختراع قابلاً للتطبيق صناعيًا.\nيجب أن يكون الاختراع جديدًا. يجب ألا يكون الاختراع معروفًا للعامة قبل تاريخ تقديم الطلب.\nيجب أن يتضمن الاختراع خطوة ابتكارية.\nيجب صياغة المواصفات بوضوح مع توفير معلومات تقنية كافية بحيث يتمكن الشخص العادي من فهم الاختراع. الحد الأقصى لعدد المطالبات هو 50."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "REQUIRED-DOCUMENTS",
+          "name": {
+            "en": "Documents required for Individual\nMandatory\nClaims (Arabic, English)\nDetailed description (Arabic, English), and drawings, if any.\nPower of Attorney (for residents outside the UAE).\nOptional\nAbstract (Arabic or English).\nA certified copy of the priority request (if any).\nSequence Listing (biotech inventions) (if any).\nDocuments required for companies\nMandatory\nClaims (Arabic, English)\nDetailed description (Arabic, English), and drawings, if any.\nDeed of Assignment.\nPower of Attorney (for companies registered outside the UAE).\nA copy of the valid trade license.\nA copy of the Memorandum of Association.\nOptional\nAbstract (Arabic or English).\nA certified copy of the priority request (if any).\nSequence Listing (biotech inventions) (if any).",
+            "ar": "المستندات المطلوبة من الافراد:\nإلزامي:\nالمطالبات (العربية، الإنجليزية)\nوصف تفصيلي (العربية، الإنجليزية)، والرسومات، إن وجدت.\nتوكيل رسمي (للمقيمين خارج دولة الإمارات العربية المتحدة).\nاختياري:\nملخص (العربية أو الإنجليزية).\nنسخة مصدقة من طلب الأولوية (إن وجد).\nقائمة التسلسل (الاختراعات التقنية الحيوية) (إن وجدت).\nالمستندات المطلوبة للشركات\nإلزامي:\nالمطالبات (العربية، الإنجليزية)\nوصف تفصيلي (العربية، الإنجليزية)، والرسومات، إن وجدت.\nعقد التنازل.\nتوكيل رسمي (للشركات المسجلة خارج دولة الإمارات العربية المتحدة).\nنسخة من الرخصة التجارية السارية.\nنسخة من عقد التأسيس.\nاختياري:\nملخص (العربية أو الإنجليزية).\nنسخة مصدقة من طلب الأولوية (إن وجد).\nقائمة التسلسل (الاختراعات التقنية الحيوية) (إن وجدت).."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach documents.",
+        "ar": "تعبئة بيانات الطلب وارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Review the applicant's data by the Department to accept the request.",
+        "ar": "مراجعة بيانات مقدم الطلب من قبل الأدارة لقبول الطلب."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fee.",
+        "ar": "دفع رسوم الخدمة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Conduct the formality examination.",
+        "ar": "اجراء الفحص الشكلي."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Ensure the correctness of the entered data and attached documents and send a message to the customer to complete the missing data (if any).",
+        "ar": "التأكد من صحة البيانات المدخلة والمستندات المرفقة وارسال رسالة للمتعامل لاستيفاء النواقص (إن وجدت)."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Legal examination procedure.",
+        "ar": "اجراء الفحص القانوني."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Ensure the accuracy of the entered data and attached documents and send a message to the client to fulfill any deficiencies (if any).",
+        "ar": "التأكد من صحة البيانات المدخلة والمستندات المرفقة وارسال رسالة للمتعامل لاستيفاء النواقص (إن وجدت)."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Invite to conduct the substantive examination.",
+        "ar": "الدعوة للفحص الموضوعي."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fees for the substantive examination.",
+        "ar": "دفع رسوم الفحص الموضوعي."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Conduct the substantive examination by the technical examiner.",
+        "ar": "إجراء الفحص الموضوعي من قبل الفاحص الفني."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Submit the research and examination report according to the technical examiner.",
+        "ar": "إصدار تقرير البحث والفحص وفق الفاحص الفني."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Apply for the second examination (if required).",
+        "ar": "التقديم على الفحص الثاني (اذا تطلب الامر)."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the request fee.",
+        "ar": "إيداع ودفع رسوم النشر."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Register the patent.",
+        "ar": "تسجيل براءة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Publish the patent by the Department.",
+        "ar": "النشر من قبل الإدارة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "If the application meets all the conditions, the certificate will be issued.",
+        "ar": "وفي حال إستيفاء الطلب لجميع الشروط يتم إصدار الشهادة."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "patent",
+  "searchKeywords": {
+    "en": [
+      "Industrial Property"
+    ],
+    "ar": [
+      "الملكية الصناعية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/Patent/ApplyForPatentFillingService",
+    "requiresLogin": true
+  }
+}

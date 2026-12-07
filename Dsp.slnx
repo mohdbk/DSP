@@ -1,0 +1,103 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Aspire/">
+    <Project Path="src/Aspire/Dsp.AppHost/Dsp.AppHost.csproj" />
+    <Project Path="src/Aspire/Dsp.ServiceDefaults/Dsp.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/src/Hosts/">
+    <Project Path="src/Hosts/Dsp.Delivery.Host/Dsp.Delivery.Host.csproj" />
+    <Project Path="src/Hosts/Dsp.Platform.Host/Dsp.Platform.Host.csproj" />
+  </Folder>
+  <Folder Name="/src/Platform/">
+    <Project Path="src/Platform/Dsp.Platform.Application/Dsp.Platform.Application.csproj" />
+    <Project Path="src/Platform/Dsp.Platform.Infrastructure/Dsp.Platform.Infrastructure.csproj" />
+    <Project Path="src/Platform/Dsp.Platform.Web/Dsp.Platform.Web.csproj" />
+    <Project Path="src/Platform/Dsp.Contracts/Dsp.Contracts.csproj" />
+    <Project Path="src/Platform/Dsp.Platform.Domain/Dsp.Platform.Domain.csproj" />
+  </Folder>
+  <Folder Name="/src/Gateway/">
+    <Project Path="src/Gateway/Dsp.Gateway/Dsp.Gateway.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/" />
+  <Folder Name="/src/Services/Access/">
+    <Project Path="src/Services/Access/Dsp.Access.Api/Dsp.Access.Api.csproj" />
+    <Project Path="src/Services/Access/Dsp.Access.Application/Dsp.Access.Application.csproj" />
+    <Project Path="src/Services/Access/Dsp.Access.Domain/Dsp.Access.Domain.csproj" />
+    <Project Path="src/Services/Access/Dsp.Access.Infrastructure/Dsp.Access.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Applications/">
+    <Project Path="src/Services/Applications/Dsp.Applications.Api/Dsp.Applications.Api.csproj" />
+    <Project Path="src/Services/Applications/Dsp.Applications.Application/Dsp.Applications.Application.csproj" />
+    <Project Path="src/Services/Applications/Dsp.Applications.Domain/Dsp.Applications.Domain.csproj" />
+    <Project Path="src/Services/Applications/Dsp.Applications.Infrastructure/Dsp.Applications.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Catalog/">
+    <Project Path="src/Services/Catalog/Dsp.Catalog.Api/Dsp.Catalog.Api.csproj" />
+    <Project Path="src/Services/Catalog/Dsp.Catalog.Application/Dsp.Catalog.Application.csproj" />
+    <Project Path="src/Services/Catalog/Dsp.Catalog.Domain/Dsp.Catalog.Domain.csproj" />
+    <Project Path="src/Services/Catalog/Dsp.Catalog.Infrastructure/Dsp.Catalog.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Content/">
+    <Project Path="src/Services/Content/Dsp.Content.Api/Dsp.Content.Api.csproj" />
+    <Project Path="src/Services/Content/Dsp.Content.Application/Dsp.Content.Application.csproj" />
+    <Project Path="src/Services/Content/Dsp.Content.Domain/Dsp.Content.Domain.csproj" />
+    <Project Path="src/Services/Content/Dsp.Content.Infrastructure/Dsp.Content.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Documents/">
+    <Project Path="src/Services/Documents/Dsp.Documents.Api/Dsp.Documents.Api.csproj" />
+    <Project Path="src/Services/Documents/Dsp.Documents.Application/Dsp.Documents.Application.csproj" />
+    <Project Path="src/Services/Documents/Dsp.Documents.Domain/Dsp.Documents.Domain.csproj" />
+    <Project Path="src/Services/Documents/Dsp.Documents.Infrastructure/Dsp.Documents.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Localization/">
+    <Project Path="src/Services/Localization/Dsp.Localization.Api/Dsp.Localization.Api.csproj" />
+    <Project Path="src/Services/Localization/Dsp.Localization.Application/Dsp.Localization.Application.csproj" />
+    <Project Path="src/Services/Localization/Dsp.Localization.Domain/Dsp.Localization.Domain.csproj" />
+    <Project Path="src/Services/Localization/Dsp.Localization.Infrastructure/Dsp.Localization.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Notifications/">
+    <Project Path="src/Services/Notifications/Dsp.Notifications.Api/Dsp.Notifications.Api.csproj" />
+    <Project Path="src/Services/Notifications/Dsp.Notifications.Application/Dsp.Notifications.Application.csproj" />
+    <Project Path="src/Services/Notifications/Dsp.Notifications.Domain/Dsp.Notifications.Domain.csproj" />
+    <Project Path="src/Services/Notifications/Dsp.Notifications.Infrastructure/Dsp.Notifications.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Payments/">
+    <Project Path="src/Services/Payments/Dsp.Payments.Api/Dsp.Payments.Api.csproj" />
+    <Project Path="src/Services/Payments/Dsp.Payments.Application/Dsp.Payments.Application.csproj" />
+    <Project Path="src/Services/Payments/Dsp.Payments.Domain/Dsp.Payments.Domain.csproj" />
+    <Project Path="src/Services/Payments/Dsp.Payments.Infrastructure/Dsp.Payments.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Reference/">
+    <Project Path="src/Services/Reference/Dsp.Reference.Api/Dsp.Reference.Api.csproj" />
+    <Project Path="src/Services/Reference/Dsp.Reference.Application/Dsp.Reference.Application.csproj" />
+    <Project Path="src/Services/Reference/Dsp.Reference.Domain/Dsp.Reference.Domain.csproj" />
+    <Project Path="src/Services/Reference/Dsp.Reference.Infrastructure/Dsp.Reference.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Registry/">
+    <Project Path="src/Services/Registry/Dsp.Registry.Api/Dsp.Registry.Api.csproj" />
+    <Project Path="src/Services/Registry/Dsp.Registry.Application/Dsp.Registry.Application.csproj" />
+    <Project Path="src/Services/Registry/Dsp.Registry.Domain/Dsp.Registry.Domain.csproj" />
+    <Project Path="src/Services/Registry/Dsp.Registry.Infrastructure/Dsp.Registry.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Workflow/">
+    <Project Path="src/Services/Workflow/Dsp.Workflow.Api/Dsp.Workflow.Api.csproj" />
+    <Project Path="src/Services/Workflow/Dsp.Workflow.Application/Dsp.Workflow.Application.csproj" />
+    <Project Path="src/Services/Workflow/Dsp.Workflow.Domain/Dsp.Workflow.Domain.csproj" />
+    <Project Path="src/Services/Workflow/Dsp.Workflow.Infrastructure/Dsp.Workflow.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Dsp.Access.Domain.Tests/Dsp.Access.Domain.Tests.csproj" />
+    <Project Path="tests/Dsp.Applications.Domain.Tests/Dsp.Applications.Domain.Tests.csproj" />
+    <Project Path="tests/Dsp.ArchitectureTests/Dsp.ArchitectureTests.csproj" />
+    <Project Path="tests/Dsp.Catalog.Domain.Tests/Dsp.Catalog.Domain.Tests.csproj" />
+    <Project Path="tests/Dsp.Content.Domain.Tests/Dsp.Content.Domain.Tests.csproj" />
+    <Project Path="tests/Dsp.Localization.Domain.Tests/Dsp.Localization.Domain.Tests.csproj" />
+    <Project Path="tests/Dsp.Notifications.Domain.Tests/Dsp.Notifications.Domain.Tests.csproj" />
+    <Project Path="tests/Dsp.Platform.Tests/Dsp.Platform.Tests.csproj" />
+    <Project Path="tests/Dsp.Reference.Domain.Tests/Dsp.Reference.Domain.Tests.csproj" />
+    <Project Path="tests/Dsp.Documents.Domain.Tests/Dsp.Documents.Domain.Tests.csproj" />
+    <Project Path="tests/Dsp.Registry.Domain.Tests/Dsp.Registry.Domain.Tests.csproj" />
+    <Project Path="tests/Dsp.Workflow.Domain.Tests/Dsp.Workflow.Domain.Tests.csproj" />
+    <Project Path="tests/Dsp.Workflow.Engine.Tests/Dsp.Workflow.Engine.Tests.csproj" />
+  </Folder>
+</Solution>

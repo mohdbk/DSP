@@ -1,0 +1,119 @@
+{
+  "code": "GENERAL-ASSEMBLY-OF-PRIVATE-JOINT-STOCK-COMPANY",
+  "slug": "general-assembly-of-private-joint-stock-company",
+  "name": {
+    "en": "General Assembly of Private Joint Stock Company",
+    "ar": "طلب عقد إجتماع الجمعية العمومية للشركات المساهمة الخاصة"
+  },
+  "summary": {
+    "en": "This service allows customers to submit their requests to hold the general assembly meeting of private joint stock companies, whether the annual meeting of the general assembly to discuss the budget and the rest of the competencies of the general assembly or to take a special resolution or both.",
+    "ar": "تتيح هذه الخدمة للمتعاملين تقديم طلباتهم لعقد إجتماع الجمعية العمومية للشركات المساهمة الخاصة سواء الإجتماع السنوي للجمعية العمومية لمناقشة الميزانية العمومية وباقي إختصاصات الجمعية العمومية أو لإتخاذ قرار خاص أو كليهما."
+  },
+  "description": {
+    "en": "This service allows customers to submit their requests to hold the general assembly meeting of private joint stock companies, whether the annual meeting of the general assembly to discuss the budget and the rest of the competencies of the general assembly or to take a special resolution or both.",
+    "ar": "تتيح هذه الخدمة للمتعاملين تقديم طلباتهم لعقد إجتماع الجمعية العمومية للشركات المساهمة الخاصة سواء الإجتماع السنوي للجمعية العمومية لمناقشة الميزانية العمومية وباقي إختصاصات الجمعية العمومية أو لإتخاذ قرار خاص أو كليهما."
+  },
+  "topic": "private-joint-stock-companies",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Private joint stock companies - or agents thereof",
+    "ar": "شركات المساهمه الخاصة - أو وكلاؤها"
+  },
+  "processingTime": {
+    "unit": "instant",
+    "note": {
+      "en": "Instant service in the case of approval for the Annual General Assembly meeting.",
+      "ar": "خدمة فورية في حال كانت الموافقة على اجتماع الجمعية العمومية السنوي."
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "none"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "Invitation to the annual general assembly meeting or to take a special resolution, including the agenda items, the date and timing of the general meeting, the means of holding the meeting remotely, the item of observations and the quorum required for the validity of the meeting, and the date and timing of the adjourned meeting for non-completion of the quorum.",
+      "ar": "الدعوة لإجتماع الجمعية العمومية السنوي أو لإتخاذ قرار خاص متضمن بنود جدول الأعمال وتاريخ وتوقيت إنعقاد الجمعية العمومية ووسيلة عقد الإجتماع عن بُعد وبند الملاحظات والنصاب القانوني المطلوب لصحة الإجتماع وتاريخ وتوقيت الإجتماع المؤجل لعدم إكتمال التصاب"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "REQUIRED-DOCUMENTS",
+          "name": {
+            "en": "There are no requirements in the event that approval is requested solely to convene the Annual General Assembly meeting.\nAttach a declaration issued by the Chairman of the Board approving the reduction of the notice period for the meeting, in the event that approval is granted for the Annual General Assembly meeting with a reduced notice period.\nAttach the approved and signed template for publishing an announcement on the opening of nominations for membership of the company’s Board of Directors, in the event that approval is granted for the Annual General Assembly meeting with the opening of nominations.\nThe following documents must be attached in the event that approval is granted to convene a meeting by special resolution:\n-An annex amending certain articles of the Articles of Association, as applicable.\n-Approval from the relevant regulatory authorities supervising the company’s activities (if any), in the event of amending the Board of Directors’ members or the Articles of Association (if applicable).\n-A copy of the Board of Directors’ meeting minutes pursuant to which the amendment of certain articles of the company’s Articles of Association was proposed.\nAttach a resolution issued by the Chairman of the Board approving the reduction of the notice period for the meeting, in the event that approval is granted to convene a meeting by special resolution with a reduced notice period",
+            "ar": "لا يوجد متطلبات في حال طلب الموافقة على عقد اجتماع الجمعية العمومية سنوي فقط.\nارفاق اقرار صادر من رئيس مجلس الادارة بتقليص مدة الدعوة للاجتماع في حال الموافقة على اجتماع الجمعية سنوي مع (تقليص المدة).\nارفاق نموذج تحميل إعلان عن فتح باب الترشح لعضوية مجلس إدارة الشركة (النموذج المعتمد والموقع بشأن الإعلان عن فتح باب الترشح) في حال الموافقة على اجتماع الجمعية العمومية سنوي مع (فتح باب الترشح).\nيلزم ارفاق المستندات التالية في حال الموافقة على عقد اجتماع بقرار خاص:-\n-ملحق تعديل بعض مواد النظام الأساسي حسب الأحوال.\n-موافقة الجهات المعنية المشرفة على نشاط الشركة (إن وجد) وذلك في حال تعديل أعضاء مجلس الإدارة أو النظام الأساسي (ان وجد)\n-نسخة من محضر مجلس الإدارة الذي بموجبه تم إقتراح تعديل بعض مواد النظام الأساسي للشركة\nارفاق قرار صادر من رئيس مجلس الادارة بتقليص مدة الدعوة للاجتماع في حال الموافقة على اجتماع بقرار خاص مع تقليص مدة الاجتماع."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach documents.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Audit & review by the Ministry.",
+        "ar": "المراجعة والتدقيق من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Receive feedback and approvals electronically.",
+        "ar": "تلقي الملاحظات والموافقات إلكترونياً"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "company",
+  "searchKeywords": {
+    "en": [
+      "Private Joint Stock Companies"
+    ],
+    "ar": [
+      "الشركات المساهمة الخاصة"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/pjs/GeneralAssemblyMeeting",
+    "requiresLogin": true
+  }
+}

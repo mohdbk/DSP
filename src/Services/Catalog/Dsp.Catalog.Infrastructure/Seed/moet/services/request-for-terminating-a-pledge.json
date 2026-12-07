@@ -1,0 +1,174 @@
+{
+  "code": "REQUEST-FOR-TERMINATING-A-PLEDGE",
+  "slug": "request-for-terminating-a-pledge",
+  "name": {
+    "en": "Terminating a Pledge of Industrial property",
+    "ar": "إنهاء تعهد ملكية صناعية"
+  },
+  "summary": {
+    "en": "This service is to record termination of the Pledge.",
+    "ar": "يتم التقديم على هذه الخدمة لتسجيل انهاء تعهد ملكية صناعية مسجلة ."
+  },
+  "description": {
+    "en": "This service is to record termination of the Pledge.",
+    "ar": "يتم التقديم على هذه الخدمة لتسجيل انهاء تعهد ملكية صناعية مسجلة ."
+  },
+  "topic": "industrial-property",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Pledgee or Pledger",
+    "ar": "المالك أو وكيل تسجيل الملكية الصناعية أو المتعهد اليه"
+  },
+  "processingTime": {
+    "value": 14,
+    "unit": "workingDays",
+    "note": {
+      "en": "14 working days",
+      "ar": "14 يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "from",
+      "amount": 100,
+      "currency": "AED"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "24 ساعة"
+  },
+  "requirements": [
+    {
+      "en": "Evidence of terminating pledge",
+      "ar": "ملكية صناعية مسجلة"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "SUPPORTING-DOCUMENTS-FOR-EXAMPLE-PROOF",
+          "name": {
+            "en": "supporting Documents (for example:proof of temination)",
+            "ar": "دليل التعهد"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Choose the service from the list of E- services",
+        "ar": "اختيار الخدمة من قائمة الخدمات الالكترونية"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Sign in with UAE PASS.",
+        "ar": "تسجيل الدخول باستخدام الهوية الرقمية."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Applicant searches for the required application using “Application Number”.",
+        "ar": "البحث عن الطلب باستخدام رقم الطلب"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "System displays application matching searching criteria and user selects",
+        "ar": "يعرض النظام الطلب"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Applicant attaches evidence of terminating pledge (Mandatory).",
+        "ar": "ادخال اسم (اسماء) المتعهد و (المعتهدين اليه) المتعهد اليه"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Applicant attaches Supporting Document (Optional).",
+        "ar": "ارفاق نسخة من عقد الترخيص"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Applicant submits the terminate pledge request.",
+        "ar": "ارفاق دليل التعهد"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay AED 100 for (persons and small and medium-sized companies, small and medium-sized enterprises , and academic institutions ) AED 200 for( legal persons)",
+        "ar": "ارفاق الوثائق الداعمة (ان وجدت)"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Applicant submits the terminate pledge request.",
+        "ar": "التقديم على طلب انهاء التعهد"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Receiving notificaiton once the request is approved",
+        "ar": "اخطار المتعامل بأنه تم قبول الطلب"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "patent",
+  "searchKeywords": {
+    "en": [
+      "Industrial Property"
+    ],
+    "ar": [
+      "الملكية الصناعية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/patent/TerminatePledge",
+    "requiresLogin": true
+  }
+}

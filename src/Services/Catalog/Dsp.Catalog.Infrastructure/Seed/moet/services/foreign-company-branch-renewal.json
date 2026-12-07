@@ -1,0 +1,129 @@
+{
+  "code": "FOREIGN-COMPANY-BRANCH-RENEWAL",
+  "slug": "foreign-company-branch-renewal",
+  "name": {
+    "en": "Foreign Entity Branch Renewal",
+    "ar": "تجديد قيد فرع شركة أجنبية"
+  },
+  "summary": {
+    "en": "This service allows the entity to renew foreign entity branch.",
+    "ar": "تتيح هذه الخدمة للشركة تجديد قيد فرع شركة أجنبية."
+  },
+  "description": {
+    "en": "This service allows the entity to renew foreign entity branch.",
+    "ar": "تتيح هذه الخدمة للشركة تجديد قيد فرع شركة أجنبية."
+  },
+  "topic": "foreign-company-branches",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Foreign Companies",
+    "ar": "الشركات الأجنبية"
+  },
+  "processingTime": {
+    "value": 1,
+    "unit": "workingDays",
+    "note": {
+      "en": "One working day",
+      "ar": "يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 7500,
+      "currency": "AED"
+    }
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "على مدار الساعة"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد"
+    },
+    {
+      "en": "Note:",
+      "ar": "تنويه:"
+    },
+    {
+      "en": "The entity may submit a renewal and amendment request at the same time.",
+      "ar": "يجوز للشركة تقديم طلب التجديد وطلب التعديل في نفس الوقت."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "REQUIRED-DOCUMENTS",
+          "name": {
+            "en": "A copy of the annual budget from an audit office accredited by the Ministry, except for representative offices.",
+            "ar": "نسخه من الرخصه صادره من السلطه المختصه .\nنسخة من الميزانية السنوية من مكتب تدقيق حسابات معتمد في الوزارة ماعدا مكاتب التمثيل."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach the required documents",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Verify the accuracy of the entered data and the attached documents, and either approve or reject the application, with a message sent to the establishment explaining the reasons for rejection in order to complete the missing requirements",
+        "ar": "التأكد من صحة البيانات المدخلة والمستندات المرفقة وقبول الطلب أو رفضه مع إرسال رسالة إلى الشركة توضح أسباب الرفض لاستيفاء النواقص"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Payment of the service fees and automatic issuance of the renewed registration certificate",
+        "ar": "دفع رسوم الخدمة وإصدار شهادة القيد المجددة تلقائيا"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "global",
+  "searchKeywords": {
+    "en": [
+      "Branches Of Foreign Company"
+    ],
+    "ar": [
+      "فروع الشركات الأجنبية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/Foreign/Renewal",
+    "requiresLogin": true
+  }
+}

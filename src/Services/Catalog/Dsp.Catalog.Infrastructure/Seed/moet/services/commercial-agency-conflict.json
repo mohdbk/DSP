@@ -1,0 +1,246 @@
+{
+  "code": "COMMERCIAL-AGENCY-CONFLICT",
+  "slug": "commercial-agency-conflict",
+  "name": {
+    "en": "Dispute to the Commercial Agencies Committee",
+    "ar": "طلب عرض نزاع على لجنة الوكالات التجارية"
+  },
+  "summary": {
+    "en": "This service allows the customer to submit a dispute request between the agent and the principal only whose names are mentioned in the commercial agency registration certificate with the Ministry",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب نزاع بين الوكيل والموكل فقط الوارد أسمائهم في شهادة قيد الوكالة التجارية لدى الوزارة"
+  },
+  "description": {
+    "en": "This service allows the customer to submit a dispute request between the agent and the principal only whose names are mentioned in the commercial agency registration certificate with the Ministry",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب نزاع بين الوكيل والموكل فقط الوارد أسمائهم في شهادة قيد الوكالة التجارية لدى الوزارة"
+  },
+  "topic": "commercial-agencies",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "The agent and the principal listed in the Commercial Agency Registration Certificate issued by the Ministry only.",
+    "ar": "الوكيل و الموكل فقط الوارد أسمائهم في شهادة قيد الوكالة التجارية لدى الوزارة"
+  },
+  "processingTime": {
+    "value": 120,
+    "unit": "workingDays",
+    "note": {
+      "en": "120 working days",
+      "ar": "120 يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 6000,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 6000",
+              "ar": "6000 درهم"
+            },
+            "amount": 6000
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعة"
+  },
+  "requirements": [
+    {
+      "en": "A valid commercial agency registered with the Ministry.",
+      "ar": "وكالة تجارية سارية مقيدة لدى الوزارة"
+    },
+    {
+      "en": "The memorandum must be in Arabic If submitted in another language a certified legal translation into Arabic by a UAE-approved legal translator must be provided.",
+      "ar": "يجب أن تكون المذكرة باللغة العربية إذا كانت بلغة أخرى يجب إرفاق ترجمة قانونية إلى العربية من مترجم قانوني معتمد في الدولة."
+    },
+    {
+      "en": "The Committee may request additional documents after submission, and the applicant must provide them within the specified timeframe.",
+      "ar": "قد تطلب اللجنة مستندات أخرى بعد تقديم الطلب، ويتعيّن على مقدم الطلب توفيرها خلال الفترة المحددة."
+    },
+    {
+      "en": "The memorandum must be on the official letterhead of the submitting entity or its legal representative, duly signed and stamped.",
+      "ar": "أن تكون المذكرة على مطبوعات الجهة مقدمة النزاع أو ممثلها القانوني، موقّعة ومختومة."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "DISPUTE-MEMORANDUM-NOT-EXCEEDING-FIVE",
+          "name": {
+            "en": "Dispute Memorandum (not exceeding five pages), which must include:",
+            "ar": "مذكرة النزاع على أن لا تزيد عن خمس صفحات ويجب أن تتضمن:"
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-BRIEF-OVERVIEW-OF-THE-RELATIONSHIP",
+          "name": {
+            "en": "A brief overview of the relationship between the disputing parties.",
+            "ar": "• نبذة عن العلاقة بين طرفي النزاع."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "THE-ANNUAL-VOLUME-OF-TRANSACTIONS",
+          "name": {
+            "en": "The annual volume of transactions between the parties (presented in a table with amounts).",
+            "ar": "• حجم التعامل السنوي بين الطرفين (مُبينًا في جدول بالمبالغ)."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "REASONS-FOR-SUBMITTING-THE-DISPUTE",
+          "name": {
+            "en": "Reasons for submitting the dispute.",
+            "ar": "• أسباب تقديم النزاع."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "THE-CLAIMANT-S-REQUESTS",
+          "name": {
+            "en": "The claimant’s requests. ​​​​​​​",
+            "ar": "• طلبات مقدم النزاع."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "DOCUMENT-BUNDLE-NOT-EXCEEDING-FIVE-PAGES",
+          "name": {
+            "en": "Document Bundle (not exceeding five pages), including:",
+            "ar": "حافظة المستندات على ألا تزيد عن خمس صفحات وتشمل:"
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "LEGAL-EVIDENCE-E-G-CONTRACTS-INVOICES",
+          "name": {
+            "en": "Legal evidence (e.g., contracts, invoices, etc.).",
+            "ar": "• الأدلة القانونية (مثل العقود، الفواتير...)."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "ANY-CORRESPONDENCE-BETWEEN-THE-CLAIMANT",
+          "name": {
+            "en": "Any correspondence between the claimant and the respondent.",
+            "ar": "• أي مراسلات بين الشاكية والمشكو ضدها."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "POWER-OF-ATTORNEY-IF-APPLICABLE",
+          "name": {
+            "en": "Power of attorney (if applicable).",
+            "ar": "• الوكالة القانونية (إن وُجدت)."
+          },
+          "mandatory": false,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill the application details and upload the required documents.",
+        "ar": "تعبئة بيانات الطلب وإرفاق المستندات"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Review the accuracy of the submitted data and documents, and notify the customer to complete any missing requirements, if applicable",
+        "ar": "التأكد من صحة البيانات والمستندات، وإرسال رسالة للمتعامل لاستيفاء النواقص إن وجدت."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Forwarding the application to the other party (the respondent)",
+        "ar": "إرسال الطلب للطرف الاخر (المشكو ضده)"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Payment of Fees",
+        "ar": "دفع الرسوم."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Submission of the Application to the Commercial Agencies Committee",
+        "ar": "عرض الطلب على لجنة الوكالات التجارية."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The Committee issues its decision on the dispute, and both parties are notified within 15 days of the date of the meeting",
+        "ar": "تصدر اللجنة قرارها بشأن النزاع ويتم إبلاغ الطرفين خلال 15 يومًا من تاريخ الاجتماع"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "agency",
+  "searchKeywords": {
+    "en": [
+      "Commercial Agencies"
+    ],
+    "ar": [
+      "الوكالات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/Agencies/Conflict",
+    "requiresLogin": true
+  }
+}

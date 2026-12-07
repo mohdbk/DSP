@@ -1,0 +1,146 @@
+{
+  "code": "PAY-REGISTRATION-FEES-FOR-TRADEMARK",
+  "slug": "pay-registration-fees-for-trademark",
+  "name": {
+    "en": "Pay Registration Fees For Trademark",
+    "ar": "دفع رسوم التسجيل لعلامة تجارية"
+  },
+  "summary": {
+    "en": "This service allows payment of the final trademark registration fees and issuance of the registration certificate after the expiry of the legal period for objecting to the acceptance of the registration application, which is 30 days from the date of issuance of the trademark bulletin.",
+    "ar": "تتيح هذه الخدمه سداد رسوم التسجيل النهائي للعلامه التجاريه وإصدار شهادة التسجيل وذلك بعد الإنتهاء من الفتره القانونيه للإعتراض على قبول طلب التسجيل 30 يوم من تاريخ إصدار نشرة العلامات التجاريه ."
+  },
+  "description": {
+    "en": "This service allows payment of the final trademark registration fees and issuance of the registration certificate after the expiry of the legal period for objecting to the acceptance of the registration application, which is 30 days from the date of issuance of the trademark bulletin.",
+    "ar": "تتيح هذه الخدمه سداد رسوم التسجيل النهائي للعلامه التجاريه وإصدار شهادة التسجيل وذلك بعد الإنتهاء من الفتره القانونيه للإعتراض على قبول طلب التسجيل 30 يوم من تاريخ إصدار نشرة العلامات التجاريه ."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals",
+    "ar": "الشركات والمؤسسات والأفراد."
+  },
+  "processingTime": {
+    "unit": "instant",
+    "note": {
+      "en": "Immediately",
+      "ar": "فوري"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 7500,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "Final registration fee: AED 7,500 (Quality Mark).",
+              "ar": "رسوم التسجيل النهائي 7500 درهم , علامة الجوده ."
+            },
+            "amount": 7500
+          }
+        ]
+      }
+    ],
+    "fines": [
+      {
+        "text": {
+          "en": "Late payment penalty for final registration fee: AED 1,000 per month, up to a maximum of AED 10,000 per year.",
+          "ar": "غرامة التأخير عن سداد رسوم التسجيل النهائي 1,000 درهم إماراتي شهرياً و بحد اقصى 10,000 درهم إماراتي سنوياً."
+        },
+        "amounts": [
+          1000,
+          10000
+        ]
+      }
+    ]
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "N-A",
+          "name": {
+            "en": "N/A",
+            "ar": "لايوجد"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application form, attach the required documents, agree to the declaration of accuracy of the information, and register.",
+        "ar": "تعبئة بيانات الطلب وارفاق المستندات المطلوبة والموافقة على التعهد بصحة البيانات و التسجيل."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Payment of fees",
+        "ar": "سداد الرسوم"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/ProcessApplication.aspx?Action=New&WFID=129&CategoryID=4",
+    "requiresLogin": true
+  }
+}

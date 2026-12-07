@@ -1,0 +1,41 @@
+{
+  "code": "APPLY-FOR-JOB",
+  "slug": "apply-for-job",
+  "name": {
+    "en": "Apply For Job",
+    "ar": "التقديم على وظيفة"
+  },
+  "summary": {
+    "en": "",
+    "ar": ""
+  },
+  "topic": "human-resources",
+  "audiences": [],
+  "channels": [],
+  "requirements": [],
+  "documentGroups": [],
+  "steps": [],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [],
+  "contact": {
+    "phone": "8001222"
+  },
+  "isMostRequested": false,
+  "icon": "people",
+  "searchKeywords": {
+    "en": [
+      "Human Resources"
+    ],
+    "ar": [
+      "الموارد البشرية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/CategoryServices.aspx?CategoryID=22&lang=en-US",
+    "requiresLogin": true
+  }
+}

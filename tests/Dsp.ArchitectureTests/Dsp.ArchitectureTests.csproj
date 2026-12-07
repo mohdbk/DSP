@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="NetArchTest.Rules" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Services/Catalog/Dsp.Catalog.Domain/Dsp.Catalog.Domain.csproj" />
+    <ProjectReference Include="../../src/Services/Catalog/Dsp.Catalog.Application/Dsp.Catalog.Application.csproj" />
+    <ProjectReference Include="../../src/Services/Catalog/Dsp.Catalog.Infrastructure/Dsp.Catalog.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/Services/Applications/Dsp.Applications.Domain/Dsp.Applications.Domain.csproj" />
+    <ProjectReference Include="../../src/Services/Applications/Dsp.Applications.Application/Dsp.Applications.Application.csproj" />
+    <ProjectReference Include="../../src/Services/Applications/Dsp.Applications.Infrastructure/Dsp.Applications.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/Services/Payments/Dsp.Payments.Domain/Dsp.Payments.Domain.csproj" />
+    <ProjectReference Include="../../src/Services/Payments/Dsp.Payments.Application/Dsp.Payments.Application.csproj" />
+    <ProjectReference Include="../../src/Services/Payments/Dsp.Payments.Infrastructure/Dsp.Payments.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/Services/Registry/Dsp.Registry.Domain/Dsp.Registry.Domain.csproj" />
+    <ProjectReference Include="../../src/Services/Registry/Dsp.Registry.Application/Dsp.Registry.Application.csproj" />
+    <ProjectReference Include="../../src/Services/Registry/Dsp.Registry.Infrastructure/Dsp.Registry.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/Services/Reference/Dsp.Reference.Domain/Dsp.Reference.Domain.csproj" />
+    <ProjectReference Include="../../src/Services/Reference/Dsp.Reference.Application/Dsp.Reference.Application.csproj" />
+    <ProjectReference Include="../../src/Services/Reference/Dsp.Reference.Infrastructure/Dsp.Reference.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/Services/Documents/Dsp.Documents.Domain/Dsp.Documents.Domain.csproj" />
+    <ProjectReference Include="../../src/Services/Documents/Dsp.Documents.Application/Dsp.Documents.Application.csproj" />
+    <ProjectReference Include="../../src/Services/Documents/Dsp.Documents.Infrastructure/Dsp.Documents.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/Services/Notifications/Dsp.Notifications.Domain/Dsp.Notifications.Domain.csproj" />
+    <ProjectReference Include="../../src/Services/Notifications/Dsp.Notifications.Application/Dsp.Notifications.Application.csproj" />
+    <ProjectReference Include="../../src/Services/Notifications/Dsp.Notifications.Infrastructure/Dsp.Notifications.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/Services/Access/Dsp.Access.Domain/Dsp.Access.Domain.csproj" />
+    <ProjectReference Include="../../src/Services/Access/Dsp.Access.Application/Dsp.Access.Application.csproj" />
+    <ProjectReference Include="../../src/Services/Access/Dsp.Access.Infrastructure/Dsp.Access.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/Services/Workflow/Dsp.Workflow.Domain/Dsp.Workflow.Domain.csproj" />
+    <ProjectReference Include="../../src/Services/Workflow/Dsp.Workflow.Application/Dsp.Workflow.Application.csproj" />
+    <ProjectReference Include="../../src/Services/Workflow/Dsp.Workflow.Infrastructure/Dsp.Workflow.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/Services/Localization/Dsp.Localization.Domain/Dsp.Localization.Domain.csproj" />
+    <ProjectReference Include="../../src/Services/Localization/Dsp.Localization.Application/Dsp.Localization.Application.csproj" />
+    <ProjectReference Include="../../src/Services/Localization/Dsp.Localization.Infrastructure/Dsp.Localization.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/Services/Content/Dsp.Content.Domain/Dsp.Content.Domain.csproj" />
+    <ProjectReference Include="../../src/Services/Content/Dsp.Content.Application/Dsp.Content.Application.csproj" />
+    <ProjectReference Include="../../src/Services/Content/Dsp.Content.Infrastructure/Dsp.Content.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

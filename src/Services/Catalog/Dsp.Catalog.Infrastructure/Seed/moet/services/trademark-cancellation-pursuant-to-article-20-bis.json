@@ -1,0 +1,180 @@
+{
+  "code": "TRADEMARK-CANCELLATION-PURSUANT-TO-ARTICLE-20-BIS",
+  "slug": "trademark-cancellation-pursuant-to-article-20-bis",
+  "name": {
+    "en": "Trademark Cancellation Pursuant to Article (24) bis",
+    "ar": "شطب علامة تجارية وفقاً للمادة (24)"
+  },
+  "summary": {
+    "en": "This service allows the customer to submit a request for cancelling a registered trademark that is the propriety of another party, pursuant to Article (24) bis.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب لشطب علامة تجارية مسجلة مملوكة للغير وفقاً للمادة رقم (24)."
+  },
+  "description": {
+    "en": "This service allows the customer to submit a request for cancelling a registered trademark that is the propriety of another party, pursuant to Article (24) bis.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب لشطب علامة تجارية مسجلة مملوكة للغير وفقاً للمادة رقم (24)."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals.",
+    "ar": "الشركات والمؤوسسات والأفراد ."
+  },
+  "processingTime": {
+    "value": 90,
+    "unit": "workingDays",
+    "note": {
+      "en": "90 working Day.",
+      "ar": "90 يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 7500,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "7500 AED",
+              "ar": "7500 درهم للطلب ."
+            },
+            "amount": 7500
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "The trademark must be registered and valid.",
+      "ar": "أن تكون العلامه التجاريه مسجله وسارية المفعول ."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-THE-POWER-OF-ATTORNEY-IF",
+          "name": {
+            "en": "A copy of the power of attorney, if submitted through a registration agent, duly notarized and certified, and translated into Arabic.",
+            "ar": "نسخه من الوكاله القانونيه في حال تقديمها عن طريق وكيل تسجيل موثقه ومصدقه حسب الأصول ومترجمه باللغه العربيه ."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-DOCUMENT-INDICATING-THE",
+          "name": {
+            "en": "A copy of the document indicating the request for cancellation.",
+            "ar": "نسخه من المستند الدال على طلب الشطب ."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application form and attach the required documents.",
+        "ar": "تعبئه بيانات الطلب وإرفاق المستندات المطلوبه ."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fees",
+        "ar": "سداد الرسوم ."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Verify the accuracy of the entered data and attached documents, and send a message to the applicant to address any missing information.",
+        "ar": "التأكد من صحة البيانات المدخله والمستندات المرفقه وإرسال رساله للمتعامل لإستيفاء النواقص ( إن وجدت ) ."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "A hearing will be scheduled for the respondent (trademark owner) to reply to the cancellation request.",
+        "ar": "يتم تحديد جلسة سماع أقوال للمشكو ضده ( مالك العلامه التجاريه ) للرد على طلب الشطب ."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "If the respondent replies, the response will be forwarded to the applicant (the applicant for cancellation) for their comment.",
+        "ar": "في حال الرد يتم إحاله الرد للشاكي ( مقدم طلب الشطب ) للتعقيب على رد المشكو ضده ."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The cancellation will be published in the Trademarks Gazette only if the application is accepted. Both parties have the right to appeal the cancellation decision within 30 days of being notified.",
+        "ar": "يتم دراسة الطلب من قبل الوزاره لإتخاذ القرار مع إرسال رساله للمتعامل من خلال البريد الإلكتروني"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The cancellation will be published in the Trademarks Gazette only if the application is accepted. Both parties have the right to appeal the cancellation decision within 30 days of being notified.",
+        "ar": "لن يُنشر قرار الشطب في جريدة العلامات التجارية إلا في حال قبول الطلب و يحق لكلا الطرفين استئناف قرار الشطب خلال 30 يومًا من تاريخ الإخطار."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/ProcessApplication.aspx?Action=New&WFID=173&CategoryID=4",
+    "requiresLogin": true
+  }
+}

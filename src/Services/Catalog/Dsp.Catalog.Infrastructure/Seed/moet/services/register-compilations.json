@@ -1,0 +1,182 @@
+{
+  "code": "REGISTER-COMPILATIONS",
+  "slug": "register-compilations",
+  "name": {
+    "en": "Intellectual Works Rights Registration",
+    "ar": "تسجيل حقوق المصنفات الفكرية"
+  },
+  "summary": {
+    "en": "This service allows receiving requests for registration of individual or companies authors’ rights.",
+    "ar": "إستلام طلبات تسجيل حقوق المؤلفين للأفراد والشركات والمؤسسات."
+  },
+  "description": {
+    "en": "This service allows receiving requests for registration of individual or companies authors’ rights.",
+    "ar": "إستلام طلبات تسجيل حقوق المؤلفين للأفراد والشركات والمؤسسات."
+  },
+  "topic": "intellectual-works",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals",
+    "ar": "الشركات والمؤسسات والأفراد"
+  },
+  "processingTime": {
+    "value": 3,
+    "unit": "workingDays",
+    "note": {
+      "en": "3 working days.",
+      "ar": "3 أيام عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "from",
+      "amount": 50,
+      "currency": "AED"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "The request shall be submitted by the author in person, by the rights holder or agent thereof, under duly notarized documents.",
+      "ar": "یجب أن يقوم المؤلف بتقديم الطلب شخصیاً أو صاحب الحقوق أو وكیل عنھما وذلك بموجب مستندات موثقة حسب الأصول."
+    },
+    {
+      "en": "The application shall be automatically cancelled if the required data or supporting documents are not completed within sixty (60) days from the date of notifying the applicant, in accordance with the provisions of the Ministerial Resolution of 2022 concerning the Executive Regulations of Copyright and Related Rights",
+      "ar": "يلغى الطلب تلقائيا في حال عدم إستيفاء البيانات أو المستندات المطلوبة خلال مدة (60) يوما من تاريخ إشعار المتعامل وذلك وفقاً لأحكام القرار الوزاري لسنة 2022م بشأن اللائحة التنفيذية لحقوق المؤلف والحقوق المجاورة."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "FOR-INDIVIDUALS",
+          "name": {
+            "en": "For individuals",
+            "ar": "بالنسبة للأفراد:"
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-AUTHORS-EMIRATES-ID-BOTH",
+          "name": {
+            "en": "A copy of the authors' Emirates ID (both sides).",
+            "ar": "نسخة من بطاقة الهوية ( من الجهتين ) للمؤلفين."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-LETTER-OF-AUTHORIZATION-TO-REGISTER-IF",
+          "name": {
+            "en": "A letter of authorization to register if the Applicant is acting on behalf of a group of authors.",
+            "ar": "خطاب تفويض بالتسجيل في حالة صفة مقدم الطلب مؤلف بالنيابة عن مجموعة مؤلفين."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "FOR-COMPANIES-AND-GOVERNMENT-ENTITIES",
+          "name": {
+            "en": "For companies and government entities",
+            "ar": "بالنسبة للشركات والجهات الحكومية:"
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-LETTER-OF-AUTHORIZATION-TO-REGISTER",
+          "name": {
+            "en": "A letter of authorization to register.",
+            "ar": "خطاب تفويض بالتسجيل."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-POWER-OF-ATTORNEY-FOR-THE-AUTHOR-OR",
+          "name": {
+            "en": "A power of attorney for the author or the company if the Applicant legal person.",
+            "ar": "وكالة عن المؤلف او الشركة في حال كانت صفة مقدم الطلب وكيل قانوني."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application form, attach the required documents, agree to the declaration of data accuracy, and register.",
+        "ar": "تعبئة بيانات الطلب و إرفاق المستندات المطلوبة والموافقة على التعهد بصحة البيانات و التسجيل"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fees.",
+        "ar": "سداد الرسوم"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The application will be reviewed by the Ministry.",
+        "ar": "التدقيق والمراجعة الطلب من قبل الوزارة"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The certificate will be issued automatically.",
+        "ar": "إصدار الشهادة تلقائيا"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    9
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "copyright",
+  "searchKeywords": {
+    "en": [
+      "Intellectual Works"
+    ],
+    "ar": [
+      "المصنفات الفكرية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/IP/IPRegistration",
+    "requiresLogin": true
+  }
+}

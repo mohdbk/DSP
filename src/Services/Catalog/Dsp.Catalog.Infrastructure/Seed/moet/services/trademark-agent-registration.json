@@ -1,0 +1,165 @@
+{
+  "code": "TRADEMARK-AGENT-REGISTRATION",
+  "slug": "trademark-agent-registration",
+  "name": {
+    "en": "Trademark Agent Registration",
+    "ar": "قيد وكيل تسجيل العلامات التجارية"
+  },
+  "summary": {
+    "en": "This service allows the customer to submit a request for registering a trademark registration agent in the registry, as per terms and conditions.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب بغرض قيد مزاولة نشاط وكيل تسجيل علامات تجارية في سجل الوكلاء حسب الشروط والأحكام."
+  },
+  "description": {
+    "en": "This service allows the customer to submit a request for registering a trademark registration agent in the registry, as per terms and conditions.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب بغرض قيد مزاولة نشاط وكيل تسجيل علامات تجارية في سجل الوكلاء حسب الشروط والأحكام."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals",
+    "ar": "الشركات والمؤسسات والأفراد"
+  },
+  "processingTime": {
+    "value": 2,
+    "unit": "workingDays",
+    "note": {
+      "en": "2 working days",
+      "ar": "يومين عمل ."
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 7500,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "In the case of registering a trademark registration agent for a foreign company, a registration fee of AED 7,500 applies",
+              "ar": "في حال قيد وكيل تسجيل علامات تجارية لشركة اجنبية 7,500 درهم إماراتي رسوم تسجيل."
+            },
+            "amount": 7500
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعة"
+  },
+  "requirements": [
+    {
+      "en": "The applicant must have no less than two (2) years of academic experience in the field of trademarks for UAE nationals, and five (5) years for non-nationals.",
+      "ar": "أن لا تقل مدة خبرته العلميه في مجال العلامات التجاريه عن (2) سنتين للمواطن , و (5) سنوات لغير المواطن ."
+    },
+    {
+      "en": "The applicant must successfully complete the designated training courses organized or specified by the Ministry in accordance with its approved training plan in this regard.",
+      "ar": "أن يجتاز الدورات التدريبيه المخصصه والتي تنظمها أو تحددها الوزاره وفقا لخطه التدريب المعتمده لديها في هذا الشأن ."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "TRADE-LICENSE",
+          "name": {
+            "en": "Trade License",
+            "ar": "الرخصه التجاريه ."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "TRAINING-COURSE-COMPLETION-CERTIFICATE",
+          "name": {
+            "en": "Training Course Completion Certificate",
+            "ar": "شهادة إجتياز الدورات التدريبيه ."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "EXPERIENCE-CERTIFICATE",
+          "name": {
+            "en": "Experience Certificate",
+            "ar": "شهادة خبره ."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application details and attach the required documents.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Forward the application to the competent department for review and formally notify the applicant of the decision.",
+        "ar": "تحويل الطلب إلى القسم المختص للبت فيه وإبلاغ مقدم الطلب رسميا بالقرار"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Issue the certificate automatically.",
+        "ar": "إصدار الشهاده تلقائيا"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/CategoryServices.aspx?CategoryID=4&lang=ar-AE#",
+    "requiresLogin": true
+  }
+}

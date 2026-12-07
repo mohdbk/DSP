@@ -1,0 +1,135 @@
+{
+  "code": "REGISTER-IMPORTER-AND-DISTRIBUTOR-COPYRIGHT",
+  "slug": "register-importer-and-distributor-copyright",
+  "name": {
+    "en": "Company Registration for Importers and Distributors of Intellectual Works",
+    "ar": "قيد شركات مستوردي وموزعي المصنفات الفكرية"
+  },
+  "summary": {
+    "en": "This service allows determining the type of media activity.",
+    "ar": "تتيح هذه الخدمة تحديد نوع النشاط الإعلامي."
+  },
+  "description": {
+    "en": "This service allows determining the type of media activity.",
+    "ar": "تتيح هذه الخدمة تحديد نوع النشاط الإعلامي."
+  },
+  "topic": "intellectual-works",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals.",
+    "ar": "الشركات والمؤسسات والأفراد."
+  },
+  "processingTime": {
+    "value": 1,
+    "unit": "workingDays",
+    "note": {
+      "en": "One working day.",
+      "ar": "يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "none"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "A valid media activity license shall be provided.",
+      "ar": "رخصة من النشاط الإعلامي سارية الصلاحية."
+    },
+    {
+      "en": "The institution shall be registered in the basic data of the Applicant in advance in the Department of Institutions. To register click here.",
+      "ar": "تسجيل المؤسسة في البيانات الأساسية لمقدم الطلب مسبقا في إدارة المؤسسات , للتسجيل اضغط هنا."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-A-VALID-MEDIA-LICENSE",
+          "name": {
+            "en": "A copy of a valid media license.",
+            "ar": "إرفاق نسخة من الترخيص الإعلامي سارية الصلاحية."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Select the company's file name.",
+        "ar": "إختيار إسم ملف المؤسسة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application details and attach the required documents.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The Ministry will review the application.",
+        "ar": "مراجعة الطلب من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The company registration certificate will be issued automatically.",
+        "ar": "إصدار شهادة تقييد الشركة تلقائيا."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    9
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "copyright",
+  "searchKeywords": {
+    "en": [
+      "Intellectual Works"
+    ],
+    "ar": [
+      "المصنفات الفكرية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/IP/CompanyRegistration",
+    "requiresLogin": true
+  }
+}

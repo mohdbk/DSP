@@ -1,0 +1,163 @@
+{
+  "code": "REQUEST-TO-AMEND-BRANCHES-OF-FOREIGN-AUDITING-COMP",
+  "slug": "request-to-amend-branches-of-foreign-auditing-companies-in-the-auditors-register",
+  "name": {
+    "en": "Amend Auditor Register - Branch of Foreign Accounting Firm",
+    "ar": "تعديل ترخيص مهني - فرع مكتب محاسبة أجنبي"
+  },
+  "summary": {
+    "en": "This service allows Branch of Foreign Accounting Firm to request an amendment to the registration data or the documents attached to it.",
+    "ar": "تتيح هذه الخدمة السماح لفرع مكتب المحاسبة الأجنبي المرخص بتقديم طلب تعديل أو تغيير على بيانات الترخيص المهني أو المستندات المرفقة به."
+  },
+  "description": {
+    "en": "This service allows Branch of Foreign Accounting Firm to request an amendment to the registration data or the documents attached to it.",
+    "ar": "تتيح هذه الخدمة السماح لفرع مكتب المحاسبة الأجنبي المرخص بتقديم طلب تعديل أو تغيير على بيانات الترخيص المهني أو المستندات المرفقة به."
+  },
+  "topic": "auditing-accounts",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Branch of Foreign Accounting Firm",
+    "ar": "فروع مكاتب المحاسبة الأجنبية"
+  },
+  "processingTime": {
+    "value": 1,
+    "unit": "workingDays",
+    "note": {
+      "en": "1 working days.",
+      "ar": "يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 350,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 350",
+              "ar": "350 درهم إماراتي."
+            },
+            "amount": 350
+          }
+        ]
+      }
+    ],
+    "fines": [
+      {
+        "text": {
+          "en": "Delay the notation to amend the data of application for registration: AED 50 for each month of delay. The amount may not exceed AED 500 for each year.",
+          "ar": "التأخر عن الـتأشير: 50 درهم إماراتي عن كل شهر تأخير لكل فرع، وبحد أقصى 500 درهم إماراتي لكل فرع."
+        },
+        "amounts": [
+          50,
+          500
+        ]
+      }
+    ]
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "The request must be made within a period not exceeding (30) days from the date of the amendment or change.",
+      "ar": "أن يكن الطلب خلال مدة لا تزيد عن (30) يوما من تاريخ حدوث التعديل أو التغيير"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "ALL-DOCUMENTS-THAT-DEMONSTRATE-THE",
+          "name": {
+            "en": "All documents that demonstrate the occurrence of the change or amendment",
+            "ar": "المستندات والوثائق التي تثبت حدث التغيير أو التعديل مصدقة حسب الأصول ."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application form and attach the required documents.",
+        "ar": "تعبئة بيانات الطلب و إرفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The application will be reviewed by the ministry.",
+        "ar": "مراجعة الطلب من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fees.",
+        "ar": "دفع الرسوم ."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "The professional license details will be automatically updated by the system.",
+        "ar": "تعديل بيانات الترخيص المهني تلقائيا من النظام"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12,
+    17
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "audit",
+  "searchKeywords": {
+    "en": [
+      "Auditing Accounts",
+      "Amend Auditor Register"
+    ],
+    "ar": [
+      "مدققي الحسابات",
+      "تعديل قيد مدققي الحسابات"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/auditor/foreignCompanyamendment",
+    "requiresLogin": true
+  }
+}

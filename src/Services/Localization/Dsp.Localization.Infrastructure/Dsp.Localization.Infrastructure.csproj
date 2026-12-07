@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <EmbeddedResource Include="Seed\notifications.json" />
+    <EmbeddedResource Include="..\..\..\Web\locales\**\*.json" LinkBase="Seed\locales" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Dsp.Localization.Application/Dsp.Localization.Application.csproj" />
+    <ProjectReference Include="../../../../src/Platform/Dsp.Platform.Infrastructure/Dsp.Platform.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

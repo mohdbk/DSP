@@ -1,0 +1,151 @@
+{
+  "code": "REQUEST-FOR-DESIGNATING-AN-IP-AGENT",
+  "slug": "request-for-designating-an-ip-agent",
+  "name": {
+    "en": "Designating an IP Agent",
+    "ar": "تعيين وكيل ملكية صناعية"
+  },
+  "summary": {
+    "en": "Through this service the appointed new agent can be linked and designated to an application, or post-grant re-examination request so that the new agent can have access on this application case and follow up on its status.",
+    "ar": "من خلال هذه الخدمة يمكن ربط الوكيل الجديد المعين وتعيينه لطلب أو طلب إعادة الفحص ما بعد المنح حتى يتمكن الوكيل الجديد من الوصول إلى الطلب ومتابعة حاله الطلب"
+  },
+  "description": {
+    "en": "Through this service the appointed new agent can be linked and designated to an application, or post-grant re-examination request so that the new agent can have access on this application case and follow up on its status.",
+    "ar": "من خلال هذه الخدمة يمكن ربط الوكيل الجديد المعين وتعيينه لطلب أو طلب إعادة الفحص ما بعد المنح حتى يتمكن الوكيل الجديد من الوصول إلى الطلب ومتابعة حاله الطلب"
+  },
+  "topic": "industrial-property",
+  "audiences": [
+    "businesses"
+  ],
+  "eligibleApplicants": {
+    "en": "Registered IP Agent",
+    "ar": "وكلاء الملكية الصناعية المسجلين لدى الوزارة"
+  },
+  "processingTime": {
+    "unit": "instant",
+    "note": {
+      "en": "Immediately",
+      "ar": "فوري"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 1000,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "1,000 AED",
+              "ar": "1,000 درهم اماراتي"
+            },
+            "amount": 1000
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "24 ساعة"
+  },
+  "requirements": [
+    {
+      "en": "IP Agent should be active",
+      "ar": "يجب على الوكيل الجديد أن يكون مقيد لدى الوزارة و فعال"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "POWER-OF-ATTORENY",
+          "name": {
+            "en": "Power of Attoreny",
+            "ar": "الوكالة القانونية"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Choose the service from the list of E- services",
+        "ar": "اختيار الخدمة من قائمة الخدمات الالكترونية"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Sign in with UAE PASS.",
+        "ar": "تسجيل الدخول باستخدام الهوية الرقمية."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Choose application number",
+        "ar": "اختيار رقم الطلب"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Submit required document",
+        "ar": "تقديم المستندات المطلوبة"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay indicated money",
+        "ar": "دفع الرسوم المستحقة"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "patent",
+  "searchKeywords": {
+    "en": [
+      "Industrial Property"
+    ],
+    "ar": [
+      "الملكية الصناعية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/patent/AgentDesignation",
+    "requiresLogin": true
+  }
+}

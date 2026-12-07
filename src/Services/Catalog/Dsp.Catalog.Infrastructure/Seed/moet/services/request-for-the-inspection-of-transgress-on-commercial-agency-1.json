@@ -1,0 +1,163 @@
+{
+  "code": "REQUEST-FOR-THE-INSPECTION-OF-TRANSGRESS-ON-COMMER",
+  "slug": "request-for-the-inspection-of-transgress-on-commercial-agency-1",
+  "name": {
+    "en": "Request for the Inspection of Transgress on Commercial Agency",
+    "ar": "طلب تفتيش للتعدي على وكالة تجارية"
+  },
+  "summary": {
+    "en": "This service allows the customer to submit an inspection request against entities that transgress against registered agencies.",
+    "ar": "تتيح هذه الخدمة للوكيل التجاري تقديم طلب تفتيش على الجهات المتعدية على الوكالات التجارية المقيدة."
+  },
+  "description": {
+    "en": "This service allows the customer to submit an inspection request against entities that transgress against registered agencies.",
+    "ar": "تتيح هذه الخدمة للوكيل التجاري تقديم طلب تفتيش على الجهات المتعدية على الوكالات التجارية المقيدة."
+  },
+  "topic": "commercial-agencies",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "National corporations and companies",
+    "ar": "الشركات المحلية"
+  },
+  "processingTime": {
+    "value": 20,
+    "unit": "workingDays",
+    "note": {
+      "en": "20 working days",
+      "ar": "20 يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 750,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "An additional inspection fee of AED 750 shall be charged if the complaint is more than one outlet or entity in the same request.",
+              "ar": "تحسب رسوم تفتيش إضافية 750 درهم إماراتي في حال كانت الشكوى لأكثر من محل أو منشأة في نفس الطلب."
+            },
+            "amount": 750
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-A-LETTER-SIGNED-AND-STAMPED-BY",
+          "name": {
+            "en": "A copy of a letter signed and stamped by the commercial agent that includes the violator's details, with a copy of the required evidence (such as a purchase invoice and photos of the products).",
+            "ar": "نسخة من رسالة موقعة ومختومة من الوكيل التجاري تتضمن بيانات الجهة المخالفة، مع ارفاق نسخة من الإثباتات اللازمة (مثل: فاتورة شراء وصور المنتجات)."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application form and attach the required documents.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Review and verification by the Ministry.",
+        "ar": "المراجعة والتدقيق من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Payment of fees (if applicable).",
+        "ar": "سداد الرسوم (إن وجدت)."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "After the inspection, a report will be prepared documenting the incident.",
+        "ar": "بعد إجراء التفتيش يتم عمل محضر الضبط وإثبات الواقعة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The report and details of the incident will be reviewed by the Commercial Registration and Agencies Department.",
+        "ar": "مراجعة محضر الضبط وبيانات الواقعة من قبل إدارة التسجيل التجاري والوكالات."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "A statement of the incident will be issued and sent to the applicant automatically.",
+        "ar": "إصدار إفادة بالواقعة ويتم إرسالها للمتعامل تلقائيا."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "agency",
+  "searchKeywords": {
+    "en": [
+      "Commercial Agencies"
+    ],
+    "ar": [
+      "الوكالات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/Agencies/Inspection",
+    "requiresLogin": true
+  }
+}

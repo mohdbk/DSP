@@ -1,0 +1,92 @@
+[
+  {
+    "slug": "consumer-protection",
+    "name": {
+      "en": "Consumer Protection and Commercial Control",
+      "ar": "حماية المستهلك والرقابة التجارية"
+    },
+    "icon": "consumer",
+    "order": 1
+  },
+  {
+    "slug": "private-joint-stock-companies",
+    "name": {
+      "en": "Private Joint Stock Companies",
+      "ar": "الشركات المساهمة الخاصة"
+    },
+    "icon": "company",
+    "order": 2
+  },
+  {
+    "slug": "commercial-agencies",
+    "name": {
+      "en": "Commercial Agencies",
+      "ar": "الوكالات التجارية"
+    },
+    "icon": "agency",
+    "order": 3
+  },
+  {
+    "slug": "auditing-accounts",
+    "name": {
+      "en": "Auditing Accounts",
+      "ar": "مدققي الحسابات"
+    },
+    "icon": "audit",
+    "order": 4
+  },
+  {
+    "slug": "industrial-property",
+    "name": {
+      "en": "Industrial Property",
+      "ar": "الملكية الصناعية"
+    },
+    "icon": "patent",
+    "order": 5
+  },
+  {
+    "slug": "foreign-company-branches",
+    "name": {
+      "en": "Branches Of Foreign Company",
+      "ar": "فروع الشركات الأجنبية"
+    },
+    "icon": "global",
+    "order": 6
+  },
+  {
+    "slug": "smes",
+    "name": {
+      "en": "The National Programme for Small and Medium Enterprises",
+      "ar": "المشاريع الصغيرة و المتوسطة"
+    },
+    "icon": "sme",
+    "order": 7
+  },
+  {
+    "slug": "intellectual-works",
+    "name": {
+      "en": "Intellectual Works",
+      "ar": "المصنفات الفكرية"
+    },
+    "icon": "copyright",
+    "order": 8
+  },
+  {
+    "slug": "customer-service",
+    "name": {
+      "en": "Customer Service",
+      "ar": "خدمة المتعاملين"
+    },
+    "icon": "support",
+    "order": 9
+  },
+  {
+    "slug": "trademarks",
+    "name": {
+      "en": "Trademark",
+      "ar": "العلامات التجارية"
+    },
+    "icon": "trademark",
+    "order": 11
+  }
+]

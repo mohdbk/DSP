@@ -1,0 +1,188 @@
+{
+  "code": "REQUEST-TO-REGISTER-NATIONAL-AUDITING-COMPANIES-IN",
+  "slug": "request-to-register-national-auditing-companies-in-the-auditors-register",
+  "name": {
+    "en": "Professional License-local accounting firm",
+    "ar": "ترخيص مهني - مكتب محاسبة - محلي"
+  },
+  "summary": {
+    "en": "This service allows licensed Chartered Accountants to apply for a professional license for a local accounting firm.",
+    "ar": "تتيح هذه الخدمة السماح للمحاسبين القانونيين المرخصين التقدم بطلب الحصول على ترخيص مهني لمكتب محاسبة - محلي"
+  },
+  "description": {
+    "en": "This service allows licensed Chartered Accountants to apply for a professional license for a local accounting firm.",
+    "ar": "تتيح هذه الخدمة السماح للمحاسبين القانونيين المرخصين التقدم بطلب الحصول على ترخيص مهني لمكتب محاسبة - محلي"
+  },
+  "topic": "auditing-accounts",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "National companies\nLocal Accounting Firms",
+    "ar": "مكاتب المحاسبة المحلية"
+  },
+  "processingTime": {
+    "value": 3,
+    "unit": "workingDays",
+    "note": {
+      "en": "3 working days",
+      "ar": "3 أيام عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "from",
+      "amount": 100,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 100",
+              "ar": "100 درهم إماراتي."
+            },
+            "amount": 100
+          },
+          {
+            "label": {
+              "en": "Licensing fees - Local accounting firm: AED 10,500 for three years.",
+              "ar": "رسوم الترخيص - مكتب محاسبة محلي : 10,500 درهم إماراتي لمدة ثلاث سنوات."
+            },
+            "amount": 10500
+          },
+          {
+            "label": {
+              "en": "Licensing fees - Local accounting firm (sole proprietorship): AED 7,500 for three years.",
+              "ar": "رسوم الترخيص - مكتب محاسبة محلي مؤسسة فردية : 7,500 درهم إماراتي لمدة ثلاث سنوات."
+            },
+            "amount": 7500
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "All partners must be certified public accountants licensed by the Ministry. If one of the partners is a legal entity established outside the country, it must be licensed to practice the profession in its country of citizenship for a period of no less than five years.",
+      "ar": "أن يكون جميع الشركاء من المحاسبين القانونيين المرخصين من الوزارة ، وإذا كان أحد الشركاء شخصا إعتباريا مؤسسا خارج الدولة وجب أن يكون مرخصا له بممارسة المهنة في الدولة التي يحمل جنسيتها لمدة لا تقل عن 5 سنوات."
+    },
+    {
+      "en": "Compliance with Ministerial Resolution No. 111 of 2022 concerning regulations for professional liability insurance. ( https://www.moet.gov.ae/en/auditing-accounts-legislations )",
+      "ar": "الإلتزام بالقرار الوزاري رقم 111 لسنة 2022 بشأن ضوابط التأمين ضد المسؤولية عن الأخطاء المهنية ( https://www.moet.gov.ae/en/auditing-accounts-legislations )"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-THE-TRADE-LICENSE-INSURED",
+          "name": {
+            "en": "A copy of the trade license, insured against liability for professional errors.",
+            "ar": "نسخة عن الرخصة الاقتصادية"
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "PROFESSIONAL-LIABILITY-INSURANCE-POLICY",
+          "name": {
+            "en": "Professional liability insurance policy in the name of the accounting firm .",
+            "ar": "وثيقة تأمين ضد الاخطاء المهنية باسم المكتب"
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "ARTICLES-OF-INCORPORATION-IN-ARABIC",
+          "name": {
+            "en": "Articles of incorporation in Arabic .",
+            "ar": "عقد التأسيس باللغة العربية"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach documents.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fees (AED 100).",
+        "ar": "دفع رسوم تقديم الطلب ( 100 درهم إماراتي )"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "MOET application review by the Ministry.",
+        "ar": "المراجعه والتدقيق من قبل الوزاره ."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the registration fees and issuance of the license cartificate automatically .",
+        "ar": "دفع رسوم الترخيص المهني وإصدار الشهاده تلقائيا"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12,
+    17
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "audit",
+  "searchKeywords": {
+    "en": [
+      "Auditing Accounts",
+      "Auditor Register"
+    ],
+    "ar": [
+      "مدققي الحسابات",
+      "قيد مدققي الحسابات"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/auditor/LocalCompanyissuance",
+    "requiresLogin": true
+  }
+}

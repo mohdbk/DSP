@@ -1,0 +1,129 @@
+{
+  "code": "AML-FINES-PAYMENTS-1",
+  "slug": "aml-fines-payments-1",
+  "name": {
+    "en": "AML Fines Payments",
+    "ar": "دفع غرامات مواجهة غسل الأموال"
+  },
+  "summary": {
+    "en": "This service enables customers to settle fines resulting from violations of Anti-Money Laundering (AML) requirement",
+    "ar": "تتيح هذه الخدمة المتعاملين من سداد الغرامات المترتبة على مخالفات متطلبات مواجهة غسل الأموال ."
+  },
+  "description": {
+    "en": "This service enables customers to settle fines resulting from violations of Anti-Money Laundering (AML) requirement",
+    "ar": "تتيح هذه الخدمة المتعاملين من سداد الغرامات المترتبة على مخالفات متطلبات مواجهة غسل الأموال ."
+  },
+  "topic": "anti-money-laundering",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Designated Non-Financial Businesses & Professions",
+    "ar": "الشركات والمهن غير المالية المحددة"
+  },
+  "processingTime": {
+    "unit": "instant",
+    "note": {
+      "en": "Immediate",
+      "ar": "فوري"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "none"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "​​​​​Financial Penalty Reference Number",
+      "ar": "الرقم المرجعي لإشعار المخالفة المستلمة."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "REQUIRED-DOCUMENTS",
+          "name": {
+            "en": "Licensing Authority\nFinancial Penalty Reference Number",
+            "ar": "الرخصة التجارية."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The company will receive a violation notice via email, including details of the violation, its value, and a payment link.",
+        "ar": "تستلم الشركة إشعار المخالفة عبر البريد الإلكتروني متضمّنا تفاصيل المخالفة وقيمتها ورابط الدفع."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Click the payment link provided in the notice and create an account.",
+        "ar": "الضغط على رابط الدفع المرفق في الإشعار وتعبئة البيانات المطلوبة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Select the fine to be paid according to the notice details.",
+        "ar": "اختيار الغرامة المطلوب سدادها وفقًا لبيانات الإشعار."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fine and receive a receipt",
+        "ar": "دفع الغرامة واستلام الإيصال."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "compliance",
+  "searchKeywords": {
+    "en": [
+      "Anti Money Laundering"
+    ],
+    "ar": [
+      "مواجهه غسل الأموال"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/ProcessApplication.aspx?Action=New&WFID=182&CategoryID=26",
+    "requiresLogin": true
+  }
+}

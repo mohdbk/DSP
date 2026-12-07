@@ -1,0 +1,163 @@
+{
+  "code": "TRANSFER-TRADEMARK",
+  "slug": "transfer-trademark",
+  "name": {
+    "en": "Transfer Trademark",
+    "ar": "نقل ملكية علامة تجارية"
+  },
+  "summary": {
+    "en": "This service allows the customer to transfer ownership of a trademark - with all rights thereof - from one owner to another.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب بغرض نقل ملكية علامة تجارية بجميع حقوقها من مالك إلى آخر."
+  },
+  "description": {
+    "en": "This service allows the customer to transfer ownership of a trademark - with all rights thereof - from one owner to another.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب بغرض نقل ملكية علامة تجارية بجميع حقوقها من مالك إلى آخر."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals",
+    "ar": "الشركات والمؤسسات والأفراد."
+  },
+  "processingTime": {
+    "value": 5,
+    "unit": "workingDays",
+    "note": {
+      "en": "5 Working Days",
+      "ar": "5 أيام عمل ."
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "from",
+      "amount": 750,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 1250 service fee",
+              "ar": "1,250 درهم إماراتي."
+            },
+            "amount": 1250
+          },
+          {
+            "label": {
+              "en": "AED 750 Publication Fee in the Official Trademark Bulletin",
+              "ar": "750 درهم إماراتي رسوم النشر في نشرة العلامات التجارية ,"
+            },
+            "amount": 750
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعة"
+  },
+  "requirements": [
+    {
+      "en": "The trademark must be registered and valid.",
+      "ar": "أن تكون العلامة التجارية مسجلة وسارية المفعول."
+    },
+    {
+      "en": "Transfers of ownership will be published in the Trademarks Bulletin",
+      "ar": "يتم النشر عن نقل الملكية في نشرة العلامات التجارية."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-THE-POWER-OF-ATTORNEY-IF",
+          "name": {
+            "en": "A copy of the power of attorney, if submitted through a registration agent, duly notarized and certified, and translated into Arabic.",
+            "ar": "نسخة من الوكالة قانونية في حال تقديمها عن طريق وكيل تسجيل موثقة ومصدقة حسب الاصول ومترجمه باللغه العربيه ."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-NOTARIZED-AND-CERTIFIED-TRADEMARK",
+          "name": {
+            "en": "A notarized and certified trademark transfer agreement.",
+            "ar": "عقد نقل ملكية العلامة التجارية موثق ومصدقة حسب الاصول."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and Attach documents",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Electronic payment",
+        "ar": "دفع الرسوم"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The application is referred to the competent department for consideration and the applicant is officially notified of the decision",
+        "ar": "التأكد من صحة البيانات المدخلة والمستندات المرفقة وارسال رسالة للمتعامل لاستيفاء النواقص (ان وجدت)."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/ProcessApplication.aspx?Action=New&WFID=55&CategoryID=4",
+    "requiresLogin": true
+  }
+}

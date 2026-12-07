@@ -1,0 +1,151 @@
+{
+  "code": "COPYRIGHT-INFRINGEMENT",
+  "slug": "copyright-infringement",
+  "name": {
+    "en": "Complaints of Copyright Infringement",
+    "ar": "شكاوى إنتهاك الحقوق"
+  },
+  "summary": {
+    "en": "This service allows receiving complaints related to copyright infringement from authors, right holders, or their agents.",
+    "ar": "تتيح هذه الخدمة إستلام الشكاوي المتعلقة بإنتهاك حقوق المؤلفين من المؤلفين أو أصحاب الحقوق أو وكلائهم."
+  },
+  "description": {
+    "en": "This service allows receiving complaints related to copyright infringement from authors, right holders, or their agents.",
+    "ar": "تتيح هذه الخدمة إستلام الشكاوي المتعلقة بإنتهاك حقوق المؤلفين من المؤلفين أو أصحاب الحقوق أو وكلائهم."
+  },
+  "topic": "intellectual-works",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals",
+    "ar": "الشركات والمؤسسات والأفراد."
+  },
+  "processingTime": {
+    "value": 3,
+    "unit": "workingDays",
+    "note": {
+      "en": "3 working days",
+      "ar": "3 أيام عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "from",
+      "amount": 100,
+      "currency": "AED"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "The request shall be submitted by the author in person, by the rights holder or agent thereof, under duly notarized documents.",
+      "ar": "یجب أن یقدم الطلب المؤلف شخصیاً أو صاحب الحقوق أو وكیل عنھما وذلك بموجب مستندات موثقة حسب الأصول."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "DOCUMENT-IDENTIFYING-THE-CAPACITY-OF-THE",
+          "name": {
+            "en": "Document identifying the capacity of the applicant",
+            "ar": "المستند الدال على صفة مقدم الطلب (وكيل)."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "DOCUMENTS-INDICATING-INFRINGEMENT",
+          "name": {
+            "en": "Documents indicating infringement",
+            "ar": "الوثائق الدالة على التعدي."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "DOCUMENTS-PROVING-THE-APPLICANT-S",
+          "name": {
+            "en": "Documents proving the applicant's ownership of the intellectual works or his client’s ownership of the intellectual works that are the subject of the complaint",
+            "ar": "الوثائق الدالة على ملكيته للمصنف محل الشكوى أو ملكية موكله على المصنف محل الشكوى."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application form and attach the required documents.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fees.",
+        "ar": "سداد الرسوم ."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The application will be reviewed by the ministry.",
+        "ar": "التدقيق والمراجعة من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "An administrative report will be issued for the complaint, or it will be automatically saved.",
+        "ar": "إصدار تقرير إداري للشكوى أو حفظها تلقائيا."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    9
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "copyright",
+  "searchKeywords": {
+    "en": [
+      "Intellectual Works"
+    ],
+    "ar": [
+      "المصنفات الفكرية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/IP/IPComplaints",
+    "requiresLogin": true
+  }
+}

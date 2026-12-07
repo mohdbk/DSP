@@ -1,0 +1,156 @@
+{
+  "code": "ATTEST-AUDITORS-SIGNATURE-ON-AUDIT-REPORTS",
+  "slug": "attest-auditors-signature-on-audit-reports",
+  "name": {
+    "en": "Request to attest the signature of a Chartered Accountant",
+    "ar": "التصديق على توقيع مدقق حسابات"
+  },
+  "summary": {
+    "en": "This service allows for the authentication of a Charteded Accountant's signature on reports issued by him.",
+    "ar": "تتيح هذه الخدمة السماح بالتصديق على توقيع محاسب قانوني على التقارير الصادرة منه"
+  },
+  "description": {
+    "en": "This service allows for the authentication of a Charteded Accountant's signature on reports issued by him.",
+    "ar": "تتيح هذه الخدمة السماح بالتصديق على توقيع محاسب قانوني على التقارير الصادرة منه"
+  },
+  "topic": "auditing-accounts",
+  "audiences": [
+    "individuals"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Natural persons",
+    "ar": "أفراد"
+  },
+  "processingTime": {
+    "value": 1,
+    "unit": "workingDays",
+    "note": {
+      "en": "One Working Day",
+      "ar": "يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 100,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "Service fee: AED 100.",
+              "ar": "رسوم الخدمة: 100 درهم إماراتي."
+            },
+            "amount": 100
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعة"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-THE-APPROVED-REPORT-ISSUED-BY",
+          "name": {
+            "en": "A copy of the approved report issued by the Chartered Accountant.",
+            "ar": "نسخة من التقرير المعتمد الصادر عن المحاسب القانوني"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach documents.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fee (AED 100).",
+        "ar": "دفع رسوم الطلب"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Application review by the Ministry",
+        "ar": "مراجعة الطلب من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Set an appointment to approach the ministry office for an attestation.",
+        "ar": "تحديد موعد للحضور الى مقر الوزارة للمصادقة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "MoET Attest the Chaerted Accountant signature.",
+        "ar": "التصديق على توقيع المحاسب القانوني."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "audit",
+  "searchKeywords": {
+    "en": [
+      "Auditing Accounts"
+    ],
+    "ar": [
+      "مدققي الحسابات"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/auditor/GeneralContractAttestationRequest",
+    "requiresLogin": true
+  }
+}

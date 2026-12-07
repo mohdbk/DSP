@@ -1,0 +1,146 @@
+{
+  "code": "PAY-PUBLISHING-FEES-FOR-TRADEMARK-REGISTRATION",
+  "slug": "pay-publishing-fees-for-trademark-registration",
+  "name": {
+    "en": "Pay Publishing Fees For Trademark Registration",
+    "ar": "دفع رسوم النشر لتسجيل علامة تجارية"
+  },
+  "summary": {
+    "en": "This service allows payment of the trademark publication fees after the issuance of the acceptance decision, so that the trademark can be announced in the Trademarks Bulletin, in addition to publishing the trademark in the Trademarks Bulletin and calculating a legal objection period of 30 days from the date of issuance of the Trademarks Bulletin.",
+    "ar": "تتيح هذه الخدمة دفع رسوم النشر الخاصة بالعلامة التجارية بعد إصدار قرار القبول ليتم الإعلان عن العلامة التجارية في نشرة العلامات التجاريه، وإحتساب فترة إعتراض قانونيه مدتها 30 يوم من تاريخ إصدار نشرة العلامات التجاريه ."
+  },
+  "description": {
+    "en": "This service allows payment of the trademark publication fees after the issuance of the acceptance decision, so that the trademark can be announced in the Trademarks Bulletin, in addition to publishing the trademark in the Trademarks Bulletin and calculating a legal objection period of 30 days from the date of issuance of the Trademarks Bulletin.",
+    "ar": "تتيح هذه الخدمة دفع رسوم النشر الخاصة بالعلامة التجارية بعد إصدار قرار القبول ليتم الإعلان عن العلامة التجارية في نشرة العلامات التجاريه، وإحتساب فترة إعتراض قانونيه مدتها 30 يوم من تاريخ إصدار نشرة العلامات التجاريه ."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals",
+    "ar": "الشركات والمؤسسات والأفراد."
+  },
+  "processingTime": {
+    "unit": "instant",
+    "note": {
+      "en": "Immediately",
+      "ar": "فوري"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 750,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "Publication fees: 750 dirhams",
+              "ar": "رسوم النشر 750 درهم ."
+            },
+            "amount": 750
+          }
+        ]
+      }
+    ],
+    "fines": [
+      {
+        "text": {
+          "en": "Late payment penalty for publication fees: 100 dirhams per month, up to a maximum of 1000 dirhams per year.",
+          "ar": "غرامة التأخير عن سداد رسوم النشر 100 درهم شهرياً و بحد أقصى 1000 درهم سنوياً."
+        },
+        "amounts": [
+          100,
+          1000
+        ]
+      }
+    ]
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "N-A",
+          "name": {
+            "en": "N/A",
+            "ar": "لايوجد"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Login to MOE website.",
+        "ar": "تعبئة بيانات الطلب وارفاق المستندات المطلوبة"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Choose the service from the list of services",
+        "ar": "سداد الرسوم"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/ProcessApplication.aspx?Action=New&WFID=127&CategoryID=4",
+    "requiresLogin": true
+  }
+}

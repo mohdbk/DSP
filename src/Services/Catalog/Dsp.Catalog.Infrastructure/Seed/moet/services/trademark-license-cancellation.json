@@ -1,0 +1,144 @@
+{
+  "code": "TRADEMARK-LICENSE-CANCELLATION",
+  "slug": "trademark-license-cancellation",
+  "name": {
+    "en": "Trademark License Cancellation",
+    "ar": "إلغاء ترخيص باستعمال علامة تجارية"
+  },
+  "summary": {
+    "en": "This service allows the trademark owner or license beneficiary to submit a request for cancelling the license registration.",
+    "ar": "تتيح هذه الخدمة لمالك العلامة التجارية أو المستفيد من الترخيص تقديم طلب بغرض شطب قيد الترخيص."
+  },
+  "description": {
+    "en": "This service allows the trademark owner or license beneficiary to submit a request for cancelling the license registration.",
+    "ar": "تتيح هذه الخدمة لمالك العلامة التجارية أو المستفيد من الترخيص تقديم طلب بغرض شطب قيد الترخيص."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals.",
+    "ar": "الشركات والمؤسسات والأفراد"
+  },
+  "processingTime": {
+    "value": 1,
+    "unit": "workingDays",
+    "note": {
+      "en": "work day",
+      "ar": "يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 1100,
+      "currency": "AED"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "على مدار الساعة"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-THE-POWER-OF-ATTORNEY-IF",
+          "name": {
+            "en": "A copy of the power of attorney, if submitted through a registration agent, duly notarized and certified, and translated into Arabic.",
+            "ar": "نسخه من الوكالة القانونية في حال تقديمها عن طريق وكيل تسجيل موثقه ومصدقه حسب الأصول ومترجمه باللغه العربيه ."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "THE-LICENSE-CONTRACT-IS-NOTARIZED-AND",
+          "name": {
+            "en": "The license contract is notarized and certified",
+            "ar": "عقد الترخيص موثق و مصدق ."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "AN-OFFICIAL-LETTER-EXPLAINING-THE-REASON",
+          "name": {
+            "en": "An official letter explaining the reason for canceling the license",
+            "ar": "رسالة رسمية توضح سبب إلغاء الترخيص ."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data",
+        "ar": "تعبئة بيانات الطلب وارفاق المستندات المطلوبة والموافقة على التعهد بصحة البيانات و التسجيل."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Electronic payment",
+        "ar": "دفع الرسوم (1,100 درهم إماراتي)."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Transfer the application to the relevant department for decision and inform the applicant officially of the decision",
+        "ar": "تحويل الطلب إلى القسم المختص للبت فيه وإبلاغ مقدم الطلب رسمياً بالقرار."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/ProcessApplication.aspx?Action=New&WFID=171&CategoryID=4",
+    "requiresLogin": true
+  }
+}

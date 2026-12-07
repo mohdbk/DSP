@@ -1,0 +1,152 @@
+{
+  "code": "THE-NATIONAL-PROGRAMME-FOR-SMALL-AND-MEDIUM-ENTERP",
+  "slug": "the-national-programme-for-small-and-medium-enterprises",
+  "name": {
+    "en": "The National Programme for Small and Medium Enterprises",
+    "ar": "عضوية البرنامج الوطني للمشاريع والمنشآت الصغيرة والمتوسطة"
+  },
+  "summary": {
+    "en": "This service enables UAE national entrepreneurs to register and obtain membership in the National Program for Small and Medium Enterprises to benefit from the incentives, advantages, and support provided by the Ministry of Economy and Tourism.",
+    "ar": "تتيح هذه الخدمة لرواد الاعمال المواطنين التسجيل والحصول على عضوية البرنامج الوطني للمشاريع والمنشآت الصغيرة والمتوسطة للاستفادة من الامتيازات المقدمة من وزارة الاقتصاد والسياحة والشركاء الاستراتيجيين."
+  },
+  "description": {
+    "en": "This service enables UAE national entrepreneurs to register and obtain membership in the National Program for Small and Medium Enterprises to benefit from the incentives, advantages, and support provided by the Ministry of Economy and Tourism.",
+    "ar": "تتيح هذه الخدمة لرواد الاعمال المواطنين التسجيل والحصول على عضوية البرنامج الوطني للمشاريع والمنشآت الصغيرة والمتوسطة للاستفادة من الامتيازات المقدمة من وزارة الاقتصاد والسياحة والشركاء الاستراتيجيين."
+  },
+  "topic": "smes",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "UAE Nationals – Owners of small and medium enterprises",
+    "ar": "مواطنين دولة الإمارات - أصحاب المشاريع الصغيرة والمتوسطة"
+  },
+  "processingTime": {
+    "value": 1,
+    "unit": "workingDays",
+    "note": {
+      "en": "One working day",
+      "ar": "يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "none"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "على مدار الساعة"
+  },
+  "requirements": [
+    {
+      "en": "The applicant must be a UAE national.",
+      "ar": "أن يكون المتقدم من مواطنين دولة الامارات."
+    },
+    {
+      "en": "The applicant must be at least 16 years old.",
+      "ar": "ألا يقل عمر مقدم الطلب عن 16 سنة."
+    },
+    {
+      "en": "A valid trade license issued by one of the economic departments in UAE fully owned by UAE nationals (no non-UAE partner).",
+      "ar": "رخصة سارية صادرة من أحدى الدوائر الاقتصادية بالدولة ومملوكة لمواطن أو مواطني الدولة (لا يوجد شريك غير مواطن)"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "EMIRATES-ID",
+          "name": {
+            "en": "Emirates ID",
+            "ar": "الهوية الاماراتية"
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "TRADE-LICENSE-EXCLUDING-LICENSES-ISSUED",
+          "name": {
+            "en": "Trade License (excluding licenses issued by the Emirates of Dubai and Ajman, due to the availability of electronic integration, where license data is retrieved and verified automatically)",
+            "ar": "الرخصة التجارية (ما عدا الرخص الصادرة من إمارة دبي وامارة عجمان لتوفر الربط الالكتروني)"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Select the service from the Ministry’s E-Services",
+        "ar": "اختيار الخدمة من صفحة الخدمات الالكترونية للوزارة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Register on the website: www.uaesme.ae",
+        "ar": "التسجيل في الموقع الالكتروني www.uaesme.ae"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Complete the application form and upload the required documents",
+        "ar": "تعبئة بيانات الطلب وإرفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "if there are any remarks, the customer will be notified to complete the missing requirements",
+        "ar": "مراجعة الطلب وفي حال وجود ملاحظات يتم إشعار المتعامل لاستكمال النواقص."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The Membership Certificate and Riyada Card are issued automatically.",
+        "ar": "إصدار شهادة العضوية وبطاقة ريادة تلقائياً."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "sme",
+  "searchKeywords": {
+    "en": [
+      "The National Programme for Small and Medium Enterprises"
+    ],
+    "ar": [
+      "المشاريع الصغيرة و المتوسطة"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://www.moet.gov.ae/national-programme",
+    "requiresLogin": false
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "code": "TO-WHOM-IT-MAY-CONCERN-CERTIFICATE",
+  "slug": "to-whom-it-may-concern-certificate",
+  "name": {
+    "en": "To whom it may concern certificate",
+    "ar": "شهادة لمن يهمه الأمر أو تعميم على الجمارك"
+  },
+  "summary": {
+    "en": "This service allows the commercial agent to submit a request for a circular letter to inform customs of his registered agency in order to prevent the entry of products except through him. This service also allows the issuance of a To Whom It May Concern certificate at the request of the customer indicating the commercial agency data.",
+    "ar": "تتيح هذه الخدمة للوكيل التجاري تقديم طلب رسالة تعميم بغرض إعلام الجمارك بوكالته المقيدة وذلك لمنع دخول المنتجات إلا عن طريقه. كما تتيح هذه الخدمة إصدار شهادة لمن يهمه الأمر بناء على طلب المتعامل توضح بيانات الوكالة التجارية."
+  },
+  "description": {
+    "en": "This service allows the commercial agent to submit a request for a circular letter to inform customs of his registered agency in order to prevent the entry of products except through him. This service also allows the issuance of a To Whom It May Concern certificate at the request of the customer indicating the commercial agency data.",
+    "ar": "تتيح هذه الخدمة للوكيل التجاري تقديم طلب رسالة تعميم بغرض إعلام الجمارك بوكالته المقيدة وذلك لمنع دخول المنتجات إلا عن طريقه. كما تتيح هذه الخدمة إصدار شهادة لمن يهمه الأمر بناء على طلب المتعامل توضح بيانات الوكالة التجارية."
+  },
+  "topic": "commercial-agencies",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "National corporations and companies",
+    "ar": "الشركات المحلية"
+  },
+  "processingTime": {
+    "unit": "instant",
+    "note": {
+      "en": "Immedate",
+      "ar": "فوري"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "none"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-LETTER-SIGNED-AND-STAMPED-BY-THE",
+          "name": {
+            "en": "A letter signed and stamped by the commercial agent",
+            "ar": "نسخة من موقعة ومختومة على الورق الرسمي للشركة من الوكيل التجاري."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application form and attach the required documents.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "A certificate will be issued automatically.",
+        "ar": "إصدار شهادة لمن يهمه الأمر تلقائيا."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "agency",
+  "searchKeywords": {
+    "en": [
+      "Commercial Agencies"
+    ],
+    "ar": [
+      "الوكالات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/Agencies/Towhomconcern",
+    "requiresLogin": true
+  }
+}

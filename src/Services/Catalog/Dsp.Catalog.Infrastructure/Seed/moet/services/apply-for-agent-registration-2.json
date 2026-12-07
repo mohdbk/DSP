@@ -1,0 +1,203 @@
+{
+  "code": "APPLY-FOR-AGENT-REGISTRATION-2",
+  "slug": "apply-for-agent-registration-2",
+  "name": {
+    "en": "Registering an IP Agent",
+    "ar": "تسجيل وكيل ملكية صناعية"
+  },
+  "summary": {
+    "en": "This service allows any company or individual to register itself as an agent.",
+    "ar": "تتيح هذه الخدمة لأي شركة تقديم طلب لتسجيل نفسها كوكيل."
+  },
+  "description": {
+    "en": "This service allows any company or individual to register itself as an agent.",
+    "ar": "تتيح هذه الخدمة لأي شركة تقديم طلب لتسجيل نفسها كوكيل."
+  },
+  "topic": "industrial-property",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies",
+    "ar": "الشركات"
+  },
+  "processingTime": {
+    "unit": "days",
+    "note": {
+      "en": "2 months",
+      "ar": "شهرين"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "from",
+      "amount": 2000,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 3,000 to apply the request.",
+              "ar": "3,000 درهم إماراتي لتقديم الطلب."
+            },
+            "amount": 3000
+          },
+          {
+            "label": {
+              "en": "AED 2,000 to renew the request.",
+              "ar": "2,000 درهم إماراتي لتجديد الطلب."
+            },
+            "amount": 2000
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "24 ساعة"
+  },
+  "requirements": [
+    {
+      "en": "The owner of the company shall be a resident of the UAE.",
+      "ar": "أن يكون صاحب الشركة مقيم في الدولة."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-THE-BACHELOR-S-DEGREE-OR",
+          "name": {
+            "en": "A copy of the bachelor's degree or higher degree.",
+            "ar": "نسخة من شهادة البكالوريوس أو درجة علمية أعلى."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-CERTIFICATE-OF-GOOD",
+          "name": {
+            "en": "A copy of the certificate of good conduct.",
+            "ar": "نسخة من شهادة حسن سيرة وسلوك."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-TRADE-LICENSE",
+          "name": {
+            "en": "A copy of the trade license.",
+            "ar": "نسخة من الرخصة التجارية."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-CERTIFICATE-OF-WORK",
+          "name": {
+            "en": "A copy of the certificate of work experience or professional qualifications related to industrial property.",
+            "ar": "نسخة من شهادة الخبرة العملية أو المؤهلات المهنية ذات الصلة بالملكية الصناعية."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Choose the service from the list of E-Services.",
+        "ar": "اختيار الخدمة من قائمة الخدمات الالكترونية."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Sign in with UAE PASS.",
+        "ar": "تسجيل الدخول باستخدام الهوية الرقمية."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach documents.",
+        "ar": "تعبئة بيانات الطلب وارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fee.",
+        "ar": "دفع رسوم الخدمة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Conduct the formality examination.",
+        "ar": "الفحص الشكلي للمستندات."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Ensure the correctness of the entered data and attached documents and send the interview link to the customer.",
+        "ar": "التأكد من صحة البيانات المدخلة والمستندات المرفقة وارسال رابط المقابلة الى المتعامل."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Accept or reject the request by the Ministry.",
+        "ar": "قبول أو رفض الطلب من قبل الوزارة."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    9
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "patent",
+  "searchKeywords": {
+    "en": [
+      "Industrial Property"
+    ],
+    "ar": [
+      "الملكية الصناعية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/PATENT/AgentRegistrationRequest",
+    "requiresLogin": true
+  }
+}

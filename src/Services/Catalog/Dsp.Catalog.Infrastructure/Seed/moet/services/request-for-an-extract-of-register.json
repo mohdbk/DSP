@@ -1,0 +1,123 @@
+{
+  "code": "REQUEST-FOR-AN-EXTRACT-OF-REGISTER",
+  "slug": "request-for-an-extract-of-register",
+  "name": {
+    "en": "Extract of registered Industrial Property",
+    "ar": "مستخرج من سجل الملكية الصناعية"
+  },
+  "summary": {
+    "en": "this service allows the requester to have a stamped document from the Ministry of the Registered IP extract.",
+    "ar": "تتيح هذه الخدمة لمقدم الطلب الحصول على مستند من سجل الملكية الصناعية بختم من الوزارة."
+  },
+  "description": {
+    "en": "this service allows the requester to have a stamped document from the Ministry of the Registered IP extract.",
+    "ar": "تتيح هذه الخدمة لمقدم الطلب الحصول على مستند من سجل الملكية الصناعية بختم من الوزارة."
+  },
+  "topic": "industrial-property",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Natural person and Company",
+    "ar": "الافراد و الشركات"
+  },
+  "processingTime": {
+    "value": 10,
+    "unit": "minutes",
+    "note": {
+      "en": "10 minutes",
+      "ar": "10 دقائق"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "none"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "24 ساعة"
+  },
+  "requirements": [
+    {
+      "en": "Application is registered and published",
+      "ar": "طلب ملكية صناعية مسجل و منشور."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "N-A",
+          "name": {
+            "en": "N/A",
+            "ar": "لا يوجد"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Choose the service from the list of E- services",
+        "ar": "اختيار الخدمة من قائمة الخدمات الالكترونية"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Sign in with UAE PASS.",
+        "ar": "تسجيل الدخول باستخدام الهوية الرقمية."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Submit the request.",
+        "ar": "تعبئة البيانات المطلوبة وتقديم الطلب."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "patent",
+  "searchKeywords": {
+    "en": [
+      "Industrial Property"
+    ],
+    "ar": [
+      "الملكية الصناعية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/patent/RequestForAnExtractOfRegister",
+    "requiresLogin": true
+  }
+}

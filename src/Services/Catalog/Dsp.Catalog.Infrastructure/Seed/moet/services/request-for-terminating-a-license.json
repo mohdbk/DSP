@@ -1,0 +1,205 @@
+{
+  "code": "REQUEST-FOR-TERMINATING-A-LICENSE",
+  "slug": "request-for-terminating-a-license",
+  "name": {
+    "en": "Terminating a License of registered Industrial Property",
+    "ar": "إنهاء ترخيص الملكية الصناعية"
+  },
+  "summary": {
+    "en": "Through this service a UAE resident applicant can request for Terminating a License.",
+    "ar": "من خلال هذه الخدمة يتم التسجيل لانهاء ترخيص ملكية صناعية مسجلة"
+  },
+  "description": {
+    "en": "Through this service a UAE resident applicant can request for Terminating a License.",
+    "ar": "من خلال هذه الخدمة يتم التسجيل لانهاء ترخيص ملكية صناعية مسجلة"
+  },
+  "topic": "industrial-property",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Owner, Agent or Licensee",
+    "ar": "المالك أو وكيل تسجيل الملكية الصناعية أو المرخص له"
+  },
+  "processingTime": {
+    "value": 14,
+    "unit": "workingDays",
+    "note": {
+      "en": "14 working days",
+      "ar": "14 يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "from",
+      "amount": 100,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "100 AED for ( natural persons and small and medium-sized companies, small and medium-sized enterprises , and academic institutions",
+              "ar": "100 درهم اماراتي (الافراد و الاكاديميين و الشركات الصغيرة و المتوسطة و المؤسسات الاكاديمية)"
+            },
+            "amount": 100
+          },
+          {
+            "label": {
+              "en": "200 AED for ( legal persons)",
+              "ar": "200 درهم اماراتي (الشركات )"
+            },
+            "amount": 200
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "24 ساعة"
+  },
+  "requirements": [
+    {
+      "en": "Registered Industrial Property is valid",
+      "ar": "ملكية صناعية سارية"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "SUPPORTING-DOCUMENTS-FOR-EXAMPLE-PROOF",
+          "name": {
+            "en": "Supporting Documents (for example:proof of temination)",
+            "ar": "الوثائق الداعمة (على سبيل المثال: اثبات الانهاء )"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Choose the service from the list of E- services",
+        "ar": "اختيار الخدمة من قائمة الخدمات الالكترونية"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Sign in with UAE PASS.",
+        "ar": "تسجيل الدخول باستخدام الهوية الرقمية."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Applicant searches for the required application using “Application Number”.",
+        "ar": "يقوم مقدم الطلب بالبحث عن الطلب باستخدام رقم الطلب"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "System displays application matching searching criteria and user selects the intended application",
+        "ar": "يعرض النظام الطلب"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Applicant enters the name(s) of the Licensee(s) and Licensor(s)",
+        "ar": "يقوم مقدم الطلب بادخال اسم (اسماء) المرخص له (المرخصين) والمرخص"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Applicant attaches License Contract Copy",
+        "ar": "يرفق مقدم الطلب نسخة من عقد الترخيص"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Applicant attaches Supporting Document",
+        "ar": "يرفق مقدم الطلب الوثائق الداعمة (ان وجدت)"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Applicant submits the terminate license request.",
+        "ar": "يقدم مقدم الطلب طلب انهاء الترخيص"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the mandatory Fees100 AEDfor ( natural persons and small and medium-sized companies, small and medium-sized enterprises , and academic institutions - 200 AED for ( legal persons)\"",
+        "ar": "دفع الرسوم المستحقة:( 100 درهم اماراتي (الافراد و الاكاديميين و الشركات الصغيرة و المتوسطة و المؤسسات الاكاديمية) - 200 درهم اماراتي (الشركات )"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Receiving notification once the request is approved",
+        "ar": "اخطار المتعامل بأنه تم قبول الطلب"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Termination is recorded in the registry.",
+        "ar": "تسجيل الانهاء"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "patent",
+  "searchKeywords": {
+    "en": [
+      "Industrial Property"
+    ],
+    "ar": [
+      "الملكية الصناعية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/patent/TerminateLicense",
+    "requiresLogin": true
+  }
+}

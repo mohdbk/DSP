@@ -1,0 +1,207 @@
+{
+  "code": "LICENSING-REGISTRATION",
+  "slug": "licensing-registration",
+  "name": {
+    "en": "Compulsory Licensing",
+    "ar": "ترخيص اجباري للنسخ أو الترجمة ، أو نسخة قابلة للنفاذ"
+  },
+  "summary": {
+    "en": "This service allows every person to apply to the Ministry for a license to copy and/or translate a work protected by law. The authorized Entity may apply to the Ministry for a license to prepare copies of any accessible copy in an accessible format.",
+    "ar": "تتيح هذه الخدمة لكل شخص أن يتقدم إلى الوزارة بطلب الحصول على ترخيص بالنسخ أو الترجمة أو بكليهما لمصنف محمي بالقانون، يجوز للهيئة المعتمدة أن تتقدم للوزارة للحصول على ترخيص لإعداد نسخ من أي نسخة قابلة للنفاذ في نسق ميسر."
+  },
+  "description": {
+    "en": "This service allows every person to apply to the Ministry for a license to copy and/or translate a work protected by law. The authorized Entity may apply to the Ministry for a license to prepare copies of any accessible copy in an accessible format.",
+    "ar": "تتيح هذه الخدمة لكل شخص أن يتقدم إلى الوزارة بطلب الحصول على ترخيص بالنسخ أو الترجمة أو بكليهما لمصنف محمي بالقانون، يجوز للهيئة المعتمدة أن تتقدم للوزارة للحصول على ترخيص لإعداد نسخ من أي نسخة قابلة للنفاذ في نسق ميسر."
+  },
+  "topic": "intellectual-works",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals",
+    "ar": "الشركات والمؤسسات والأفراد."
+  },
+  "processingTime": {
+    "value": 3,
+    "unit": "workingDays",
+    "note": {
+      "en": "3 working day",
+      "ar": "3 ايام عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "from",
+      "amount": 750,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 750 , Copying license",
+              "ar": "750درهم إماراتي , رسوم ترخيص نسخ"
+            },
+            "amount": 750
+          },
+          {
+            "label": {
+              "en": "AED 750 , Translation license",
+              "ar": "750 درهم إماراتي , رسوم ترخيص ترجمة"
+            },
+            "amount": 750
+          },
+          {
+            "label": {
+              "en": "AED 1.500 , Copying and translation license",
+              "ar": "1,500 درهم إماراتي , ترخيص نسخ وترجمة"
+            },
+            "amount": 1500
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "The Applicant shall have a company or institution that has a profile on the Ministry's website.",
+      "ar": "يجب أن يكون لصاحب الطلب شركة أو مؤسسة لديها ملف تعريفي على موقع الوزارة."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "FOR-A-COPY-AND-OR-TRANSLATION-LICENSE",
+          "name": {
+            "en": "For a copy and/or translation license request:",
+            "ar": "بالنسبة إلى طلب ترخيص النسخ أو الترجمة أو كليهما:"
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-PUBLICATION-YEAR-GUIDE",
+          "name": {
+            "en": "A copy of the publication year guide.",
+            "ar": "ارفاق نسخة من دليل سنة النشر."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-BOOK-COVER",
+          "name": {
+            "en": "A copy of the book cover.",
+            "ar": "نسخة من غلاف الكتاب."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "FOR-A-REQUEST-FOR-A-LICENSE-TO-MAKE",
+          "name": {
+            "en": "For a request for a license to make copies of any copy to be finished in an accessible format (Marrakesh Agreement):",
+            "ar": "بالنسبة إلى طلب ترخيص لإعداد نسخ من أي نسخة قابلة للنفاذ في نسق ميسر (اتفاقية مراكش):"
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-A-DOCUMENT-PROVING-COMPLIANCE",
+          "name": {
+            "en": "A copy of a document proving compliance with the conditions mentioned in Article (16) Cabinet Resolution No. (47) of 2022 regarding the executive regulations of Federal Decree Law (38) of 2021 regarding Copyright and neighboring rights.",
+            "ar": "ارفاق مستند ما يثبت توافق الشروط المذكورة في المادة (16) قرار مجلس الوزراء رقم (47) لسنة 2022 بشأن اللائحة التنفيذية للمرسوم بقانون اتحادي ( 38) لسنة 2021 بشأن حقوق المؤلف والحقوق المجاورة."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach documents.",
+        "ar": "تعبئة بيانات الطلب و إرفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Accept the undertaking of correctness of information and registration.",
+        "ar": "الموافقة على التعهد بصحة البيانات و التسجيل."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Audit & review by the Ministry.",
+        "ar": "التدقيق ومراجعة الطلب من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fee (with the exception of a request for a license to prepare copies of any copy to be finished in an accessible format, as the service is free).",
+        "ar": "دفع الرسوم (بإستثناء طلب ترخيص لإعداد نسخ من أي نسخة قابلة للنفاذ في نسق مسير حيث أن الخدمة مجانية)."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Issue a license certificate automatically.",
+        "ar": "إصدار شهادة الترخيص تلقائيا."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    9
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "copyright",
+  "searchKeywords": {
+    "en": [
+      "Intellectual Works"
+    ],
+    "ar": [
+      "المصنفات الفكرية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/IP/InternationalRequest",
+    "requiresLogin": true
+  }
+}

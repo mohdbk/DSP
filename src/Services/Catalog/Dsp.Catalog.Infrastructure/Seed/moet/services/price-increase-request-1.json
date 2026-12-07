@@ -1,0 +1,151 @@
+{
+  "code": "PRICE-INCREASE-REQUEST-1",
+  "slug": "price-increase-request-1",
+  "name": {
+    "en": "Apply for Price Increase Requests",
+    "ar": "التقديم على طلبات رفع الأسعار"
+  },
+  "summary": {
+    "en": "This service includes three types of requests:\n1. Request for approval to increase the price of an essential consumer good:\nThis service allows companies to submit requests to increase prices of essential goods in accordance with Council of Ministers Decision No. 120 of 2022 concerning the rules and controls for pricing consumer goods in the country. These requests are reviewed and a temporary decision is made during emergency conditions.\n2. Request for approval to increase the price of a service:\nThis service allows companies to submit requests to increase the prices of land transport services and operational services in ports during emergency conditions (temporary service), in accordance with Ministerial Resolution No. 74 of 2026 in this regard. These requests are reviewed and a decision is made accordingly.\n3. Notification of a price increase for a good:\nThis service allows companies to submit notifications to the Ministry regarding amendments made to the prices of consumer goods listed in Circular No. 1 of 2026 concerning the monitoring of essential consumer goods prices, during emergency conditions (temporary service).",
+    "ar": "تتضمن هذه الخدمة على 3 أنواع من الطلبات:\n1- طلب موافقة على رفع سعر سلعة أساسية استهلاكية حيث تتيح هذه الخدمة للشركات تقديم طلبات رفع الأسعار للسلع الأساسية وفقا لقرار مجلس الوزراء رقم 120 لسنة 2022 بشأن قواعد وضوابط تسعير السلع الاستهلاكية في الدولة ليتم دراستها واتخاذ القرار بشكل مؤقت وذلك خلال الظروف الطارئة.\n2- طلب موافقة على رفع سعر خدمة حيث تتيح هذه الخدمة للشركات تقديم طلبات رفع أسعار خدمات النقل البري والخدمات التشغيلية في الموانئ خلال الظروف الطارئة (خدمة مؤقتة) وفقا للقرار الوزاري رقم 74 لسنة 2026 في هذا الشأن ليتم دراستها واتخاذ القرار بشأنها.\n3- إخطار رفع سعر سلعة حيث تتيح هذه الخدمة للشركات تقديم إخطارات للوزارة بشأن التعديلات التي تمت على سعر السلع الاستهلاكية الواردة في التعميم رقم 1 لسنة 2026 بشأن مراقبة أسعار السلع الاستهلاكية الأساسية وذلك خلال الظروف الطارئة (خدمة مؤقتة)"
+  },
+  "description": {
+    "en": "This service includes three types of requests:\n1. Request for approval to increase the price of an essential consumer good:\nThis service allows companies to submit requests to increase prices of essential goods in accordance with Council of Ministers Decision No. 120 of 2022 concerning the rules and controls for pricing consumer goods in the country. These requests are reviewed and a temporary decision is made during emergency conditions.\n2. Request for approval to increase the price of a service:\nThis service allows companies to submit requests to increase the prices of land transport services and operational services in ports during emergency conditions (temporary service), in accordance with Ministerial Resolution No. 74 of 2026 in this regard. These requests are reviewed and a decision is made accordingly.\n3. Notification of a price increase for a good:\nThis service allows companies to submit notifications to the Ministry regarding amendments made to the prices of consumer goods listed in Circular No. 1 of 2026 concerning the monitoring of essential consumer goods prices, during emergency conditions (temporary service).",
+    "ar": "تتضمن هذه الخدمة على 3 أنواع من الطلبات:\n1- طلب موافقة على رفع سعر سلعة أساسية استهلاكية حيث تتيح هذه الخدمة للشركات تقديم طلبات رفع الأسعار للسلع الأساسية وفقا لقرار مجلس الوزراء رقم 120 لسنة 2022 بشأن قواعد وضوابط تسعير السلع الاستهلاكية في الدولة ليتم دراستها واتخاذ القرار بشكل مؤقت وذلك خلال الظروف الطارئة.\n2- طلب موافقة على رفع سعر خدمة حيث تتيح هذه الخدمة للشركات تقديم طلبات رفع أسعار خدمات النقل البري والخدمات التشغيلية في الموانئ خلال الظروف الطارئة (خدمة مؤقتة) وفقا للقرار الوزاري رقم 74 لسنة 2026 في هذا الشأن ليتم دراستها واتخاذ القرار بشأنها.\n3- إخطار رفع سعر سلعة حيث تتيح هذه الخدمة للشركات تقديم إخطارات للوزارة بشأن التعديلات التي تمت على سعر السلع الاستهلاكية الواردة في التعميم رقم 1 لسنة 2026 بشأن مراقبة أسعار السلع الاستهلاكية الأساسية وذلك خلال الظروف الطارئة (خدمة مؤقتة)"
+  },
+  "topic": "consumer-protection",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "All companies",
+    "ar": "جميع الشركات"
+  },
+  "processingTime": {
+    "value": 15,
+    "unit": "workingDays",
+    "note": {
+      "en": "15 working days",
+      "ar": "15 يوم عمل."
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "none"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعة"
+  },
+  "requirements": [
+    {
+      "en": "List of essential consumer goods (permanent):\nDairy products\nRice\nSugar\nChicken\nWheat\nLegumes\nCooking oil\nEggs\nBread\nList of services during emergency conditions (temporary service)\nDomestic Land Transport Services for Goods\nFood Delivery and Distribution Services (Domestic Transport)\nHandling Services, including loading and unloading of vessels, distribution of goods within ports, and packaging of goods\nLand-Based Logistics Services (including inspection of goods, temporary storage, and sorting)\nList of essential consumer goods (temporary service):\nWheat\nWheat Flour\nRice\nSugar\nBread\nEggs\nFresh Milk\nYogurt\nButter\nCheese\nPowdered Milk\nLong-Life Milk\nInfant Formula\nFresh Poultry\nFrozen Poultry\nChilled Meat\nFrozen Meat\nPotatoes\nOnions\nTomatoes\nCucumbers\nBananas\nApples\nOranges\nLegumes (lentils, beans, chickpeas, and kidney beans)\nVegetable Oils\nBottled Drinking Water\nBaby Diapers\nWater Desalination Filters",
+      "ar": "قائمة السلع الاستهلاكية الأساسية(بشكل دائم):\nالألبان\nالأرز\nالسكر\nالدجاج\nالقمح\nالبقوليات\nزيت الطهي\nالبيض\nالخبز\nقائمة الخدمات خلال الظروف الطارئة (خدمة مؤقتة):\nخدمات النقل البري الداخلي للبضائع\nخدمات توصيل وتوزيع الأغذية (النقل الداخلي)\nخدمات المناولة، وتشمل تحميل وتفريغ السفن، توزيع البضائع داخل الميناء، تعبئة وتغليف البضائع\nالخدمات اللوجستية الأرضية (بما في ذلك فحص البضائع، التخزين المؤقت/فرز)\nقائمة السلع الاستهلاكية الأساسية (خدمة مؤقتة):\nالقمح\nدقيق القمح\nالأرز\nالسكر\nالخبز\nالبيض\nالحليب الطازج\nالزبادي\nزبدة\nأجبان\nالحليب المجفف\nالحليب طويل الأجل\nحليب الأطفال\nالدجاج الطازج\nالدجاج المجمد\nاللحوم المبردة\nاللحوم المجمدة\nالبطاطس\nالبصل\nالطماطم\nالخيار\nالموز\nالتفاح\nالبرتقال\nالبقوليات (العدس، الفول، الحمص، الفاصوليا)\nالزيوت النباتية\nمياه الشرب المعبأة\nحفاضات الأطفال\nفلاتر تحلية المياه\nقائمة الخدمات\nخدمات النقل البري الداخلي للبضائع\nخدمات توصيل وتوزيع الأغذية (النقل الداخلي)\nخدمات المناولة وتشمل تحميل وتفريغ السفن , توزيع البضائع داخل الميناء , تعبئة وتغليف البضائع\nالخدمات اللوجستية الأرضية بأشكالها ( فحص البضائع ، تخزين مؤقت/فرز )"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "INCREASE-IN-IMPORT-OR-PROCUREMENT-COSTS",
+          "name": {
+            "en": "Increase in import or procurement costs.",
+            "ar": "ارتفاع تكاليف الاستيراد أو الشراء من المصدر."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "CHANGES-IN-RAW-MATERIAL-OR-INPUT-COSTS",
+          "name": {
+            "en": "Changes in raw material or input costs.",
+            "ar": "تغير أسعار المواد الخام أو مدخلات الإنتاج."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "CHANGES-IN-TRANSPORTATION-SHIPPING-OR",
+          "name": {
+            "en": "Changes in transportation, shipping, or logistics costs.",
+            "ar": "تغير تكاليف النقل أو الشحن أو الخدمات اللوجستية."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "CHANGES-IN-OPERATIONAL-COSTS-RELATED-TO",
+          "name": {
+            "en": "Changes in operational costs related to production or supply.",
+            "ar": "التغيرات في تكاليف التشغيل المرتبطة بإنتاج السلعة أو توريدها."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "ANY-OTHER-RELEVANT-ECONOMIC-FACTORS",
+          "name": {
+            "en": "Any other relevant economic factors accepted by the Ministry.",
+            "ar": "أي عوامل اقتصادية أخرى مؤثرة تقبلها الوزارة وفقاً لظروف السوق."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach documents.",
+        "ar": "تعبئة بيانات الطلب وارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Verify the accuracy of the entered data and the attached documents, and either approve or reject the application, with a message sent to the establishment explaining the reasons for rejection in order to complete the missing requirements.",
+        "ar": "التأكد من صحة البيانات المدخلة والمستندات المرفقة وقبول الطلب أو رفضه مع إرسال رسالة إلى المنشأة توضح أسباب الرفض لاستيفاء النواقص."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "consumer",
+  "searchKeywords": {
+    "en": [
+      "Consumer Protection and Commercial Control"
+    ],
+    "ar": [
+      "حماية المستهلك والرقابة التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/cpcc/PriceIncrease",
+    "requiresLogin": true
+  }
+}

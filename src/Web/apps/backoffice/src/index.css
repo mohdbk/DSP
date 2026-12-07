@@ -1,0 +1,305 @@
+/*
+ * DSP back office theme — shadcn/ui on Tailwind CSS v4 with the AEGOV colour palette.
+ * The back office does not follow the AEGOV component design; only its palette and font families
+ * (docs/frontend-standards.md §1). Raw AEGOV tokens (aegold, aeblack, aered, aegreen, camel, seablue,
+ * techblue, purple, slate…) come from @aegov/designsystem/theme; the shadcn semantic variables below
+ * point at exact AEGOV values (OKLCH, @aegov/designsystem 4.0.x). This is the only file with colour values.
+ */
+@import "tailwindcss";
+@import "@aegov/designsystem/theme";
+@import "tw-animate-css";
+
+/* The shared packages render a few class names (citizen-form preview, logo). */
+@source "../../../packages/ui/src";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --radius: 0.5rem; /* AEGOV scale: controls 8px (lg), cards 12px (xl) — same corners as the portal */
+  --dialog-max-h: calc(100svh - 2rem);
+
+  /* surfaces — whitely / aeblack */
+  --background: oklch(0.991 0 0); /* whitely-100 */
+  --foreground: oklch(0.2936 0.0112 271.01); /* aeblack-800 */
+  --card: oklch(1 0 0); /* whitely-50 */
+  --card-foreground: oklch(0.2936 0.0112 271.01); /* aeblack-800 */
+  --popover: oklch(1 0 0); /* whitely-50 */
+  --popover-foreground: oklch(0.2936 0.0112 271.01); /* aeblack-800 */
+
+  /* brand — aegold */
+  --primary: oklch(0.5632 0.0956 83.8); /* aegold-600 */
+  --primary-foreground: oklch(0.9904 0.0107 95.16); /* aegold-50 (4.5:1) */
+  --secondary: oklch(0.961 0 0); /* whitely-300 */
+  --secondary-foreground: oklch(0.226 0.0083 264.39); /* aeblack-900 */
+  --muted: oklch(0.961 0 0); /* whitely-300 */
+  --muted-foreground: oklch(0.4273 0.0158 266.54); /* aeblack-600 */
+  --accent: oklch(0.9402 0.0387 97.45); /* aegold-100 */
+  --accent-foreground: oklch(0.3498 0.0574 61.02); /* aegold-900 */
+
+  /* status — aered / aegreen / camel / seablue */
+  --destructive: oklch(0.5836 0.1986 27.5); /* aered-600 */
+  --destructive-foreground: oklch(0.9911 0.0043 17.23); /* aered-50 */
+  --success: oklch(0.5482 0.1217 148.68); /* aegreen-600 */
+  --success-foreground: oklch(0.9932 0.0058 153.78); /* aegreen-50 */
+  --warning: oklch(0.5737 0.1435 54.15); /* camel-600 */
+  --warning-foreground: oklch(0.9925 0.0051 67.77); /* camel-50 */
+  --info: oklch(0.5534 0.143 240.2); /* seablue-600 */
+  --info-foreground: oklch(0.9916 0.005 228.8); /* seablue-50 */
+
+  /* lines */
+  --border: oklch(0.8966 0.0035 247.86); /* aeblack-100 */
+  --input: oklch(0.6153 0.0102 258.35); /* aeblack-400 (3.1:1 field boundary on white) */
+  --ring: oklch(0.5632 0.0956 83.8); /* aegold-600 (3.9:1 focus ring on white) */
+
+  /* soft brand tint for icon chips and highlighted panels */
+  --brand-soft: oklch(0.9402 0.0387 97.45); /* aegold-100 */
+  --brand-soft-foreground: oklch(0.4204 0.0721 67.86); /* aegold-800 */
+
+  /* table header band */
+  --table-head: oklch(0.976 0 0); /* whitely-200 */
+
+  /* charts */
+  --chart-1: oklch(0.5632 0.0956 83.8); /* aegold-600 */
+  --chart-2: oklch(0.5482 0.1217 148.68); /* aegreen-600 */
+  --chart-3: oklch(0.5534 0.143 240.2); /* seablue-600 */
+  --chart-4: oklch(0.5737 0.1435 54.15); /* camel-600 */
+  --chart-5: oklch(0.5836 0.1986 27.5); /* aered-600 */
+
+  /* sidebar */
+  --sidebar: oklch(1 0 0); /* whitely-50 */
+  --sidebar-foreground: oklch(0.2936 0.0112 271.01); /* aeblack-800 */
+  --sidebar-primary: oklch(0.5632 0.0956 83.8); /* aegold-600 */
+  --sidebar-primary-foreground: oklch(0.9904 0.0107 95.16); /* aegold-50 */
+  --sidebar-accent: oklch(0.9402 0.0387 97.45); /* aegold-100 */
+  --sidebar-accent-foreground: oklch(0.3498 0.0574 61.02); /* aegold-900 */
+  --sidebar-border: oklch(0.8966 0.0035 247.86); /* aeblack-100 */
+  --sidebar-ring: oklch(0.5632 0.0956 83.8); /* aegold-600 */
+}
+
+/*
+ * Dark mode — surface scale from the AEGOV aeblack ramp (never pure black); elevation = lighter surface:
+ *   background  aeblack-950          page canvas
+ *   sidebar     950→900 step         shell navigation
+ *   card        aeblack-900          cards, tables, panels
+ *   popover     900→800 step         menus, dialogs, sheets (raised)
+ *   muted       aeblack-800          wells, tab lists, hover rows
+ * Text: foreground whitely-100 (16:1 on card), muted-foreground aeblack-300 (7.6:1 on card, 6:1 on muted).
+ * Lines: border aeblack-700 (decorative), input aeblack-500 (3:1 field boundary on card).
+ * Gold is lifted for dark: primary aegold-400 (7:1 on canvas), focus ring aegold-300.
+ */
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.1593 0.0066 270.98); /* aeblack-950 */
+  --foreground: oklch(0.991 0 0); /* whitely-100 */
+  --card: oklch(0.226 0.0083 264.39); /* aeblack-900 */
+  --card-foreground: oklch(0.991 0 0); /* whitely-100 */
+  --popover: oklch(0.2598 0.0098 268); /* between aeblack-900 and aeblack-800 */
+  --popover-foreground: oklch(0.991 0 0); /* whitely-100 */
+
+  --primary: oklch(0.7061 0.1025 86.79); /* aegold-400 */
+  --primary-foreground: oklch(0.2791 0.0447 51.99); /* aegold-950 */
+  --secondary: oklch(0.2936 0.0112 271.01); /* aeblack-800 */
+  --secondary-foreground: oklch(0.991 0 0); /* whitely-100 */
+  --muted: oklch(0.2936 0.0112 271.01); /* aeblack-800 */
+  --muted-foreground: oklch(0.7081 0.008 260.73); /* aeblack-300 */
+  --accent: oklch(0.3603 0.0144 269.29); /* aeblack-700 (neutral hover/selection) */
+  --accent-foreground: oklch(0.991 0 0); /* whitely-100 */
+
+  --destructive: oklch(0.71 0.1825 26.23); /* aered-400 (text on card ≥ 6:1) */
+  --destructive-foreground: oklch(0.3129 0.0845 27.11); /* aered-950 (on aered-400) */
+  --success: oklch(0.6954 0.1091 149.62); /* aegreen-400 */
+  --success-foreground: oklch(0.2541 0.0481 150.47); /* aegreen-950 */
+  --warning: oklch(0.7121 0.1503 61.16); /* camel-400 */
+  --warning-foreground: oklch(0.2914 0.0645 46.86); /* camel-950 */
+  --info: oklch(0.6989 0.13 238); /* seablue-400 */
+  --info-foreground: oklch(0.2623 0.065 239); /* seablue-950 */
+
+  --border: oklch(0.3603 0.0144 269.29); /* aeblack-700 */
+  --input: oklch(0.5204 0.015 266.6); /* aeblack-500 */
+  --ring: oklch(0.7764 0.0851 89.15); /* aegold-300 */
+
+  --brand-soft: oklch(0.7061 0.1025 86.79 / 0.14); /* aegold-400 tint */
+  --brand-soft-foreground: oklch(0.7764 0.0851 89.15); /* aegold-300 */
+
+  --table-head: oklch(0.2598 0.0098 268); /* one step above the card */
+
+  --chart-1: oklch(0.7061 0.1025 86.79); /* aegold-400 */
+  --chart-2: oklch(0.6954 0.1091 149.62); /* aegreen-400 */
+  --chart-3: oklch(0.6989 0.13 238); /* seablue-400 */
+  --chart-4: oklch(0.7121 0.1503 61.16); /* camel-400 */
+  --chart-5: oklch(0.71 0.1825 26.23); /* aered-400 */
+
+  --sidebar: oklch(0.192 0.0075 268); /* between aeblack-950 and aeblack-900 */
+  --sidebar-foreground: oklch(0.991 0 0); /* whitely-100 */
+  --sidebar-primary: oklch(0.7061 0.1025 86.79); /* aegold-400 */
+  --sidebar-primary-foreground: oklch(0.2791 0.0447 51.99); /* aegold-950 */
+  --sidebar-accent: oklch(0.2936 0.0112 271.01); /* aeblack-800 */
+  --sidebar-accent-foreground: oklch(0.991 0 0); /* whitely-100 */
+  --sidebar-border: oklch(0.2936 0.0112 271.01); /* aeblack-800 */
+  --sidebar-ring: oklch(0.7764 0.0851 89.15); /* aegold-300 */
+}
+
+@theme inline {
+  /* AEGOV font families: Roboto (English body), Inter (English headings), Noto Kufi Arabic (Arabic body), Alexandria (Arabic headings). */
+  --font-sans: var(--font-roboto);
+  --font-heading: var(--font-inter);
+  --font-arabic: var(--font-notokufi);
+  --font-heading-ar: var(--font-alexandria);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-soft-foreground: var(--brand-soft-foreground);
+  --color-table-head: var(--table-head);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+    /* Quiet, theme-aware scrollbars (sidebar, tables, code editors). */
+    scrollbar-color: color-mix(in oklab, var(--muted-foreground) 45%, transparent) transparent;
+  }
+  [data-slot="sidebar-content"],
+  [data-slot="table-container"],
+  [data-slot="scroll-area-viewport"],
+  textarea {
+    scrollbar-width: thin;
+  }
+  /* Tabular figures for counts, dates and money in data views. */
+  [data-slot="table"] {
+    font-variant-numeric: tabular-nums;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  /* English headings: Inter (AEGOV heading face); body text stays Roboto. */
+  :is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--font-inter);
+  }
+  /* Arabic script: Noto Kufi Arabic for text, Alexandria for headings (AEGOV font pairing). */
+  [dir="rtl"] body,
+  body [dir="rtl"],
+  :lang(ar) {
+    font-family: var(--font-notokufi);
+  }
+  [dir="rtl"] :is(h1, h2, h3, h4, h5, h6),
+  :lang(ar):is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--font-alexandria);
+  }
+  /* Latin-only values inside RTL text (codes, references) keep the Latin body face. */
+  [dir="rtl"] [dir="ltr"] {
+    font-family: var(--font-roboto);
+  }
+  /* Latin codes/references marked dir="ltr" inside RTL pages keep the column's (right) alignment. */
+  [dir="rtl"] :is(p, span, a, td, th, dd, li)[dir="ltr"] {
+    text-align: end;
+  }
+  .font-mono,
+  [dir="rtl"] .font-mono {
+    font-family: var(--font-mono);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Sonner uses the shadcn surface variables. */
+[data-sonner-toaster] {
+  --normal-bg: var(--popover);
+  --normal-text: var(--popover-foreground);
+  --normal-border: var(--border);
+  --border-radius: var(--radius);
+}
+
+/* Reduced motion (OS setting or the stored display preference): no transitions or animations except loading indicators. */
+@media (prefers-reduced-motion: reduce) {
+  *:not(.animate-spin),
+  *:not(.animate-spin)::before,
+  *:not(.animate-spin)::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+:root[data-motion="reduce"] *:not(.animate-spin),
+:root[data-motion="reduce"] *:not(.animate-spin)::before,
+:root[data-motion="reduce"] *:not(.animate-spin)::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Service Studio canvas (React Flow) on the AEGOV palette; light and dark follow the theme variables. */
+.studio-canvas .react-flow {
+  --xy-background-color: color-mix(in oklab, var(--muted) 35%, transparent);
+  --xy-background-pattern-color: var(--border);
+  --xy-edge-stroke: var(--muted-foreground);
+  --xy-edge-stroke-selected: var(--primary);
+  --xy-edge-stroke-width: 1.5;
+  --xy-edge-label-background-color: var(--card);
+  --xy-edge-label-color: var(--foreground);
+  --xy-connectionline-stroke: var(--primary);
+  --xy-connectionline-stroke-width: 2;
+  --xy-handle-background-color: var(--primary);
+  --xy-handle-border-color: var(--card);
+  font-family: inherit;
+}
+.studio-canvas .react-flow__node { background: transparent; border: 0; padding: 0; box-shadow: none; }
+.studio-canvas .react-flow__node:focus-visible { outline: none; }
+.studio-canvas .react-flow__node:focus-visible > div { box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent); }
+.studio-canvas .react-flow__edge-text { font-size: 12px; font-weight: 500; }
+.studio-canvas .studio-loop path.react-flow__edge-path { stroke-dasharray: 5 4; }
+.studio-canvas .studio-timeout path.react-flow__edge-path { stroke: var(--color-camel-600); stroke-dasharray: 2 4; }
+.studio-canvas .studio-highlight path.react-flow__edge-path { stroke: var(--primary); stroke-width: 2.25; }
+.studio-canvas .studio-handle { width: 12px; height: 12px; border-width: 2px; }
+.studio-canvas .studio-handle-in { background: var(--muted-foreground); }
+.studio-canvas .studio-handle-out { bottom: -7px; }

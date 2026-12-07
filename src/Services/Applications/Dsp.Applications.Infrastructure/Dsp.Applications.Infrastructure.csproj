@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Http" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Dsp.Applications.Application/Dsp.Applications.Application.csproj" />
+    <ProjectReference Include="../../../../src/Platform/Dsp.Platform.Infrastructure/Dsp.Platform.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

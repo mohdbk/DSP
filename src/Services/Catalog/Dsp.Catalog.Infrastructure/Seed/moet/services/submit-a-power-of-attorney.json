@@ -1,0 +1,116 @@
+{
+  "code": "SUBMIT-A-POWER-OF-ATTORNEY",
+  "slug": "submit-a-power-of-attorney",
+  "name": {
+    "en": "Submit a Power of Attorney",
+    "ar": "تقديم وكالة قانونية بعد مرحلة الإيداع"
+  },
+  "summary": {
+    "en": "This service allows the customer to submit the Power of Attorney within 30 days from the date of submitting the registration application.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم مستند الوكالة القانونية خلال 30 يوم من تاريخ إيداع طلب التسجيل."
+  },
+  "description": {
+    "en": "This service allows the customer to submit the Power of Attorney within 30 days from the date of submitting the registration application.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم مستند الوكالة القانونية خلال 30 يوم من تاريخ إيداع طلب التسجيل."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals.",
+    "ar": "الشركات والمؤسسات والأفراد."
+  },
+  "fees": {
+    "summary": {
+      "type": "none"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "THE-LEGAL-POWER-OF-ATTORNEY-IS-DULY",
+          "name": {
+            "en": "The legal power of attorney is duly notarized and certified, and translated into Arabic for the registered agent, also notarized and certified.",
+            "ar": "نسخه من الوكالة القانونية موثقه ومصدقه حسب الأصول ومترجمه باللغه العربيه ."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Login to MOE website.",
+        "ar": "اختيار الخدمة من قائمة الخدمات الإلكترونية."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Choose the service from the list of services",
+        "ar": "تسجيل الدخول باستخدام الهوية الرقمية."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data, and attach documents",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/ProcessApplication.aspx?Action=New&WFID=175&CategoryID=4",
+    "requiresLogin": true
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "code": "RENEW-REGISTRATION-OF-TRADEMARK",
+  "slug": "renew-registration-of-trademark",
+  "name": {
+    "en": "Renew Registration of Trademark",
+    "ar": "تجديد قيد علامة تجارية"
+  },
+  "summary": {
+    "en": "This service allows the customer to submit an application for renewing the trademark's protection period for another ten years, without an additional examination or allowing others to object to the renewal.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب لتجديد مدة الحماية الخاصة بالعلامة التجارية لعشر سنوات أخرى من دون أي فحص إضافي ومن دون أن يسمح للغير بالاعتراض على التجديد."
+  },
+  "description": {
+    "en": "This service allows the customer to submit an application for renewing the trademark's protection period for another ten years, without an additional examination or allowing others to object to the renewal.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب لتجديد مدة الحماية الخاصة بالعلامة التجارية لعشر سنوات أخرى من دون أي فحص إضافي ومن دون أن يسمح للغير بالاعتراض على التجديد."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals",
+    "ar": "الشركات والمؤسسات والأفراد."
+  },
+  "processingTime": {
+    "value": 1,
+    "unit": "workingDays",
+    "note": {
+      "en": "1 working day",
+      "ar": "يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "from",
+      "amount": 750,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 750 publication fee.",
+              "ar": "750 درهم إماراتي رسوم النشر."
+            },
+            "amount": 750
+          },
+          {
+            "label": {
+              "en": "AED 5,750 final renewal fee (during the tenth (final) year of the current protection period)",
+              "ar": "5750 درهم إماراتي رسوم التجديد النهائي ( خلال السنة العاشرة الاخيرة) لمدة الحماية السارية)"
+            },
+            "amount": 5750
+          },
+          {
+            "label": {
+              "en": "AED 6,500 final renewal fee (within 6 months after the expiry of the protection period)",
+              "ar": "6500 درهم إماراتي رسوم التجديد النهائي ( خلال 6 اشهر بعد انتهاء مدة الحماية)"
+            },
+            "amount": 6500
+          },
+          {
+            "label": {
+              "en": "AED 8,250 final renewal fee (during the tenth (final) year of the current protection period)",
+              "ar": "8250 درهم إماراتي رسوم التجديد النهائي ( خلال السنة العاشرة الاخيرة) لمدة الحماية السارية."
+            },
+            "amount": 8250
+          },
+          {
+            "label": {
+              "en": "AED 9,750 final renewal fee (within 6 months after the expiry of the protection period)",
+              "ar": "9750 درهم إماراتي رسوم التجديد النهائي ( خلال 6 اشهر بعد انتهاء مدة الحماية) ."
+            },
+            "amount": 9750
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "The trademark must be registered and valid.",
+      "ar": "أن تكون العلامه التجاريه مسجله وسارية المفعول ."
+    },
+    {
+      "en": "The renewal application must be submitted within the tenth year of the current protection period or at most 6 months after the end of the protection period.",
+      "ar": "يشترط تقديم طلب التجديد خلال السنة العاشرة من مدة الحماية السارية او بحد اقصى 6 اشهر بعد انتهاء مدة الحماية."
+    },
+    {
+      "en": "The renewal is published in the trademarks bulletin.",
+      "ar": "يتم النشر عن التجديد في نشرة العلامات التجارية."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-THE-LEGAL-POWER-OF-ATTORNEY-IF",
+          "name": {
+            "en": "A copy of the legal power of attorney, if submitted through a registration agent, duly authenticated and certified and translated into Arabic (for companies, institutions or individuals outside the country).",
+            "ar": "نسخه من الوكالة القانونية في حال تقديمها عن طريق وكيل تسجيل موثقه ومصدقه حسب الأصول ومترجمه باللغه العربيه ."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application form and attach the required documents.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Electronic payment",
+        "ar": "دفع رسوم الخدمة"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "the renewal certificate is issued directly.",
+        "ar": "إصدار شهادة التجديد تلقائيا ."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/CategoryServices.aspx?CategoryID=4#",
+    "requiresLogin": true
+  }
+}

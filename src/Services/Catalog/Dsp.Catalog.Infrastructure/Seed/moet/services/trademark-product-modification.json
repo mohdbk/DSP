@@ -1,0 +1,126 @@
+{
+  "code": "TRADEMARK-PRODUCT-MODIFICATION",
+  "slug": "trademark-product-modification",
+  "name": {
+    "en": "Trademark Product Modification",
+    "ar": "تعديل بيان المنتجات"
+  },
+  "summary": {
+    "en": "This service allows the customer to submit a request for adding products or services allocated to the trademark; as listed under the same category for which the trademark is registered.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب بغرض إضافة أو إزاله منتجات أو خدمات مخصصة للعلامة بحيث تكون مدرجة تحت نفس الفئة التي سجلت فيها."
+  },
+  "description": {
+    "en": "This service allows the customer to submit a request for adding products or services allocated to the trademark; as listed under the same category for which the trademark is registered.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب بغرض إضافة أو إزاله منتجات أو خدمات مخصصة للعلامة بحيث تكون مدرجة تحت نفس الفئة التي سجلت فيها."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals.",
+    "ar": "الشركات والمؤسسات والأفراد."
+  },
+  "processingTime": {
+    "value": 15,
+    "unit": "workingDays",
+    "note": {
+      "en": "15 working Days.",
+      "ar": "5 أيام عمل ."
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 1100,
+      "currency": "AED"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "أن تكون العلامه التجاريه مسجله وسارية المفعول .\nلايمكن للمتعامل تغيير رقم الفئه التي سجلت عليها العلامه ."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "REQUIRED-DOCUMENTS",
+          "name": {
+            "en": "Trade license (for companies or institutions inside the country)\nA legal power of attorney if submitted through a registration agent\nValid registration certificate\nList of products or services amended, provided that they are in the same category in which the mark was registered .",
+            "ar": "نسخه من الوكاله القانونيه في حال تقديمها عن طريق وكيل تسجيل موثقه ومصدقه حسب الأصول ومترجمه باللغه العربيه .\nنسخة من قائمة بيان المنتجات أو الخدمات المعدلة على أن تكون على نفس الفئة التي سجلت عليها العلامة التجارية."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application data and attach the required documents.",
+        "ar": "تعبئه بيانات الطلب وإرفاق المستندات المطلوبه ."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Payment of fees.",
+        "ar": "سداد الرسوم ."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Verify the accuracy of the entered data and attached documents and send a message to the customer to fill in the deficiencies (if any).",
+        "ar": "التأكد من صحه البيانات المدخله والمستندات المرفقه وإرسال رساله للمتعامل لإستيفاء النواقص ( إن وجدت ) ."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/ProcessApplication.aspx?Action=New&WFID=59&CategoryID=4",
+    "requiresLogin": true
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "code": "CANCEL-TRADEMARK",
+  "slug": "cancel-trademark",
+  "name": {
+    "en": "Cancel Trademark",
+    "ar": "شطب العلامه بطلب من المالك"
+  },
+  "summary": {
+    "en": "This service allows the owner of the registered trademark or his legal agent to submit a request for cancelling the registration of a trademark",
+    "ar": "تتيح هذه الخدمة لمالك العلامة المسجلة أو وكيله القانوني تقديم طلب بغرض شطب تسجيل العلامة ."
+  },
+  "description": {
+    "en": "This service allows the owner of the registered trademark or his legal agent to submit a request for cancelling the registration of a trademark",
+    "ar": "تتيح هذه الخدمة لمالك العلامة المسجلة أو وكيله القانوني تقديم طلب بغرض شطب تسجيل العلامة ."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals",
+    "ar": "الشركات والمؤسسات والأفراد"
+  },
+  "processingTime": {
+    "value": 1,
+    "unit": "workingDays",
+    "note": {
+      "en": "work day",
+      "ar": "40 يوم"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 750,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 750 Publication Fee in the Official Trademark Bulletin",
+              "ar": "750 درهم إماراتي رسوم النشر في نشرة العلامات التجارية"
+            },
+            "amount": 750
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-THE-POWER-OF-ATTORNEY-IF",
+          "name": {
+            "en": "A copy of the power of attorney, if submitted through a registration agent, duly notarized and certified, and translated into Arabic.",
+            "ar": "نسخه من الوكالة القانونية في حال تقديمها عن طريق وكيل تسجيل موثقه ومصدقه حسب الأصول ومترجمه باللغه العربيه ."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "AN-OFFICIAL-LETTER-STATING-THE-TRADEMARK",
+          "name": {
+            "en": "An official letter stating the trademark owner's desire to cancel the trademark registration.",
+            "ar": "رسالة رسمية تفيد رغبت مالك العلامه بشطب تسجيل العلامه التجاريه ."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application form and attach the required documents.",
+        "ar": "تعبئه بيانات الطلب و ارفاق المستندات المطلوبة"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the service fee (AED 750).",
+        "ar": "دفع رسوم تقديم الخدمة (750 درهم إماراتي)."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The application will be forwarded to the relevant department for processing, and the applicant will be officially notified of the decision.",
+        "ar": "تحويل الطلب إلى القسم المختص للبت فيه وإبلاغ مقدم الطلب رسمياً بالقرار."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/ProcessApplication.aspx?Action=New&WFID=62&CategoryID=4",
+    "requiresLogin": true
+  }
+}

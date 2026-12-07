@@ -1,0 +1,149 @@
+{
+  "code": "ENQUIRE-ABOUT-REGISTRATION-OF-TRADEMARKS",
+  "slug": "enquire-about-registration-of-trademarks",
+  "name": {
+    "en": "Enquire About Registration of Trademarks",
+    "ar": "استعلام عن تسجيل العلامات التجارية"
+  },
+  "summary": {
+    "en": "This service allows the customer to submit a request for searching the trademarks registry, to investigate the existence of a trademark that has been submitted or registered, similar to the trademark proposed.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب بحث وتقصي في سجل العلامات التجارية عن علامة مطابقة تم إيداعها أو تسجيلها في ذات الفئة للعلامة المراد تقديمها."
+  },
+  "description": {
+    "en": "This service allows the customer to submit a request for searching the trademarks registry, to investigate the existence of a trademark that has been submitted or registered, similar to the trademark proposed.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب بحث وتقصي في سجل العلامات التجارية عن علامة مطابقة تم إيداعها أو تسجيلها في ذات الفئة للعلامة المراد تقديمها."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "informational",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals.",
+    "ar": "الشركات والمؤسسات والأفراد."
+  },
+  "processingTime": {
+    "unit": "instant",
+    "note": {
+      "en": "Immediate",
+      "ar": "فوري"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 350,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 350",
+              "ar": "رسوم الخدمه 350 درهم"
+            },
+            "amount": 350
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24hours",
+    "ar": "على مدار الساعة"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لاتوجد"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "N-A",
+          "name": {
+            "en": "N/A",
+            "ar": "لاتوجد"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data",
+        "ar": "تعبئة بيانات الطلب"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay The Fees",
+        "ar": "سداد الرسوم"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Receive the results of the inquiry at the same time",
+        "ar": "إصدار نتيجة الاستعلام تلقائيا"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Note: The inquiry result (whether a result appears or not) does not imply acceptance of the trademark registration application",
+        "ar": "تنويه: نتيجة الإستعلام (ظهور نتجية الإستعلام او عدم ظهور نتيجة الإستعلام) لا تعني قبول طلب تسجيل العلامة التجارية"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/ProcessApplication.aspx?Action=New&WFID=136&CategoryID=4",
+    "requiresLogin": true
+  }
+}

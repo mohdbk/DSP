@@ -1,0 +1,113 @@
+{
+  "code": "DATA-ENTRY-OF-REGISTERED-PRIVATE-JOINT-STOCK-COMPA",
+  "slug": "data-entry-of-registered-private-joint-stock-company",
+  "name": {
+    "en": "Data Entry of Registered Private Joint Stock Company",
+    "ar": "ادخال بيانات قيد شركة مساهمة خاصة مسجلة لدى الوزارة"
+  },
+  "summary": {
+    "en": "This service provides entrance of the Private Joint Stock Company data which is available for the registered companies on the E-Services Portal to upload the required attachments and data in the register of Private Joint Stock Companies.",
+    "ar": "تتيح هذه الخدمة إدخال بيانات الشركات المساهمة الخاصة المقيدة مسبقا قبل خدمة النظام الالكتروني الحديث ليتم ادراج بيانات قيدها والمرفقات في سجل الشركات المساهمة الخاصة إلكترونيا."
+  },
+  "description": {
+    "en": "This service provides entrance of the Private Joint Stock Company data which is available for the registered companies on the E-Services Portal to upload the required attachments and data in the register of Private Joint Stock Companies.",
+    "ar": "تتيح هذه الخدمة إدخال بيانات الشركات المساهمة الخاصة المقيدة مسبقا قبل خدمة النظام الالكتروني الحديث ليتم ادراج بيانات قيدها والمرفقات في سجل الشركات المساهمة الخاصة إلكترونيا."
+  },
+  "topic": "private-joint-stock-companies",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Private joint stock companies",
+    "ar": "شركات المساهمه الخاصة"
+  },
+  "processingTime": {
+    "value": 1,
+    "unit": "workingDays",
+    "note": {
+      "en": "1 working day",
+      "ar": "يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "none"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "The approval of the other concerned authorities shall be required in the event that the company's activity is subject to those authorities.",
+      "ar": "موافقة الجهات المعنية الأخرى في حال خضوع نشاط الشركة لتلك الجهات."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "REQUIRED-DOCUMENTS",
+          "name": {
+            "en": "A copy of the CVs and IDs of the founders/shareholders.\nA copy of the identities and attestations of members of the Board of Directors.\nA copy of the valid trade license of the company.\nA copy of the Articles of Association duly authenticated by a notary\nA bank certificate or a certificate from the external auditor indicating the deposit of capital, in full\nA copy of two audited budgets for the last two consecutive fiscal years.\nA copy of the Memorandum of Association duly authenticated.",
+            "ar": "نسخة من السيرة الذاتية للمؤسسين وهوياتهم أو رخصهم التجارية.\nنسخة من هويات وإقرارات أعضاء مجلس الإدارة.\nنسخة من رخصة تجارية سارية للشركة.\nنسخة من النظام الأساسي موثق لدى كاتب العدل.\nنسخة من الشهادة البنكية أو شهادة من مدقق الحسابات الخارجي تفيد إيداع كامل رأس المال.\nنسخة من ميزانيتين عموميتين مدققتين عن أخر سنتين ماليتين متصلتين.\nنسخة من عقد التأسيس موثق."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach documents.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Audit & review by the Ministry.",
+        "ar": "المراجعة والتدقيق من قبل الوزارة."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "company",
+  "searchKeywords": {
+    "en": [
+      "Private Joint Stock Companies"
+    ],
+    "ar": [
+      "الشركات المساهمة الخاصة"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/pjs/DataEntry",
+    "requiresLogin": true
+  }
+}

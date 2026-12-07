@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400..800&family=Inter:wght@400..800&family=Noto+Kufi+Arabic:wght@400..800&family=Roboto:wght@400..700&display=swap" />
+    <title>DSP Backoffice</title>
+    <script>
+      // Apply the stored theme and language before first paint (no light flash in dark mode, no LTR flash in Arabic).
+      // Mirrors @dsp/shared displaySettings (key "dsp.display") and the back-office i18n storage key.
+      ;(function () {
+        var html = document.documentElement
+        try {
+          var d = JSON.parse(localStorage.getItem('dsp.display') || '{}')
+          var theme = d.theme || 'auto'
+          var dark = theme === 'dark' || (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          if (dark) html.classList.add('dark')
+          if (d.motion === 'reduce') html.dataset.motion = 'reduce'
+          var lang = localStorage.getItem('dsp.backoffice.lang')
+          if (lang) {
+            html.lang = lang
+            html.dir = /^(ar|he|fa|ur)\b/.test(lang) ? 'rtl' : 'ltr'
+          }
+        } catch (e) {}
+      })()
+    </script>
+    <style>
+      /* Canvas colour before the stylesheet loads (aeblack-950 dark / whitely-100 light). */
+      html { background: oklch(0.991 0 0); }
+      html.dark { background: oklch(0.1593 0.0066 270.98); color-scheme: dark; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

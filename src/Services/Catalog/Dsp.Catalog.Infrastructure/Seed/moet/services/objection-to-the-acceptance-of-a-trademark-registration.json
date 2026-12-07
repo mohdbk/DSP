@@ -1,0 +1,152 @@
+{
+  "code": "OBJECTION-TO-THE-ACCEPTANCE-OF-A-TRADEMARK-REGISTR",
+  "slug": "objection-to-the-acceptance-of-a-trademark-registration",
+  "name": {
+    "en": "Objection to the Acceptance of a Trademark Registration",
+    "ar": "طلب اعتراض على قبول تسجيل علامة تجارية"
+  },
+  "summary": {
+    "en": "This service allows the client to submit a request to object to the acceptance of a trademark registration within thirty (30) days from the date of issuance of the trademark bulletin.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب بغرض الاعتراض على قبول تسجيل علامة تجارية خلال ثلاثين (30) يوم من تاريخ اصدار نشرة العلامات التجارية ."
+  },
+  "description": {
+    "en": "This service allows the client to submit a request to object to the acceptance of a trademark registration within thirty (30) days from the date of issuance of the trademark bulletin.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب بغرض الاعتراض على قبول تسجيل علامة تجارية خلال ثلاثين (30) يوم من تاريخ اصدار نشرة العلامات التجارية ."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals IP Agent.",
+    "ar": "الشركات والمؤسسات والأفراد ووكلاء التسجيل."
+  },
+  "processingTime": {
+    "value": 60,
+    "unit": "workingDays",
+    "note": {
+      "en": "60 Works Days",
+      "ar": "60 يوم عمل ."
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 7500,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "7500 AED",
+              "ar": "7500 درهم للطلب ."
+            },
+            "amount": 7500
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-THE-POWER-OF-ATTORNEY-IF",
+          "name": {
+            "en": "A copy of the power of attorney, if submitted through a registration agent, duly notarized and certified, and translated into Arabic.",
+            "ar": "نسخه من الوكاله القانونيه في حال تقديمها عن طريق وكيل تسجيل موثقه ومصدقه حسب الأصول ومترجمه باللغه العربيه ."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "STATEMENT-OF-OBJECTION",
+          "name": {
+            "en": "Statement of objection.",
+            "ar": "لائحة الاعتراض"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application form and attach the required documents.",
+        "ar": "تعبئه بيانات الطلب وإرفاق المستندات المطلوبه ."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fees.",
+        "ar": "سداد الرسوم ."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The application will be forwarded to the relevant department, and the applicant will be officially notified of the decision and given 30 days to respond to any objections. A hearing date will then be scheduled to address the objection.",
+        "ar": "سيتم تحويل الطلب إلى القسم المختص وإبلاغ مقدم الطلب رسميا بالقرار وإعطائه 30 يوم للرد على الإعتراض ومنها تحديد جلسه للبت بالإعتراض ."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/ProcessApplication.aspx?Action=New&WFID=155&CategoryID=4",
+    "requiresLogin": true
+  }
+}

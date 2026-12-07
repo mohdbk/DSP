@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Http" />
+    <PackageReference Include="JsonSchema.Net" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+    <PackageReference Include="Aspire.Microsoft.EntityFrameworkCore.SqlServer" />
+    <PackageReference Include="Rebus" />
+    <PackageReference Include="Rebus.RabbitMq" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Dsp.Platform.Application/Dsp.Platform.Application.csproj" />
+    <ProjectReference Include="../Dsp.Contracts/Dsp.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Dsp.Platform.Tests" />
+  </ItemGroup>
+</Project>

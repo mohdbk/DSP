@@ -1,0 +1,152 @@
+{
+  "code": "COMPLAINTS-AGAINST-TRADEMARK-INFRINGEMENT",
+  "slug": "complaints-against-trademark-infringement",
+  "name": {
+    "en": "Complaints against Trademark Infringement",
+    "ar": "شكاوى التعدي على علامة تجارية"
+  },
+  "summary": {
+    "en": "This service allows the owner of a registered trademark, pursuant to the law, to submit a complaint against any person who forges or mimics the trademark, in a manner that misleads the public - insofar as the goods or services - for which the original trademark stands.",
+    "ar": "تتيح هذه الخدمة لمالك العلامة التجارية المسجلة طبقاً للقانون تقديم طلب للشكوى على كل شخص قام بتزوير أو تقليد العلامة بطريقة تدعو إلى تضليل الجمهور سواء من حيث السلع أو الخدمات التي تتميز بها العلامة الأصلية."
+  },
+  "description": {
+    "en": "This service allows the owner of a registered trademark, pursuant to the law, to submit a complaint against any person who forges or mimics the trademark, in a manner that misleads the public - insofar as the goods or services - for which the original trademark stands.",
+    "ar": "تتيح هذه الخدمة لمالك العلامة التجارية المسجلة طبقاً للقانون تقديم طلب للشكوى على كل شخص قام بتزوير أو تقليد العلامة بطريقة تدعو إلى تضليل الجمهور سواء من حيث السلع أو الخدمات التي تتميز بها العلامة الأصلية."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals",
+    "ar": "الشركات والمؤسسات والأفراد"
+  },
+  "processingTime": {
+    "value": 15,
+    "unit": "workingDays",
+    "note": {
+      "en": "15 Working Days",
+      "ar": "15 يوم عمل ."
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 2250,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 2250",
+              "ar": "2250 درهم للطلب ."
+            },
+            "amount": 2250
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "The trademark must be registered and valid.",
+      "ar": "أن تكون العلامه التجاريه مسجله و سارية المفعول ."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-DULY-NOTARIZED-AND-CERTIFIED-POWER-OF",
+          "name": {
+            "en": "A duly notarized and certified power of attorney, translated into Arabic, if the complaint is being filed through a legal representative.",
+            "ar": "نسخه من الوكاله القانونيه في حال تقديمها عن طريق وكيل قانوني موثقه ومصدقه حسب الأصول ومترجمه باللغه العربيه ."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "DOCUMENTS-SUPPORTING-THE-COMPLAINT",
+          "name": {
+            "en": "Documents supporting the complaint.",
+            "ar": "المستند الدال على الشكوى."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application form and attach the required documents.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fees.",
+        "ar": "سداد الرسوم ."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The application will be forwarded to the relevant department for a decision, and the applicant will be officially notified of the decision.",
+        "ar": "سيتم تحويل الطلب إلى القسم المختص وذلك لإتخاذ القرار، وإبلاغ مقدم الطلب رسميًا بالقرار."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/ProcessApplication.aspx?Action=New&WFID=170&CategoryID=4",
+    "requiresLogin": true
+  }
+}

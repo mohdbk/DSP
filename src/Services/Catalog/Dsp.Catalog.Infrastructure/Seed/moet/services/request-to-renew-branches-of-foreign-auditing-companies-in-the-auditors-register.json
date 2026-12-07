@@ -1,0 +1,154 @@
+{
+  "code": "REQUEST-TO-RENEW-BRANCHES-OF-FOREIGN-AUDITING-COMP",
+  "slug": "request-to-renew-branches-of-foreign-auditing-companies-in-the-auditors-register",
+  "name": {
+    "en": "Renewal of a professional license - branch of foreign accounting firm",
+    "ar": "تجديد ترخيص مهني - فرع مكتب محاسبة أجنبي"
+  },
+  "summary": {
+    "en": "This service allows branches of foreign accounting firms to renew their professional license.",
+    "ar": "تتيح هذه الخدمة السماح لفروع مكاتب المحاسبة الأجنبية بتجديد ترخيصهم المهني."
+  },
+  "description": {
+    "en": "This service allows branches of foreign accounting firms to renew their professional license.",
+    "ar": "تتيح هذه الخدمة السماح لفروع مكاتب المحاسبة الأجنبية بتجديد ترخيصهم المهني."
+  },
+  "topic": "auditing-accounts",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Branch of foreign accounting firms holding a professional license",
+    "ar": "فرع مكاتب المحاسبة الأجنبي الحاصل على ترخيص مهني"
+  },
+  "processingTime": {
+    "value": 1,
+    "unit": "workingDays",
+    "note": {
+      "en": "1 working days.",
+      "ar": "يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 7500,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 7,500 per branch and per year.",
+              "ar": "7,500 درهم إماراتي عن كل فرع وعن كل سنة."
+            },
+            "amount": 7500
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "Compliance with Ministerial Resolution No. 111 of 2022 regarding regulations for insurance against liability for professional errors ( https://www.moet.gov.ae/en/auditing-accounts-legislations )",
+      "ar": "الإلتزام بالقرار الوزاري رقم 111 لسنة 2022 بشأن ضوابط التأمين ضد المسؤولية عن الأخطاء المهنية ( https://www.moet.gov.ae/en/auditing-accounts-legislations )"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-THE-VALID-TRADE-LICENSE-OF-ALL",
+          "name": {
+            "en": "A copy of the valid trade license of all the branches of the company, issued by the concerned authorities.",
+            "ar": "نسخة سارية المفعول عن الرخصة التجارية الصادرة للشركة من السلطة المختصة."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-VALID-COPY-OF-PROFESSIONAL-INDEMNITY",
+          "name": {
+            "en": "A valid copy of professional indemnity insurance policies entered into with one of the insurance companies operating in the UAE.",
+            "ar": "نسخة سارية المفعول من وثيقة عقد تأمين ضد المسؤولية عن الأخطاء المهنية، مبرم مع إحدى شركات التأمين العاملة بالدولة."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application form, attach the required documents, and submit the application.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة وتقديم الطلب."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "The Ministry will review the application.",
+        "ar": "مراجعة الطلب من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the renewal fees, and the professional license will be issued automatically.",
+        "ar": "دفع رسوم التجديد , وإصدار الترخيص المهني تلقائيا."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12,
+    17
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "audit",
+  "searchKeywords": {
+    "en": [
+      "Auditing Accounts",
+      "Renew Auditor Register"
+    ],
+    "ar": [
+      "مدققي الحسابات",
+      "تجديد قيد مدقق حسابات"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/auditor/foreignCompanyrenewal",
+    "requiresLogin": true
+  }
+}

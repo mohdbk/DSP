@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <EmbeddedResource Include="Seed\*.process.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Elsa" />
+    <PackageReference Include="Elsa.Persistence.EFCore.SqlServer" />
+    <PackageReference Include="Elsa.Workflows.Api" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Dsp.Workflow.Engine.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Dsp.Workflow.Application/Dsp.Workflow.Application.csproj" />
+    <ProjectReference Include="../../../../src/Platform/Dsp.Platform.Infrastructure/Dsp.Platform.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

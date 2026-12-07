@@ -1,0 +1,259 @@
+{
+  "code": "REQUEST-FOR-REGISTERING-AN-INTEGRATED-CIRCUIT-LAYO",
+  "slug": "request-for-registering-an-integrated-circuit-layout",
+  "name": {
+    "en": "Request for Registering an Integrated Circuit Layout",
+    "ar": "تسجيل التصاميم التخطيطية للدوائر المتكاملة"
+  },
+  "summary": {
+    "en": "This service allows customers to submit an official request to the department for an integrated circuit layout design, as per the federal law and executive regulations.",
+    "ar": "تتيح هذه الخدمة للمتعاملين تقديم طلب رسمي للادارة للحصول على تسجيل التصاميم التخطيطية للدوائر المتكاملة وفق القانون الاتحادي واللائحة التنفيذية."
+  },
+  "description": {
+    "en": "This service allows customers to submit an official request to the department for an integrated circuit layout design, as per the federal law and executive regulations.",
+    "ar": "تتيح هذه الخدمة للمتعاملين تقديم طلب رسمي للادارة للحصول على تسجيل التصاميم التخطيطية للدوائر المتكاملة وفق القانون الاتحادي واللائحة التنفيذية."
+  },
+  "topic": "industrial-property",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Individuals and companies in UAE or from abroad",
+    "ar": "الأفراد والشركات ( داخل وخارج الدولة)"
+  },
+  "processingTime": {
+    "unit": "days",
+    "note": {
+      "en": "6 months for substantive Examination",
+      "ar": "6 أشهر من تاريخ دفع رسوم البحث والفحص حتى استلام نتيجة الفحص"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "from",
+      "amount": 100,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 500 for (Natural persons and small and medium-sized companies, small and medium-sized enterprises, and academic institutions)",
+              "ar": "500 درهم إماراتي (الافراد والشركات الصغيرة والمتوسطة والمؤسسات الاكاديمية)"
+            },
+            "amount": 500
+          },
+          {
+            "label": {
+              "en": "AED 1,000 for (Legal persons)",
+              "ar": "1,000 درهم إماراتي (الشركات)"
+            },
+            "amount": 1000
+          },
+          {
+            "label": {
+              "en": "AED 500 for (Natural persons and small and medium-sized companies, small and medium-sized enterprises, and academic institutions)",
+              "ar": "500 درهم إماراتي (الافراد والشركات الصغيرة والمتوسطة أو المؤسسات الصغرة والمتوسطة والمؤسسات الاكاديمية)"
+            },
+            "amount": 500
+          },
+          {
+            "label": {
+              "en": "AED 1,000 for (Legal persons)",
+              "ar": "1,000 درهم إماراتي (الشركات)"
+            },
+            "amount": 1000
+          },
+          {
+            "label": {
+              "en": "AED 100 for (Natural persons and small and medium-sized companies, small and medium-sized enterprises, and academic institutions)",
+              "ar": "100 درهم إماراتي (الافراد والشركات الصغيرة والمتوسطة أو المؤسسات الصغرة والمتوسطة والمؤسسات الاكاديمية)"
+            },
+            "amount": 100
+          },
+          {
+            "label": {
+              "en": "AED 200 for (Legal persons)",
+              "ar": "200 درهم إماراتي (الشركات)"
+            },
+            "amount": 200
+          },
+          {
+            "label": {
+              "en": "AED 500 for (Natural persons and small and medium-sized companies, small and medium-sized enterprises, and academic institutions)",
+              "ar": "500 درهم إماراتي (الافراد والشركات الصغيرة والمتوسطة أو المؤسسات الصغرة والمتوسطة والمؤسسات الاكاديمية)"
+            },
+            "amount": 500
+          },
+          {
+            "label": {
+              "en": "AED 1000 for (Legal persons)",
+              "ar": "1,000 درهم إماراتي (الشركات)"
+            },
+            "amount": 1000
+          },
+          {
+            "label": {
+              "en": "AED 400 for (Individuals and small and medium-sized companies, small and medium-sized enterprises, and academic institutions)",
+              "ar": "400 درهم إماراتي (الافراد والشركات الصغيرة والمتوسطة والمؤسسات الاكاديمية)"
+            },
+            "amount": 400
+          },
+          {
+            "label": {
+              "en": "AED 800 for (Companies)",
+              "ar": "800 درهم إماراتي (الشركات)"
+            },
+            "amount": 800
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "24 ساعة"
+  },
+  "requirements": [
+    {
+      "en": "Submitted applications will undergo the legal examination for formality documents and substantive examination by the department to ensure all requirements are met",
+      "ar": "تخضع الطلبات المودعة للفحص القانوني للوثائق المودعة والفحص الموضوعي من قبل الإدارة للتأكد من استيفاء جميع المتطلبات"
+    },
+    {
+      "en": "The applicant may object and file an appeal against the examiner rejection decision within 60 days from the decision",
+      "ar": "يحق لمقدم الطلب التظلم أو الاعتراض على قرار رفض الفاحص خلال 60 يوم من تاريخ القرار"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "IC-LAYOUT-DESIGN-IN-COMPUTER-READABLE",
+          "name": {
+            "en": "IC layout Design in Computer readable format in fiing date",
+            "ar": "التصميم تخطيطي حيث يمكن قراءته بواسطة الكمبيوتر (التسليم في تاريخ تقديم الطلب)"
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "EXPLANATION-OF-THE-DESIGN-ENGLISH-AND",
+          "name": {
+            "en": "Explanation of the design (English and Arabic in the filing date)",
+            "ar": "شرح التصميم (باللغة الإنجليزية والعربية يجب تسليمه في تاريخ تقديم الطلب)"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Choose the service from the list of E-Services.",
+        "ar": "تسجيل الدخول على موقع الوزارة"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Sign in with UAE PASS.",
+        "ar": "اختيار الخدمة من قائمة الخدمات الذكية"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach documents.",
+        "ar": "تعبئة بيانات الطلب وارفاق المرفقات"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fee: AED 500 for (Natural persons) AED 1,000 for (Legal persons)",
+        "ar": "الدفع الالكتروني (500 درهم إماراتي (الافراد والشركات الصغيرة والمتوسطة و المؤسسات الاكاديمية) و 1000درهم إماراتي (الشركات))"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "legal examination of the application",
+        "ar": "الفحص القانوني للطلب"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Notifying the applicant of the outcome of the formal and legal examination of the application",
+        "ar": "إخطار مقدم الطلب بنتيجة الفحص الشكلي والقانوني للطلب"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Examination by the technical examiner",
+        "ar": "إجراء الفحص الموضوعي من قبل الفاحص الفني"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Payment of registration fees (AED 400 for (Individuals and small and medium-sized companies, small and medium-sized enterprises, and academic institutions ) AED 800 for (Companies))",
+        "ar": "دفع رسوم التسجيل (400 درهم إماراتي (الافراد والشركات الصغيرة والمتوسطة أو المؤسسات الصغرة و المتوسطة والمؤسسات الاكاديمية) و 800 درهم إماراتي (الشركات))"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Registration and Issue certificate",
+        "ar": "اصدار الشهادة"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "patent",
+  "searchKeywords": {
+    "en": [
+      "Industrial Property"
+    ],
+    "ar": [
+      "الملكية الصناعية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/patent/ApplyforICLayoutDesign",
+    "requiresLogin": true
+  }
+}

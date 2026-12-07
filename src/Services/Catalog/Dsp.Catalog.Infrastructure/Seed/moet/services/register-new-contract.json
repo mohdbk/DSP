@@ -1,0 +1,159 @@
+{
+  "code": "REGISTER-NEW-CONTRACT",
+  "slug": "register-new-contract",
+  "name": {
+    "en": "Registration Service for Importers and Distributors of Intellectual Works",
+    "ar": "تسجيل مستوردي وموزعي المصنفات الفكرية"
+  },
+  "summary": {
+    "en": "Registration of copyrights covered by contracts of companies and establishments exercising the activity of importation and distribution of intellectual works.",
+    "ar": "تسجيل حقوق المصنفات المشمولة بعقود الشركات والمؤسسات التي تمارس نشاط إستيراد وتوزيع المصنفات."
+  },
+  "description": {
+    "en": "Registration of copyrights covered by contracts of companies and establishments exercising the activity of importation and distribution of intellectual works.",
+    "ar": "تسجيل حقوق المصنفات المشمولة بعقود الشركات والمؤسسات التي تمارس نشاط إستيراد وتوزيع المصنفات."
+  },
+  "topic": "intellectual-works",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals.",
+    "ar": "الشركات والمؤسسات والأفراد."
+  },
+  "processingTime": {
+    "value": 1,
+    "unit": "workingDays",
+    "note": {
+      "en": "One working day",
+      "ar": "يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 350,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 350 per request (provided that each request does not exceed ten works).",
+              "ar": "350 درهم إماراتي لكل طلب (على ألا يتجاوز الطلب الواحد عشر مصنفات)."
+            },
+            "amount": 350
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "Companies or establishments applying for this service shall have a media license from the official entity to conduct the activity of importing and distributing intellectual works.",
+      "ar": "یجب على الشركات أو المؤسسات التي تتقدم بطلباتها أن یكون لدیھا ترخیص إعلامي من جهه رسمية داخل الدولة لممارسة نشاط إستیراد وتوزیع المصنفات."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "ATTACH-A-COPY-OF-THE-CONTRACT-AND-AN",
+          "name": {
+            "en": "Attach a copy of the contract and an additional copy translated legally into Arabic duly attested.",
+            "ar": "إرفاق نسخة من العقد ونسخة اضافية مترجمة قانونيا للغة العربية (مصدقة حسب الأصول)."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-CONFIRMATION-LETTER-FROM-THE",
+          "name": {
+            "en": "A confirmation letter from the contracting company in addition to a previous contract. (In case of the type of request, \"adding a work to a contract\").",
+            "ar": "خطاب تأكيد من الشركة المتعاقد معها بالإضافة على عقد سابق (في حالة نوع الطلب إضافة مصنف على عقد)."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application form and attach the required documents.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fees.",
+        "ar": "دفع الرسوم"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The application will be reviewed by the ministry.",
+        "ar": "التدقيق والمراجعة الطلب من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The certificate will be issued automatically.",
+        "ar": "اصدار الشهادة تلقائيا."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    9
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "copyright",
+  "searchKeywords": {
+    "en": [
+      "Intellectual Works"
+    ],
+    "ar": [
+      "المصنفات الفكرية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/IP/IPManageContracts",
+    "requiresLogin": true
+  }
+}

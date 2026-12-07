@@ -1,0 +1,178 @@
+{
+  "code": "ENTITY-REGISTRATION",
+  "slug": "entity-registration",
+  "name": {
+    "en": "Entity registration",
+    "ar": "تسجيل جهة"
+  },
+  "summary": {
+    "en": "Register a company, establishment or other entity you represent.",
+    "ar": "تسجيل شركة أو مؤسسة أو جهة أخرى تمثلها."
+  },
+  "description": {
+    "en": "Started from your profile (My entities). An officer reviews the request; once approved, the entity is registered and you become its main representative.",
+    "ar": "يُقدَّم من ملفك الشخصي (جهاتي). يراجع موظف الطلب، وبعد الموافقة تُسجَّل الجهة وتصبح ممثلها الرئيسي."
+  },
+  "topic": "customer-service",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Owners, partners and authorised representatives",
+    "ar": "الملاك والشركاء والممثلون المفوضون"
+  },
+  "processingTime": {
+    "value": 3,
+    "unit": "workingDays",
+    "note": {
+      "en": "After complete documents are received",
+      "ar": "بعد استلام المستندات كاملة"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "none",
+      "amount": 0,
+      "currency": "AED"
+    },
+    "groups": [],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "على مدار الساعة"
+  },
+  "requirements": [
+    {
+      "en": "Representatives other than the owner attach an authorisation letter (power of attorney) issued by the entity.",
+      "ar": "يرفق الممثلون من غير المالك خطاب تفويض (وكالة) صادراً من الجهة."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Supporting documents",
+        "ar": "المستندات الداعمة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "AUTHORIZATION-LETTER",
+          "name": {
+            "en": "Authorisation letter (power of attorney)",
+            "ar": "خطاب التفويض (الوكالة)"
+          },
+          "mandatory": false,
+          "subItems": []
+        },
+        {
+          "code": "TRADE-LICENCE-COPY",
+          "name": {
+            "en": "Trade licence copy",
+            "ar": "نسخة الرخصة التجارية"
+          },
+          "mandatory": false,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "From your profile, open My entities and choose Register.",
+        "ar": "من ملفك الشخصي افتح جهاتي واختر تسجيل."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Enter the entity's details, your role and attach the required documents.",
+        "ar": "أدخل بيانات الجهة ودورك وأرفق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "An officer reviews the request.",
+        "ar": "يراجع الموظف الطلب."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Once approved, the entity appears in My entities.",
+        "ar": "بعد الموافقة تظهر الجهة في جهاتي."
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "en": "The entity registered in your profile",
+      "ar": "الجهة مسجلة في ملفك الشخصي"
+    }
+  ],
+  "legalBasis": [],
+  "termsAndConditions": {
+    "en": "The applicant is responsible for the accuracy of the information provided.",
+    "ar": "مقدم الطلب مسؤول عن صحة البيانات المقدمة."
+  },
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    4
+  ],
+  "contact": {
+    "phone": "80051115",
+    "email": "info@example.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "certificate",
+  "searchKeywords": {
+    "en": [],
+    "ar": []
+  },
+  "application": {
+    "mode": "internal",
+    "externalUrl": null,
+    "requiresLogin": true,
+    "form": {
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "required": [
+          "entity",
+          "representative",
+          "termsAccepted"
+        ],
+        "properties": {
+          "entity": {
+            "type": "object"
+          },
+          "representative": {
+            "type": "object"
+          },
+          "termsAccepted": {
+            "type": "boolean",
+            "const": true
+          }
+        }
+      },
+      "uiSchema": {}
+    },
+    "workflow": {
+      "definitionId": "entity-registration"
+    },
+    "registry": {
+      "registersEntities": true
+    }
+  },
+  "visibility": "hidden"
+}

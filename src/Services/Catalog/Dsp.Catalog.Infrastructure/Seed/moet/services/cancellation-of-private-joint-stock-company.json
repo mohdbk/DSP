@@ -1,0 +1,157 @@
+{
+  "code": "CANCELLATION-OF-PRIVATE-JOINT-STOCK-COMPANY",
+  "slug": "cancellation-of-private-joint-stock-company",
+  "name": {
+    "en": "Cancellation of Private Joint Stock Company",
+    "ar": "إلغاء قيد الشركات المساهمة الخاصة"
+  },
+  "summary": {
+    "en": "This service allows customers to cancel the registration of a company that is registered in the private joint stock company register at the Ministry of Economy.",
+    "ar": "تتيح هذه الخدمة للمتعاملين الغاء قيد شركة مقيدة في سجل الشركات المساهمة الخاصة لدى وزارة الاقتصاد."
+  },
+  "description": {
+    "en": "This service allows customers to cancel the registration of a company that is registered in the private joint stock company register at the Ministry of Economy.",
+    "ar": "تتيح هذه الخدمة للمتعاملين الغاء قيد شركة مقيدة في سجل الشركات المساهمة الخاصة لدى وزارة الاقتصاد."
+  },
+  "topic": "private-joint-stock-companies",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Private joint stock companies",
+    "ar": "شركات المساهمه الخاصة"
+  },
+  "processingTime": {
+    "value": 1,
+    "unit": "workingDays",
+    "note": {
+      "en": "1 working day",
+      "ar": "يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "none"
+    },
+    "fines": [
+      {
+        "text": {
+          "en": "There may be a delay fee if they are late in renewing their registration.",
+          "ar": "تنويه: قد يكون هناك غرامات تأخير في حال تأخرها على تجديد قيدها."
+        },
+        "amounts": []
+      }
+    ]
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "A general assembly meeting must be convened to appoint a certified liquidator and determine the liquidation period and the liquidator’s fees, or in the event that the private joint stock company converts to another legal form.",
+      "ar": "يجب عقد اجتماع جمعية عمومية لتعيين مصفي وتحديد مدة التصفية وأتعاب المصفي أو في حال تحول الشركة المساهمة الخاصة إلى شكل قانوني أخر."
+    },
+    {
+      "en": "The approval of the other concerned authorities shall be required in the event that the company's activity is subject to those authorities.",
+      "ar": "موافقة الجهات المعنية الأخرى في الدولة في حال خضوع نشاط الشركة لتلك الجهات."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-THE-MINUTES-OF-THE-GENERAL",
+          "name": {
+            "en": "A copy of the minutes of the general assembly's meeting, approving company liquidation and appointing the certified liquidator to supervise liquidation procedures, or minutes of the General Assembly confirming changing the Legal Form.",
+            "ar": "نسخة من محضر اجتماع الجمعية العمومية بالموافقة على تصفية الشركة وتعيين المصفي المعتمد لمباشرة إجراءات التصفية أو محضر الجمعية العمومية لتغيير الشكل القانوني."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "PUBLISH-THE-INVITATION-TO-THE-GENERAL",
+          "name": {
+            "en": "Publish the invitation to the General Assembly meeting in two daily local newspapers, one of them issued in Arabic.",
+            "ar": "نشر الدعوة لإجتماع الجمعية العمومية في صحيفتين محليتين يوميتين تصدر إحداهما على الأقل باللغة العربية."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-LETTER-FROM-THE-LIQUIDATOR",
+          "name": {
+            "en": "A copy of the letter from the liquidator confirming acceptance of appointment (in case of liquidation).",
+            "ar": "نسخة من خطاب المصفي يفيد بموافقته على قبول مهمة التصفية (في حال التصفية)."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach documents.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fee (if any).",
+        "ar": "دفع رسوم (ان وجدت)."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Audit & review by the Ministry.",
+        "ar": "المراجعة والتدقيق من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Issue a registration certificate automatically",
+        "ar": "اصدار الشهادة تلقائيا."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "company",
+  "searchKeywords": {
+    "en": [
+      "Private Joint Stock Companies"
+    ],
+    "ar": [
+      "الشركات المساهمة الخاصة"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/pjs/Cancellation",
+    "requiresLogin": true
+  }
+}

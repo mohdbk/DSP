@@ -1,0 +1,156 @@
+{
+  "code": "SUBMIT-A-COMPLAINT-AGAINST-AN-AUDITOR-S",
+  "slug": "submit-a-complaint-against-an-auditor-s",
+  "name": {
+    "en": "Submit a complaint against an auditor's",
+    "ar": "تقديم شكوى على مدقق حسابات"
+  },
+  "summary": {
+    "en": "This service allows for filing a complaint against a Chartered Accountant or accounting firm that has obtained a professional license from the Ministry.",
+    "ar": "تتيح هذه الخدمة السماح بتقديم شكوى ضد أحد المحاسبين القانونيين أو مكاتب المحاسبة الحاصلين على ترخيص مهني من الوزارة."
+  },
+  "description": {
+    "en": "This service allows for filing a complaint against a Chartered Accountant or accounting firm that has obtained a professional license from the Ministry.",
+    "ar": "تتيح هذه الخدمة السماح بتقديم شكوى ضد أحد المحاسبين القانونيين أو مكاتب المحاسبة الحاصلين على ترخيص مهني من الوزارة."
+  },
+  "topic": "auditing-accounts",
+  "audiences": [
+    "individuals"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Natural persons",
+    "ar": "أفراد"
+  },
+  "processingTime": {
+    "value": 120,
+    "unit": "days",
+    "note": {
+      "en": "120 days from the date the complaint was accepted",
+      "ar": "120 يوم من تاريخ قبول الشكوى"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 7500,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "Request fees: AED 7,500",
+              "ar": "رسوم الطلب: 7,500 درهم إماراتي."
+            },
+            "amount": 7500
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعة"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "SUBMIT-THE-COMPLAINT-MEMO-WITH-THE",
+          "name": {
+            "en": "Submit the complaint memo with the supporting documents attached.",
+            "ar": "تقديم مذكرة الشكوى مع إرفاق المستندات الداعمة."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach documents.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fee .",
+        "ar": "دفع الرسوم ."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": ". Application review by the Ministry",
+        "ar": "مراجعة الطلب من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Referral of the complaint documents to the Professional Compliance Committee.",
+        "ar": "إحالة أوراق الشكوى إلى لجنة الامتثال المهني"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Issuance of the Professional Compliance Committee's decision.",
+        "ar": "اصدار قرار لجنة الامتثال المهني"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "audit",
+  "searchKeywords": {
+    "en": [
+      "Auditing Accounts"
+    ],
+    "ar": [
+      "مدققي الحسابات"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/auditor/GeneralComplaintRequest",
+    "requiresLogin": true
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "code": "CONSUMER-PROTECTION-AND-COMMERCIAL-CONTROL-VIOLATI",
+  "slug": "consumer-protection-and-commercial-control-violation-fine-payments",
+  "name": {
+    "en": "Consumer protection and commercial control Violation Fine Payments",
+    "ar": "دفع مخالفات حماية المستهلك والرقابة التجارية"
+  },
+  "summary": {
+    "en": "This service allows payment of administrative penalties imposed on the provider when it violates any of the provisions of Federal Law No. 15 of 2020.",
+    "ar": "تتيح هذه الخدمة دفع مخالفات الجزاءات الادارية على المزود عند مخالفته لاي من افعال التي تقع بالمخالفة لاي حكم من احكام القانون الاتحادي رقم 15 لسنة 2020"
+  },
+  "description": {
+    "en": "This service allows payment of administrative penalties imposed on the provider when it violates any of the provisions of Federal Law No. 15 of 2020.",
+    "ar": "تتيح هذه الخدمة دفع مخالفات الجزاءات الادارية على المزود عند مخالفته لاي من افعال التي تقع بالمخالفة لاي حكم من احكام القانون الاتحادي رقم 15 لسنة 2020"
+  },
+  "topic": "consumer-protection",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "companies",
+    "ar": "الشركات"
+  },
+  "processingTime": {
+    "unit": "instant",
+    "note": {
+      "en": "Immediate",
+      "ar": "فوري"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "none"
+    }
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "على مدار الساعة"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لايوجد"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "TRADE-LICENSE",
+          "name": {
+            "en": "Trade license.",
+            "ar": "الرخصة التجارية."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application details",
+        "ar": "تعبئة بيانات الطلب"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay fines",
+        "ar": "دفع المخالفه ."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Receive the payment receipt",
+        "ar": "إستلام إيصال الدفع ."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "consumer",
+  "searchKeywords": {
+    "en": [
+      "Consumer Protection and Commercial Control"
+    ],
+    "ar": [
+      "حماية المستهلك والرقابة التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/CategoryServices.aspx?CategoryID=29",
+    "requiresLogin": true
+  }
+}

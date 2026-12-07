@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Dsp.Access.Application/Dsp.Access.Application.csproj" />
+    <ProjectReference Include="../../../../src/Platform/Dsp.Platform.Infrastructure/Dsp.Platform.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,159 @@
+{
+  "code": "TRADEMARK-MORTGAGE-CANCELLATION",
+  "slug": "trademark-mortgage-cancellation",
+  "name": {
+    "en": "Trademark Mortgage Cancellation",
+    "ar": "إلغاء الرهن لعلامة تجارية"
+  },
+  "summary": {
+    "en": "This service allows the trademark owner to submit a request for cancelling the trademark mortgage, following the lapse thereof.",
+    "ar": "تتيح هذه الخدمة لمالك العلامة التجارية تقديم طلب بغرض شطب رهن العلامة بعد انقضاء الرهن."
+  },
+  "description": {
+    "en": "This service allows the trademark owner to submit a request for cancelling the trademark mortgage, following the lapse thereof.",
+    "ar": "تتيح هذه الخدمة لمالك العلامة التجارية تقديم طلب بغرض شطب رهن العلامة بعد انقضاء الرهن."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals.",
+    "ar": "الشركات والمؤسسات والأفراد."
+  },
+  "processingTime": {
+    "value": 1,
+    "unit": "workingDays",
+    "note": {
+      "en": "work day",
+      "ar": "يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 1100,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "350 dirhams for the application.",
+              "ar": "350 درهم للطلب ."
+            },
+            "amount": 350
+          },
+          {
+            "label": {
+              "en": "750 dirhams for publication in the trademarks bulletin (total 1100 dirhams).",
+              "ar": "750 درهم للنشر في نشرة العلامات التجارية ( المجموع 1100 درهم )."
+            },
+            "amount": 1100
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعة"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-THE-POWER-OF-ATTORNEY-IF",
+          "name": {
+            "en": "A copy of the power of attorney, if submitted through a registration agent, duly notarized and certified, and translated into Arabic.",
+            "ar": "نسخه من الوكالة القانونية في حال تقديمها عن طريق وكيل تسجيل موثقه ومصدقه حسب الأصول ومترجمه باللغه العربيه ."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "DOCUMENT-OF-THE-CANCELLATION-TRADEMARK",
+          "name": {
+            "en": "Document of the cancellation trademark mortgage.",
+            "ar": "المستند الدال على إلغاء الرهن"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application form and attach the required documents.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fees.",
+        "ar": "دفع رسوم الخدمة (1,100 درهم إماراتي)."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The application will be forwarded to the relevant department for review, and the applicant will be officially notified of the decision.",
+        "ar": "سيتم تحويل الطلب إلى القسم المختص للبت فيه وإبلاغ مقدم الطلب رسمياً بالقرار."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/ProcessApplication.aspx?Action=New&WFID=174&CategoryID=4",
+    "requiresLogin": true
+  }
+}

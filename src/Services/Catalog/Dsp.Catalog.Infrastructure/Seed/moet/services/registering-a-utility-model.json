@@ -1,0 +1,348 @@
+{
+  "code": "REGISTERING-A-UTILITY-MODEL",
+  "slug": "registering-a-utility-model",
+  "name": {
+    "en": "Registering a Utility Model",
+    "ar": "تسجيل شهادة منفعة"
+  },
+  "summary": {
+    "en": "This service allows customers to submit an official request to the department for a Utility Model for tangible subject matter, such as a device, as per federal law and executive regulations. The patent certificate is granted for 10 years and a maximum of 50 claims. You can apply for this service by individuals, companies, or an agent's office through the website",
+    "ar": "تيح هذه الخدمة للعملاء تقديم طلب رسمي إلى الادارة للحصول على شهادة المنفعة لموضوع ملموس مثل الجهاز، وذلك وفقًا للقانون الاتحادي واللائحة التنفيذية.\nتمنح شهادة المنفعة حماية لمدة 10 سنوات وبحد اقصى 10 عناصر حماية.\nيمكن التقديم على هذه الخدمة من خلال الأفراد، الشركات أو مكتب وكيل عن طريق الموقع الإلكتروني."
+  },
+  "description": {
+    "en": "This service allows customers to submit an official request to the department for a Utility Model for tangible subject matter, such as a device, as per federal law and executive regulations. The patent certificate is granted for 10 years and a maximum of 50 claims. You can apply for this service by individuals, companies, or an agent's office through the website",
+    "ar": "تيح هذه الخدمة للعملاء تقديم طلب رسمي إلى الادارة للحصول على شهادة المنفعة لموضوع ملموس مثل الجهاز، وذلك وفقًا للقانون الاتحادي واللائحة التنفيذية.\nتمنح شهادة المنفعة حماية لمدة 10 سنوات وبحد اقصى 10 عناصر حماية.\nيمكن التقديم على هذه الخدمة من خلال الأفراد، الشركات أو مكتب وكيل عن طريق الموقع الإلكتروني."
+  },
+  "topic": "industrial-property",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Individuals and companies",
+    "ar": "الافراد والشركات"
+  },
+  "processingTime": {
+    "unit": "days",
+    "note": {
+      "en": "(2) months from the date of submitting the application until the completion of the legal examination if all the submitted documents were correct\n(18) months from the date of paying examination fees until the date of receiving the examination results\n(2) months from the date of paying registration fees until the publication of the patent",
+      "ar": "( 2 ) أشهر من تاريخ تقديم الطلب حتى استكمال الفحص القانوني في حال ان جميع الوثائق المودعة صحيحة و مكتملة\n( 18 ) شهر من تاريخ دفع رسوم البحث والفحص حتى استلام نتيجة الفحص\n(2 ) أشهر من تاريخ دفع رسوم النشر حتى إصدار شهادة براءة الاختراع"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "from",
+      "amount": 100,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 400 for (individuals, small and medium enterprises, and academic institutions).",
+              "ar": "400 درهم إماراتي (للأفراد والشركات الصغيرة والمتوسطة أو المؤسسات الصغيرة والمتوسطة والمؤسسات الاكاديمية)."
+            },
+            "amount": 400
+          },
+          {
+            "label": {
+              "en": "AED 800 for (companies).",
+              "ar": "800 درهم إماراتي (الشركات)."
+            },
+            "amount": 800
+          },
+          {
+            "label": {
+              "en": "AED 1,000 for (individuals and companies).",
+              "ar": "1,000 درهم إماراتي (للأفراد والشركات)."
+            },
+            "amount": 1000
+          },
+          {
+            "label": {
+              "en": "AED 2,000 for (small and medium-sized companies, small and medium-sized enterprises, and academic institutions).",
+              "ar": "2,000 درهم إماراتي (الشركات الصغيرة والمتوسطة أو المؤسسات الصغيرة والمتوسطة والمؤسسات الاكاديمية)."
+            },
+            "amount": 2000
+          },
+          {
+            "label": {
+              "en": "AED 5,000 for (individuals and companies).",
+              "ar": "5,000 درهم إماراتي (للأفراد والشركات)."
+            },
+            "amount": 5000
+          },
+          {
+            "label": {
+              "en": "AED 2,500 for (small and medium-sized companies, small and medium-sized enterprises, and academic institutions).",
+              "ar": "2,500 درهم إماراتي (الشركات الصغيرة و المتوسطة أو المؤسسات الصغيرة و المتوسطة والمؤسسات الاكاديمية)."
+            },
+            "amount": 2500
+          },
+          {
+            "label": {
+              "en": "AED 500 for (individuals, small and medium enterprises, and academic institutions).",
+              "ar": "500 درهم (للأفراد والشركات الصغيرة والمتوسطة أو المؤسسات الصغيرة و المتوسطة والمؤسسات الاكاديمية)"
+            },
+            "amount": 500
+          },
+          {
+            "label": {
+              "en": "AED 1,000 for (companies).",
+              "ar": "1,000 درهم إماراتي (الشركات)."
+            },
+            "amount": 1000
+          },
+          {
+            "label": {
+              "en": "AED 100 for (individuals, small and medium enterprises, and academic institutions).",
+              "ar": "100 درهم إماراتي (للأفراد والشركات الصغيرة والمتوسطة أو المؤسسات الصغيرة والمتوسطة والمؤسسات الاكاديمية)."
+            },
+            "amount": 100
+          },
+          {
+            "label": {
+              "en": "AED 200 for (companies).",
+              "ar": "200 درهم إماراتي (الشركات)."
+            },
+            "amount": 200
+          },
+          {
+            "label": {
+              "en": "AED 500 for (individuals, small and medium enterprises, and academic institutions).",
+              "ar": "500 درهم إماراتي (للأفراد والشركات الصغيرة والمتوسطة أو المؤسسات الصغيرة والمتوسطة والمؤسسات الاكاديمية)."
+            },
+            "amount": 500
+          },
+          {
+            "label": {
+              "en": "AED 1.000 for (companies).",
+              "ar": "1,000 درهم إماراتي (الشركات)."
+            },
+            "amount": 1000
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "24 ساعة"
+  },
+  "requirements": [
+    {
+      "en": "Mandatory documents (full description, claims, and drawings if any) shall be attached – in Arabic or English– with the request. If the optional documents are not submitted, the Applicant shall be given 90 days to submit the missing documents after the notification.",
+      "ar": "يجب إرفاق الوثائق الإلزامية (الوصف الكامل، عناصر الحماية، الرسومات) باللغة العربية والإنجليزية وقت تقديم الطلب، وفي حال عدم استيفائها يتم منح صاحب الطلب مهلة 90 يوم لإرفاق باقي الوثائق المطلوبة."
+    },
+    {
+      "en": "The Applicant shall pay a penalty fee to reactivate the application once within 9 months.",
+      "ar": "بعد انتهاء مدة 90 يوم، يتوجب على مقدم الطلب دفع رسوم غرامة كي يتم تفعيل الطلب مرة أخرى خلال 9 أشهر."
+    },
+    {
+      "en": "Submitted applications shall undergo the legal examination for submitted documents and substantive examination by the Department to ensure that all patent requirements are met.",
+      "ar": "تخضع الطلبات المودعة للفحص القانوني للوثائق المودعة و الفحص الموضوعي من قبل الإدارة للتأكد من استيفاء جميع متطلبات براءة الاختراع"
+    },
+    {
+      "en": "The applicant may request an Express Examination on the first substantive Examination.",
+      "ar": "يمكن لمقدم الطلب التقديم على خدمة الفحص السريع للفحص الموضوعي الاول"
+    },
+    {
+      "en": "The applicant may object and file a grievance against the inspector’s rejection decision within 60 days of the decision.",
+      "ar": "يحق لمقدم الطلب التظلم أو الاعتراض على قرار رفض الفاحص خلال 60 يوم من تاريخ القرار"
+    },
+    {
+      "en": "The third party may file a post-grant re-examination within 90 days from publication date.",
+      "ar": "يمكن لطرف ثالث التقدم على اعداة الفحص بعد المنح خلال 90 يوم من تاريخ النشر"
+    },
+    {
+      "en": "Basic requirements for acquiring utility rights:\n- The invention must be industrially viable\n- The invention must be new; it must not be known to the public before the filing date.\n- The invention must involve an inventive step.\n- The specifications must be drafted clearly with sufficient technical disclosure so that an ordinary person may understand the invention.\n- The maximum number of claims is 50.",
+      "ar": "المتطلبات الأساسية للحصول على شهادة منفعة\n- أن يكون الاختراع قابل للتطبيق الصناعي.\n- أن يكون الاختراع جديداً وألا يكون معروفاً للجمهور قبل تاريخ إيداع الطلب.\n- أن يتضمن الاختراع الخطوة الإبداعية.\n- الحد الاقصى لعدد عناصر الحماية 10"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "REQUIRED-DOCUMENTS",
+          "name": {
+            "en": "Documents required for individuals\nMandatory\nClaims (Arabic, English)\nDetailed description (Arabic, English), and drawings, if any.\nPower of Attorney (for residents outside the UAE).\nOptional\nAbstract (Arabic or English).\nA certified copy of the priority request (if any).\nSequence Listing (biotech inventions) (if any).\nOther documents (if any).\nDocuments required for companies\nMandatory\nClaims (Arabic, English)\nDetailed description (Arabic, English), and drawings, if any.\nDeed of Assignment.\nPower of Attorney (for companies registered outside the UAE).\nA copy of the valid trade license.\nA copy of the Emirates ID card.\nA copy of the Memorandum of Association.\nOptional\nAbstract (Arabic or English).\nA certified copy of the priority request (if any).\nSequence Listing (biotech inventions) (if any).\nOther documents (if any).",
+            "ar": "الوثائق المطلوبة للأفراد\nوثائق إلزامية:\nتعبئة عناصر الحماية في النظام (باللغة العربية والإنجليزية).\nتعبئة الوصف التفصيلي (باللغة العربية والإنجليزية) وإضافة الرسومات (إن وجدت).\nالوكالة القانونية (للمقيمون خارج الدولة).\nوثائق اختيارية:\nالوصف المختصر (باللغة العربية أوالإنجليزية)\nنسخة مصدق عليها لطلب أولوية (إن وجدت).\nوثائق أخرى (إن وجدت).\nالوثائق المطلوبة للشركات\nوثائق إلزامية:\nتعبئة عناصر الحماية (باللغة العربية أوالإنجليزية).\nتعبئة الوصف التفصيلي (باللغة العربية والإنجليزية) وإضافة الرسومات (إن وجدت).\nنسخة من مستند التنازل.\nالوكالة القانونية (للشركات المسجلة خارج الدولة).\nنسخة من رخصة تجارية سارية المفعول.\nنسخة من بطاقة الهوية الإماراتية.\nنسخة من عقد التأسيس.\nوثائق اختيارية:\nالوصف المختصر (باللغة العربية أوالإنجليزية).\nنسخة مصدق عليها لطلب أولوية (إن وجدت).\nالوكالة القانونية (إن وجدت).\nوثائق أخرى (إن وجدت)."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Choose the service from the list of E-Services.",
+        "ar": "اختيار الخدمة من قائمة الخدمات الالكترونية."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Sign in with UAE PASS.",
+        "ar": "تسجيل الدخول باستخدام الهوية الرقمية."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Review the applicant's data by the Department to accept the request.",
+        "ar": "مراجعة بيانات مقدم الطلب من قبل الأدارة لقبول الطلب."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach documents.",
+        "ar": "تعبئة بيانات الطلب وارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fee.",
+        "ar": "دفع رسوم الخدمة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Conduct the formality examination.",
+        "ar": "اجراء الفحص الشكلي."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Ensure the correctness of the entered data and attached documents and send a message to the customer to complete the missing data (if any).",
+        "ar": "التأكد من صحة البيانات المدخلة والمستندات المرفقة وارسال رسالة للمتعامل لاستيفاء النواقص (إن وجدت)."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Legal examination procedure.",
+        "ar": "إجراء الفحص القانوني."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Ensure the accuracy of the entered data and attached documents, and send a message to the client to complete any missing information (if any).",
+        "ar": "التأكد من صحة البيانات المدخلة والمستندات المرفقة وارسال رسالة للمتعامل لاستيفاء النواقص (إن وجدت)."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Invite to conduct the substantive examination.",
+        "ar": "الدعوة للفحص الموضوعي."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fees for the substantive examination.",
+        "ar": "دفع رسوم الفحص الموضوعي."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Conduct the substantive examination by the technical examiner.",
+        "ar": "إجراء الفحص الموضوعي من قبل الفاحص الفني."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Submit the research and examination report according to the technical examiner.",
+        "ar": "إصدار تقرير البحث والفحص وفق الفاحص الفني."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Apply for the second examination (if required).",
+        "ar": "التقديم على الفحص الثاني (اذا تطلب الامر)."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the request fee.",
+        "ar": "إيداع ودفع رسوم النشر."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Register the patent.",
+        "ar": "تسجيل براءة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Publish the patent by the Department.",
+        "ar": "النشر من قبل الأدارة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "If the application meets all the conditions, the certificate will be issued.",
+        "ar": "وفي حال استيفاء الطلب لجميع الشروط يتم اصدار الشهادة."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    9
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "patent",
+  "searchKeywords": {
+    "en": [
+      "Industrial Property"
+    ],
+    "ar": [
+      "الملكية الصناعية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/Patent/ApplyForPatentFillingService",
+    "requiresLogin": true
+  }
+}

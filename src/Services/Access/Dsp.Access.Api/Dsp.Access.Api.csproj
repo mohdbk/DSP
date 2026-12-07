@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Dsp.Access.Infrastructure/Dsp.Access.Infrastructure.csproj" />
+    <ProjectReference Include="../../../../src/Platform/Dsp.Platform.Web/Dsp.Platform.Web.csproj" />
+    <ProjectReference Include="../../../../src/Aspire/Dsp.ServiceDefaults/Dsp.ServiceDefaults.csproj" />
+  </ItemGroup>
+</Project>

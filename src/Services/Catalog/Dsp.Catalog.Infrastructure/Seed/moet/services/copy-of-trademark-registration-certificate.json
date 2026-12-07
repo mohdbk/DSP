@@ -1,0 +1,142 @@
+{
+  "code": "COPY-OF-TRADEMARK-REGISTRATION-CERTIFICATE",
+  "slug": "copy-of-trademark-registration-certificate",
+  "name": {
+    "en": "Copy of Trademark Registration Certificate",
+    "ar": "إصدار صورة طبق الأصل من شهادة التسجيل"
+  },
+  "summary": {
+    "en": "This service allows the customer to submit a request for issuing a true copy of the trademark registration certificate.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب بغرض إصدار صورة طبق الأصل من شهادة تسجيل العلامة التجارية."
+  },
+  "description": {
+    "en": "This service allows the customer to submit a request for issuing a true copy of the trademark registration certificate.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب بغرض إصدار صورة طبق الأصل من شهادة تسجيل العلامة التجارية."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals",
+    "ar": "الشركات والمؤسسات والأفراد"
+  },
+  "processingTime": {
+    "unit": "instant",
+    "note": {
+      "en": "instant",
+      "ar": "فوري"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 150,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "150 AED",
+              "ar": "رسوم الخدمه 150 درهم"
+            },
+            "amount": 150
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا توجد"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "N-A",
+          "name": {
+            "en": "N/A",
+            "ar": "لا توجد"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application form and attach the required documents.",
+        "ar": "تعبئه بيانات الطلب وارفاق المستندات المطلوبه"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the service fee (AED 150).",
+        "ar": "دفع رسوم تقديم الخدمة (150 درهم إماراتي)."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Download the certificate from the workspace (Outputs).",
+        "ar": "تحميل الشهادة من مساحة العمل (المخرجات)."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/ProcessApplication.aspx?Action=New&WFID=164&CategoryID=4",
+    "requiresLogin": true
+  }
+}

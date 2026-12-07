@@ -1,0 +1,20 @@
+{
+  "name": "dsp-web",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "lint": "node scripts/check-ui.mjs && npm run lint --workspaces --if-present",
+    "dev:portal": "npm run dev -w @dsp/portal",
+    "dev:backoffice": "npm run dev -w @dsp/backoffice",
+    "check-ui": "node scripts/check-ui.mjs --verbose"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

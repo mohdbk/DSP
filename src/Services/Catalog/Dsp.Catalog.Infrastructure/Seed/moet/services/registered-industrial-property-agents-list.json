@@ -1,0 +1,164 @@
+{
+  "code": "REGISTERED-INDUSTRIAL-PROPERTY-AGENTS-LIST",
+  "slug": "registered-industrial-property-agents-list",
+  "name": {
+    "en": "Registered Industrial Property Agents List",
+    "ar": "قائمة وكلاء الملكية الصناعية المسجلين"
+  },
+  "summary": {
+    "en": "This service allows the agent to renew his annual registration.",
+    "ar": "تتيح هذه الخدمة للوكيل تقديم طلبه لتجديد تسجيله السنوي."
+  },
+  "description": {
+    "en": "This service allows the agent to renew his annual registration.",
+    "ar": "تتيح هذه الخدمة للوكيل تقديم طلبه لتجديد تسجيله السنوي."
+  },
+  "topic": "industrial-property",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Individuals and companies",
+    "ar": "الأفراد والشركات."
+  },
+  "processingTime": {
+    "unit": "days",
+    "note": {
+      "en": "1 month",
+      "ar": "1 شهر"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "none"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "24 ساعة"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-THE-PREVIOUS-CERTIFICATE-OF",
+          "name": {
+            "en": "A copy of the previous certificate of agent registration/renewal.",
+            "ar": "نسخة من شهادة تسجيل وكيل السابقة / التجديد."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-EMIRATES-ID-CARD-FOR",
+          "name": {
+            "en": "A copy of the Emirates ID card (for individuals).",
+            "ar": "نسخة من بطاقة الهوية الإماراتية (للأفراد)."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-TRADE-LICENSE-COMMERCIAL",
+          "name": {
+            "en": "A copy of the trade license/commercial registration certificate.",
+            "ar": "نسخة من الرخصة التجارية/ شهادة القيد التجارية."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-LEASE-CONTRACT",
+          "name": {
+            "en": "A copy of the Lease Contract.",
+            "ar": "نسخة من عقد الإيجار."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Choose the service from the list of E-Services.",
+        "ar": "اختيار الخدمة من قائمة الخدمات الالكترونية."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Sign in with UAE PASS.",
+        "ar": "تسجيل الدخول باستخدام الهوية الرقمية."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach documents.",
+        "ar": "تعبئة بيانات الطلب وارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Verify the request (formality examination)",
+        "ar": "التحقق من الطلب (الفحص الشكلي)"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Complete the request verification.",
+        "ar": "استكمال التحقق من الطلب."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    9
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "patent",
+  "searchKeywords": {
+    "en": [
+      "Industrial Property"
+    ],
+    "ar": [
+      "الملكية الصناعية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/PATENT/PublicAgents",
+    "requiresLogin": false
+  }
+}

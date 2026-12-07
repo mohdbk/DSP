@@ -1,0 +1,131 @@
+{
+  "code": "TRADEMARK-AGENT-REGISTRATION-MODIFICATION",
+  "slug": "trademark-agent-registration-modification",
+  "name": {
+    "en": "Trademark Agent Registration Modification",
+    "ar": "تعديل بيانات قيد وكيل تسجيل العلامات التجارية"
+  },
+  "summary": {
+    "en": "This service allows the customer to submit a request for modifying the details of a trademark registration agent in the registry, as per terms and conditions.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب بغرض تعديل بيانات قيد مزاولة نشاط وكيل تسجيل علامات تجارية في سجل الوكلاء حسب الشروط والأحكام."
+  },
+  "description": {
+    "en": "This service allows the customer to submit a request for modifying the details of a trademark registration agent in the registry, as per terms and conditions.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب بغرض تعديل بيانات قيد مزاولة نشاط وكيل تسجيل علامات تجارية في سجل الوكلاء حسب الشروط والأحكام."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals",
+    "ar": "الشركات والمؤسسات والأفراد"
+  },
+  "processingTime": {
+    "value": 4,
+    "unit": "workingDays",
+    "note": {
+      "en": "4 Working Days",
+      "ar": "4 أيام عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "none"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه ."
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "TRADE-LICENSE",
+          "name": {
+            "en": "Trade license.",
+            "ar": "الرخصة التجارية"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Login to MOE website.",
+        "ar": "تسجيل الدخول على موقع الوزارة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Choose the service from the list of services",
+        "ar": "اختيار الخدمة من قائمة الخدمات الذكية."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data",
+        "ar": "تعبئة بيانات الطلب."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Attach documents",
+        "ar": "ارفاق المرفقات ."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/ProcessApplication.aspx?Action=New&WFID=151&CategoryID=4",
+    "requiresLogin": true
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "code": "REQUEST-TO-REGISTER-NATURAL-PERSONS-IN-THE-PRACTIC",
+  "slug": "request-to-register-natural-persons-in-the-practicing-auditors-register",
+  "name": {
+    "en": "Auditor Register – Individuals",
+    "ar": "قيد مدقق حسابات - افراد"
+  },
+  "summary": {
+    "en": "This service allows qualified individuals to work in the accounting and auditing profession in the country, through their licensing by the Ministry to practice the profession.",
+    "ar": "تتيح هذه الخدمة السماح للأشخاص المؤهلين للعمل في مهنة المحاسبة والتدقيق بالدولة، من خلال ترخيصهم من الوزارة لمزاولة المهنة ."
+  },
+  "description": {
+    "en": "This service allows qualified individuals to work in the accounting and auditing profession in the country, through their licensing by the Ministry to practice the profession.",
+    "ar": "تتيح هذه الخدمة السماح للأشخاص المؤهلين للعمل في مهنة المحاسبة والتدقيق بالدولة، من خلال ترخيصهم من الوزارة لمزاولة المهنة ."
+  },
+  "topic": "auditing-accounts",
+  "audiences": [
+    "individuals"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Qualified individuals who wish to obtain a professional license from the Ministry of Economy and Tourism to practice the profession",
+    "ar": "الأشخاص الطبيعيون المؤهلون الذين يرغبون في الحصول على ترخيص مهني من وزارة الاقتصاد والسياحة لمزاولة المهنة ."
+  },
+  "processingTime": {
+    "unit": "instant",
+    "note": {
+      "en": "Instant.",
+      "ar": "فورية"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "from",
+      "amount": 100,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 100",
+              "ar": "100 درهم إماراتي"
+            },
+            "amount": 100
+          },
+          {
+            "label": {
+              "en": "Registration fee for individuals: AED 4,500 for three years",
+              "ar": "رسوم الترخيص - محاسب قانوني : 4,500 درهم إماراتي لمدة ثلاث سنوات"
+            },
+            "amount": 4500
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "The customer must be of good conduct and behavior and has not been convicted by a final court ruling of a felony or misdemeanor involving turpitude or dishonesty unless he has been rehabilitated, and he shall not be sentenced to disciplinary action for reasons affecting the integrity and honor of the profession or position ethics he was occupying unless a period of no less than (3) three years has lapsed since the issuance of such a final ruling.",
+      "ar": "أن يكون حسن السيرة والسلوك ولم يسبق الحكم عليه بعقوبة في جناية أو في جنحة مخلة بالشرف أو الأمانة مالم يرد إليه اعتباره، وألا يكون حكم عليه تأديبيا لأسباب تمس نزاهة وشرف أخلاق المهنة أو الوظيفة التي كان يشغلها ما لم يكن قد مضى على صدور الحكم البات مدة لا تقل عن (3) سنوات."
+    },
+    {
+      "en": "The customer must have a minimum of a bachelor’s degree in accounting or any other specialization recognized in the State, provided that he has the equivalent of at least (15) fifteen credit hours in accounting courses approved by the Ministry.",
+      "ar": "أن يكون حاصل بحد أدنى على مؤهل علمي بدرجة البكالوريوس معترف بها في الدولة بتخصص المحاسبة أو أي تخصص آخر بشرط أن يكون لديه ما يعادل (15) ساعة على الأقل في مقررات المحاسبة معتمدة من الوزارة."
+    },
+    {
+      "en": "The customer must have practical experience in the field of auditing for a period of no less than five (5) years after obtaining the academic qualification.",
+      "ar": "أن يكون لديه خبرة عمليه في مجال تدقيق الحسابات لمدة لا تقل عن (خمس سنوات بعد الحصول على المؤهل العلمي."
+    },
+    {
+      "en": "The following conditions apply to non-citizens seeking a license to practice the profession: (1) One year if his experience outside the state exceeds (10) years. (2) Two years in case his experience outside the country ranged from (5) five to (10) years. (3) Three years if his experience outside the country ranged from (2) two to (5) five years.",
+      "ar": "يشترط لترخيص غير مواطني الدولة لمزاولة المهنة الآتي:(1) سنة في حال كانت خبرته خارج الدولة تزيد عن (10) سنوات. (2) سنتان في حالة كانت خبرته خارج الدولة من (5) خمس إلى (10) سنوات. (3) ثلاث سنوات في حال كانت خبرته خارج الدولة من سنتين إلى (5) خمس سنوات."
+    },
+    {
+      "en": "The customer must have a valid Fellowship Certificate.",
+      "ar": "أن يكون حاصلا على شهادة الزمالة الإماراتية، وأن تكون الشهادة سارية المفعول"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-A-CERTIFICATE-OF-GOOD-CONDUCT",
+          "name": {
+            "en": "A copy of a certificate of good conduct.",
+            "ar": "نسخة من شهادة حسن السيرة والسلوك."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-A-VALID-FELLOWSHIP-CERTIFICATE",
+          "name": {
+            "en": "A copy of a valid fellowship certificate from the Emirates Association of Accountants and Auditors (Emirates Association of Accountants and Auditors website ( https://aaa4uae.ae/site/ )",
+            "ar": "نسخة من شهادة الزمالة سارية المفعول من قبل جمعية الامارات للمحاسبين للمدققين, يمكن زياره موقع الجمعيه ( https://aaa4uae.ae/site/ )"
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-ACADEMIC-QUALIFICATION",
+          "name": {
+            "en": "A copy of the academic qualification certificate, certified or equivalent from the relevant authority.",
+            "ar": "نسخة من شهادة المؤهل العلمي، مصدقة أو معادلة من الجهة المختصة."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-EXPERIENCE-CERTIFICATE",
+          "name": {
+            "en": "A copy of the experience certificate.",
+            "ar": "نسخة من شهادة الخبرة."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-CERTIFICATE-OF-COMPLETION-OF-15-CREDIT",
+          "name": {
+            "en": "A certificate of completion of 15 credit hours of approved accounting courses if the academic qualification is in a field other than accounting.",
+            "ar": "شهادة بالحصول على 15 ساعة من مقررات المحاسبة المعتمدة في حال كان المؤهل العلمي في غير تخصص المحاسبة."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach documents.",
+        "ar": "تعبئة بيانات الطلب و إرفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fees (AED 100)",
+        "ar": "دفع رسوم تقديم الخدمة (100 درهم إماراتي)."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Application review by the Ministry.",
+        "ar": "المراجعة والتدقيق من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Commitment and payment of the registration fees (AED 4500)",
+        "ar": "التعهد ودفع رسوم الترخيص المهني"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "MoET Automatic issuance of the initial registration certificate from the system.",
+        "ar": "إصدار الترخيص المهني المبدئي بشكل تلقائي من النظام"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the workspace information.",
+        "ar": "تعبئة بيانات مكان العمل"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Application review by the Ministry.",
+        "ar": "المراجعة والتدقيق من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "If the request meets all the conditions, the customer can download the certificate from the workspace (outputs).",
+        "ar": "في حال إستيفاء الطلب لجميع الشروط يمكن للمتعامل تحميل الترخيص المهني من مساحة العمل (المخرجات)."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12,
+    17
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "audit",
+  "searchKeywords": {
+    "en": [
+      "Auditing Accounts",
+      "Auditor Register"
+    ],
+    "ar": [
+      "مدققي الحسابات",
+      "قيد مدققي الحسابات"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/auditor/IndividualAuditorIssuance",
+    "requiresLogin": true
+  }
+}

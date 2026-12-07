@@ -1,0 +1,148 @@
+{
+  "code": "TRANSFER-AGENCY-1",
+  "slug": "transfer-agency-1",
+  "name": {
+    "en": "Transfer Agency",
+    "ar": "نقل وكالة تجارية"
+  },
+  "summary": {
+    "en": "This service allows the customer to transfer the agency (to the same agent).",
+    "ar": "تتيح هذه الخدمة نقل الوكالة التجارية (لنفس الوكيل)."
+  },
+  "description": {
+    "en": "This service allows the customer to transfer the agency (to the same agent).",
+    "ar": "تتيح هذه الخدمة نقل الوكالة التجارية (لنفس الوكيل)."
+  },
+  "topic": "commercial-agencies",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "National corporations and companies",
+    "ar": "الشركات المحلية"
+  },
+  "processingTime": {
+    "value": 3,
+    "unit": "workingDays",
+    "note": {
+      "en": "3 Workind Days",
+      "ar": "3 ايام عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "none"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-THE-NO-OBJECTION-LETTER-FROM",
+          "name": {
+            "en": "A copy of the No-Objection Letter from the principal.",
+            "ar": "نسخة من رسالة عدم ممانعة من الموكل."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-LETTER-SIGNED-AND-STAMPED",
+          "name": {
+            "en": "A copy of letter signed and stamped, bearing the letterhead of the company (Signature of the license owner) by the Agent.",
+            "ar": "نسخة من رسالة موقعة ومختومة على الورق الرسمي للشركة (توقيع مالك الرخصة التجارية) من الوكيل."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-THE-LETTER-OF-APPROVED",
+          "name": {
+            "en": "A copy of the letter of approved signature of the authorized managing owner or a copy of the letter of approval of the signature form of the partners.",
+            "ar": "نسخة من اعتماد توقيع المالك (المدير المخول بالتوقيع) أو نموذج توقيع الشركاء."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach the required documents.",
+        "ar": "تعبئة بيانات الطلب وارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Ensure the correctness of the entered data and attached documents and send a message to the customer to complete the missing data (if any).",
+        "ar": "التأكد من صحة البيانات المدخلة والمستندات المرفقة وإرسال رسالة للمتعامل لإستيفاء النواقص (إن وجدت)."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Accept or reject the request and send a message to the organization through the e-system.",
+        "ar": "قبول الطلب أو رفضه مع إرسال رسالة إلى المنشأة من خلال النظام الإلكتروني."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Issue the certificate automatically.",
+        "ar": "إصدار الشهادة تلقائيا."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "agency",
+  "searchKeywords": {
+    "en": [
+      "Commercial Agencies"
+    ],
+    "ar": [
+      "الوكالات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/Agencies/Moving",
+    "requiresLogin": true
+  }
+}

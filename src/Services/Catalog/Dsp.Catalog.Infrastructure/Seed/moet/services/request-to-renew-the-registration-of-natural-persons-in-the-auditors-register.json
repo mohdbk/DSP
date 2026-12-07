@@ -1,0 +1,175 @@
+{
+  "code": "REQUEST-TO-RENEW-THE-REGISTRATION-OF-NATURAL-PERSO",
+  "slug": "request-to-renew-the-registration-of-natural-persons-in-the-auditors-register",
+  "name": {
+    "en": "Renewal of professional license - Chartered Accountant",
+    "ar": "تجديد ترخيص مهني - محاسب قانوني"
+  },
+  "summary": {
+    "en": "This service allows chartered accountants to renew their professional license",
+    "ar": "تتيح هذه الخدمة السماح للمحاسبين القانونيين بتجديد ترخيصهم المهني"
+  },
+  "description": {
+    "en": "This service allows chartered accountants to renew their professional license",
+    "ar": "تتيح هذه الخدمة السماح للمحاسبين القانونيين بتجديد ترخيصهم المهني"
+  },
+  "topic": "auditing-accounts",
+  "audiences": [
+    "individuals"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Licensed Chartered Accountants - temporarily suspended",
+    "ar": "المحاسبون القانونيون الحاصلون على ترخيص مهني"
+  },
+  "processingTime": {
+    "value": 1,
+    "unit": "workingDays",
+    "note": {
+      "en": "One working days",
+      "ar": "يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "from",
+      "amount": 100,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 1,500 per year",
+              "ar": "1500 درهم إماراتي عن كل سنة."
+            },
+            "amount": 1500
+          },
+          {
+            "label": {
+              "en": "Notation with any amendment: AED 100.",
+              "ar": "تعديل بيانات الترخيص المهني للمحاسب القانوني : 100 درهم إماراتي."
+            },
+            "amount": 100
+          }
+        ]
+      }
+    ],
+    "fines": [
+      {
+        "text": {
+          "en": "Delay from the determined appointment to renew the registration in the working auditors' register: AED 200 for each month of delay. The amount may not exceed AED 2,000 per year.",
+          "ar": "التأخر عن الموعد المحدد لتجديد الترخيص المهني للمحاسب القانوني - 200 درهم عن كل شهر تأخير، وبحد أقصى 2000 درهم إماراتي في السنة الواحدة."
+        },
+        "amounts": [
+          200,
+          2000
+        ]
+      }
+    ]
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "The professional license renewal period is a minimum of one year and a maximum of three (3) years, upon the request of the Chartered Accountant.",
+      "ar": "أن يكون تجديد الترخيص المهني لمدة لا تقل عن سنة ولا تزيد على (3) سنوات، بناء على طلب المحاسب القانوني."
+    },
+    {
+      "en": "The fellowship certificate must be valid.",
+      "ar": "أن تكون شهادة الزمالة سارية المفعول ."
+    },
+    {
+      "en": "Note:",
+      "ar": "تنويه:"
+    },
+    {
+      "en": "Applications for professional license renewal are accepted from 60 days before the license expires until 10 months after its expiry date.",
+      "ar": "يسمح التقديم على تجديد الترخيص المهني خلال 60 يوم قبل انتهاء صلاحية الترخيص المهني وحتى 10 أشهر من تاريخ انتهائه."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "THE-FELLOWSHIP-CERTIFICATE-IS-VALID",
+          "name": {
+            "en": "The fellowship certificate is valid",
+            "ar": "شهادة الزمالة سارية المفعول."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and submit application",
+        "ar": "تعبئة بيانات الطلب وإرفاق المستندات المطلوبة وتقديم الطلب."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Application review by the Ministry.",
+        "ar": "مراجعة الطلب من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the renewal fees and issue the certificate",
+        "ar": "دفع الرسوم واصدار الشهادة تلقائيا."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12,
+    17
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "audit",
+  "searchKeywords": {
+    "en": [
+      "Auditing Accounts",
+      "Renew Auditor Register"
+    ],
+    "ar": [
+      "مدققي الحسابات",
+      "تجديد قيد مدقق حسابات"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/auditor/individualauditorrenewal",
+    "requiresLogin": true
+  }
+}

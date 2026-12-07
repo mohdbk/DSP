@@ -1,0 +1,167 @@
+{
+  "code": "FOREIGN-COMPANY-BRANCH-AMENDMENT",
+  "slug": "foreign-company-branch-amendment",
+  "name": {
+    "en": "Foreign Entity branch amendment",
+    "ar": "تعديل قيد فرع شركة أجنبية"
+  },
+  "summary": {
+    "en": "This service allows an entity to amend the registration of a foreign entity branch.",
+    "ar": "تتيح هذه الخدمة للمنشأة تعديل قيد فرع شركة أجنبية."
+  },
+  "description": {
+    "en": "This service allows an entity to amend the registration of a foreign entity branch.",
+    "ar": "تتيح هذه الخدمة للمنشأة تعديل قيد فرع شركة أجنبية."
+  },
+  "topic": "foreign-company-branches",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Foreign Companies",
+    "ar": "الشركات الأجنبية"
+  },
+  "processingTime": {
+    "value": 1,
+    "unit": "workingDays",
+    "note": {
+      "en": "One working day",
+      "ar": "يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 1500,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 1,500",
+              "ar": "رسوم الخدمة: 1,500 درهم إماراتي."
+            },
+            "amount": 1500
+          }
+        ]
+      }
+    ],
+    "fines": [
+      {
+        "text": {
+          "en": "A late penalty of AED 200 shall be imposed for each month, starting one month after the date of amendment.",
+          "ar": "يتم احتساب غرامة تأخير قدرها 200 درهم إماراتي عن كل شهر، وذلك بعد مرور شهر من تاريخ التعديل."
+        },
+        "amounts": [
+          200
+        ]
+      }
+    ]
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "على مدار الساعة"
+  },
+  "requirements": [
+    {
+      "en": "Amending the trade license with the competent local authority is a prerequisite before submitting the application.",
+      "ar": "يُشترط إجراء تعديل الرخصة التجارية لدى الجهة المحلية المختصة قبل تقديم الطلب."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-THE-AMENDED-LICENSE-FROM-THE",
+          "name": {
+            "en": "​​​​​A copy of the amended license from the competent authority if the branch details have been changed.",
+            "ar": "نسخة من الرخصة المعدلة من السلطة المختصة في حال تعديل بيانات الفرع."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-COPY-OF-A-CERTIFICATE-OR-AN-EXTRACT",
+          "name": {
+            "en": "A copy of a certificate or an extract issued by the competent authority in the country where the entity was incorporated, proving its ownership of the parent company (in the event of a change in the parent company’s owners).",
+            "ar": "نسخة من شهادة أو مستخرج من الجهة المختصة في الدولة التي تم تأسيس شركة فيها ما يثبت ملكيته للشركة الأم (في حال تعديل ملاك الشركة الأم)"
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-LETTER-FROM-THE-AUDITING-FIRM",
+          "name": {
+            "en": "A letter from the auditing firm confirming its appointment in the event of a change of the auditor.",
+            "ar": "رسالة من مكتب تدقيق حسابات تفيد بتعيينه في حال ( تعديل مدقق الحسابات )."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach the required documents",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Verify the accuracy of the entered data and the attached documents, and either approve or reject the application, with a message sent to the establishment explaining the",
+        "ar": "التأكد من صحة البيانات المدخلة والمستندات المرفقة وقبول الطلب أو رفضه مع إرسال رسالة إلى الشركة توضح أسباب الرفض لاستيفاء النواقص"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Payment of the service fees and automatic issuance of the amended registration certificate",
+        "ar": "دفع رسوم الخدمة وإصدار شهادة القيد المعدلة تلقائيا"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "global",
+  "searchKeywords": {
+    "en": [
+      "Branches Of Foreign Company"
+    ],
+    "ar": [
+      "فروع الشركات الأجنبية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/Foreign/Amendment",
+    "requiresLogin": true
+  }
+}

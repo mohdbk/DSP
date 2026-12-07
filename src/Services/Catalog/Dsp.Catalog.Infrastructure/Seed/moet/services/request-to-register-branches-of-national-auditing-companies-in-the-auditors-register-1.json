@@ -1,0 +1,144 @@
+{
+  "code": "REQUEST-TO-REGISTER-BRANCHES-OF-NATIONAL-AUDITING",
+  "slug": "request-to-register-branches-of-national-auditing-companies-in-the-auditors-register-1",
+  "name": {
+    "en": "Add a branch of local accounting firm",
+    "ar": "إضافة فرع مكتب محاسبة محلي"
+  },
+  "summary": {
+    "en": "This service allows licensed local accounting firms to add a new branch.",
+    "ar": "تتيح هذه الخدمة السماح لمكاتب المحاسبة المحلي الحاصل على ترخيص مهني بإضافة فرع جديد"
+  },
+  "description": {
+    "en": "This service allows licensed local accounting firms to add a new branch.",
+    "ar": "تتيح هذه الخدمة السماح لمكاتب المحاسبة المحلي الحاصل على ترخيص مهني بإضافة فرع جديد"
+  },
+  "topic": "auditing-accounts",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Local Accounting Firm",
+    "ar": "مكتب المحاسبة المحلي"
+  },
+  "processingTime": {
+    "value": 1,
+    "unit": "workingDays",
+    "note": {
+      "en": "One working days",
+      "ar": "يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "from",
+      "amount": 100,
+      "currency": "AED"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "The head office shall be registered in the Ministry's registers. The branch shall have a commercial license issued by the Concerned Authority.\nThe insurance coverage of the head office shall include all its branches in the country.",
+      "ar": "أن يكون المكتب الرئيسي حاصل على ترخيص مهني من الوزارة\nأن يكون صدر للفرع رخصة تجارية صادرة من قبل السلطة المختصه.\nأن تشمل التغطية التأمينية للمكتب الرئيسي كافه فروعه في الدولة."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-THE-VALID-TRADE-LICENSE-OF-THE",
+          "name": {
+            "en": "A copy of the valid trade license of the branch of the firm, issued by the competent authorities.",
+            "ar": "نسخة سارية المفعول عن الرخص التجارية الصادرة للفرع من السلطات المختصة."
+          },
+          "mandatory": true,
+          "subItems": []
+        },
+        {
+          "code": "A-VALID-COPY-OF-PROFESSIONAL-INDEMNITY",
+          "name": {
+            "en": "A valid copy of professional indemnity insurance policies entered into with one of the insurance companies operating in the UAE.",
+            "ar": "نسخة سارية المفعول من وثيقة عقد التامين ضد المسؤولية عن الاخطاء المهنية مبرم مع احدى شركات التامين العاملة بالدولة."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application form, attach the required documents, and submit the application.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة وتقديم الطلب"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the application fee (AED 100).",
+        "ar": "دفع رسوم تقديم الطلب (100 درهم إماراتي)."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "The Ministry will review the application.",
+        "ar": "مراجعة الطلب من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Payment of fees will automatically result in the issuance of the professional license.",
+        "ar": "دفع الرسوم وإصدار الترخيص المهني تلقائيا ."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12,
+    17
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "audit",
+  "searchKeywords": {
+    "en": [
+      "Auditing Accounts",
+      "Add branches to auditors register"
+    ],
+    "ar": [
+      "مدققي الحسابات",
+      "اضافة فروع لقيد مدقق حسابات"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/auditor/LocalCompanyAddBranch",
+    "requiresLogin": true
+  }
+}

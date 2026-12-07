@@ -1,0 +1,139 @@
+{
+  "code": "FOREIGN-COMPANY-BRANCH-REGISTRATION-FREEZE",
+  "slug": "foreign-company-branch-registration-freeze",
+  "name": {
+    "en": "Foreign Entity Branch Registration Freeze",
+    "ar": "تجميد قيد فرع شركة أجنبية"
+  },
+  "summary": {
+    "en": "This service allows freezing the foreign entity branch registration for a period ranging from one to three consecutive years.",
+    "ar": "تتيح هذه الخدمة تجميد قيد شركة لمدة تتراوح بين سنه الى ثلاث سنوات متتالية."
+  },
+  "description": {
+    "en": "This service allows freezing the foreign entity branch registration for a period ranging from one to three consecutive years.",
+    "ar": "تتيح هذه الخدمة تجميد قيد شركة لمدة تتراوح بين سنه الى ثلاث سنوات متتالية."
+  },
+  "topic": "foreign-company-branches",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Foreign Companies",
+    "ar": "الشركات الاجنبية"
+  },
+  "processingTime": {
+    "value": 1,
+    "unit": "workingDays",
+    "note": {
+      "en": "One working day",
+      "ar": "يوم عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 7500,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 7,500 per year",
+              "ar": "7,500 درهم إماراتي عن كل سنه."
+            },
+            "amount": 7500
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لايوجد"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "A-COPY-OF-A-LETTER-INDICATING-THE",
+          "name": {
+            "en": "A copy of a letter indicating the reasons for the entity to freeze its registration with the Concerned Authority.",
+            "ar": "نسخة بما يفيد قيام الشركة بتجميد قيدها لدى السلطة المختصة."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application form and attach the required documents",
+        "ar": "​​​​​تعبئة بيانات الطلب وارفاق المستندات المطلوبة"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Verify the accuracy of the entered data and attached documents, and send a message to the applicant to complete any missing information",
+        "ar": "التأكد من صحة البيانات المدخلة والمستندات المرفقة وارسال رسالة للمتعامل لاستيفاء النواقص (ان وجدت)"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Pay the fees, and a certificate of automatic registration freeze will be issued",
+        "ar": "دفع الرسوم واصدار شهادة بتجميد القيد تلقائيا"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "global",
+  "searchKeywords": {
+    "en": [
+      "Branches Of Foreign Company"
+    ],
+    "ar": [
+      "فروع الشركات الأجنبية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/Foreign/Freeze",
+    "requiresLogin": true
+  }
+}

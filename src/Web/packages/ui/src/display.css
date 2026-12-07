@@ -1,0 +1,172 @@
+/*
+ * Appearance settings (accessibility panel): high contrast, text size, reduced motion. The portal has no dark
+ * appearance; `.moet-night` below styles the always-dark bands (night sections), not a site-wide mode.
+ */
+/* `.moet-night` (always-dark bands): dark token set for those sections only. */
+.moet-night {
+  color-scheme: dark;
+
+  --color-canvas: var(--color-aeblack-950);
+  --color-canvas-2: oklch(0.192 0.0075 268);
+  --color-canvas-strong: oklch(0.192 0.0075 268);
+  --color-surface: var(--color-aeblack-900);
+  --color-surface-2: oklch(0.26 0.0098 268);
+  --color-surface-3: var(--color-aeblack-800);
+  --color-band: oklch(0.192 0.0075 268);
+
+  --color-moet-ink: var(--color-aeblack-50);
+  --color-moet-ink-2: var(--color-aeblack-200);
+  --color-moet-ink-3: var(--color-aeblack-300);
+  --color-moet-line: oklch(1 0 0 / 0.12);
+  --color-moet-line-2: oklch(1 0 0 / 0.24);
+
+  /* Primary (neutral) action: light on dark. */
+  --color-action: var(--color-aeblack-50);
+  --color-action-hover: var(--color-aeblack-100);
+  --color-action-ink: var(--color-aeblack-950);
+
+  /* Gold accent, lifted for dark backgrounds (aegold-300 text = 8.9:1 on surface). */
+  --color-gold: var(--color-aegold-300);
+  --color-gold-mid: var(--color-aegold-400);
+  --color-gold-strong: var(--color-aegold-200);
+  --color-gold-soft: color-mix(in oklab, var(--color-aegold-400) 14%, var(--color-aeblack-900));
+  --color-gold-line: color-mix(in oklab, var(--color-aegold-400) 40%, transparent);
+
+  --color-success: var(--color-aegreen-300);
+  --color-success-mid: var(--color-aegreen-400);
+  --color-success-soft: color-mix(in oklab, var(--color-aegreen-400) 14%, var(--color-aeblack-900));
+  --color-success-line: color-mix(in oklab, var(--color-aegreen-400) 40%, transparent);
+  --color-danger: var(--color-aered-300);
+  --color-danger-soft: color-mix(in oklab, var(--color-aered-400) 14%, var(--color-aeblack-900));
+  --color-info: var(--color-techblue-300);
+  --color-info-soft: color-mix(in oklab, var(--color-techblue-400) 16%, var(--color-aeblack-900));
+  --color-warning: var(--color-camel-300);
+  --color-warning-soft: color-mix(in oklab, var(--color-camel-400) 14%, var(--color-aeblack-900));
+
+  /* "Night" panels (footer-like apply panel, hero media frame): one step above the canvas in dark. */
+  --color-ink: var(--color-aeblack-900);
+  --color-ink-soft: var(--color-aeblack-800);
+  --color-ink-line: oklch(1 0 0 / 0.14);
+
+  /* Shadows become hairline rings; only popovers keep a soft, dark drop. */
+  --shadow-moet: 0 0 0 1px oklch(1 0 0 / 0.1);
+  --shadow-moet-lift: 0 0 0 1px oklch(1 0 0 / 0.22);
+  --shadow-moet-pop: 0 0 0 1px oklch(1 0 0 / 0.14), 0 24px 60px -24px oklch(0 0 0 / 0.7);
+  --shadow-moet-field: 0 0 0 1px oklch(1 0 0 / 0.24);
+  --shadow-moet-composer: 0 0 0 1px oklch(1 0 0 / 0.24), 0 22px 48px -30px oklch(0 0 0 / 0.7);
+
+  /* AEGOV header: translucent dark band when stuck (the component has no dark rules of its own). */
+  --aegov-header-stuck-bg: color-mix(in oklab, var(--color-aeblack-950) 88%, transparent);
+  --aegov-header-stuck-bg-fallback: var(--color-aeblack-950);
+}
+
+
+/* Neutral link buttons on the always-dark "night" panels (apply panel): same colours in both appearances. */
+:root aegov-button.on-ink {
+  --color-aeblack-500: var(--color-on-ink-muted);
+  --color-aeblack-600: var(--color-on-ink);
+}
+
+/* Light appearance on the warm canvas (#f9f6f2): AEGOV primary-600 gold text measures 4.3:1 there (4.6:1 only
+   on pure white), so gold *text* in links, breadcrumbs and gold outline buttons uses aegold-700 (6.4:1). */
+:root aegov-link > a.text-primary-600,
+:root aegov-breadcrumbs-item a.breadcrumb-link {
+  color: var(--color-aegold-700);
+}
+:root aegov-link > a.text-primary-600:hover,
+:root aegov-breadcrumbs-item a.breadcrumb-link:hover {
+  color: var(--color-aegold-800);
+}
+:root aegov-link > a.btn-primary:is(.btn-outline,
+.btn-soft,
+.btn-link) {
+  color: var(--color-aegold-700);
+}
+:root aegov-link > a.btn-primary.btn-outline {
+  border-color: var(--color-aegold-700);
+}
+:root aegov-button.gold-text {
+  --color-primary-600: var(--color-aegold-700);
+  --color-primary-700: var(--color-aegold-800);
+}
+
+
+
+
+
+/* High contrast: stronger ink and hairlines on top of the chosen appearance. */
+:root[data-contrast="high"] {
+  --color-aeblack-100: oklch(0.6153 0.0102 258.35);
+  --color-aeblack-200: oklch(0.5204 0.015 266.6);
+  --color-aeblack-400: oklch(0.3603 0.0144 269.29);
+  --color-aeblack-500: oklch(0.2936 0.0112 271.01);
+  --color-aeblack-600: oklch(0.226 0.0083 264.39);
+  --color-aeblack-700: oklch(0.1593 0.0066 270.98);
+  --color-moet-ink-2: #191511;
+  --color-moet-ink-3: #39352f;
+  --color-moet-line: #19151166;
+  --color-moet-line-2: #191511a6;
+  --color-gold: var(--color-aegold-800);
+}
+/* Text size (accessibility panel): 100 / 112.5 / 125 %. */
+:root[data-text-size="lg"] { font-size: 112.5%; }
+:root[data-text-size="xl"] { font-size: 125%; }
+:root[data-text-size="xxl"] { font-size: 150%; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Reduced motion chosen in the accessibility panel (in addition to the OS setting). */
+:root[data-motion="reduce"] *,
+:root[data-motion="reduce"] *::before,
+:root[data-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+:root[data-motion="reduce"]::view-transition-group(*),
+:root[data-motion="reduce"]::view-transition-old(*),
+:root[data-motion="reduce"]::view-transition-new(*) {
+  animation: none !important;
+}
+
+/* Arabic display type needs taller lines than the Latin MOET scale (descenders and dots collide at 1.02–1.1). */
+:root[lang="ar"] :is(.moet-display,
+.moet-h1,
+.moet-h2) {
+  line-height: 1.3;
+}
+:root[lang="ar"] :is(.moet-h3,
+.moet-part,
+.moet-subhead) {
+  line-height: 1.45;
+}
+
+/* Always-dark bands (`.dark.moet-night`) inside the light appearance: the light-appearance link
+   fixes above must not apply there, so restore the dark link colours (same values as :root.dark). Placed last and
+   at equal or higher specificity so they win over the `:root:not(.dark)` rules. */
+:root .moet-night aegov-link > a.text-primary-600 {
+  color: var(--color-aegold-400);
+}
+:root .moet-night aegov-link > a.text-primary-600:hover {
+  color: var(--color-aegold-300);
+}
+:root .moet-night aegov-link > a.btn-primary:is(.btn-outline,
+.btn-soft,
+.btn-link) {
+  color: var(--color-aegold-400);
+}
+:root .moet-night aegov-link > a.btn-primary.btn-outline {
+  border-color: var(--color-aegold-400);
+}
+:root .moet-night aegov-link > a.btn-primary.btn-solid {
+  border-color: var(--color-aegold-400);
+  background-color: var(--color-aegold-400);
+  color: var(--color-aeblack-900);
+}
+:root .moet-night aegov-link > a.btn-primary.btn-solid:hover {
+  border-color: var(--color-aegold-300);
+  background-color: var(--color-aegold-300);
+}

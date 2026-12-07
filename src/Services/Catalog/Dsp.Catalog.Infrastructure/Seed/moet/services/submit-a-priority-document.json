@@ -1,0 +1,116 @@
+{
+  "code": "SUBMIT-A-PRIORITY-DOCUMENT",
+  "slug": "submit-a-priority-document",
+  "name": {
+    "en": "Submit a Priority Document",
+    "ar": "تقديم مستند أولوية بعد مرحلة الإيداع"
+  },
+  "summary": {
+    "en": "This service allows the customer to submit a priority document within 30 days from the date of submitting the registration application.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم مستند أولوية خلال 30 يوم من تاريخ إيداع طلب التسجيل."
+  },
+  "description": {
+    "en": "This service allows the customer to submit a priority document within 30 days from the date of submitting the registration application.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم مستند أولوية خلال 30 يوم من تاريخ إيداع طلب التسجيل."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals",
+    "ar": "الشركات والمؤسسات والأفراد"
+  },
+  "fees": {
+    "summary": {
+      "type": "none"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "Related to filing a trademark registration application",
+      "ar": "مرتبط بإيداع طلب قيد علامه تجاريه ."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "THE-DOCUMENT-OF-A-PRIORITY",
+          "name": {
+            "en": "The document of a priority.",
+            "ar": "نسخة من المستند الدال على الاولوية ."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Login to MOE website.",
+        "ar": "اختيار الخدمة من قائمة الخدمات الإلكترونية."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Choose the service from the list of services",
+        "ar": "تسجيل الدخول باستخدام الهوية الرقمية."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data, and attach documents",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/ProcessApplication.aspx?Action=New&WFID=176&CategoryID=4",
+    "requiresLogin": true
+  }
+}

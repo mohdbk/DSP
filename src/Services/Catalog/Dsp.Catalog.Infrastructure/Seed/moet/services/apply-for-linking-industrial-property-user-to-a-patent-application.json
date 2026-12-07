@@ -1,0 +1,118 @@
+{
+  "code": "APPLY-FOR-LINKING-INDUSTRIAL-PROPERTY-USER-TO-A-PA",
+  "slug": "apply-for-linking-industrial-property-user-to-a-patent-application",
+  "name": {
+    "en": "Linking Industrial Property User to a Patent Application",
+    "ar": "ربط مستخدم الملكية الصناعية بطلب براءة اختراع"
+  },
+  "summary": {
+    "en": "Through this service a UAE resident applicant can request linking his MOE e-service account to his application.",
+    "ar": "من خلال هذه الخدمة يمكن لمقدم الطلب المقيم في دولة الإمارات طلب ربط حساب الخدمة الإلكترونية الخاص بوزارة الاقتصاد بطلبه."
+  },
+  "description": {
+    "en": "Through this service a UAE resident applicant can request linking his MOE e-service account to his application.",
+    "ar": "من خلال هذه الخدمة يمكن لمقدم الطلب المقيم في دولة الإمارات طلب ربط حساب الخدمة الإلكترونية الخاص بوزارة الاقتصاد بطلبه."
+  },
+  "topic": "industrial-property",
+  "audiences": [
+    "individuals"
+  ],
+  "eligibleApplicants": {
+    "en": "UAE resident applicants",
+    "ar": "المقيمين في دولة الامارات"
+  },
+  "processingTime": {
+    "unit": "instant",
+    "note": {
+      "en": "Immediately",
+      "ar": "فوري"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "none"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "24 ساعة"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "N-A",
+          "name": {
+            "en": "N/A",
+            "ar": "لا يوجد"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Choose the service from the list of E- services",
+        "ar": "اختيار الخدمة من قائمة الخدمات الالكترونية."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Sign in with UAE PASS.",
+        "ar": "تسجيل الدخول باستخدام الهوية الرقمية."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Choose application number",
+        "ar": "اختيار رقم الطلب."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "patent",
+  "searchKeywords": {
+    "en": [
+      "Industrial Property"
+    ],
+    "ar": [
+      "الملكية الصناعية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/patent/ApplyForLinkPatentuser",
+    "requiresLogin": true
+  }
+}

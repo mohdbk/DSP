@@ -1,0 +1,136 @@
+{
+  "code": "REQUEST-FOR-SUBMITTING-A-THIRD-PARTY-OBSERVATION",
+  "slug": "request-for-submitting-a-third-party-observation",
+  "name": {
+    "en": "Submitting a Third-Party Observation",
+    "ar": "تقديم ملاحظة من طرف ثالث"
+  },
+  "summary": {
+    "en": "This service allows a third party to submit comments and evidence during examining Industrial Property application",
+    "ar": "تتيح هذه الخدمة لطرف ثالث تقديم الملاحظات والأدلة أثناء فحص طلب الملكية الصناعية"
+  },
+  "description": {
+    "en": "This service allows a third party to submit comments and evidence during examining Industrial Property application",
+    "ar": "تتيح هذه الخدمة لطرف ثالث تقديم الملاحظات والأدلة أثناء فحص طلب الملكية الصناعية"
+  },
+  "topic": "industrial-property",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Natural person and Company",
+    "ar": "الافراد أو الشركات"
+  },
+  "fees": {
+    "summary": {
+      "type": "none"
+    },
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "24 ساعة"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد"
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "SUPPORTING-DOCUMENTS",
+          "name": {
+            "en": "Supporting Documents",
+            "ar": "المستندات الداعمة (مستند الاولوية)"
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Choose the service from the list of E- services",
+        "ar": "اختيار الخدمة من قائمة الخدمات الالكترونية"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Sign in with UAE PASS",
+        "ar": "تسجيل الدخول باستخدام الهوية الرقمية"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Applicant searches for the required application using “Application Number”",
+        "ar": "البحث عن الطلب باستخدام رقم الطلب"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "System displays application matching searching criteria",
+        "ar": "يعرض النظام الطلب"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Add the observation notes and attach documents",
+        "ar": "تقديم الملاحظات وارفاق المستندات الداعمة (ان وجدت)"
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Audit & review by the Ministry",
+        "ar": "مراجعة الطلب من قبل الوزارة"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "patent",
+  "searchKeywords": {
+    "en": [
+      "Industrial Property"
+    ],
+    "ar": [
+      "الملكية الصناعية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/patent/SubmitThirdPartyObservation",
+    "requiresLogin": true
+  }
+}

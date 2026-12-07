@@ -1,0 +1,109 @@
+{
+  "code": "REQUEST-A-HEARING-REGARDING-A-TRADEMARK-OBJECTOR",
+  "slug": "request-a-hearing-regarding-a-trademark-objector",
+  "name": {
+    "en": "Request a Hearing Regarding a Trademark - Objector",
+    "ar": "تحديد جلسة استماع على علامة تجارية - المعترض"
+  },
+  "summary": {
+    "en": "This service allows the customer to submit a request for holding a hearing to consider an objector's statements regarding registration of a trademark.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب لتحديد جلسة سماع أقوال من قبل المعترض على تسجيل علامة تجارية."
+  },
+  "description": {
+    "en": "This service allows the customer to submit a request for holding a hearing to consider an objector's statements regarding registration of a trademark.",
+    "ar": "تتيح هذه الخدمة للمتعامل تقديم طلب لتحديد جلسة سماع أقوال من قبل المعترض على تسجيل علامة تجارية."
+  },
+  "topic": "trademarks",
+  "audiences": [
+    "individuals",
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Companies, establishments and individuals",
+    "ar": "الشركات والمؤسسات والأفراد"
+  },
+  "fees": {
+    "summary": {
+      "type": "fixed",
+      "amount": 350,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "350 AED",
+              "ar": "رسوم الخدمه 350 درهم ."
+            },
+            "amount": 350
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 Hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "N/A",
+      "ar": "لا يوجد"
+    }
+  ],
+  "documentGroups": [],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill out the application details and attach the required documents.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة"
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fees",
+        "ar": "سداد الرسوم"
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "trademark",
+  "searchKeywords": {
+    "en": [
+      "Trademark"
+    ],
+    "ar": [
+      "العلامات التجارية"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://services.economy.ae/m/Pages/ProcessApplication.aspx?Action=New&WFID=157&CategoryID=4",
+    "requiresLogin": true
+  }
+}

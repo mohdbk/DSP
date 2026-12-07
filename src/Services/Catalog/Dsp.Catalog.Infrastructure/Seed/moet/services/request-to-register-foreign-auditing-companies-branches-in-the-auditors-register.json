@@ -1,0 +1,159 @@
+{
+  "code": "REQUEST-TO-REGISTER-FOREIGN-AUDITING-COMPANIES-BRA",
+  "slug": "request-to-register-foreign-auditing-companies-branches-in-the-auditors-register",
+  "name": {
+    "en": "Professional License - Accounting Firm - Branch of a Foreign Accounting Firm",
+    "ar": "ترخيص مهني - مكتب محاسبة - فرع مكتب محاسبة أجنبي"
+  },
+  "summary": {
+    "en": "This service allows foreign accounting firms registered with the Ministry of Economy and Tourism - Commercial Registration Department (foreign companies) to practice accounting and auditing in the country by obtaining a professional license to practice the profession.",
+    "ar": "تتيح هذه الخدمة السماح لمكاتب المحاسبة الأجنبية والمسجلة في وزارة الاقتصاد والسياحة - إدارة التسجيل التجاري( الشركات الأجنبية) لمزاولة مهنة المحاسبة والتدقيق في الدولة من خلال الحصول على ترخيص مهني لمزاولة المهنة"
+  },
+  "description": {
+    "en": "This service allows foreign accounting firms registered with the Ministry of Economy and Tourism - Commercial Registration Department (foreign companies) to practice accounting and auditing in the country by obtaining a professional license to practice the profession.",
+    "ar": "تتيح هذه الخدمة السماح لمكاتب المحاسبة الأجنبية والمسجلة في وزارة الاقتصاد والسياحة - إدارة التسجيل التجاري( الشركات الأجنبية) لمزاولة مهنة المحاسبة والتدقيق في الدولة من خلال الحصول على ترخيص مهني لمزاولة المهنة"
+  },
+  "topic": "auditing-accounts",
+  "audiences": [
+    "businesses"
+  ],
+  "serviceType": "procedural",
+  "eligibleApplicants": {
+    "en": "Branch of foregin Accounting Firms",
+    "ar": "فروع مكاتب المحاسبة الأجنبية"
+  },
+  "processingTime": {
+    "value": 3,
+    "unit": "workingDays",
+    "note": {
+      "en": "3 working days",
+      "ar": "3 أيام عمل"
+    }
+  },
+  "fees": {
+    "summary": {
+      "type": "from",
+      "amount": 100,
+      "currency": "AED"
+    },
+    "groups": [
+      {
+        "title": {
+          "en": "Service Fees",
+          "ar": "رسوم الخدمة"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "AED 100.",
+              "ar": "100 درهم إماراتي."
+            },
+            "amount": 100
+          },
+          {
+            "label": {
+              "en": "Licensing fees - Accounting firm - Branch of a Foreign Accounting firm : AED 45,000 per branch for a period of three years.",
+              "ar": "رسوم الترخيص - مكتب محاسبة - فرع مكتب محاسبة أجنبي : 45,000 درهم إماراتي عن كل فرع ولمدة ثلاث سنوات."
+            },
+            "amount": 45000
+          }
+        ]
+      }
+    ],
+    "fines": []
+  },
+  "channels": [
+    "website",
+    "smartApp"
+  ],
+  "availability": {
+    "en": "24 hours",
+    "ar": "على مدار الساعه"
+  },
+  "requirements": [
+    {
+      "en": "1. The foreign accounting firm must hold a valid license in the country of its origin.\n2. Each branch of the accounting firm in the country must have an authorized representative licensed as a certified public accountant in that country.",
+      "ar": "أن يكون لمكتب المحاسبة الأجنبي ترخيصا ساريا في الدولة التي يحمل جنسيتها .\nأن يكون لكل فرع لمكتب المحاسبة في الدولة ممثل مفوض من قبلها ومرخص كمحاسب قانوني في الدولة ."
+    }
+  ],
+  "documentGroups": [
+    {
+      "title": {
+        "en": "Required Documents",
+        "ar": "الوثائق المطلوبة"
+      },
+      "condition": null,
+      "documents": [
+        {
+          "code": "REQUIRED-DOCUMENTS",
+          "name": {
+            "en": "1. A copy of the memorandum of association and the articles of association of the parent foreign Accounting firm , translated into Arabic language and duly attested.\n2. A certificate of the parent company practicing the profession of Accounting and Auditing in its original domicile, in accordance with the period stipulated in the Law.\n3. A letter from the parent company, naming the representatives of the branches to be licensed, the authorized signatories thereof, and the place of their work in the UAE.\n4. A copy of the valid trade license of all the branches of the company, issued by the competent authorities.\n5. A valid copy of professional indemnity insurance policies entered into with one of the insurance companies operating in the UAE.",
+            "ar": "نسخة من عقد تأسيس مكتب المحاسبة الأم ونظامه الأساسي مترجماً الى اللغة العربية، ومصدقاً حسب الأصول.\nشهادة مزاولة المكتب الأم لمهنة المحاسبة والتدقيق في موطنها الأصلي، وفقا للمدة المنصوص عليها في المرسوم القانون.\nكتاب من الشركة الأم يحدد أسماء ممثلي الفروع المطلوب ترخيصها، المفوضين بالتوقيع عنها وأماكن عملهم في الدولة.\nنسخة سارية المفعول عن الرخص التجارية الصادرة لفروع المكتب من السلطات المختصة.\nنسخة سارية المفعول من وثيقة عقد التامين ضد المسؤولية عن الاخطاء المهنية مبرم مع احدى شركات التامين العاملة بالدولة."
+          },
+          "mandatory": true,
+          "subItems": []
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Fill in the application data and attach documents.",
+        "ar": "تعبئة بيانات الطلب و ارفاق المستندات المطلوبة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Pay the fees",
+        "ar": "دفع رسوم تقديم الطلب ."
+      }
+    },
+    {
+      "actor": "entity",
+      "text": {
+        "en": "Application review by the Ministry.",
+        "ar": "مراجعة الطلب من قبل الوزارة."
+      }
+    },
+    {
+      "actor": "applicant",
+      "text": {
+        "en": "Payment of fees and issuance of the professional license for the accounting office are automatic through the system.",
+        "ar": "دفع الرسوم وإصدار الترخيص المهني لمكتب المحاسبة تلقائيا من النظام."
+      }
+    }
+  ],
+  "outputs": [],
+  "legalBasis": [],
+  "faqs": [],
+  "relatedServices": [],
+  "sdgs": [
+    8,
+    12,
+    17
+  ],
+  "contact": {
+    "phone": "8001222",
+    "email": "info@moet.gov.ae"
+  },
+  "isMostRequested": false,
+  "icon": "audit",
+  "searchKeywords": {
+    "en": [
+      "Auditing Accounts",
+      "Auditor Register"
+    ],
+    "ar": [
+      "مدققي الحسابات",
+      "قيد مدققي الحسابات"
+    ]
+  },
+  "application": {
+    "mode": "external",
+    "externalUrl": "https://eservices.moec.gov.ae/auditor/foreignCompanyissuance",
+    "requiresLogin": true
+  }
+}
