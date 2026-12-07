@@ -14,7 +14,10 @@ export function ServicesMegaMenu() {
   const { t, l } = useLocale()
   const topics = useTopics()
   const services = useServiceQuery({ filters: { isMostRequested: ['true'] }, sort: ['name'], pageSize: 5 })
-  const popular = services.data?.items ?? []
+  // Until editors mark services as most requested, show the most used ones (as the home page does).
+  const noneMarked = services.data !== undefined && services.data.items.length === 0
+  const mostUsed = useServiceQuery({ sort: ['-popularity', 'name'], pageSize: 5 }, noneMarked)
+  const popular = (noneMarked ? mostUsed.data?.items : services.data?.items) ?? []
   return (
     <div className="grid w-mega max-h-mega grid-cols-1 overflow-y-auto overscroll-contain motion-safe:animate-drop-in lg:grid-cols-5">
       <section aria-labelledby="mega-topics" className="px-3 py-5 lg:col-span-3" onKeyDown={onListArrowKeys}>

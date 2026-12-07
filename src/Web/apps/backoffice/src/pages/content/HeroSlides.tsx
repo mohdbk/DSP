@@ -145,8 +145,9 @@ export default function HeroSlides() {
                     >
                       {canEdit && <DotsSixVerticalIcon weight="bold" className="hidden size-5 shrink-0 cursor-grab text-muted-foreground sm:block" aria-hidden="true" />}
                       <span className="w-6 text-center text-sm font-semibold text-muted-foreground tabular-nums">{formatNumber(i + 1)}</span>
-                      <div className="relative h-24 w-16 shrink-0 overflow-hidden rounded-lg border bg-muted">
-                        {thumb ? <img src={thumb} alt={l(s.alt)} className="size-full object-cover" loading="lazy" /> : null}
+                      {/* The file's own shape (portrait, landscape or square), at a fixed height. */}
+                      <div className="relative h-24 min-w-16 shrink-0 overflow-hidden rounded-lg border bg-muted">
+                        {thumb ? <img src={thumb} alt={l(s.alt)} className="h-full w-auto max-w-44" loading="lazy" /> : null}
                         <span className="absolute start-1 bottom-1 flex items-center rounded bg-aeblack-950/70 p-0.5 text-whitely-50">
                           {s.kind === 'video' ? <VideoCameraIcon className="size-3.5" aria-label={t('content.kindVideo')} /> : <ImageIcon className="size-3.5" aria-label={t('content.kindImage')} />}
                         </span>

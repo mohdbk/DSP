@@ -109,7 +109,7 @@ export function MediaSlot({
             return (
               <li key={mid} className="flex items-center gap-3 rounded-lg border bg-background p-2">
                 {kind === 'image' ? (
-                  <img src={mediaSrc(mid, library)} alt="" className="size-12 shrink-0 rounded-md object-cover" />
+                  <img src={mediaSrc(mid, library)} alt="" className="size-12 shrink-0 rounded-md bg-muted object-contain" />
                 ) : (
                   <span className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand-soft-foreground">
                     <KindIcon className="size-6" aria-hidden="true" />

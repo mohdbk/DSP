@@ -676,3 +676,10 @@ aegov-button.search-field::part(button) {
 .aegov-card:has(aegov-select) {
   overflow: visible;
 }
+
+/* AEGOV's dropdown styles give every link inside a dropdown `margin-bottom: 8px`, which also reaches the anchor inside
+   aegov-link: the link box grows below its text, so an icon centred beside it (mega menu chevrons) sits low. Our menu
+   lists space their rows themselves. */
+.aegov-dropdown-portal .aegov-dropdown aegov-link > a {
+  margin-bottom: 0;
+}

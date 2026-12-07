@@ -75,9 +75,9 @@ export function MediaLibrary({ canEdit, onChanged, refreshKey }: { canEdit: bool
             <li key={m.id} className="flex flex-col overflow-hidden rounded-xl border bg-card shadow-xs">
               <div className="relative aspect-video overflow-hidden bg-muted">
                 {m.kind === 'image' ? (
-                  <img src={m.url} alt="" className="absolute inset-0 size-full object-cover" loading="lazy" />
+                  <img src={m.url} alt="" className="absolute inset-0 size-full object-contain" loading="lazy" />
                 ) : (
-                  <video src={m.url} className="absolute inset-0 size-full object-cover" muted preload="metadata" aria-hidden="true" />
+                  <video src={m.url} className="absolute inset-0 size-full object-contain" muted preload="metadata" aria-hidden="true" />
                 )}
               </div>
               <div className="flex flex-1 items-start gap-2 p-3">
