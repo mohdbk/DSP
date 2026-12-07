@@ -6,19 +6,21 @@
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG PROJECT
+ARG APP
 WORKDIR /repo
 COPY Directory.Build.props Directory.Packages.props ./
 COPY src src
 # The localization seed embeds src/Web/locales; nothing else from the web workspace is needed.
-RUN dotnet publish "$PROJECT" -c Release -o /app /p:UseAppHost=false
+# The native launcher has the app's DLL name built in, so a copy named "entry" starts the right host. The app starts
+# without a shell on purpose: sh drops variables whose names contain "-" (ConnectionStrings__registry-db).
+RUN dotnet publish "$PROJECT" -c Release -o /app && cp "/app/$APP" /app/entry
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
-ARG APP
-ENV APP_DLL=${APP}.dll \
-    ASPNETCORE_HTTP_PORTS=8080 \
+ENV ASPNETCORE_HTTP_PORTS=8080 \
+    DOTNET_ROOT=/usr/share/dotnet \
     DOTNET_RUNNING_IN_CONTAINER=true
 WORKDIR /app
 COPY --from=build /app .
 EXPOSE 8080
 USER $APP_UID
-ENTRYPOINT ["sh", "-c", "exec dotnet \"$APP_DLL\""]
+ENTRYPOINT ["/app/entry"]
