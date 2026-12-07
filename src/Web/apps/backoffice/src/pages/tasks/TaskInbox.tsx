@@ -151,7 +151,7 @@ export default function TaskInbox() {
     {
       id: 'assignee',
       header: t('tasks.assignee'),
-      sortable: 'assigneeName',
+      sortable: 'assignee',
       cell: (task) =>
         task.assigneeName ? (
           <span dir="auto">{task.assigneeId === me.userId ? t('inbox.you') : l(task.assigneeName)}</span>

@@ -30,7 +30,8 @@ public sealed record ServiceSnapshot(
     string FormSchemaJson,
     string UiSchemaJson,
     string DocumentGroupsJson,
-    bool RegistersEntities = false);
+    bool RegistersEntities = false,
+    string RulesJson = "[]");
 
 public sealed record StatusChange(ApplicationStatus Status, DateTimeOffset At, string ChangedBy, string? Note)
 {

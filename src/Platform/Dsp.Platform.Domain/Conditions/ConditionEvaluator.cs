@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace Dsp.Workflow.Domain.Processes;
+namespace Dsp.Platform.Domain.Conditions;
 
 /// <summary>A value a condition tests: a single value (as text) or a list of values; both null when missing.</summary>
 public sealed record ConditionValue(string? Text, IReadOnlyList<string>? Items = null)

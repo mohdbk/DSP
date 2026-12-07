@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Dsp.Platform.Domain.Conditions;
 using Dsp.Platform.Domain.Localization;
 
 namespace Dsp.Workflow.Domain.Processes;
@@ -486,16 +487,6 @@ public sealed record ConditionStep : ProcessStep
     public override IReadOnlyList<StepTransition> Transitions => [new(StepPorts.True, Then), new(StepPorts.False, Else)];
 }
 
-[JsonConverter(typeof(CamelCaseEnumConverter<ConditionMatch>))]
-public enum ConditionMatch
-{
-    /// <summary>Every condition must hold (AND).</summary>
-    All,
-
-    /// <summary>At least one condition must hold (OR).</summary>
-    Any,
-}
-
 /// <summary>
 /// <c>&lt;fact&gt; &lt;operator&gt; &lt;value&gt;</c>, e.g. <c>fee greaterThan 0</c>. See <see cref="ProcessFacts"/>.
 /// Fact "field" tests the application data at <see cref="Field"/> (e.g. "renewal/years"); fact "taskOutcome" tests the
@@ -508,26 +499,6 @@ public sealed record ProcessCondition(string Fact, ConditionOperator Operator, s
 
     /// <summary>The task step whose outcome is tested (fact "taskOutcome").</summary>
     public string? Step { get; init; }
-}
-
-[JsonConverter(typeof(CamelCaseEnumConverter<ConditionOperator>))]
-public enum ConditionOperator
-{
-    Equal,
-    NotEqual,
-    GreaterThan,
-    GreaterThanOrEqual,
-    LessThan,
-    LessThanOrEqual,
-
-    /// <summary>A list contains the value, or a text contains it (case-insensitive).</summary>
-    Contains,
-
-    /// <summary>Has a value (not missing, not empty).</summary>
-    IsSet,
-
-    /// <summary>Missing or empty.</summary>
-    IsNotSet,
 }
 
 public enum FactKind
@@ -584,10 +555,6 @@ public static class ProcessStatuses
     /// <summary>Cancelled lets a process close an application itself, e.g. unpaid or not corrected in time.</summary>
     public static readonly IReadOnlyList<string> Final = ["Approved", "Rejected", "Cancelled"];
 }
-
-/// <summary>Enums in the process JSON are camelCase like every other name in the format.</summary>
-public sealed class CamelCaseEnumConverter<TEnum>() : JsonStringEnumConverter<TEnum>(JsonNamingPolicy.CamelCase, allowIntegerValues: false)
-    where TEnum : struct, Enum;
 
 /// <summary>
 /// Starts several branches at the same time (e.g. legal, finance and security review in parallel). Each branch is a chain

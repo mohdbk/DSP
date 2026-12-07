@@ -117,11 +117,10 @@ export default function ApplicationsSearch() {
         />
       ),
     },
-    { id: 'serviceName', header: t('apps.service'), sortable: true, className: 'max-w-64 whitespace-normal', cell: (a) => l(a.serviceName) },
+    { id: 'serviceName', header: t('apps.service'), className: 'max-w-64 whitespace-normal', cell: (a) => l(a.serviceName) },
     {
       id: 'applicantName',
       header: t('apps.applicant'),
-      sortable: true,
       cell: (a) => {
         const name = a.applicant?.name ?? a.applicantName
         const eid = a.applicant?.emiratesId ?? a.applicantEmiratesId

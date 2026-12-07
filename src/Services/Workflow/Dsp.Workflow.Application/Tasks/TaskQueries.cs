@@ -38,6 +38,9 @@ public static class TaskLists
         .Sort("createdAt", t => t.CreatedAt)
         .Sort("referenceNumber", t => t.ReferenceNumber)
         .Sort("status", t => t.Status)
+        .Sort("queue", t => t.Queue)
+        // Names are stored per language (JSON) and cannot be ordered in SQL: the id keeps each person's tasks together.
+        .Sort("assignee", t => t.AssigneeId)
         .DefaultSort("dueAt", "createdAt")
         .FilterEnum("status", (HumanTask t) => t.Status)
         .FilterIn("serviceCode", t => t.ServiceCode)

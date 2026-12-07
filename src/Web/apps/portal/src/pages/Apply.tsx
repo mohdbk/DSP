@@ -25,6 +25,7 @@ import { allEntities } from '../lib/accountLists'
 import { allDocuments, type PickedDocuments } from '../lib/documents'
 import { uploadDocuments } from '../lib/uploadDocuments'
 import { LoadProblem } from '../components/LoadProblem'
+import { RulesNotMet, useSubmissionRules } from '../components/RulesNotMet'
 
 type Phase = 'idle' | 'submitting' | 'uploading'
 type Step = 'form' | 'review'
@@ -103,6 +104,7 @@ function ApplyForm({ service, onDone }: { service: PublishedService; onDone: (ap
   const draft = useDraft(service.id, data, applyingAs.organizationId, !submitted)
   const orgs = useAsync((signal) => allEntities(signal).catch(() => []), 'apply:orgs')
   const reviewRef = useRef<HTMLHeadingElement>(null)
+  const rules = useSubmissionRules(doc.application.rules)
 
   // Restore a saved draft once.
   const [restoredApplied, setRestoredApplied] = useState(false)
@@ -135,6 +137,11 @@ function ApplyForm({ service, onDone }: { service: PublishedService; onDone: (ap
       window.scrollTo({ top: 0, behavior: 'smooth' })
       return
     }
+    if (!rules.check(formData)) {
+      setData(formData)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
+    }
     if (Object.keys(missing).length) {
       setError(new Error(t('apply.missingDocuments')))
       document.getElementById(`doc-${Object.keys(missing)[0]}`)?.focus()
@@ -153,8 +160,14 @@ function ApplyForm({ service, onDone }: { service: PublishedService; onDone: (ap
     try {
       app = await applicationsApi.create(service.id, data, { organizationId: applyingAs.organizationId, registryItemId: applyingAs.itemId })
     } catch (err) {
-      setError(err)
       setPhase('idle')
+      if (rules.fromError(err)) {
+        // The service's terms are not met: their messages show beside the fields.
+        setStep('form')
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+        return
+      }
+      setError(err)
       // Field errors belong beside the fields: go back to the form.
       if (err instanceof ApiError && err.problem.errors) setStep('form')
       window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -235,6 +248,7 @@ function ApplyForm({ service, onDone }: { service: PublishedService; onDone: (ap
           </div>
         </AegovCallout>
       )}
+      <RulesNotMet messages={rules.problem.messages} />
       {/* Field errors on the form are shown beside the fields; those about who the application is for are not form fields. */}
       <ProblemAlert
         error={error}
@@ -296,8 +310,12 @@ function ApplyForm({ service, onDone }: { service: PublishedService; onDone: (ap
             uiSchema={form.uiSchema as UiSchema}
             fallbackLanguage={defaultLanguage}
             formData={data}
-            onChange={(e) => setData((e.formData ?? {}) as Record<string, unknown>)}
-            extraErrors={problemToErrorSchema(error) as never}
+            onChange={(e) => {
+              const next = (e.formData ?? {}) as Record<string, unknown>
+              setData(next)
+              rules.recheck(next)
+            }}
+            extraErrors={(rules.failed.length ? rules.problem.errorSchema : problemToErrorSchema(error)) as never}
             disabled={busy}
             onSubmit={(formData) => toReview(formData)}
           >

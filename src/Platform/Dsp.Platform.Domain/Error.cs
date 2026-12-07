@@ -19,6 +19,9 @@ public sealed record Error(string Code, string Description, ErrorType Type = Err
     /// <summary>Field-level validation messages (field → messages) for <see cref="ErrorType.Validation"/>.</summary>
     public IReadOnlyDictionary<string, string[]>? Details { get; init; }
 
+    /// <summary>Extra machine-readable facts for the client (added to the problem response next to "code").</summary>
+    public IReadOnlyDictionary<string, object?>? Extensions { get; init; }
+
     public static Error NotFound(string code, string description) => new(code, description, ErrorType.NotFound);
     public static Error Conflict(string code, string description) => new(code, description, ErrorType.Conflict);
     public static Error Forbidden(string code, string description) => new(code, description, ErrorType.Forbidden);

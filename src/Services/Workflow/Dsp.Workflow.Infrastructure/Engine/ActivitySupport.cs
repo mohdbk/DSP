@@ -1,3 +1,4 @@
+using Dsp.Platform.Domain.Conditions;
 using Dsp.Workflow.Domain.Processes;
 using System.Globalization;
 using System.Text.Json;
@@ -118,35 +119,7 @@ internal static class ApplicationData
     }
 
     /// <summary>The value at a slash-separated path of a JSON document, for conditions.</summary>
-    public static ConditionValue ValueAt(string? json, string path)
-    {
-        if (string.IsNullOrWhiteSpace(json))
-        {
-            return ConditionValue.Missing;
-        }
-
-        var node = System.Text.Json.Nodes.JsonNode.Parse(json);
-        foreach (var segment in path.Split('/'))
-        {
-            node = node is System.Text.Json.Nodes.JsonObject obj && obj.TryGetPropertyValue(segment, out var next) ? next : null;
-        }
-
-        return node switch
-        {
-            null => ConditionValue.Missing,
-            System.Text.Json.Nodes.JsonArray array => new ConditionValue(null, [.. array.Where(i => i is not null).Select(i => i is System.Text.Json.Nodes.JsonValue v ? Text(v) : i!.ToJsonString())]),
-            System.Text.Json.Nodes.JsonValue value => new ConditionValue(Text(value)),
-            _ => new ConditionValue(node.ToJsonString()),
-        };
-
-        static string Text(System.Text.Json.Nodes.JsonValue v) => v.GetValueKind() switch
-        {
-            System.Text.Json.JsonValueKind.String => v.GetValue<string>(),
-            System.Text.Json.JsonValueKind.True => "true",
-            System.Text.Json.JsonValueKind.False => "false",
-            _ => v.ToJsonString(),
-        };
-    }
+    public static ConditionValue ValueAt(string? json, string path) => ConditionData.ValueAt(json, path);
 
     /// <summary>
     /// The number at a slash-separated path (e.g. "renewal/years"); null when the path is missing or empty. A value that

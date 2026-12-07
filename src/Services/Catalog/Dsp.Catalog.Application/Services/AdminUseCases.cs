@@ -28,6 +28,7 @@ internal sealed class ListAdminServicesHandler(IServiceRepository services, ITop
             .Sort("name", s => s.Name.Get(lang, languages.Fallbacks))
             .Sort("code", s => s.Code)
             .Sort("updatedAt", s => s.UpdatedAt)
+            .Sort("topic", s => s.Topic.Name.Get(lang, languages.Fallbacks))
             .DefaultSort("name")
             .FilterIn("topic", s => s.Topic.Slug)
             .FilterBool("isActive", s => s.IsActive)

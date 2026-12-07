@@ -49,6 +49,7 @@ export { useServerList, type ServerList, type ServerListOptions } from './lib/us
 // ---- end server-side lists ----
 export { formParts, humanizeKey, profileFieldTitle, profileProperties, profileValueText, schemaText } from './lib/profileSchema'
 export { usePlaceholders } from './lib/usePlaceholders'
+export { evaluateCondition, failedRules, failedRulesOf, ruleProblem, valueAt, type RuleProblem } from './lib/submissionRules'
 export { AccessibilityButton, AccessibilitySettings } from './components/AccessibilityPanel'
 export { initDisplaySettings, setDisplaySettings, useDisplaySettings, type DisplaySettings } from './lib/displaySettings'
 export { StatusTimeline, DocumentsList, ApplicationDataView } from './components/ApplicationParts'

@@ -47,6 +47,22 @@ export interface DocumentGroup {
 export interface ApplicationForm {
   schema: Record<string, unknown>
   uiSchema: Record<string, unknown>
+  /** On an application: the service's terms its data must meet to be resubmitted (the service's `application.rules`). */
+  rules?: SubmissionRule[] | null
+}
+
+/** One test of a form field (slash-separated path, e.g. "renewal/years"). */
+export interface RuleCondition {
+  field: string
+  operator: ConditionOperator
+  value?: string | null
+}
+
+/** A term an application must meet before it can be submitted; the citizen sees `message` when it is not met. */
+export interface SubmissionRule {
+  conditions: RuleCondition[]
+  match?: ConditionMatch
+  message: L
 }
 
 /** The JSON document stored per service version. */
@@ -96,6 +112,8 @@ export interface ServiceDocument {
      * or a new branch) and whether choosing one is required.
      */
     registry?: { itemType?: string; itemRequired?: boolean }
+    /** Terms checked before the application can be submitted (and again when it is resubmitted). */
+    rules?: SubmissionRule[]
   }
 }
 

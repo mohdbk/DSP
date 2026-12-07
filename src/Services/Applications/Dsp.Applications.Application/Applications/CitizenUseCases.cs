@@ -33,6 +33,11 @@ internal sealed class SubmitApplicationHandler(
             return data.Error;
         }
 
+        if (SubmissionRules.Check(service, data.Value) is { } notMet)
+        {
+            return notMet;
+        }
+
         if (service.RegistersEntities && await registry.CheckEntityRegistrationAsync(service.Code, data.Value, cancellationToken) is { IsFailure: true } invalid)
         {
             return invalid.Error;
@@ -90,7 +95,12 @@ internal sealed class ResubmitApplicationHandler(IApplicationRepository reposito
             return data.Error;
         }
 
-        if (application!.Service.RegistersEntities
+        if (SubmissionRules.Check(application!.Service, data.Value) is { } notMet)
+        {
+            return notMet;
+        }
+
+        if (application.Service.RegistersEntities
             && await registry.CheckEntityRegistrationAsync(application.Service.Code, data.Value, cancellationToken) is { IsFailure: true } invalid)
         {
             return invalid.Error;

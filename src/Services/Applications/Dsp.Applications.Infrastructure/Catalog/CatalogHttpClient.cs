@@ -55,6 +55,7 @@ internal sealed class CatalogHttpClient(HttpClient http) : ICatalogClient
             form.TryGetProperty("uiSchema", out var ui) ? ui.GetRawText() : "{}",
             document.TryGetProperty("documentGroups", out var groups) ? groups.GetRawText() : "[]",
             application.TryGetProperty("registry", out var registry) && registry.TryGetProperty("registersEntities", out var registers)
-                && registers.ValueKind == JsonValueKind.True);
+                && registers.ValueKind == JsonValueKind.True,
+            application.TryGetProperty("rules", out var rules) && rules.ValueKind == JsonValueKind.Array ? rules.GetRawText() : "[]");
     }
 }

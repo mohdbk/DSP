@@ -1,8 +1,6 @@
 import { useLocale } from '@/shared'
-import { TranslateIcon } from '@phosphor-icons/react'
 import { Fragment } from 'react'
 import { Link, useLocation } from 'react-router'
-import { Button } from '@/components/ui/button'
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb'
 import { Separator } from '@/components/ui/separator'
 import { SidebarTrigger } from '@/components/ui/sidebar'
@@ -88,24 +86,7 @@ export function TopBar() {
       </Breadcrumb>
       <div className="ms-auto flex flex-1 items-center justify-end gap-2 md:flex-none">
         <CommandPalette />
-        <LanguageToggle />
       </div>
     </header>
-  )
-}
-
-/** One click to the other language (bilingual staff switch often to check Arabic content). */
-function LanguageToggle() {
-  const { t, lang, languages, setLanguage } = useLocale()
-  const others = languages.filter((x) => x.code !== lang)
-  if (others.length === 0) return null
-  const next = others[0]
-  return (
-    <Button variant="ghost" size="sm" className="h-8 gap-1.5" title={t('shell.language')} onClick={() => setLanguage(next.code)}>
-      <TranslateIcon aria-hidden="true" />
-      <span lang={next.code} dir={next.dir}>
-        {next.nativeName}
-      </span>
-    </Button>
   )
 }

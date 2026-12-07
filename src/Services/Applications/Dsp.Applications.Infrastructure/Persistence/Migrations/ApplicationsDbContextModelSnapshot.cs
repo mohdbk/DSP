@@ -428,6 +428,14 @@ namespace Dsp.Applications.Infrastructure.Persistence.Migrations
                                 .HasColumnType("bit")
                                 .HasColumnName("RegistersEntities");
 
+                            b1.Property<string>("RulesJson")
+                                .IsRequired()
+                                .ValueGeneratedOnAdd()
+                                .HasMaxLength(500)
+                                .HasColumnType("nvarchar(max)")
+                                .HasDefaultValue("[]")
+                                .HasColumnName("SubmissionRules");
+
                             b1.Property<Guid>("ServiceId")
                                 .HasColumnType("uniqueidentifier")
                                 .HasColumnName("ServiceId");

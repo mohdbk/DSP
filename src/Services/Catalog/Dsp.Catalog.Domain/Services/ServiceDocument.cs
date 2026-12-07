@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using Dsp.Platform.Domain;
+using Dsp.Platform.Domain.Conditions;
 using Dsp.Platform.Domain.Localization;
 
 namespace Dsp.Catalog.Domain.Services;
@@ -89,6 +90,8 @@ public sealed partial record ServiceDocument
             errors["application/externalUrl"] = ["External services need an absolute externalUrl."];
         if (mode == ApplicationMode.Internal && formSchema is null)
             errors["application/form/schema"] = ["Internal services need a JSON Schema for the application form."];
+        if (mode == ApplicationMode.Internal && languages.Validate)
+            ValidateRules(application?["rules"], formSchema, errors);
 
         if (errors.Count > 0)
         {
@@ -107,6 +110,99 @@ public sealed partial record ServiceDocument
             string.Equals(root["visibility"]?.GetValue<string>(), "hidden", StringComparison.OrdinalIgnoreCase));
 
         return new ServiceDocument(root.ToJsonString(), header);
+    }
+
+    /// <summary>
+    /// The terms an application must meet before it can be submitted (<c>application.rules</c>): each rule tests fields
+    /// of this service's own form and carries the message the citizen sees when it is not met.
+    /// </summary>
+    private static void ValidateRules(JsonNode? node, JsonObject? formSchema, Dictionary<string, string[]> errors)
+    {
+        if (node is null)
+        {
+            return;
+        }
+
+        if (node is not JsonArray rules)
+        {
+            errors["application/rules"] = ["Rules must be a list."];
+            return;
+        }
+
+        if (rules.Count > FieldRules.MaxRules)
+        {
+            errors["application/rules"] = [$"At most {FieldRules.MaxRules} rules."];
+        }
+
+        var fields = ConditionData.SchemaPaths(formSchema);
+        for (var i = 0; i < rules.Count; i++)
+        {
+            var path = $"application/rules/{i}";
+            if (rules[i] is not JsonObject rule)
+            {
+                errors[path] = ["A rule must be an object."];
+                continue;
+            }
+
+            if (Text(rule["message"]) is not { IsEmpty: false })
+            {
+                errors[$"{path}/message"] = ["A message for the applicant is required."];
+            }
+
+            if (rule["match"] is { } match && !Parses<ConditionMatch>(match))
+            {
+                errors[$"{path}/match"] = ["Match must be \"all\" or \"any\"."];
+            }
+
+            if (rule["conditions"] is not JsonArray conditions || conditions.Count == 0)
+            {
+                errors[$"{path}/conditions"] = ["A rule needs at least one condition."];
+                continue;
+            }
+
+            if (conditions.Count > FieldRules.MaxConditions)
+            {
+                errors[$"{path}/conditions"] = [$"At most {FieldRules.MaxConditions} conditions per rule."];
+            }
+
+            for (var j = 0; j < conditions.Count; j++)
+            {
+                var at = $"{path}/conditions/{j}";
+                var condition = conditions[j] as JsonObject;
+                var field = condition?["field"] is JsonValue f && f.TryGetValue<string>(out var text) ? text.Trim() : string.Empty;
+                if (field.Length == 0)
+                {
+                    errors[$"{at}/field"] = ["Choose a form field."];
+                }
+                else if (!fields.Contains(field))
+                {
+                    errors[$"{at}/field"] = [$"The form has no field '{field}'."];
+                }
+
+                if (condition?["operator"] is not { } op || !Parses<ConditionOperator>(op))
+                {
+                    errors[$"{at}/operator"] = ["Choose a comparison."];
+                }
+                else if (op.Deserialize<ConditionOperator>() is not (ConditionOperator.IsSet or ConditionOperator.IsNotSet)
+                    && (condition["value"] is not JsonValue v || !v.TryGetValue<string>(out var value) || string.IsNullOrWhiteSpace(value)))
+                {
+                    errors[$"{at}/value"] = ["A value to compare with is required."];
+                }
+            }
+        }
+
+        static bool Parses<T>(JsonNode node)
+        {
+            try
+            {
+                node.Deserialize<T>();
+                return true;
+            }
+            catch (JsonException)
+            {
+                return false;
+            }
+        }
     }
 
     /// <summary>All human-readable strings in the document except the form/workflow definition (for catalogue search).</summary>

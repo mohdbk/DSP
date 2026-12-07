@@ -221,7 +221,9 @@
     "leaveTitle": "Leave this page?",
     "leaveText": "Some answers or attached files haven't been saved yet. If you leave now, you'll lose them.",
     "leaveConfirm": "Leave without saving",
-    "leaveStay": "Stay on this page"
+    "leaveStay": "Stay on this page",
+    "rulesNotMetTitle": "Your application does not meet the conditions of this service",
+    "rulesNotMetLead": "Change the answers below, or check that this service is the right one for you."
   },
   "applications": {
     "title": "My applications",

@@ -74,6 +74,7 @@ internal sealed class ServiceApplicationConfiguration : IEntityTypeConfiguration
             service.Property(s => s.UiSchemaJson).HasColumnName("UiSchema").HasColumnType("nvarchar(max)");
             service.Property(s => s.DocumentGroupsJson).HasColumnName("DocumentGroups").HasColumnType("nvarchar(max)");
             service.Property(s => s.RegistersEntities).HasColumnName("RegistersEntities");
+            service.Property(s => s.RulesJson).HasColumnName("SubmissionRules").HasColumnType("nvarchar(max)").HasDefaultValue("[]");
             service.HasIndex(s => s.ServiceId);
         });
 

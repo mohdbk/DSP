@@ -1,3 +1,4 @@
+using Dsp.Platform.Domain.Conditions;
 using Dsp.Workflow.Domain.Processes;
 
 namespace Dsp.Workflow.Domain.Tests;

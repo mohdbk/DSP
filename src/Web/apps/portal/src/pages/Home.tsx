@@ -83,7 +83,7 @@ export default function Home() {
                   <ul className="flex flex-wrap gap-2" aria-labelledby="popular-services">
                     {quick.map((s, i) => (
                       <li key={pending ? i : s.id} className="min-w-0 max-w-full">
-                        <AegovLink href={`/services/${s.slug}`} appearance="outline" variant="neutral-min" size="sm" isBold={false} className="block max-w-full" extraClass="max-w-full shrink!">
+                        <AegovLink href={`/services/${s.slug}`} appearance="outline" variant="neutral-min" size="sm" isBold={false} className="block max-w-full" extraClass="max-w-full shrink! flex-nowrap! justify-start!">
                           <TopicIcon icon={s.icon} className="size-4 shrink-0 text-primary-700" />
                           <span className="min-w-0 truncate">{l(s.name)}</span>
                         </AegovLink>

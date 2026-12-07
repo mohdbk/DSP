@@ -1,3 +1,4 @@
+using Dsp.Platform.Domain.Conditions;
 using Dsp.Contracts.Registry;
 using Dsp.Contracts.Workflow;
 using Dsp.Platform.Domain.Localization;

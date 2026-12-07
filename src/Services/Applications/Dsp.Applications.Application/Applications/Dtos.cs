@@ -31,7 +31,8 @@ public sealed record OnBehalfOfDto(Guid OrganizationId, int Version, LocalizedTe
 
 public sealed record SubjectItemDto(Guid ItemId, string Number, string TypeCode);
 
-public sealed record FormDto(JsonElement Schema, JsonElement UiSchema);
+/// <param name="Rules">The terms the data must meet to be (re)submitted (the service's <c>application.rules</c>).</param>
+public sealed record FormDto(JsonElement Schema, JsonElement UiSchema, JsonElement? Rules = null);
 
 public sealed record HistoryDto(ApplicationStatus Status, DateTimeOffset At, string? Note, string? ChangedBy)
 {
@@ -90,7 +91,7 @@ internal static class ApplicationMapping
         var detail = new ApplicationDetailDto(
             a.Id, a.ReferenceNumber, a.Service.ServiceId, a.Service.Name, a.Service.Version,
             a.Status, a.PaymentStatus, a.PaymentId, a.AmountDue > 0 ? a.AmountDue : null, a.Service.Currency, Action(a),
-            Json(a.Data), new FormDto(Json(a.Service.FormSchemaJson), Json(a.Service.UiSchemaJson)), Json(a.Service.DocumentGroupsJson),
+            Json(a.Data), new FormDto(Json(a.Service.FormSchemaJson), Json(a.Service.UiSchemaJson), Json(a.Service.RulesJson)), Json(a.Service.DocumentGroupsJson),
             a.SubmittedAt, a.UpdatedAt,
             [.. a.History.OrderBy(h => h.At).Select(h => new HistoryDto(h.Status, h.At, h.Note, forStaff ? h.ChangedBy : null)
             {

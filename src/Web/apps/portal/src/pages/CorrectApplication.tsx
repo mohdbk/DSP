@@ -1,5 +1,6 @@
 import { AegovBreadcrumbs, AegovBreadcrumbsItem, AegovButton, AegovCallout, AegovLink } from '@aegov/designsystem-react'
 import { ApiError, ProblemAlert, applicationsApi, formParts, isEntityRegistrationData, problemToErrorSchema, useAsync, useLocale, useToast, type ApplicationDetail, type EntityRegistrationData, usePageTitle } from '@dsp/shared'
+import { RulesNotMet, useSubmissionRules } from '../components/RulesNotMet'
 import { PageHeader, Panel, SchemaForm, SkeletonDetail, UploadIcon, type RJSFSchema, type UiSchema } from '@dsp/ui'
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
@@ -50,6 +51,7 @@ function CorrectForm({ app }: { app: ApplicationDetail }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<unknown>()
   const documents = allDocuments(app.documentGroups)
+  const rules = useSubmissionRules(app.form.rules)
   // Only the parts the officer returned can change (the server refuses the rest); none listed = the whole form.
   const scope = app.actionRequired?.fields ?? []
   const parts = formParts(app.form.schema, lang)
@@ -59,8 +61,12 @@ function CorrectForm({ app }: { app: ApplicationDetail }) {
       if (!scope.includes(p.key)) uiSchema[p.key] = { ...((uiSchema[p.key] as UiSchema | undefined) ?? {}), 'ui:readonly': true }
 
   const submit = async (formData: Record<string, unknown>) => {
-    setBusy(true)
     setError(undefined)
+    if (!rules.check(formData)) {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
+    }
+    setBusy(true)
     try {
       await applicationsApi.resubmit(app.id, formData)
       const { failed, lastError } = await uploadDocuments(app.id, documents, files)
@@ -72,7 +78,7 @@ function CorrectForm({ app }: { app: ApplicationDetail }) {
       toast.success(t('correct.resubmitted', { ref: app.referenceNumber }))
       navigate(`/applications/${app.id}`, { replace: true })
     } catch (err) {
-      setError(err)
+      if (!rules.fromError(err)) setError(err)
       setBusy(false)
       window.scrollTo({ top: 0, behavior: 'smooth' })
     }
@@ -81,14 +87,19 @@ function CorrectForm({ app }: { app: ApplicationDetail }) {
   return (
     <>
       <CorrectionCallout app={app} />
+      <RulesNotMet messages={rules.problem.messages} />
       <ProblemAlert error={error} hideFieldErrors={error instanceof ApiError && !!error.problem.errors} />
       <SchemaForm
         schema={app.form.schema as RJSFSchema}
         uiSchema={uiSchema}
         fallbackLanguage={defaultLanguage}
         formData={data}
-        onChange={(e) => setData((e.formData ?? {}) as Record<string, unknown>)}
-        extraErrors={problemToErrorSchema(error) as never}
+        onChange={(e) => {
+          const next = (e.formData ?? {}) as Record<string, unknown>
+          setData(next)
+          rules.recheck(next)
+        }}
+        extraErrors={(rules.failed.length ? rules.problem.errorSchema : problemToErrorSchema(error)) as never}
         disabled={busy}
         onSubmit={(formData) => void submit(formData)}
       >

@@ -1,3 +1,4 @@
+using Dsp.Platform.Domain.Conditions;
 using Dsp.Platform.Domain.Localization;
 using Dsp.Workflow.Domain.Connectors;
 using Dsp.Workflow.Domain.Processes;
