@@ -22,11 +22,11 @@ public class ServiceContentTests
     public void Migrated_prose_blocks_publishing()
     {
         var problems = ServiceContent.PublishProblems(Migrated);
-        Assert.Contains("documentGroups/0/documents/0/name", problems.Keys);
-        Assert.Contains("processingTime/value", problems.Keys);
-        Assert.Contains("fees/groups/0/items/0/label", problems.Keys);
-        Assert.Contains("fees/groups/0/items/1/label", problems.Keys);
-        Assert.DoesNotContain("fees/groups/0/items/2/label", problems.Keys);
+        Assert.Contains("documentGroups/0/documents/0/name", problems.Fields);
+        Assert.Contains("processingTime/value", problems.Fields);
+        Assert.Contains("fees/groups/0/items/0/label", problems.Fields);
+        Assert.Contains("fees/groups/0/items/1/label", problems.Fields);
+        Assert.DoesNotContain("fees/groups/0/items/2/label", problems.Fields);
     }
 
     [Fact]
@@ -47,7 +47,7 @@ public class ServiceContentTests
         Assert.Equal("Expedited Examination within one business day", items[1]!["label"]!["en"]!.GetValue<string>());
         Assert.Equal("Publication fee", items[2]!["label"]!["en"]!.GetValue<string>());
 
-        Assert.Empty(ServiceContent.PublishProblems(root.ToJsonString()));
+        Assert.False(ServiceContent.PublishProblems(root.ToJsonString()).Any);
         Assert.False(ServiceContent.Normalize(root)); // idempotent
     }
 

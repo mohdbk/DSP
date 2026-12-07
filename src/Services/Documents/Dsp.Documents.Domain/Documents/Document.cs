@@ -33,15 +33,13 @@ public sealed class Document : AggregateRoot<Guid>
     {
         if (size is <= 0 or > MaxSizeBytes)
         {
-            return Error.Validation("Documents.InvalidSize", $"Files must be between 1 byte and {MaxSizeBytes / 1024 / 1024} MB.",
-                new Dictionary<string, string[]> { ["file"] = ["The file is empty or too large."] });
+            return Error.Invalid("Documents.InvalidSize", "file", Message.Of("document.size", "The file is empty or larger than {{mb}} MB.", ("mb", MaxSizeBytes / 1024 / 1024)));
         }
 
         var extension = Path.GetExtension(fileName);
         if (!AllowedTypes.TryGetValue(contentType, out var extensions) || !extensions.Contains(extension, StringComparer.OrdinalIgnoreCase))
         {
-            return Error.Validation("Documents.InvalidType", "Only PDF, JPEG and PNG files are accepted.",
-                new Dictionary<string, string[]> { ["file"] = ["Only PDF, JPEG and PNG files are accepted."] });
+            return Error.Invalid("Documents.InvalidType", "file", Message.Of("document.type", "Choose a PDF, JPEG or PNG file."));
         }
 
         return Result.Success();

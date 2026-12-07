@@ -76,8 +76,7 @@ public sealed class StaffMember : AggregateRoot<Guid>
 
         if (name.IsEmpty)
         {
-            return Error.Validation("Access.StaffNameRequired", "A name is required.",
-                new Dictionary<string, string[]> { ["name"] = ["A name is required."] });
+            return Error.Invalid("Access.StaffNameRequired", "name", Messages.Required);
         }
 
         return new StaffMember
@@ -132,8 +131,7 @@ public sealed class StaffMember : AggregateRoot<Guid>
     {
         if (name.IsEmpty)
         {
-            return Error.Validation("Access.StaffNameRequired", "A name is required.",
-                new Dictionary<string, string[]> { ["name"] = ["A name is required."] });
+            return Error.Invalid("Access.StaffNameRequired", "name", Messages.Required);
         }
 
         Name = name;
@@ -159,6 +157,5 @@ public sealed class StaffMember : AggregateRoot<Guid>
     private static List<string> NormalizeGroups(IEnumerable<string> groups) =>
         [.. groups.Select(g => g.Trim()).Where(g => g.Length is > 0 and <= 256).Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase)];
 
-    private static Error InvalidId => Error.Validation("Access.InvalidStaffId", "A user id (1-256 characters) is required.",
-        new Dictionary<string, string[]> { ["userId"] = ["A user id (1-256 characters) is required."] });
+    private static Error InvalidId => Error.Invalid("Access.InvalidStaffId", "userId", Message.Of("staff.userId", "Enter the user's sign-in id (at most 256 characters)."));
 }

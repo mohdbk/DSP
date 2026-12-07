@@ -24,8 +24,7 @@ public sealed class RoleAssignment : AggregateRoot<Guid>
     {
         if (string.IsNullOrWhiteSpace(principalId) || principalId.Length > 256)
         {
-            return Error.Validation("Access.InvalidPrincipal", "A principal id (1-256 characters) is required.",
-                new Dictionary<string, string[]> { ["principalId"] = ["A principal id (1-256 characters) is required."] });
+            return Error.Invalid("Access.InvalidPrincipal", "principalId", Message.Of("role.principal", "Choose a person or group."));
         }
 
         var id = principalId.Trim();

@@ -28,14 +28,20 @@ public sealed class PageFeedback : AggregateRoot<Guid>
     public static Result<PageFeedback> Create(string pagePath, bool helpful, FeedbackReason? reason, string? comment, string? language, string? userId, DateTimeOffset now)
     {
         var path = (pagePath ?? string.Empty).Trim();
+        var errors = new FieldErrors();
         if (path.Length is 0 or > 300 || !path.StartsWith('/'))
         {
-            return Error.Validation("Feedback.Invalid", "The page is required.", new Dictionary<string, string[]> { ["pagePath"] = ["A site path such as /services."] });
+            errors.Add("pagePath", "feedback.page", "The page could not be identified. Reload it and try again.");
         }
 
         if ((comment?.Length ?? 0) > MaxCommentLength)
         {
-            return Error.Validation("Feedback.Invalid", "The comment is too long.", new Dictionary<string, string[]> { ["comment"] = [$"At most {MaxCommentLength} characters."] });
+            errors.Add("comment", Messages.TooLong(MaxCommentLength));
+        }
+
+        if (errors.Any)
+        {
+            return errors.ToError("Feedback.Invalid");
         }
 
         var query = path.IndexOf('?');

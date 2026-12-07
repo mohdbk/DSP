@@ -17,7 +17,7 @@ internal sealed class SetStatusHandler(IApplicationRepository repository, IUnitO
     {
         if (!Enum.TryParse<ApplicationStatus>(command.Status, ignoreCase: true, out var status))
         {
-            return Error.Validation("Applications.UnknownStatus", $"Unknown status '{command.Status}'.");
+            return Error.Invalid("Applications.UnknownStatus", "status", Message.Of("application.status", "Choose one of the listed statuses."));
         }
 
         var application = await repository.GetAsync(command.ApplicationId, cancellationToken);

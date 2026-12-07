@@ -65,15 +65,15 @@ public sealed class WorkingCalendar : AggregateRoot<string>
 
     public Result Update(string timeZoneId, IReadOnlyCollection<DayHours> weeklyHours, string actor, DateTimeOffset now)
     {
-        var errors = new Dictionary<string, string[]>();
-        if (!TryFindZone(timeZoneId, out _)) errors["timeZoneId"] = ["Unknown time zone, e.g. Asia/Dubai."];
+        var errors = new FieldErrors();
+        if (!TryFindZone(timeZoneId, out _)) errors.Add("timeZoneId", "calendar.timeZone", "Choose a time zone, such as Asia/Dubai.");
         var week = (weeklyHours ?? []).ToList();
-        if (week.Count == 0) errors["weeklyHours"] = ["Open at least one day."];
-        if (week.Any(d => !Enum.IsDefined(d.Day)) || week.GroupBy(d => d.Day).Any(g => g.Count() > 1)) errors["weeklyHours"] = ["Each weekday at most once."];
-        if (week.Any(d => d.End <= d.Start)) errors["weeklyHours"] = ["Each day must close after it opens."];
-        if (errors.Count > 0)
+        if (week.Count == 0) errors.Add("weeklyHours", "calendar.oneDay", "Open at least one day.");
+        else if (week.Any(d => !Enum.IsDefined(d.Day)) || week.GroupBy(d => d.Day).Any(g => g.Count() > 1)) errors.Add("weeklyHours", "calendar.dayOnce", "List each weekday at most once.");
+        if (week.Any(d => d.End <= d.Start)) errors.Add("weeklyHours", CalendarMessages.CloseAfterOpen);
+        if (errors.Any)
         {
-            return Error.Validation("Calendar.Invalid", "The working calendar is invalid.", errors);
+            return errors.ToError("Calendar.Invalid");
         }
 
         (TimeZoneId, WeeklyHours, UpdatedAt, UpdatedBy) = (timeZoneId, [.. week.OrderBy(d => ((int)d.Day + 6) % 7)], now, actor);
@@ -114,7 +114,7 @@ public sealed class WorkingCalendar : AggregateRoot<string>
 
         if (end <= start)
         {
-            return Error.Validation("Calendar.InvalidPeriod", "The day must close after it opens.", new Dictionary<string, string[]> { ["end"] = ["Check the hours."] });
+            return Error.Invalid("Calendar.InvalidPeriod", "end", CalendarMessages.CloseAfterOpen);
         }
 
         if (_specialHours.Any(p => from <= p.To && to >= p.From))
@@ -264,12 +264,11 @@ public sealed class WorkingCalendar : AggregateRoot<string>
     {
         if (to < from || to.DayNumber - from.DayNumber > maxDays)
         {
-            return Error.Validation("Calendar.InvalidPeriod", $"A period ends on or after its first day and lasts at most {maxDays + 1} days.",
-                new Dictionary<string, string[]> { ["to"] = ["Check the dates."] });
+            return Error.Invalid("Calendar.InvalidPeriod", "to", Message.Of("calendar.period", "The last day must be on or after the first, and the period can last at most {{max}} days.", ("max", maxDays + 1)));
         }
 
         return name.IsEmpty
-            ? Error.Validation("Calendar.InvalidPeriod", "Name the period.", new Dictionary<string, string[]> { ["name"] = ["A name is required."] })
+            ? Error.Invalid("Calendar.InvalidPeriod", "name", Messages.Required)
             : null;
     }
 
@@ -304,3 +303,9 @@ public sealed record Holiday(Guid Id, DateOnly From, DateOnly To, LocalizedText 
 
 /// <summary>Different opening hours over a period (e.g. Ramadan), inclusive; closed days stay closed.</summary>
 public sealed record SpecialHours(Guid Id, DateOnly From, DateOnly To, TimeOnly Start, TimeOnly End, LocalizedText Name);
+
+/// <summary>Messages in the Localization "errors" namespace (src/Web/locales/errors), translatable in the back office.</summary>
+public static class CalendarMessages
+{
+    public static readonly Message CloseAfterOpen = new("calendar.closeAfterOpen", "Each day must close after it opens.");
+}

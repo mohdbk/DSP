@@ -38,32 +38,40 @@ public sealed partial class ReferenceList : AggregateRoot<string>
 
     public static Result<ReferenceList> Create(string code, LocalizedText name, LocalizedText? description, string? parentListCode, string actor, DateTimeOffset now)
     {
+        var errors = new FieldErrors();
         if (string.IsNullOrWhiteSpace(code) || code.Length > 64 || !CodePattern().IsMatch(code))
         {
-            return Invalid("code", "Use lower-case letters, digits and dashes, e.g. legal-forms.");
+            errors.Add("code", "referenceList.code", "Use lower-case letters, digits and dashes, such as \"legal-forms\".");
         }
 
-        var list = new ReferenceList { Id = code };
-        var updated = list.Update(name, description, parentListCode, actor, now);
+        var list = new ReferenceList { Id = code ?? string.Empty };
+        var updated = list.Apply(name, description, parentListCode, actor, now, errors);
         return updated.IsFailure ? updated.Error : list;
     }
 
-    public Result Update(LocalizedText name, LocalizedText? description, string? parentListCode, string actor, DateTimeOffset now)
+    public Result Update(LocalizedText name, LocalizedText? description, string? parentListCode, string actor, DateTimeOffset now) =>
+        Apply(name, description, parentListCode, actor, now, new FieldErrors());
+
+    private Result Apply(LocalizedText name, LocalizedText? description, string? parentListCode, string actor, DateTimeOffset now, FieldErrors errors)
     {
         if (name is null || name.IsEmpty)
         {
-            return Invalid("name", "A name is required.");
+            errors.Add("name", Messages.Required);
         }
 
         var parent = string.IsNullOrWhiteSpace(parentListCode) ? null : parentListCode.Trim();
         if (parent == Id)
         {
-            return Invalid("parentListCode", "A list cannot be its own parent.");
+            errors.Add("parentListCode", "referenceList.selfParent", "A list cannot be its own parent.");
+        }
+        else if (parent != ParentListCode && _items.Count > 0)
+        {
+            errors.Add("parentListCode", "referenceList.parentFixed", "The parent list cannot change once the list has items.");
         }
 
-        if (parent != ParentListCode && _items.Count > 0)
+        if (errors.Any)
         {
-            return Invalid("parentListCode", "The parent list cannot change once the list has items.");
+            return errors.ToError("Reference.Invalid");
         }
 
         (Name, Description, ParentListCode) = (name, description is { IsEmpty: false } ? description : null, parent);
@@ -76,26 +84,34 @@ public sealed partial class ReferenceList : AggregateRoot<string>
         string code, LocalizedText labels, int order, string? parentCode, IReadOnlyDictionary<string, string>? externalCodes, string actor, DateTimeOffset now)
     {
         var itemCode = (code ?? string.Empty).Trim();
+        var errors = new FieldErrors();
         if (itemCode.Length is 0 or > 64 || !ItemCodePattern().IsMatch(itemCode))
         {
-            return Invalid("code", "Item codes use lower-case letters, digits, dashes, dots or underscores, e.g. llc.");
+            errors.Add("code", "referenceList.itemCode", "Use lower-case letters, digits, dashes, dots or underscores, such as \"llc\".");
         }
 
         if (labels is null || labels.IsEmpty)
         {
-            return Invalid("labels", "Each item needs a label.");
+            errors.Add("labels", Messages.Required);
         }
 
         var parent = string.IsNullOrWhiteSpace(parentCode) ? null : parentCode.Trim();
         if ((ParentListCode is null) != (parent is null))
         {
-            return Invalid("parentCode", ParentListCode is null ? "This list has no parent list." : $"Choose the parent item from '{ParentListCode}'.");
+            errors.Add("parentCode", ParentListCode is null
+                ? Message.Of("referenceList.noParent", "This list has no parent list.")
+                : Message.Of("referenceList.chooseParent", "Choose the parent item from \"{{list}}\".", ("list", ParentListCode)));
         }
 
         var external = new Dictionary<string, string>(externalCodes ?? new Dictionary<string, string>());
         if (external.Any(e => string.IsNullOrWhiteSpace(e.Key) || e.Key.Length > 50 || string.IsNullOrWhiteSpace(e.Value) || e.Value.Length > 200))
         {
-            return Invalid("externalCodes", "External codes need a system name (up to 50) and a value (up to 200).");
+            errors.Add("externalCodes", "referenceList.externalCodes", "Each outside code needs a system name (at most 50 characters) and a value (at most 200).");
+        }
+
+        if (errors.Any)
+        {
+            return errors.ToError("Reference.Invalid");
         }
 
         if (_items.FirstOrDefault(i => i.Code == itemCode) is { } existing)
@@ -107,7 +123,7 @@ public sealed partial class ReferenceList : AggregateRoot<string>
 
         if (_items.Count >= MaxItems)
         {
-            return Invalid("items", $"A list holds at most {MaxItems} items.");
+            return Invalid("items", Message.Of("referenceList.maxItems", "A list holds at most {{max}} items.", ("max", MaxItems)));
         }
 
         var item = new ReferenceItem(itemCode, labels, order, parent, external);
@@ -134,8 +150,7 @@ public sealed partial class ReferenceList : AggregateRoot<string>
 
     private void Touch(string actor, DateTimeOffset now) => (Version, UpdatedAt, UpdatedBy) = (Version + 1, now, actor);
 
-    private static Error Invalid(string field, string message) =>
-        Error.Validation("Reference.Invalid", message, new Dictionary<string, string[]> { [field] = [message] });
+    private static Error Invalid(string field, Message message) => Error.Invalid("Reference.Invalid", field, message);
 }
 
 /// <summary>One value of a list: a stable code with labels per language.</summary>

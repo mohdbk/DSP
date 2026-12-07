@@ -29,7 +29,7 @@ public sealed partial class QueueSettings : AggregateRoot<string>
     {
         if (string.IsNullOrWhiteSpace(queue) || !RoleCode().IsMatch(queue))
         {
-            return Error.Validation("Queues.Invalid", "The queue must be a role code.", new Dictionary<string, string[]> { ["queue"] = ["Invalid role code."] });
+            return Error.Invalid("Queues.Invalid", "queue", Message.Of("queue.code", "The queue must be a role code."));
         }
 
         var settings = new QueueSettings { Id = queue };
@@ -42,7 +42,7 @@ public sealed partial class QueueSettings : AggregateRoot<string>
         var list = (leaders ?? []).Where(l => !string.IsNullOrWhiteSpace(l.UserId)).Select(l => l with { UserId = l.UserId.Trim() }).ToList();
         if (list.Count > 20 || list.GroupBy(l => l.UserId, StringComparer.OrdinalIgnoreCase).Any(g => g.Count() > 1))
         {
-            return Error.Validation("Queues.Invalid", "Up to 20 different team leaders.", new Dictionary<string, string[]> { ["leaders"] = ["Each leader once, at most 20."] });
+            return Error.Invalid("Queues.Invalid", "leaders", Message.Of("queue.leaders", "Choose at most 20 team leaders, each once."));
         }
 
         (Leaders, UpdatedAt, UpdatedBy) = (list, now, actor);

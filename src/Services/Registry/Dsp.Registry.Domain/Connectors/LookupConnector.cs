@@ -45,7 +45,7 @@ public sealed partial class LookupConnector : AggregateRoot<string>
     {
         if (string.IsNullOrWhiteSpace(code) || code.Length > 64 || !CodePattern().IsMatch(code))
         {
-            return Error.Validation("Registry.InvalidConnector", "Use lower-case letters, digits and dashes.", new Dictionary<string, string[]> { ["code"] = ["Invalid code."] });
+            return Error.Invalid("Registry.InvalidConnector", "code", Message.Of("connector.code", "Use lower-case letters, digits and dashes (at most 64 characters)."));
         }
 
         var connector = new LookupConnector { Id = code, IsActive = true };
@@ -56,18 +56,18 @@ public sealed partial class LookupConnector : AggregateRoot<string>
     public Result Update(LocalizedText name, string urlTemplate, IReadOnlyDictionary<string, string>? headers, int timeoutSeconds,
         IReadOnlyDictionary<string, string>? namePaths, IReadOnlyDictionary<string, string>? profileMapping, string actor, DateTimeOffset now)
     {
-        var errors = new Dictionary<string, string[]>();
-        if (name is null || name.IsEmpty) errors["name"] = ["A name is required."];
+        var errors = new FieldErrors();
+        if (name is null || name.IsEmpty) errors.Add("name", Messages.Required);
         var probe = (urlTemplate ?? string.Empty).Replace("{", string.Empty, StringComparison.Ordinal).Replace("}", string.Empty, StringComparison.Ordinal);
         if (!Uri.TryCreate(probe, UriKind.Absolute, out var uri) || (uri.Scheme != "https" && uri.Scheme != "http" && !uri.Scheme.StartsWith("https+http", StringComparison.Ordinal)))
-            errors["urlTemplate"] = ["An absolute http(s) URL; {identifierKey} placeholders are filled from the entity's identifiers."];
-        if ((headers ?? new Dictionary<string, string>()).Keys.Any(k => !HeaderNamePattern().IsMatch(k))) errors["headers"] = ["Header names use letters, digits and dashes."];
-        if (timeoutSeconds is < 1 or > 60) errors["timeoutSeconds"] = ["Between 1 and 60 seconds."];
+            errors.Add("urlTemplate", "connector.url", "Enter a full http(s) address. Placeholders such as {identifierKey} are filled from the entity's identifiers.");
+        if ((headers ?? new Dictionary<string, string>()).Keys.Any(k => !HeaderNamePattern().IsMatch(k))) errors.Add("headers", "connector.headers", "Header names use letters, digits and dashes.");
+        if (timeoutSeconds is < 1 or > 60) errors.Add("timeoutSeconds", "connector.timeout", "Use 1 to 60 seconds.");
         if ((namePaths ?? new Dictionary<string, string>()).Values.Concat((profileMapping ?? new Dictionary<string, string>()).Values).Any(p => !PathPattern().IsMatch(p ?? string.Empty)))
-            errors["profileMapping"] = ["Paths are dot-separated property names, e.g. licence.legalForm."];
-        if (errors.Count > 0)
+            errors.Add("profileMapping", "connector.paths", "Write paths as property names joined by dots, such as licence.legalForm.");
+        if (errors.Any)
         {
-            return Error.Validation("Registry.InvalidConnector", "The connector is invalid.", errors);
+            return errors.ToError("Registry.InvalidConnector");
         }
 
         (Name, UrlTemplate, Headers, TimeoutSeconds, NamePaths, ProfileMapping, UpdatedAt, UpdatedBy) =

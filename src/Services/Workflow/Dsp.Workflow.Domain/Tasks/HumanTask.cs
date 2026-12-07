@@ -161,22 +161,22 @@ public sealed class HumanTask : AggregateRoot<Guid>
     {
         if (string.IsNullOrWhiteSpace(queue))
         {
-            return Error.Validation("Tasks.QueueRequired", "A task must belong to a queue (role code).");
+            return Error.Invalid("Tasks.QueueRequired", Message.Of("task.queue", "A task must belong to a queue (role code)."));
         }
 
         if (title.IsEmpty)
         {
-            return Error.Validation("Tasks.TitleRequired", "A task needs a title.");
+            return Error.Invalid("Tasks.TitleRequired", Message.Of("task.title", "A task needs a title."));
         }
 
         if (outcomes.Count == 0)
         {
-            return Error.Validation("Tasks.OutcomesRequired", "A task needs at least one outcome.");
+            return Error.Invalid("Tasks.OutcomesRequired", Message.Of("task.outcomes", "A task needs at least one outcome."));
         }
 
         if (outcomes.GroupBy(o => o.Code, StringComparer.OrdinalIgnoreCase).Any(g => g.Count() > 1))
         {
-            return Error.Validation("Tasks.DuplicateOutcome", "Outcome codes must be unique.");
+            return Error.Invalid("Tasks.DuplicateOutcome", Message.Of("task.duplicateOutcome", "Outcome codes must be unique."));
         }
 
         var task = new HumanTask
@@ -245,8 +245,7 @@ public sealed class HumanTask : AggregateRoot<Guid>
 
         if (string.IsNullOrWhiteSpace(userId))
         {
-            return Error.Validation("Tasks.AssigneeRequired", "An assignee is required.",
-                new Dictionary<string, string[]> { ["userId"] = ["An assignee is required."] });
+            return Error.Invalid("Tasks.AssigneeRequired", "userId", TaskMessages.Assignee);
         }
 
         (Status, AssigneeId, AssigneeName) = (HumanTaskStatus.Claimed, userId, userName.IsEmpty ? LocalizedText.Of(("en", userId)) : userName);
@@ -273,41 +272,35 @@ public sealed class HumanTask : AggregateRoot<Guid>
         var outcome = _outcomes.FirstOrDefault(o => string.Equals(o.Code, outcomeCode, StringComparison.OrdinalIgnoreCase));
         if (outcome is null)
         {
-            return Error.Validation("Tasks.InvalidOutcome", $"'{outcomeCode}' is not an outcome of this task.",
-                new Dictionary<string, string[]> { ["outcome"] = [$"Allowed outcomes: {string.Join(", ", _outcomes.Select(o => o.Code))}."] });
+            return Error.Invalid("Tasks.InvalidOutcome", "outcome", Message.Of("task.outcome", "Choose one of the decisions offered for this task."));
         }
 
         var trimmedNote = string.IsNullOrWhiteSpace(note) ? null : note.Trim();
         if (outcome.RequiresNote && trimmedNote is null)
         {
-            return Error.Validation("Tasks.NoteRequired", "A note is required for this outcome.",
-                new Dictionary<string, string[]> { ["note"] = ["A note is required for this outcome."] });
+            return Error.Invalid("Tasks.NoteRequired", "note", Message.Of("task.note", "Write a note for this decision."));
         }
 
         reasons ??= [];
         if (reasons.Count > 0 && outcome.ReasonList is null)
         {
-            return Error.Validation("Tasks.ReasonsNotAllowed", "This outcome takes no reasons.",
-                new Dictionary<string, string[]> { ["reasons"] = ["This outcome takes no reasons."] });
+            return Error.Invalid("Tasks.ReasonsNotAllowed", "reasons", Message.Of("task.noReasons", "This decision takes no reasons."));
         }
 
         if (outcome.ReasonsRequired && reasons.Count == 0)
         {
-            return Error.Validation("Tasks.ReasonsRequired", "Choose at least one reason.",
-                new Dictionary<string, string[]> { ["reasons"] = ["Choose at least one reason."] });
+            return Error.Invalid("Tasks.ReasonsRequired", "reasons", Message.Of("task.reasons", "Choose at least one reason."));
         }
 
         var fields = (correctionFields ?? []).Where(f => !string.IsNullOrWhiteSpace(f)).Select(f => f.Trim()).Distinct(StringComparer.Ordinal).ToList();
         if (fields.Count > 0 && !outcome.SelectFields)
         {
-            return Error.Validation("Tasks.FieldsNotAllowed", "This outcome does not take fields to correct.",
-                new Dictionary<string, string[]> { ["fields"] = ["This outcome does not take fields to correct."] });
+            return Error.Invalid("Tasks.FieldsNotAllowed", "fields", Message.Of("task.noFields", "This decision does not take fields to correct."));
         }
 
         if (fields.Count > 50 || fields.Any(f => f.Length > 100))
         {
-            return Error.Validation("Tasks.InvalidFields", "Too many fields, or a field name is too long.",
-                new Dictionary<string, string[]> { ["fields"] = ["Up to 50 fields of at most 100 characters."] });
+            return Error.Invalid("Tasks.InvalidFields", "fields", Message.Of("task.fields", "Choose at most 50 fields to correct."));
         }
 
         Status = HumanTaskStatus.Completed;
@@ -405,4 +398,10 @@ public static class HumanTaskErrors
     public static Error NotFound(Guid id) => Error.NotFound("Tasks.NotFound", $"Task '{id}' was not found.");
 
     public static Error NotOpen(HumanTaskStatus status) => Error.Conflict("Tasks.NotOpen", $"The task is {status} and can no longer be taken.");
+}
+
+/// <summary>Messages in the Localization "errors" namespace (src/Web/locales/errors), translatable in the back office.</summary>
+public static class TaskMessages
+{
+    public static readonly Message Assignee = new("task.assignee", "Choose the officer.");
 }

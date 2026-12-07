@@ -43,7 +43,7 @@ internal sealed class SaveTranslationHandler(ITranslationRepository translations
         var unknown = c.Values.Values.Keys.Where(k => !languages.IsSupported(k)).ToList();
         if (unknown.Count > 0)
         {
-            return TranslationErrors.Invalid("values", $"Unknown or disabled languages: {string.Join(", ", unknown)}.");
+            return TranslationErrors.Invalid("values", TranslationMessages.UnknownLanguages(string.Join(", ", unknown)));
         }
 
         var now = clock.GetUtcNow();
@@ -101,7 +101,7 @@ internal sealed class ImportTranslationsHandler(ITranslationRepository translati
         var language = c.Language.ToLowerInvariant();
         if (!languages.IsSupported(language))
         {
-            return TranslationErrors.Invalid("language", $"Language '{language}' is not enabled.");
+            return TranslationErrors.Invalid("language", TranslationMessages.LanguageOff(language));
         }
 
         var now = clock.GetUtcNow();

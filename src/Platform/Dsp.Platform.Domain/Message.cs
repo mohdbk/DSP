@@ -33,6 +33,12 @@ public sealed partial record Message(string Key, string Text, IReadOnlyDictionar
 public static class Messages
 {
     public static readonly Message CheckFields = new("validation.checkFields", "Some details need to be corrected. Check the fields marked below.");
+    public static readonly Message Required = new("validation.required", "This field is required.");
+
+    public static Message TranslationMissing(string language) =>
+        Message.Of("validation.translationMissing", "Add the {{language}} text.", ("language", language));
+
+    public static Message TooLong(int max) => Message.Of("validation.tooLong", "Use at most {{max}} characters.", ("max", max));
 }
 
 /// <summary>
@@ -44,6 +50,9 @@ public sealed class FieldErrors
     private readonly Dictionary<string, List<Message>> _fields = new(StringComparer.Ordinal);
 
     public bool Any => _fields.Count > 0;
+
+    /// <summary>The fields that have errors.</summary>
+    public IReadOnlyCollection<string> Fields => _fields.Keys;
 
     public FieldErrors Add(string field, Message message)
     {

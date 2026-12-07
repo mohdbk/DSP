@@ -50,7 +50,7 @@ public sealed partial class NotificationType : AggregateRoot<string>
         code = code?.Trim() ?? string.Empty;
         if (!CodePattern().IsMatch(code))
         {
-            return Invalid("code", "Code must start with a letter and contain 2-41 letters, digits or dashes.");
+            return Invalid("code", Message.Of("notificationType.code", "Start with a letter and use 2 to 41 letters, digits or dashes."));
         }
 
         var type = new NotificationType { Id = code, IsSystem = isSystem, IsActive = true, CreatedAt = now, CreatedBy = actor };
@@ -60,28 +60,28 @@ public sealed partial class NotificationType : AggregateRoot<string>
 
     public Result Update(NotificationTypeData data, IReadOnlyList<string> requiredLanguages, string actor, DateTimeOffset now)
     {
-        var errors = new Dictionary<string, string[]>();
+        var errors = new FieldErrors();
         foreach (var missing in data.Name.MissingLanguages(requiredLanguages))
         {
-            errors[$"name/{missing}"] = [$"Translation required ({missing})."];
+            errors.Add($"name/{missing}", Messages.TranslationMissing(missing));
         }
 
         if (data.Description is { IsEmpty: false } description)
         {
             foreach (var missing in description.MissingLanguages(requiredLanguages))
             {
-                errors[$"description/{missing}"] = [$"Translation required ({missing})."];
+                errors.Add($"description/{missing}", Messages.TranslationMissing(missing));
             }
         }
 
         if (!Icons.Contains(data.Icon))
         {
-            errors["icon"] = [$"Unknown icon '{data.Icon}'."];
+            errors.Add("icon", "notificationType.icon", "Choose one of the listed icons.");
         }
 
-        if (errors.Count > 0)
+        if (errors.Any)
         {
-            return Error.Validation("Notifications.InvalidType", "The notification type is invalid.", errors);
+            return errors.ToError("Notifications.InvalidType");
         }
 
         Name = data.Name;
@@ -109,8 +109,7 @@ public sealed partial class NotificationType : AggregateRoot<string>
         return Result.Success();
     }
 
-    private static Error Invalid(string key, string message) =>
-        Error.Validation("Notifications.InvalidType", message, new Dictionary<string, string[]> { [key] = [message] });
+    private static Error Invalid(string key, Message message) => Error.Invalid("Notifications.InvalidType", key, message);
 
     [GeneratedRegex("^[A-Za-z][A-Za-z0-9-]{1,40}$")]
     private static partial Regex CodePattern();

@@ -53,30 +53,29 @@ internal sealed class SlideInputMapper(IMediaRepository media)
     {
         if (!Enum.TryParse<MediaKind>(input.Kind, ignoreCase: true, out var kind))
         {
-            return Error.Validation("Content.InvalidSlide", "Kind must be 'video' or 'image'.",
-                new Dictionary<string, string[]> { ["kind"] = ["Kind must be 'video' or 'image'."] });
+            return Error.Invalid("Content.InvalidSlide", "kind", SlideMessages.Kind);
         }
 
         var videoIds = input.VideoMediaIds ?? [];
         var all = videoIds.Concat(new[] { input.PosterMediaId, input.ImageMediaId }.OfType<Guid>()).ToList();
         var assets = await media.GetManyAsync(all, cancellationToken);
-        var errors = new Dictionary<string, string[]>();
+        var errors = new FieldErrors();
 
         if (kind == MediaKind.Video)
         {
             if (videoIds.Any(id => !assets.TryGetValue(id, out var a) || a.Kind != MediaKind.Video))
-                errors["videoMediaIds"] = ["Every video source must be an uploaded video."];
+                errors.Add("videoMediaIds", SlideMessages.VideoKind);
             if (input.PosterMediaId is { } poster && (!assets.TryGetValue(poster, out var p) || p.Kind != MediaKind.Image))
-                errors["posterMediaId"] = ["The poster must be an uploaded image."];
+                errors.Add("posterMediaId", SlideMessages.PosterKind);
         }
         else if (input.ImageMediaId is { } image && (!assets.TryGetValue(image, out var i) || i.Kind != MediaKind.Image))
         {
-            errors["imageMediaId"] = ["The image must be an uploaded image."];
+            errors.Add("imageMediaId", SlideMessages.ImageKind);
         }
 
-        if (errors.Count > 0)
+        if (errors.Any)
         {
-            return Error.Validation("Content.InvalidSlide", "The slide references missing or wrong media.", errors);
+            return errors.ToError("Content.InvalidSlide");
         }
 
         return new HeroSlideData(
@@ -199,8 +198,7 @@ internal sealed class ReorderHeroSlidesHandler(IHeroSlideRepository slides, ICur
         var all = await slides.ListAsync(cancellationToken);
         if (command.Ids.Count != all.Count || command.Ids.Distinct().Count() != all.Count || command.Ids.Any(id => all.All(s => s.Id != id)))
         {
-            return Error.Validation("Content.InvalidOrder", "Send every slide id exactly once.",
-                new Dictionary<string, string[]> { ["ids"] = ["Send every slide id exactly once."] });
+            return Error.Invalid("Content.InvalidOrder", "ids", SlideMessages.Order);
         }
 
         var now = clock.GetUtcNow();

@@ -68,8 +68,7 @@ public sealed class CatalogService : AggregateRoot<Guid>
     {
         if (PublishedVersion is not null && document.Header.Code != Code)
         {
-            return Error.Validation("Catalog.CodeImmutable", "The service code cannot change after the service has been published.",
-                new Dictionary<string, string[]> { ["code"] = ["The service code cannot change after publishing."] });
+            return Error.Invalid("Catalog.CodeImmutable", "code", ServiceMessages.CodeFixed);
         }
 
         if (Draft is { } draft)
@@ -218,6 +217,5 @@ public static class CatalogErrors
 
     public static Error DuplicateSlug(string slug) => Error.Conflict("Catalog.DuplicateSlug", $"A service with slug '{slug}' already exists.");
 
-    public static Error UnknownTopic(string topic) => Error.Validation("Catalog.UnknownTopic", $"Topic '{topic}' does not exist.",
-        new Dictionary<string, string[]> { ["topic"] = [$"Topic '{topic}' does not exist."] });
+    public static Error UnknownTopic(string topic) => Error.Invalid("Catalog.UnknownTopic", "topic", ServiceMessages.UnknownTopic(topic));
 }

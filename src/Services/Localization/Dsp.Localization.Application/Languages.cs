@@ -69,8 +69,7 @@ internal sealed class SaveLanguageHandler(ILanguageRepository languages, ILangua
 
             if (language.IsDefault && !command.Input.IsDefault)
             {
-                return Error.Validation("Localization.DefaultLanguage", "Choose another language as the default instead of unsetting it.",
-                    new Dictionary<string, string[]> { ["isDefault"] = ["Make another language the default first."] });
+                return LanguageErrors.Invalid("isDefault", LanguageMessages.KeepDefault);
             }
 
             var updated = language.Update(details);

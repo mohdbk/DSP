@@ -299,7 +299,7 @@ internal sealed class RevokeCertificateHandler(ICertificateRepository certificat
     {
         if (string.IsNullOrWhiteSpace(c.Reason))
         {
-            return Error.Validation("Certificates.ReasonRequired", "Give the reason for revoking.", new Dictionary<string, string[]> { ["reason"] = ["A reason is required."] });
+            return Error.Invalid("Certificates.ReasonRequired", "reason", Message.Of("certificate.reason", "Give the reason for revoking."));
         }
 
         if (await certificates.GetAsync(c.Id, cancellationToken) is not { } certificate)

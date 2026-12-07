@@ -19,7 +19,7 @@ public sealed partial class Topic : AggregateRoot<string>
         slug = slug.Trim().ToLowerInvariant();
         if (!SlugPattern().IsMatch(slug))
         {
-            return Error.Validation("Catalog.InvalidTopic", "Topic slug must be kebab-case.", new Dictionary<string, string[]> { ["slug"] = ["Use lower-case kebab-case."] });
+            return Error.Invalid("Catalog.InvalidTopic", "slug", Message.Of("topic.slug", "Use lower-case letters, digits and dashes, such as \"business\"."));
         }
 
         var topic = new Topic { Id = slug };
@@ -32,8 +32,13 @@ public sealed partial class Topic : AggregateRoot<string>
         var missing = name.MissingLanguages(requiredLanguages);
         if (missing.Count > 0)
         {
-            return Error.Validation("Catalog.InvalidTopic", "The topic name is required in every enabled language.",
-                missing.ToDictionary(l => $"name/{l}", l => new[] { $"Translation required ({l})." }));
+            var errors = new FieldErrors();
+            foreach (var language in missing)
+            {
+                errors.Add($"name/{language}", Messages.TranslationMissing(language));
+            }
+
+            return errors.ToError("Catalog.InvalidTopic");
         }
 
         (Name, Icon, Order) = (name, icon, order);

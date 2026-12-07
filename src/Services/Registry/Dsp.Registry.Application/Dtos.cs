@@ -79,7 +79,7 @@ public sealed record RegistryItemDto(
 /// </summary>
 public sealed record ApplicantContextDto(
     bool Allowed, string? Reason, Guid? EntityId, string? EntityTypeCode, int? EntityVersion, LocalizedText? EntityName,
-    Guid? ItemId, string? ItemNumber, string? ItemTypeCode);
+    Guid? ItemId, string? ItemNumber, string? ItemTypeCode, Dsp.Platform.Domain.Message? ReasonText = null);
 
 internal static class RegistryMapping
 {

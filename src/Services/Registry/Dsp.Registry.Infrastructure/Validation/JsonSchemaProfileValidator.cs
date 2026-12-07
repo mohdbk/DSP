@@ -15,20 +15,15 @@ internal sealed class JsonSchemaProfileValidator(Dsp.Platform.Application.Abstra
         var json = profile is { ValueKind: JsonValueKind.Object } p ? p.GetRawText() : profile is null or { ValueKind: JsonValueKind.Null or JsonValueKind.Undefined } ? "{}" : null;
         if (json is null)
         {
-            return Invalid(new() { ["profile"] = ["The profile must be a JSON object."] });
+            return Error.Invalid("Registry.InvalidProfile", "profile", SchemaMessages.NotObject);
         }
 
         if (json.Length > MaxProfileBytes)
         {
-            return Invalid(new() { ["profile"] = ["The profile is too large."] });
+            return Error.Invalid("Registry.InvalidProfile", "profile", SchemaMessages.TooLarge);
         }
 
-        var errors = JsonSchemaValidator.Validate(await JsonSchemaLists.ExpandAsync(schemaJson, lists, cancellationToken), json);
-        return errors.Count == 0
-            ? json
-            : Invalid(errors.ToDictionary(e => string.IsNullOrEmpty(e.Key) ? "profile" : $"profile/{e.Key}", e => e.Value));
+        var errors = JsonSchemaValidator.Check(await JsonSchemaLists.ExpandAsync(schemaJson, lists, cancellationToken), json, "profile");
+        return errors.Any ? errors.ToError("Registry.InvalidProfile") : json;
     }
-
-    private static Error Invalid(Dictionary<string, string[]> details) =>
-        Error.Validation("Registry.InvalidProfile", "Some profile fields are missing or invalid.", details);
 }

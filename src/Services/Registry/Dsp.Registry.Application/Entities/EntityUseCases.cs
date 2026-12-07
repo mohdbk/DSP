@@ -35,7 +35,7 @@ internal static class Lookups
 
         var known = await categories.AllAsync(ct);
         var unknown = requested.Where(c => !known.Contains(c)).ToList();
-        return unknown.Count == 0 ? null : EntityErrors.Field(field, $"Unknown service categories: {string.Join(", ", unknown)}.");
+        return unknown.Count == 0 ? null : EntityErrors.Field(field, Message.Of("entity.unknownCategories", "These service categories do not exist: {{codes}}.", ("codes", string.Join(", ", unknown))));
     }
 
     public static async Task<Dictionary<string, EntityType>> TypeMapAsync(IEntityTypeRepository types, CancellationToken ct) =>
@@ -147,14 +147,14 @@ internal sealed class CanActForEntityHandler(IEntityRepository entities, IServic
         }
 
         var allowed = entity.CanAct(user.Person(), await Lookups.CategoryForAsync(categories, query.ServiceCode, cancellationToken), now);
-        var reason = allowed ? null : ReasonFor(entity, user.Person(), now);
+        var reason = allowed ? null : ReasonFor(entity, user.Person(), now).Format();
         return new ActingAsDto(allowed, entity.Id, entity.TypeCode, entity.Version, entity.Name, reason);
     }
 
-    internal static string ReasonFor(RegistryEntity entity, Person person, DateTimeOffset now) =>
-        entity.Status != EntityStatus.Active ? $"The entity is {entity.Status}."
-        : entity.RepresentativeFor(person, now) is null ? "Your authorisation has ended or is frozen."
-        : "You are not authorised for this service on behalf of the entity.";
+    internal static Message ReasonFor(RegistryEntity entity, Person person, DateTimeOffset now) =>
+        entity.Status != EntityStatus.Active ? Message.Of("entity.notActive", "This entity is not active, so you cannot apply on its behalf.")
+        : entity.RepresentativeFor(person, now) is null ? Message.Of("entity.authorisationEnded", "Your authorisation for this entity has ended or is frozen.")
+        : Message.Of("entity.notAuthorised", "You are not authorised for this service on behalf of this entity.");
 }
 
 public sealed record RegisterEntityCommand(string TypeCode, IReadOnlyDictionary<string, string>? Identifiers, LocalizedText Name, JsonElement? Profile)
@@ -430,13 +430,13 @@ internal sealed class UpsertEntityTypeHandler(IEntityTypeRepository types, IEnti
             var keysChanged = !existing.Identifiers.Select(i => i.Key).SequenceEqual(identifiers.Select(i => i.Key));
             if (keysChanged && await entities.CountOfTypeAsync(existing.Id, cancellationToken) > 0)
             {
-                return EntityErrors.Field("identifiers", "Identifying fields cannot be added, removed or reordered once entities of this type exist.");
+                return EntityErrors.Field("identifiers", Message.Of("entityType.identifiersFixed", "Identifying fields cannot be added, removed or reordered once entities of this type exist."));
             }
 
             var removedRoles = existing.Roles.Select(r => r.Code).Except(roles.Select(r => r.Code)).ToList();
             if (removedRoles.Count > 0 && await entities.CountOfTypeAsync(existing.Id, cancellationToken) > 0)
             {
-                return EntityErrors.Field("roles", $"Roles in use cannot be removed: {string.Join(", ", removedRoles)}.");
+                return EntityErrors.Field("roles", Message.Of("entityType.rolesInUse", "These roles are in use and cannot be removed: {{codes}}.", ("codes", string.Join(", ", removedRoles))));
             }
 
             var updated = existing.Update(c.Name, c.Description, identifiers, schema, ui, c.RequiresVerification, roles, user.UserId, now);
@@ -488,7 +488,7 @@ internal sealed class ResolveApplicantContextHandler(IEntityRepository entities,
             entity = await Lookups.MineAsync(entities, entityId, user.Person(), cancellationToken);
             if (entity is null)
             {
-                return Denied("The entity was not found among those you represent.");
+                return Denied(Message.Of("entity.notRepresented", "This entity is not among those you represent."));
             }
 
             if (!entity.CanAct(user.Person(), await Lookups.CategoryForAsync(categories, q.ServiceCode, cancellationToken), now))
@@ -506,14 +506,14 @@ internal sealed class ResolveApplicantContextHandler(IEntityRepository entities,
                 : item.Holder.Kind == HolderKind.Entity && item.Holder.Id == entity.Id.ToString());
             if (!holderMatches)
             {
-                return Denied(entity is null ? "The selected record is not held by you." : "The selected record is not held by this entity.");
+                return Denied(entity is null ? Message.Of("item.notYours", "The selected record is not held by you.") : Message.Of("item.notEntitys", "The selected record is not held by this entity."));
             }
         }
 
         return new ApplicantContextDto(true, null, entity?.Id, entity?.TypeCode, entity?.Version, entity?.Name, item?.Id, item?.Number, item?.TypeCode);
     }
 
-    private static ApplicantContextDto Denied(string reason) => new(false, reason, null, null, null, null, null, null, null);
+    private static ApplicantContextDto Denied(Message reason) => new(false, reason.Format(), null, null, null, null, null, null, null, reason);
 }
 
 /// <summary>Sends a notification to each active representative of an entity (from a workflow step).</summary>

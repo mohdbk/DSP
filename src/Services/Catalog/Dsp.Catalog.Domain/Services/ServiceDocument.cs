@@ -40,7 +40,7 @@ public sealed partial record ServiceDocument
         }
         catch (Exception ex) when (ex is InvalidOperationException or FormatException)
         {
-            return Invalid("", $"A field has an unexpected type: {ex.Message}");
+            return Invalid("", ServiceMessages.FieldType(ex.Message));
         }
     }
 
@@ -56,47 +56,47 @@ public sealed partial record ServiceDocument
         }
         catch (JsonException ex)
         {
-            return Invalid("", $"The document is not valid JSON: {ex.Message}");
+            return Invalid("", ServiceMessages.NotJson(ex.Message));
         }
 
-        var errors = new Dictionary<string, string[]>();
+        var errors = new FieldErrors();
         var code = root["code"]?.GetValue<string>()?.Trim().ToUpperInvariant() ?? string.Empty;
         var slug = root["slug"]?.GetValue<string>()?.Trim().ToLowerInvariant() ?? string.Empty;
         var name = Text(root["name"]) ?? LocalizedText.Empty;
         var summary = Text(root["summary"]) ?? LocalizedText.Empty;
         var topic = root["topic"]?.GetValue<string>()?.Trim().ToLowerInvariant() ?? string.Empty;
 
-        if (!CodePattern().IsMatch(code)) errors["code"] = ["Code must be 3-50 characters: letters, digits and dashes."];
-        if (!SlugPattern().IsMatch(slug)) errors["slug"] = ["Slug must be lower-case kebab-case (3-100 characters)."];
+        if (!CodePattern().IsMatch(code)) errors.Add("code", ServiceMessages.Code);
+        if (!SlugPattern().IsMatch(slug)) errors.Add("slug", ServiceMessages.Slug);
         if (languages.Validate)
         {
-            if (name.IsEmpty) errors["name"] = ["Name is required."];
+            if (name.IsEmpty) errors.Add("name", Messages.Required);
             ValidateLocalizedTexts(root, string.Empty, languages, errors);
         }
-        if (topic.Length == 0) errors["topic"] = ["Topic is required."];
+        if (topic.Length == 0) errors.Add("topic", ServiceMessages.Topic);
 
         var feeNode = root["fees"]?["summary"];
         var feeType = Enum.TryParse<FeeType>(feeNode?["type"]?.GetValue<string>(), true, out var ft) ? ft : FeeType.None;
         var feeAmount = feeNode?["amount"]?.GetValue<decimal>() ?? 0m;
         // Empty when the document names none: amounts are then shown in the default currency (Localization settings).
         var currency = feeNode?["currency"]?.GetValue<string>()?.Trim().ToUpperInvariant() ?? string.Empty;
-        if (feeType != FeeType.None && feeAmount <= 0) errors["fees/summary/amount"] = ["A fee amount is required for fixed/from fees."];
-        if (feeAmount < 0) errors["fees/summary/amount"] = ["Fees cannot be negative."];
+        if (feeAmount < 0) errors.Add("fees/summary/amount", ServiceMessages.FeeNegative);
+        else if (feeType != FeeType.None && feeAmount == 0) errors.Add("fees/summary/amount", ServiceMessages.FeeAmount);
 
         var application = root["application"] as JsonObject;
         var mode = Enum.TryParse<ApplicationMode>(application?["mode"]?.GetValue<string>(), true, out var m) ? m : ApplicationMode.Internal;
         var externalUrl = application?["externalUrl"]?.GetValue<string>();
         var formSchema = application?["form"]?["schema"] as JsonObject;
         if (mode == ApplicationMode.External && !Uri.TryCreate(externalUrl, UriKind.Absolute, out _))
-            errors["application/externalUrl"] = ["External services need an absolute externalUrl."];
+            errors.Add("application/externalUrl", ServiceMessages.ExternalUrl);
         if (mode == ApplicationMode.Internal && formSchema is null)
-            errors["application/form/schema"] = ["Internal services need a JSON Schema for the application form."];
+            errors.Add("application/form/schema", ServiceMessages.FormSchema);
         if (mode == ApplicationMode.Internal && languages.Validate)
             ValidateRules(application?["rules"], formSchema, errors);
 
-        if (errors.Count > 0)
+        if (errors.Any)
         {
-            return Error.Validation("Catalog.InvalidDocument", "The service document is invalid.", errors);
+            return errors.ToError("Catalog.InvalidDocument");
         }
 
         var header = new ServiceDocumentHeader(
@@ -117,7 +117,7 @@ public sealed partial record ServiceDocument
     /// The terms an application must meet before it can be submitted (<c>application.rules</c>): each rule tests fields
     /// of this service's own form and carries the message the citizen sees when it is not met.
     /// </summary>
-    private static void ValidateRules(JsonNode? node, JsonObject? formSchema, Dictionary<string, string[]> errors)
+    private static void ValidateRules(JsonNode? node, JsonObject? formSchema, FieldErrors errors)
     {
         if (node is null)
         {
@@ -126,13 +126,13 @@ public sealed partial record ServiceDocument
 
         if (node is not JsonArray rules)
         {
-            errors["application/rules"] = ["Rules must be a list."];
+            errors.Add("application/rules", ServiceMessages.RulesList);
             return;
         }
 
         if (rules.Count > FieldRules.MaxRules)
         {
-            errors["application/rules"] = [$"At most {FieldRules.MaxRules} rules."];
+            errors.Add("application/rules", ServiceMessages.MaxRules(FieldRules.MaxRules));
         }
 
         var fields = ConditionData.SchemaPaths(formSchema);
@@ -141,29 +141,29 @@ public sealed partial record ServiceDocument
             var path = $"application/rules/{i}";
             if (rules[i] is not JsonObject rule)
             {
-                errors[path] = ["A rule must be an object."];
+                errors.Add(path, ServiceMessages.RuleObject);
                 continue;
             }
 
             if (Text(rule["message"]) is not { IsEmpty: false })
             {
-                errors[$"{path}/message"] = ["A message for the applicant is required."];
+                errors.Add($"{path}/message", ServiceMessages.RuleMessage);
             }
 
             if (rule["match"] is { } match && !Parses<ConditionMatch>(match))
             {
-                errors[$"{path}/match"] = ["Match must be \"all\" or \"any\"."];
+                errors.Add($"{path}/match", ServiceMessages.RuleMatch);
             }
 
             if (rule["conditions"] is not JsonArray conditions || conditions.Count == 0)
             {
-                errors[$"{path}/conditions"] = ["A rule needs at least one condition."];
+                errors.Add($"{path}/conditions", ServiceMessages.RuleCondition);
                 continue;
             }
 
             if (conditions.Count > FieldRules.MaxConditions)
             {
-                errors[$"{path}/conditions"] = [$"At most {FieldRules.MaxConditions} conditions per rule."];
+                errors.Add($"{path}/conditions", ServiceMessages.MaxConditions(FieldRules.MaxConditions));
             }
 
             for (var j = 0; j < conditions.Count; j++)
@@ -173,21 +173,21 @@ public sealed partial record ServiceDocument
                 var field = condition?["field"] is JsonValue f && f.TryGetValue<string>(out var text) ? text.Trim() : string.Empty;
                 if (field.Length == 0)
                 {
-                    errors[$"{at}/field"] = ["Choose a form field."];
+                    errors.Add($"{at}/field", ServiceMessages.RuleField);
                 }
                 else if (!fields.Contains(field))
                 {
-                    errors[$"{at}/field"] = [$"The form has no field '{field}'."];
+                    errors.Add($"{at}/field", ServiceMessages.NoField(field));
                 }
 
                 if (condition?["operator"] is not { } op || !Parses<ConditionOperator>(op))
                 {
-                    errors[$"{at}/operator"] = ["Choose a comparison."];
+                    errors.Add($"{at}/operator", ServiceMessages.RuleOperator);
                 }
                 else if (op.Deserialize<ConditionOperator>() is not (ConditionOperator.IsSet or ConditionOperator.IsNotSet)
                     && (condition["value"] is not JsonValue v || !v.TryGetValue<string>(out var value) || string.IsNullOrWhiteSpace(value)))
                 {
-                    errors[$"{at}/value"] = ["A value to compare with is required."];
+                    errors.Add($"{at}/value", ServiceMessages.RuleValue);
                 }
             }
         }
@@ -233,7 +233,7 @@ public sealed partial record ServiceDocument
                                   && (knownLanguages?.Contains(p.Key.ToLowerInvariant()) ?? LanguageCode().IsMatch(p.Key)));
 
     /// <summary>Every localised text anywhere in the document is either empty or present in all required languages.</summary>
-    private static void ValidateLocalizedTexts(JsonNode? node, string path, ContentLanguages languages, Dictionary<string, string[]> errors)
+    private static void ValidateLocalizedTexts(JsonNode? node, string path, ContentLanguages languages, FieldErrors errors)
     {
         switch (node)
         {
@@ -243,7 +243,7 @@ public sealed partial record ServiceDocument
                 {
                     foreach (var missing in text.MissingLanguages(languages.Required))
                     {
-                        errors[$"{path}/{missing}".TrimStart('/')] = [$"Translation required ({missing})."];
+                        errors.Add($"{path}/{missing}".TrimStart('/'), Messages.TranslationMissing(missing));
                     }
                 }
 
@@ -268,8 +268,7 @@ public sealed partial record ServiceDocument
     [GeneratedRegex("^[a-z]{2,3}(-[a-z0-9]{2,8})?$", RegexOptions.IgnoreCase)]
     private static partial Regex LanguageCode();
 
-    private static Error Invalid(string path, string message) =>
-        Error.Validation("Catalog.InvalidDocument", message, new Dictionary<string, string[]> { [path] = [message] });
+    private static Error Invalid(string path, Message message) => Error.Invalid("Catalog.InvalidDocument", path, message);
 
     [GeneratedRegex("^[A-Z0-9-]{3,50}$")]
     private static partial Regex CodePattern();
@@ -302,4 +301,54 @@ public sealed record ContentLanguages(IReadOnlySet<string> Supported, IReadOnlyL
 
     public static ContentLanguages From(LanguageSettings settings) =>
         new(settings.Supported.Select(l => l.Code).ToHashSet(StringComparer.OrdinalIgnoreCase), settings.RequiredCodes);
+}
+
+/// <summary>Messages in the Localization "errors" namespace (src/Web/locales/errors), translatable in the back office.</summary>
+public static class ServiceMessages
+{
+    public static readonly Message Code = new("service.code", "Use 3 to 50 capital letters, digits and dashes.");
+    public static readonly Message Slug = new("service.slug", "Use 3 to 100 lower-case letters, digits and dashes, such as \"trade-licence\".");
+    public static readonly Message Topic = new("service.topic", "Choose a topic.");
+    public static readonly Message FeeAmount = new("service.feeAmount", "Enter the fee amount.");
+    public static readonly Message FeeNegative = new("service.feeNegative", "The fee cannot be less than zero.");
+    public static readonly Message FeeCurrency = new("service.feeCurrency", "Choose the currency of the fee.");
+    public static readonly Message ExternalUrl = new("service.externalUrl", "Enter the full address of the external service, starting with https://.");
+    public static readonly Message FormSchema = new("service.formSchema", "Add the application form.");
+    public static readonly Message FormObject = new("service.formObject", "The form must describe an object (\"type\": \"object\").");
+    public static readonly Message CodeFixed = new("service.codeFixed", "The service code cannot change after the service is published.");
+    public static readonly Message RulesList = new("service.rulesList", "Rules must be a list.");
+    public static readonly Message RuleObject = new("service.ruleObject", "Each rule must be an object.");
+    public static readonly Message RuleMessage = new("service.ruleMessage", "Write the message the applicant sees.");
+    public static readonly Message RuleMatch = new("service.ruleMatch", "Choose whether all or any of the conditions must be met.");
+    public static readonly Message RuleCondition = new("service.ruleCondition", "Add at least one condition.");
+    public static readonly Message RuleField = new("service.ruleField", "Choose a form field.");
+    public static readonly Message RuleOperator = new("service.ruleOperator", "Choose a comparison.");
+    public static readonly Message RuleValue = new("service.ruleValue", "Enter the value to compare with.");
+    public static readonly Message ProcessingTime = new("service.processingTime", "Give the processing time as a number and a unit. The note can explain the rest.");
+    public static readonly Message FeeLabel = new("service.feeLabel", "The label repeats the amount. Describe what the fee is for; the amount is shown separately.");
+    public static readonly Message WorkflowOff = new("service.workflowOff", "This workflow is turned off. Turn it on in the Service Studio or choose another workflow.");
+    public static readonly Message WorkflowUnknown = new("service.workflowUnknown", "This workflow does not exist or has not been published in the Service Studio.");
+
+    public static Message FieldType(string detail) => Message.Of("service.fieldType", "A field has a value of the wrong type: {{detail}}", ("detail", detail));
+
+    public static Message NotJson(string detail) => Message.Of("service.notJson", "The document is not valid JSON: {{detail}}", ("detail", detail));
+
+    public static Message BadSchema(string detail) => Message.Of("service.badSchema", "The form is not a valid JSON Schema: {{detail}}", ("detail", detail));
+
+    public static Message MaxRules(int max) => Message.Of("service.maxRules", "Use at most {{max}} rules.", ("max", max));
+
+    public static Message MaxConditions(int max) => Message.Of("service.maxConditions", "Use at most {{max}} conditions in a rule.", ("max", max));
+
+    public static Message NoField(string field) => Message.Of("service.noField", "The form has no field \"{{field}}\".", ("field", field));
+
+    public static Message UnknownTopic(string topic) => Message.Of("service.unknownTopic", "The topic \"{{topic}}\" does not exist.", ("topic", topic));
+
+    public static Message NotInList(string list, string codes) =>
+        Message.Of("service.notInList", "Not active in the \"{{list}}\" reference list: {{codes}}.", ("list", list), ("codes", codes));
+
+    public static Message CurrencyOff(string code, string enabled) =>
+        Message.Of("service.currencyOff", "{{code}} is not an enabled currency. Enabled: {{enabled}}.", ("code", code), ("enabled", enabled));
+
+    public static Message DocumentName(int max) =>
+        Message.Of("service.documentName", "Keep the name short (one line, at most {{max}} characters). Put the rest in Details.", ("max", max));
 }

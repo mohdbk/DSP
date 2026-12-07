@@ -32,7 +32,7 @@ public sealed class ApplicationDraft : AggregateRoot<Guid>
     {
         if (string.IsNullOrWhiteSpace(data) || data.Length > MaxDataLength)
         {
-            return Error.Validation("Drafts.Invalid", "The draft is empty or too large.", new Dictionary<string, string[]> { ["data"] = ["The draft is empty or too large."] });
+            return Error.Invalid("Drafts.Invalid", "data", Message.Of("draft.size", "The saved form is empty or too large."));
         }
 
         (ServiceName, Data, OnBehalfOfEntityId, UpdatedAt) = (serviceName, data, onBehalfOf, now);

@@ -22,8 +22,8 @@ internal static class ProcessParsing
         }
         catch (JsonException ex)
         {
-            var message = $"The process is not in the expected format: {ex.Message}";
-            return Error.Validation("Processes.Malformed", message, new Dictionary<string, string[]> { [ex.Path ?? "process"] = [message] });
+            return Error.Invalid("Processes.Malformed", ex.Path ?? "process",
+                Message.Of("process.malformed", "The process is not in the expected format: {{detail}}", ("detail", ex.Message)));
         }
     }
 

@@ -61,9 +61,9 @@ public sealed class HeroSlide : AggregateRoot<Guid>
     public Result Update(HeroSlideData data, IReadOnlyList<string> requiredLanguages, string actor, DateTimeOffset now)
     {
         var errors = Validate(data, requiredLanguages);
-        if (errors.Count > 0)
+        if (errors.Any)
         {
-            return Error.Validation("Content.InvalidSlide", "The slide is invalid.", errors);
+            return errors.ToError("Content.InvalidSlide");
         }
 
         Kind = data.Kind;
@@ -102,9 +102,9 @@ public sealed class HeroSlide : AggregateRoot<Guid>
 
     private void Touch(string actor, DateTimeOffset now) => (UpdatedAt, UpdatedBy) = (now, actor);
 
-    private static Dictionary<string, string[]> Validate(HeroSlideData d, IReadOnlyList<string> required)
+    private static FieldErrors Validate(HeroSlideData d, IReadOnlyList<string> required)
     {
-        var errors = new Dictionary<string, string[]>();
+        var errors = new FieldErrors();
 
         void Complete(string field, LocalizedText text, bool mandatory)
         {
@@ -112,7 +112,7 @@ public sealed class HeroSlide : AggregateRoot<Guid>
             {
                 if (mandatory)
                 {
-                    errors[field] = ["Required."];
+                    errors.Add(field, Messages.Required);
                 }
 
                 return;
@@ -120,7 +120,7 @@ public sealed class HeroSlide : AggregateRoot<Guid>
 
             foreach (var missing in text.MissingLanguages(required))
             {
-                errors[$"{field}/{missing}"] = [$"Translation required ({missing})."];
+                errors.Add($"{field}/{missing}", Messages.TranslationMissing(missing));
             }
         }
 
@@ -130,22 +130,22 @@ public sealed class HeroSlide : AggregateRoot<Guid>
 
         if (d.Kind == MediaKind.Video)
         {
-            if (d.VideoMediaIds.Count == 0) errors["videoMediaIds"] = ["At least one video source is required."];
-            if (d.PosterMediaId is null) errors["posterMediaId"] = ["Videos need a poster image (shown before playback and with reduced motion)."];
+            if (d.VideoMediaIds.Count == 0) errors.Add("videoMediaIds", SlideMessages.VideoRequired);
+            if (d.PosterMediaId is null) errors.Add("posterMediaId", SlideMessages.PosterRequired);
         }
         else if (d.ImageMediaId is null)
         {
-            errors["imageMediaId"] = ["An image is required."];
+            errors.Add("imageMediaId", SlideMessages.ImageRequired);
         }
 
         if (d.DurationSeconds is { } seconds && (seconds < MinDurationSeconds || seconds > MaxDurationSeconds))
         {
-            errors["durationSeconds"] = [$"Duration must be between {MinDurationSeconds} and {MaxDurationSeconds} seconds."];
+            errors.Add("durationSeconds", SlideMessages.Duration(MinDurationSeconds, MaxDurationSeconds));
         }
 
         if (d.StartsAt is { } start && d.EndsAt is { } end && end <= start)
         {
-            errors["endsAt"] = ["The end must be after the start."];
+            errors.Add("endsAt", SlideMessages.EndAfterStart);
         }
 
         if (d.Cta is { } cta)
@@ -153,7 +153,7 @@ public sealed class HeroSlide : AggregateRoot<Guid>
             Complete("cta/label", cta.Label, mandatory: true);
             if (!IsValidHref(cta.Href))
             {
-                errors["cta/href"] = ["Use a site path starting with \"/\" or an absolute https:// URL."];
+                errors.Add("cta/href", SlideMessages.Href);
             }
         }
 
@@ -164,4 +164,21 @@ public sealed class HeroSlide : AggregateRoot<Guid>
         !string.IsNullOrWhiteSpace(href)
         && ((href.StartsWith('/') && !href.StartsWith("//", StringComparison.Ordinal))
             || (Uri.TryCreate(href, UriKind.Absolute, out var uri) && uri.Scheme == Uri.UriSchemeHttps));
+}
+
+/// <summary>Messages in the Localization "errors" namespace (src/Web/locales/errors), translatable in the back office.</summary>
+public static class SlideMessages
+{
+    public static readonly Message Kind = new("slide.kind", "Choose video or image.");
+    public static readonly Message VideoRequired = new("slide.videoRequired", "Add at least one video file.");
+    public static readonly Message PosterRequired = new("slide.posterRequired", "Add a poster image. It shows before the video plays and for people who turn off motion.");
+    public static readonly Message ImageRequired = new("slide.imageRequired", "Choose an image.");
+    public static readonly Message VideoKind = new("slide.videoKind", "Every video file must be an uploaded video.");
+    public static readonly Message PosterKind = new("slide.posterKind", "The poster must be an uploaded image.");
+    public static readonly Message ImageKind = new("slide.imageKind", "The image must be an uploaded image.");
+    public static readonly Message EndAfterStart = new("slide.endAfterStart", "The end must be after the start.");
+    public static readonly Message Href = new("slide.href", "Use a site path starting with \"/\" or a full https:// address.");
+    public static readonly Message Order = new("slide.order", "The slide list has changed. Reload the page and try again.");
+
+    public static Message Duration(int min, int max) => Message.Of("slide.duration", "Use {{min}} to {{max}} seconds.", ("min", min), ("max", max));
 }

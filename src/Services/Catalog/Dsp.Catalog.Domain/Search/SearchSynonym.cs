@@ -21,7 +21,7 @@ public sealed class SearchSynonym : AggregateRoot<string>
         var key = SearchNormalizer.Normalize(term);
         if (key.Length is 0 or > 60)
         {
-            return Error.Validation("Synonyms.Invalid", "The term is required (at most 60 characters).", new Dictionary<string, string[]> { ["term"] = ["Required, at most 60 characters."] });
+            return Error.Invalid("Synonyms.Invalid", "term", Message.Of("synonym.term", "Enter a term of at most 60 characters."));
         }
 
         var synonym = new SearchSynonym { Id = key };
@@ -34,7 +34,7 @@ public sealed class SearchSynonym : AggregateRoot<string>
         var list = (alternatives ?? []).Select(SearchNormalizer.Normalize).Where(a => a.Length > 0 && a != Id).Distinct().ToList();
         if (list.Count is 0 or > 20 || list.Any(a => a.Length > 60))
         {
-            return Error.Validation("Synonyms.Invalid", "Give 1 to 20 alternatives of at most 60 characters.", new Dictionary<string, string[]> { ["alternatives"] = ["1 to 20 alternatives, at most 60 characters each."] });
+            return Error.Invalid("Synonyms.Invalid", "alternatives", Message.Of("synonym.alternatives", "Give 1 to 20 other words, each at most 60 characters."));
         }
 
         (Alternatives, UpdatedAt, UpdatedBy) = (list, now, actor);

@@ -102,7 +102,7 @@ internal sealed class UnhandledExceptionHandler(IProblemDetailsService problemDe
                 : Error.Invalid("Request.Malformed", RequestMessages.Malformed, new Dictionary<string, Message[]>());
             if (bad.StatusCode != StatusCodes.Status400BadRequest)
             {
-                error = Error.Validation("Request.Rejected", bad.Message); // e.g. 413 body too large; status kept below
+                error = Error.Invalid("Request.Rejected", bad.StatusCode == StatusCodes.Status413PayloadTooLarge ? RequestMessages.TooLarge : RequestMessages.Malformed); // status kept below
             }
 
             httpContext.Response.StatusCode = bad.StatusCode;
@@ -150,4 +150,5 @@ internal static class RequestMessages
 {
     public static readonly Message Malformed = new("request.malformed", "The request could not be read. Check the details and try again.");
     public static readonly Message BadValue = new("request.badValue", "This value is not in the expected format.");
+    public static readonly Message TooLarge = new("request.tooLarge", "What you sent is too large. Choose a smaller file or send less at a time.");
 }

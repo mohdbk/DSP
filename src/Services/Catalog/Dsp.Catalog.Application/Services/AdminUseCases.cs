@@ -74,10 +74,10 @@ internal sealed class GetServiceVersionHandler(IServiceRepository services) : IQ
 internal sealed class DocumentValidator(IServiceRepository services, ITopicRepository topics, IJsonSchemaChecker schemaChecker, LanguageSettings languages, IReferenceLists referenceLists, ICurrencies currencies)
 {
     /// <summary>Document fields that hold codes of a reference list.</summary>
-    private static readonly (string Field, string List, string What)[] ListFields =
+    private static readonly (string Field, string List)[] ListFields =
     [
-        ("applicantTypes", "applicant-types", "applicant type"),
-        ("channels", "application-channels", "channel"),
+        ("applicantTypes", "applicant-types"),
+        ("channels", "application-channels"),
     ];
 
     public async Task<Result<ServiceDocument>> ValidateAsync(JsonElement raw, Guid? serviceId, CancellationToken cancellationToken)
@@ -94,8 +94,8 @@ internal sealed class DocumentValidator(IServiceRepository services, ITopicRepos
             return CatalogErrors.UnknownTopic(h.Topic);
         }
 
-        var listErrors = new Dictionary<string, string[]>();
-        foreach (var (field, list, what) in ListFields)
+        var listErrors = new FieldErrors();
+        foreach (var (field, list) in ListFields)
         {
             if (!raw.TryGetProperty(field, out var values) || values.ValueKind != JsonValueKind.Array
                 || await referenceLists.ActiveCodesAsync(list, cancellationToken) is not { } known)
@@ -106,7 +106,7 @@ internal sealed class DocumentValidator(IServiceRepository services, ITopicRepos
             var unknown = values.EnumerateArray().Select(v => v.ValueKind == JsonValueKind.String ? v.GetString()! : v.GetRawText()).Where(c => !known.Contains(c)).ToList();
             if (unknown.Count > 0)
             {
-                listErrors[field] = [$"Not an active {what} in the \"{list}\" reference list: {string.Join(", ", unknown)}."];
+                listErrors.Add(field, ServiceMessages.NotInList(list, string.Join(", ", unknown)));
             }
         }
 
@@ -115,17 +115,17 @@ internal sealed class DocumentValidator(IServiceRepository services, ITopicRepos
         {
             if (h.Currency.Length == 0)
             {
-                listErrors["fees/summary/currency"] = ["Choose the currency of the fee."];
+                listErrors.Add("fees/summary/currency", ServiceMessages.FeeCurrency);
             }
             else if (!money.Enabled.Contains(h.Currency))
             {
-                listErrors["fees/summary/currency"] = [$"{h.Currency} is not an enabled currency. Enabled: {string.Join(", ", money.Enabled.Order(StringComparer.Ordinal))}."];
+                listErrors.Add("fees/summary/currency", ServiceMessages.CurrencyOff(h.Currency, string.Join(", ", money.Enabled.Order(StringComparer.Ordinal))));
             }
         }
 
-        if (listErrors.Count > 0)
+        if (listErrors.Any)
         {
-            return Error.Validation("Catalog.UnknownListCodes", "Some values are not in their reference list.", listErrors);
+            return listErrors.ToError("Catalog.UnknownListCodes");
         }
 
         if (h.FormSchemaJson is not null && await schemaChecker.CheckSchemaAsync(h.FormSchemaJson, cancellationToken) is { IsFailure: true } bad)
@@ -225,9 +225,9 @@ internal sealed class ServiceActionHandler(IServiceRepository services, Workflow
             return unavailable.Error;
         }
 
-        if (command.Action == ServiceAction.Publish && document is not null && ServiceContent.PublishProblems(document.Json) is { Count: > 0 } problems)
+        if (command.Action == ServiceAction.Publish && document is not null && ServiceContent.PublishProblems(document.Json) is { Any: true } problems)
         {
-            return Error.Validation("Catalog.UnstructuredContent", "Some fields hold long text where a short value is expected.", problems.ToDictionary(p => p.Key, p => p.Value));
+            return problems.ToError("Catalog.UnstructuredContent");
         }
 
         var now = clock.GetUtcNow();

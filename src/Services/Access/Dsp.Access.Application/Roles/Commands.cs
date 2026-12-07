@@ -52,8 +52,7 @@ internal sealed class UpdateRoleHandler(
 
         if (command.Input.Code is { Length: > 0 } code && !string.Equals(code.Trim(), role.Code, StringComparison.OrdinalIgnoreCase))
         {
-            return Error.Validation("Access.CodeImmutable", "A role's code cannot be changed.",
-                new Dictionary<string, string[]> { ["code"] = ["A role's code cannot be changed."] });
+            return Error.Invalid("Access.CodeImmutable", "code", Message.Of("role.codeFixed", "A role's code cannot be changed."));
         }
 
         var now = clock.GetUtcNow();

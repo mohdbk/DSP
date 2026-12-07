@@ -249,8 +249,8 @@ public static class ProcessErrors
     public static Error InvalidId(string message) => Error.Validation("Processes.InvalidId", message,
         new Dictionary<string, string[]> { ["id"] = [message] });
 
-    public static Error IdImmutable(string id) => Error.Validation("Processes.IdImmutable", $"The process id cannot change (it is '{id}').",
-        new Dictionary<string, string[]> { ["id"] = ["The process id cannot change."] });
+    public static Error IdImmutable(string id) =>
+        Error.Invalid("Processes.IdImmutable", "id", Message.Of("process.idFixed", "The process id cannot change (it is {{id}}).", ("id", id)));
 
     /// <summary>Validation errors keyed "steps.&lt;stepId&gt;.&lt;field&gt;" (or the process field) for the Studio to place them.</summary>
     public static Error Invalid(ProcessValidationResult validation) => Error.Validation(

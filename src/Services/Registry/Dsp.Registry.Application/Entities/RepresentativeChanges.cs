@@ -81,13 +81,13 @@ internal sealed class ChangeEntityRepresentativesHandler(
         }
         catch (JsonException)
         {
-            return EntityErrors.Field("person", "The application data is not valid.");
+            return EntityErrors.Field("person", Message.Of("entity.dataInvalid", "The registration data could not be read."));
         }
 
         var person = Person.ByEmiratesId(body?.Person?.EmiratesId);
         if (!person.IsKnown)
         {
-            return EntityErrors.Field("person/emiratesId", "The application has no valid Emirates ID at person/emiratesId.");
+            return EntityErrors.Field("person/emiratesId", Message.Of("entity.applicationEmiratesId", "The application has no valid Emirates ID for the person."));
         }
 
         var name = body?.Person?.Name ?? LocalizedText.Empty;
@@ -129,7 +129,7 @@ internal sealed class ChangeEntityRepresentativesHandler(
                 result = entity.TransferOwnership(type, person, name, string.IsNullOrWhiteSpace(r.PreviousOwnerRole) ? null : r.PreviousOwnerRole.Trim(), actor, now);
                 break;
             default:
-                return EntityErrors.Field("action", $"Unknown representative change '{r.Action}'.");
+                return EntityErrors.Field("action", Message.Of("entity.unknownChange", "This change to representatives is not recognised: {{action}}.", ("action", r.Action)));
         }
 
         if (result.IsFailure)

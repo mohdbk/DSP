@@ -20,19 +20,20 @@ public sealed partial class Language : AggregateRoot<string>
 
     public static Result<Language> Create(string code, LanguageDetails details)
     {
-        code = code.Trim().ToLowerInvariant();
+        code = (code ?? string.Empty).Trim().ToLowerInvariant();
+        var errors = new FieldErrors();
         if (!CodePattern().IsMatch(code))
         {
-            return LanguageErrors.Invalid("code", "Use a language code such as \"ar\", \"en\" or \"zh-hans\".");
+            errors.Add("code", LanguageMessages.Code);
         }
 
         var language = new Language { Id = code };
-        var applied = language.Apply(details);
+        var applied = language.Apply(details, errors);
         return applied.IsSuccess ? language : applied.Error;
     }
 
     /// <summary>Edits names, direction, flags and order. Default-ness is changed only through <see cref="LanguageSet"/>.</summary>
-    public Result Update(LanguageDetails details) => Apply(details);
+    public Result Update(LanguageDetails details) => Apply(details, new FieldErrors());
 
     internal void SetDefault(bool isDefault)
     {
@@ -44,26 +45,35 @@ public sealed partial class Language : AggregateRoot<string>
         }
     }
 
-    private Result Apply(LanguageDetails d)
+    /// <summary>Checks every field before answering, so all problems are reported at once.</summary>
+    private Result Apply(LanguageDetails d, FieldErrors errors)
     {
         if (string.IsNullOrWhiteSpace(d.NativeName))
         {
-            return LanguageErrors.Invalid("nativeName", "The language's own name is required.");
+            errors.Add("nativeName", LanguageMessages.NativeName);
         }
 
         if (string.IsNullOrWhiteSpace(d.EnglishName))
         {
-            return LanguageErrors.Invalid("englishName", "The English name is required.");
+            errors.Add("englishName", LanguageMessages.EnglishName);
         }
 
-        if (IsDefault && (!d.IsEnabled || !d.IsRequired))
+        if (IsDefault && !d.IsEnabled)
         {
-            return LanguageErrors.DefaultMustStayActive;
+            errors.Add("isEnabled", LanguageMessages.DefaultStays);
+        }
+        else if (IsDefault && !d.IsRequired)
+        {
+            errors.Add("isRequired", LanguageMessages.DefaultStays);
+        }
+        else if (d.IsRequired && !d.IsEnabled)
+        {
+            errors.Add("isEnabled", LanguageMessages.RequiredEnabled);
         }
 
-        if (d.IsRequired && !d.IsEnabled)
+        if (errors.Any)
         {
-            return LanguageErrors.Invalid("isEnabled", "A required language must be enabled.");
+            return errors.ToError("Localization.InvalidLanguage");
         }
 
         (NativeName, EnglishName, Direction, IsEnabled, IsRequired, SortOrder) =
@@ -84,7 +94,7 @@ public static class LanguageSet
     {
         if (!target.IsEnabled)
         {
-            return LanguageErrors.Invalid("isDefault", "Only an enabled language can be the default.");
+            return LanguageErrors.Invalid("isDefault", LanguageMessages.DefaultEnabled);
         }
 
         foreach (var language in all)
@@ -119,12 +129,25 @@ public static class LanguageSet
 public static class LanguageErrors
 {
     public static readonly Error DefaultMustStayActive =
-        Error.Conflict("Localization.DefaultLanguage", "The default language must stay enabled and required, and cannot be deleted.");
+        Error.Conflict("Localization.DefaultLanguage", LanguageMessages.DefaultStays.Text).Localized(LanguageMessages.DefaultStays);
 
     public static Error NotFound(string code) => Error.NotFound("Localization.LanguageNotFound", $"Language '{code}' was not found.");
 
-    public static Error Duplicate(string code) => Error.Conflict("Localization.LanguageExists", $"Language '{code}' already exists.");
+    public static Error Duplicate(string code) => Error.Invalid("Localization.LanguageExists", "code", LanguageMessages.Exists(code));
 
-    public static Error Invalid(string field, string message) =>
-        Error.Validation("Localization.InvalidLanguage", message, new Dictionary<string, string[]> { [field] = [message] });
+    public static Error Invalid(string field, Message message) => Error.Invalid("Localization.InvalidLanguage", field, message);
+}
+
+/// <summary>Messages in the Localization "errors" namespace (src/Web/locales/errors), translatable in the back office.</summary>
+public static class LanguageMessages
+{
+    public static readonly Message Code = new("language.code", "Use a language code such as \"ar\", \"en\" or \"zh-hans\".");
+    public static readonly Message NativeName = new("language.nativeName", "Enter the language's name as its speakers write it.");
+    public static readonly Message EnglishName = new("language.englishName", "Enter the language's English name.");
+    public static readonly Message RequiredEnabled = new("language.requiredEnabled", "A required language must be enabled.");
+    public static readonly Message DefaultEnabled = new("language.defaultEnabled", "Only an enabled language can be the default.");
+    public static readonly Message KeepDefault = new("language.keepDefault", "Make another language the default first.");
+    public static readonly Message DefaultStays = new("language.defaultStays", "The default language must stay enabled and required, and cannot be deleted. Make another language the default first.");
+
+    public static Message Exists(string code) => Message.Of("language.exists", "{{code}} already exists.", ("code", code));
 }

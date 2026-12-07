@@ -45,12 +45,12 @@ internal static class EntityRegistrations
         }
         catch (JsonException)
         {
-            return EntityErrors.Field("entity", "The registration data is not valid.");
+            return EntityErrors.Field("entity", Message.Of("entity.dataInvalid", "The registration data could not be read."));
         }
 
         if (body?.Entity is not { TypeCode: { Length: > 0 } typeCode } part)
         {
-            return EntityErrors.Field("entity/typeCode", "Choose what to register.");
+            return EntityErrors.Field("entity/typeCode", Message.Of("entity.typeRequired", "Choose what to register."));
         }
 
         if (await types.GetAsync(typeCode, ct) is not { IsActive: true } type)
@@ -60,12 +60,12 @@ internal static class EntityRegistrations
 
         if (serviceCode is not null && !string.Equals(type.RegistrationServiceCode, serviceCode, StringComparison.OrdinalIgnoreCase))
         {
-            return EntityErrors.Field("entity/typeCode", "This service does not register entities of this type.");
+            return EntityErrors.Field("entity/typeCode", Message.Of("entity.typeNotForService", "This service does not register this kind of entity."));
         }
 
         if (!body.TermsAccepted)
         {
-            return EntityErrors.Field("termsAccepted", "Accept the terms and conditions.");
+            return EntityErrors.Field("termsAccepted", Message.Of("entity.terms", "Accept the terms and conditions."));
         }
 
         var identifiers = type.NormalizeIdentifiers(part.Identifiers);
@@ -81,7 +81,7 @@ internal static class EntityRegistrations
 
         if (part.Name is null || part.Name.IsEmpty)
         {
-            return EntityErrors.Field("entity/name", "The name is required.");
+            return EntityErrors.Field("entity/name", Messages.Required);
         }
 
         var profile = await profiles.ValidateAsync(type.ProfileSchema, part.Profile, ct);
@@ -107,7 +107,13 @@ internal static class EntityRegistrations
     }
 }
 
-public sealed record EntityRegistrationCheckDto(bool Valid, string? Code, string? Message, IReadOnlyDictionary<string, string[]>? Errors);
+/// <summary>
+/// The result of a registration check. Errors carry their translation keys (<see cref="Text"/>, <see cref="Fields"/>) so the
+/// caller can answer in the reader's language; <see cref="Message"/> and <see cref="Errors"/> are the same in English.
+/// </summary>
+public sealed record EntityRegistrationCheckDto(
+    bool Valid, string? Code, string? Message, IReadOnlyDictionary<string, string[]>? Errors,
+    Dsp.Platform.Domain.Message? Text = null, IReadOnlyDictionary<string, Dsp.Platform.Domain.Message[]>? Fields = null);
 
 /// <summary>Checks registration data before the application is submitted (called by Applications with the citizen's token).</summary>
 public sealed record CheckEntityRegistrationQuery(string ServiceCode, JsonElement Data) : IQuery<EntityRegistrationCheckDto>;
@@ -120,7 +126,7 @@ internal sealed class CheckEntityRegistrationHandler(IEntityTypeRepository types
         var parsed = await EntityRegistrations.ParseAsync(q.ServiceCode, q.Data.GetRawText(), types, entities, profiles, categories, clock.GetUtcNow(), cancellationToken);
         return parsed.IsSuccess
             ? new EntityRegistrationCheckDto(true, null, null, null)
-            : new EntityRegistrationCheckDto(false, parsed.Error.Code, parsed.Error.Description, parsed.Error.Details);
+            : new EntityRegistrationCheckDto(false, parsed.Error.Code, parsed.Error.Description, parsed.Error.Details, parsed.Error.Text, parsed.Error.FieldMessages);
     }
 }
 

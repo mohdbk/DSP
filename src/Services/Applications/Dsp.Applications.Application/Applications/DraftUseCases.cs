@@ -48,7 +48,7 @@ internal sealed class SaveMyDraftHandler(IApplicationDraftRepository drafts, ICa
     {
         if (c.Data.ValueKind != System.Text.Json.JsonValueKind.Object)
         {
-            return Error.Validation("Drafts.Invalid", "The draft must be the form data object.", new Dictionary<string, string[]> { ["data"] = ["Expected an object."] });
+            return Error.Invalid("Drafts.Invalid", "data", Message.Of("validation.notObject", "The data must be a JSON object."));
         }
 
         var now = clock.GetUtcNow();

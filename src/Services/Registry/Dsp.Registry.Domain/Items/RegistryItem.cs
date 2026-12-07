@@ -58,14 +58,12 @@ public sealed partial class RegistryItemType : AggregateRoot<string>
         var list = (days ?? []).Distinct().OrderDescending().ToList();
         if (list.Count > 0 && ValidityMonths is null)
         {
-            return Error.Validation("Registry.InvalidType", "Items of this type do not expire, so they have no reminders.",
-                new Dictionary<string, string[]> { ["reminderDays"] = ["Set a validity first."] });
+            return Error.Invalid("Registry.InvalidType", "reminderDays", Message.Of("itemType.remindersNeedValidity", "Items of this type do not expire. Set a validity first to add reminders."));
         }
 
         if (list.Count > 10 || list.Any(d => d is < 1 or > 365))
         {
-            return Error.Validation("Registry.InvalidType", "Up to 10 reminders, each 1 to 365 days before expiry.",
-                new Dictionary<string, string[]> { ["reminderDays"] = ["Use 1 to 365 days, at most 10 reminders."] });
+            return Error.Invalid("Registry.InvalidType", "reminderDays", Message.Of("itemType.reminders", "Use at most 10 reminders, each 1 to 365 days before expiry."));
         }
 
         // Stored, not implied: administrators see and edit the actual texts.
@@ -105,29 +103,31 @@ public sealed partial class RegistryItemType : AggregateRoot<string>
     public static Result<RegistryItemType> Create(string code, LocalizedText name, LocalizedText? description, string numberPrefix,
         int? validityMonths, HolderKinds holders, string actor, DateTimeOffset now)
     {
+        var errors = new FieldErrors();
         if (string.IsNullOrWhiteSpace(code) || !CodePattern().IsMatch(code) || code.Length > 64)
         {
-            return Error.Validation("Registry.InvalidType", "The type code must be lower-case kebab-case.",
-                new Dictionary<string, string[]> { ["code"] = ["Use lower-case letters, digits and dashes."] });
+            errors.Add("code", "itemType.code", "Use lower-case letters, digits and dashes.");
         }
 
-        var type = new RegistryItemType { Id = code, IsActive = true };
-        var updated = type.Update(name, description, numberPrefix, validityMonths, holders, actor, now);
+        var type = new RegistryItemType { Id = code ?? string.Empty, IsActive = true };
+        var updated = type.Apply(name, description, numberPrefix, validityMonths, holders, actor, now, errors);
         return updated.IsFailure ? updated.Error : type;
     }
 
     public Result Update(LocalizedText name, LocalizedText? description, string numberPrefix, int? validityMonths, HolderKinds holders,
-        string actor, DateTimeOffset now)
+        string actor, DateTimeOffset now) => Apply(name, description, numberPrefix, validityMonths, holders, actor, now, new FieldErrors());
+
+    private Result Apply(LocalizedText name, LocalizedText? description, string numberPrefix, int? validityMonths, HolderKinds holders,
+        string actor, DateTimeOffset now, FieldErrors errors)
     {
-        var errors = new Dictionary<string, string[]>();
-        if (name.IsEmpty) errors["name"] = ["A name is required."];
-        if (string.IsNullOrWhiteSpace(numberPrefix) || !PrefixPattern().IsMatch(numberPrefix)) errors["numberPrefix"] = ["2-10 capital letters or digits, starting with a letter."];
-        if (validityMonths is < 1 or > 1200) errors["validityMonths"] = ["Validity must be between 1 and 1200 months."];
-        if (holders == 0 || (holders & ~HolderKinds.Any) != 0) errors["holders"] = ["Choose who can hold this item."];
-        if (MaxTermMonths is { } max && (validityMonths is null || validityMonths > max)) errors["validityMonths"] = ["The validity cannot exceed the maximum term (change the maximum first)."];
-        if (errors.Count > 0)
+        if (name is null || name.IsEmpty) errors.Add("name", Messages.Required);
+        if (string.IsNullOrWhiteSpace(numberPrefix) || !PrefixPattern().IsMatch(numberPrefix)) errors.Add("numberPrefix", "itemType.prefix", "Use 2 to 10 capital letters or digits, starting with a letter.");
+        if (validityMonths is < 1 or > 1200) errors.Add("validityMonths", "itemType.validity", "Use 1 to 1200 months.");
+        else if (MaxTermMonths is { } max && (validityMonths is null || validityMonths > max)) errors.Add("validityMonths", "itemType.validityOverMax", "The validity cannot be longer than the maximum term. Change the maximum first.");
+        if (holders == 0 || (holders & ~HolderKinds.Any) != 0) errors.Add("holders", "itemType.holders", "Choose who can hold this item.");
+        if (errors.Any)
         {
-            return Error.Validation("Registry.InvalidType", "The registry item type is invalid.", errors);
+            return errors.ToError("Registry.InvalidType");
         }
 
         (Name, Description, NumberPrefix, ValidityMonths, Holders, UpdatedAt, UpdatedBy) =
@@ -145,8 +145,7 @@ public sealed partial class RegistryItemType : AggregateRoot<string>
         var value = string.IsNullOrWhiteSpace(code) ? null : code.Trim();
         if (value is not null && (value.Length > 64 || !System.Text.RegularExpressions.Regex.IsMatch(value, "^[a-z][a-z0-9]*(-[a-z0-9]+)*$")))
         {
-            return Error.Validation("Registry.InvalidItemType", "The certificate layout code is invalid.",
-                new Dictionary<string, string[]> { ["certificateTemplateCode"] = ["Use the layout's code, e.g. trade-licence-certificate."] });
+            return Error.Invalid("Registry.InvalidItemType", "certificateTemplateCode", Message.Of("itemType.certificate", "Use the layout's code, such as trade-licence-certificate."));
         }
 
         (CertificateTemplateCode, UpdatedAt, UpdatedBy) = (value, now, actor);
@@ -162,14 +161,12 @@ public sealed partial class RegistryItemType : AggregateRoot<string>
         {
             if (ValidityMonths is null)
             {
-                return Error.Validation("Registry.InvalidType", "Items of this type do not expire, so they have no term.",
-                    new Dictionary<string, string[]> { ["maxTermMonths"] = ["Set a validity first, or leave the maximum term empty."] });
+                return Error.Invalid("Registry.InvalidType", "maxTermMonths", Message.Of("itemType.termNeedsValidity", "Items of this type do not expire. Set a validity first, or leave the maximum term empty."));
             }
 
             if (max < ValidityMonths || max > 1200)
             {
-                return Error.Validation("Registry.InvalidType", "The maximum term must be at least the default validity and at most 1200 months.",
-                    new Dictionary<string, string[]> { ["maxTermMonths"] = [$"Between {ValidityMonths} and 1200 months."] });
+                return Error.Invalid("Registry.InvalidType", "maxTermMonths", Message.Of("itemType.maxTerm", "Use {{min}} to 1200 months (at least the validity).", ("min", ValidityMonths)));
             }
         }
 
@@ -182,13 +179,12 @@ public sealed partial class RegistryItemType : AggregateRoot<string>
     {
         if (ValidityMonths is null)
         {
-            return Error.Validation("Registry.NoTerm", $"A '{Id}' does not expire, so it has no term to grant or renew.");
+            return Error.Invalid("Registry.NoTerm", Message.Of("item.noTerm", "A {{type}} does not expire, so it has no term to grant or renew.", ("type", Id)));
         }
 
         var max = MaxTermMonths ?? ValidityMonths.Value;
         return months < 1 || months > max
-            ? Error.Validation("Registry.TermNotAllowed", $"A '{Id}' can be granted for 1 to {max} months, not {months}.",
-                new Dictionary<string, string[]> { ["months"] = [$"Choose between 1 and {max} months."] })
+            ? Error.Invalid("Registry.TermNotAllowed", "months", Message.Of("item.term", "Choose 1 to {{max}} months.", ("max", max)))
             : Result.Success();
     }
 
@@ -197,8 +193,7 @@ public sealed partial class RegistryItemType : AggregateRoot<string>
         var code = string.IsNullOrWhiteSpace(parentTypeCode) ? null : parentTypeCode.Trim();
         if (code == Id)
         {
-            return Error.Validation("Registry.InvalidType", "A type cannot be its own parent.",
-                new Dictionary<string, string[]> { ["parentTypeCode"] = ["Choose a different type."] });
+            return Error.Invalid("Registry.InvalidType", "parentTypeCode", Message.Of("itemType.selfParent", "A type cannot be its own parent. Choose a different type."));
         }
 
         (ParentTypeCode, UpdatedAt, UpdatedBy) = (code, now, actor);
@@ -310,20 +305,19 @@ public sealed class RegistryItem : AggregateRoot<Guid>
         {
             if (parent is null || parent.TypeCode != parentType)
             {
-                return Error.Validation("Registry.ParentRequired", $"A '{type.Id}' must belong to a '{parentType}'.",
-                    new Dictionary<string, string[]> { ["parentItemId"] = [$"Choose the {parentType} this belongs to."] });
+                return Error.Invalid("Registry.ParentRequired", "parentItemId", Message.Of("item.parentRequired", "Choose the {{parent}} this belongs to.", ("parent", parentType)));
             }
         }
         else if (parent is not null)
         {
-            return Error.Validation("Registry.ParentNotAllowed", $"A '{type.Id}' does not belong to another item.");
+            return Error.Invalid("Registry.ParentNotAllowed", Message.Of("item.parentNotAllowed", "A {{type}} does not belong to another item.", ("type", type.Id)));
         }
 
         if (parent is not null)
         {
             if (parent.Holder.Kind != holder.Kind || parent.Holder.Id != holder.Id)
             {
-                return Error.Validation("Registry.ParentHolder", "The parent item must be held by the same holder.");
+                return Error.Invalid("Registry.ParentHolder", Message.Of("item.parentHolder", "The parent item must have the same holder."));
             }
 
             if (parent.Status is not (RegistryItemStatus.Active or RegistryItemStatus.Suspended))
@@ -341,8 +335,9 @@ public sealed class RegistryItem : AggregateRoot<Guid>
         if ((type.Holders & allowed) == 0
             || (holder.Kind == HolderKind.Entity && type.HolderEntityTypes.Count > 0 && !type.HolderEntityTypes.Contains(holder.EntityTypeCode ?? string.Empty)))
         {
-            return Error.Validation("Registry.HolderNotAllowed", $"A {holder.Kind} cannot hold a '{type.Id}'.",
-                new Dictionary<string, string[]> { ["holder"] = [$"{holder.Kind} holders are not allowed for this type."] });
+            return Error.Invalid("Registry.HolderNotAllowed", "holder", holder.Kind == HolderKind.Person
+                ? Message.Of("item.personNotAllowed", "A person cannot hold a {{type}}.", ("type", type.Id))
+                : Message.Of("item.entityNotAllowed", "This kind of entity cannot hold a {{type}}.", ("type", type.Id)));
         }
 
         var item = new RegistryItem
@@ -418,8 +413,7 @@ public sealed class RegistryItem : AggregateRoot<Guid>
 
         if (months is < 1 or > 1200)
         {
-            return Error.Validation("Registry.InvalidRenewal", "Renewal must be between 1 and 1200 months.",
-                new Dictionary<string, string[]> { ["months"] = ["Between 1 and 1200 months."] });
+            return Error.Invalid("Registry.InvalidRenewal", "months", Message.Of("itemType.validity", "Use 1 to 1200 months."));
         }
 
         var from = ExpiresAt is { } expires && expires > now ? expires : now;

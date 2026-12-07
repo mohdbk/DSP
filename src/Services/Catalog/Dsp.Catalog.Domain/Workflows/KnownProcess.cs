@@ -52,10 +52,6 @@ public sealed class KnownProcess : AggregateRoot<string>
 
 public static class WorkflowErrors
 {
-    public static Error Unavailable(string workflowId, bool known) => Error.Validation(
-        "Catalog.WorkflowUnavailable",
-        known
-            ? $"Workflow '{workflowId}' is deactivated. Activate it in the Service Studio or choose another workflow."
-            : $"Workflow '{workflowId}' does not exist or has not been published in the Service Studio.",
-        new Dictionary<string, string[]> { ["application/workflow/definitionId"] = [known ? "This workflow is deactivated." : "Unknown or unpublished workflow."] });
+    public static Error Unavailable(string workflowId, bool known) =>
+        Error.Invalid("Catalog.WorkflowUnavailable", "application/workflow/definitionId", known ? Services.ServiceMessages.WorkflowOff : Services.ServiceMessages.WorkflowUnknown);
 }

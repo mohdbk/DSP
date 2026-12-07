@@ -154,8 +154,7 @@ internal sealed class UpsertItemHandler(IReferenceListRepository lists, IEventBu
         if (list.ParentListCode is { } parentList && !string.IsNullOrWhiteSpace(c.ParentCode)
             && (await lists.GetAsync(parentList, cancellationToken))?.Items.Any(i => i.Code == c.ParentCode.Trim()) != true)
         {
-            return Error.Validation("Reference.Invalid", $"'{c.ParentCode}' is not an item of '{parentList}'.",
-                new Dictionary<string, string[]> { ["parentCode"] = [$"Choose an item of '{parentList}'."] });
+            return Error.Invalid("Reference.Invalid", "parentCode", Message.Of("referenceList.chooseParent", "Choose the parent item from \"{{list}}\".", ("list", parentList)));
         }
 
         var now = clock.GetUtcNow();

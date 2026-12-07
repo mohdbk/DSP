@@ -37,8 +37,7 @@ internal static class NotificationTypeMapping
     {
         if (!Enum.TryParse<NotificationTone>(i.Tone ?? nameof(NotificationTone.Neutral), ignoreCase: true, out var tone))
         {
-            return Error.Validation("Notifications.InvalidType", $"Unknown tone '{i.Tone}'.",
-                new Dictionary<string, string[]> { ["tone"] = [$"Unknown tone '{i.Tone}'."] });
+            return Error.Invalid("Notifications.InvalidType", "tone", Message.Of("notificationType.tone", "Choose one of the listed tones."));
         }
 
         return new NotificationTypeData(i.Name ?? LocalizedText.Empty, i.Description, i.Icon?.Trim() ?? string.Empty, tone,

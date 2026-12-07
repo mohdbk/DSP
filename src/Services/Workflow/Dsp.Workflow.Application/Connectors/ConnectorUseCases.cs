@@ -105,7 +105,7 @@ internal sealed class TestRestConnectorHandler(IRestConnectorRepository connecto
 
         if (string.IsNullOrWhiteSpace(c.Path) || !c.Path.StartsWith('/') || c.Path.Contains("://", StringComparison.Ordinal))
         {
-            return Error.Validation("Workflow.InvalidPath", "The path starts with /.", new Dictionary<string, string[]> { ["path"] = ["The path starts with /."] });
+            return Error.Invalid("Workflow.InvalidPath", "path", Message.Of("connector.path", "Start the path with /, without a full address."));
         }
 
         var result = await caller.CallAsync(connector, c.Method, c.Path, c.Body, cancellationToken);

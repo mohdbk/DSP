@@ -88,7 +88,7 @@ public class WorkflowLinkTests
 
         (await processes.GetAsync("standard-approval", default))!.ApplyDeactivated(T0.AddMinutes(1));
         var inactive = await availability.CheckAsync(Document("standard-approval"), default);
-        Assert.Contains("deactivated", inactive.Error.Description);
+        Assert.Equal("service.workflowOff", inactive.Error.FieldMessages!["application/workflow/definitionId"][0].Key);
     }
 
     [Fact]

@@ -1,10 +1,26 @@
 {
   "validation": {
-    "checkFields": "Some details need to be corrected. Check the fields marked below."
+    "checkFields": "Some details need to be corrected. Check the fields marked below.",
+    "required": "This field is required.",
+    "translationMissing": "Add the {{language}} text.",
+    "tooLong": "Use at most {{max}} characters.",
+    "tooShortValue": "The value is too short.",
+    "tooLongValue": "The value is too long.",
+    "format": "The value is not in the expected format.",
+    "choose": "Choose one of the allowed values.",
+    "type": "The value has the wrong type.",
+    "tooSmall": "The number is too small.",
+    "tooBig": "The number is too big.",
+    "tooMany": "Too many items.",
+    "tooFew": "Too few items.",
+    "mismatch": "The data does not match the form.",
+    "notObject": "The data must be a JSON object.",
+    "tooLarge": "The data is too large."
   },
   "request": {
     "malformed": "The request could not be read. Check the details and try again.",
-    "badValue": "This value is not in the expected format."
+    "badValue": "This value is not in the expected format.",
+    "tooLarge": "What you sent is too large. Choose a smaller file or send less at a time."
   },
   "currency": {
     "code": "Use the three-letter ISO 4217 code, e.g. AED or USD.",
@@ -15,5 +31,239 @@
     "defaultEnabled": "Only an enabled currency can be the default.",
     "keepDefault": "Make another currency the default first.",
     "defaultStays": "The default currency must stay enabled and cannot be deleted. Make another currency the default first."
+  },
+  "language": {
+    "code": "Use a language code such as \"ar\", \"en\" or \"zh-hans\".",
+    "nativeName": "Enter the language's name as its speakers write it.",
+    "englishName": "Enter the language's English name.",
+    "requiredEnabled": "A required language must be enabled.",
+    "defaultEnabled": "Only an enabled language can be the default.",
+    "keepDefault": "Make another language the default first.",
+    "defaultStays": "The default language must stay enabled and required, and cannot be deleted. Make another language the default first.",
+    "exists": "{{code}} already exists."
+  },
+  "translation": {
+    "namespace": "Use lower-case letters, digits and dashes, starting with a letter (2 to 41 characters).",
+    "key": "Use letters, digits, dots, underscores and dashes (at most 200 characters).",
+    "unknownLanguages": "These languages are not enabled: {{codes}}.",
+    "languageOff": "The language {{code}} is not enabled."
+  },
+  "slide": {
+    "kind": "Choose video or image.",
+    "videoRequired": "Add at least one video file.",
+    "posterRequired": "Add a poster image. It shows before the video plays and for people who turn off motion.",
+    "imageRequired": "Choose an image.",
+    "videoKind": "Every video file must be an uploaded video.",
+    "posterKind": "The poster must be an uploaded image.",
+    "imageKind": "The image must be an uploaded image.",
+    "endAfterStart": "The end must be after the start.",
+    "href": "Use a site path starting with \"/\" or a full https:// address.",
+    "order": "The slide list has changed. Reload the page and try again.",
+    "duration": "Use {{min}} to {{max}} seconds."
+  },
+  "media": {
+    "type": "Choose an MP4 or WebM video, or a JPEG, PNG or WebP image. The file name must end with a matching extension.",
+    "name": "Give the file a name of 1 to 200 characters, without slashes.",
+    "keepVideo": "Replace a video with another video (MP4 or WebM).",
+    "keepImage": "Replace an image with another image (JPEG, PNG or WebP).",
+    "videoSize": "Choose a video of at most {{mb}} MB.",
+    "imageSize": "Choose an image of at most {{mb}} MB."
+  },
+  "feedback": {
+    "page": "The page could not be identified. Reload it and try again."
+  },
+  "service": {
+    "code": "Use 3 to 50 capital letters, digits and dashes.",
+    "slug": "Use 3 to 100 lower-case letters, digits and dashes, such as \"trade-licence\".",
+    "topic": "Choose a topic.",
+    "feeAmount": "Enter the fee amount.",
+    "feeNegative": "The fee cannot be less than zero.",
+    "feeCurrency": "Choose the currency of the fee.",
+    "externalUrl": "Enter the full address of the external service, starting with https://.",
+    "formSchema": "Add the application form.",
+    "formObject": "The form must describe an object (\"type\": \"object\").",
+    "codeFixed": "The service code cannot change after the service is published.",
+    "rulesList": "Rules must be a list.",
+    "ruleObject": "Each rule must be an object.",
+    "ruleMessage": "Write the message the applicant sees.",
+    "ruleMatch": "Choose whether all or any of the conditions must be met.",
+    "ruleCondition": "Add at least one condition.",
+    "ruleField": "Choose a form field.",
+    "ruleOperator": "Choose a comparison.",
+    "ruleValue": "Enter the value to compare with.",
+    "processingTime": "Give the processing time as a number and a unit. The note can explain the rest.",
+    "feeLabel": "The label repeats the amount. Describe what the fee is for; the amount is shown separately.",
+    "workflowOff": "This workflow is turned off. Turn it on in the Service Studio or choose another workflow.",
+    "workflowUnknown": "This workflow does not exist or has not been published in the Service Studio.",
+    "fieldType": "A field has a value of the wrong type: {{detail}}",
+    "notJson": "The document is not valid JSON: {{detail}}",
+    "badSchema": "The form is not a valid JSON Schema: {{detail}}",
+    "maxRules": "Use at most {{max}} rules.",
+    "maxConditions": "Use at most {{max}} conditions in a rule.",
+    "noField": "The form has no field \"{{field}}\".",
+    "unknownTopic": "The topic \"{{topic}}\" does not exist.",
+    "notInList": "Not active in the \"{{list}}\" reference list: {{codes}}.",
+    "currencyOff": "{{code}} is not an enabled currency. Enabled: {{enabled}}.",
+    "documentName": "Keep the name short (one line, at most {{max}} characters). Put the rest in Details."
+  },
+  "synonym": {
+    "term": "Enter a term of at most 60 characters.",
+    "alternatives": "Give 1 to 20 other words, each at most 60 characters."
+  },
+  "topic": {
+    "slug": "Use lower-case letters, digits and dashes, such as \"business\"."
+  },
+  "role": {
+    "code": "Use 2 to 50 lower-case letters, digits and dashes.",
+    "unknownPermissions": "These permissions do not exist: {{names}}.",
+    "codeFixed": "A role's code cannot be changed.",
+    "principal": "Choose a person or group."
+  },
+  "staff": {
+    "userId": "Enter the user's sign-in id (at most 256 characters)."
+  },
+  "audit": {
+    "keepYears": "Keep entries in the log for 1 to {{max}} years.",
+    "archiveYears": "Keep archived entries for 1 to {{max}} years, or leave it empty to keep them for good."
+  },
+  "certificate": {
+    "reason": "Give the reason for revoking.",
+    "code": "Use lower-case letters, digits and dashes (at most 64 characters).",
+    "html": "Add the layout (at most {{kb}} KB).",
+    "unsafe": "Not allowed in a certificate layout: \"{{found}}\". Use inline styles and data: images; scripts and outside files are refused.",
+    "placeholders": "These placeholders do not exist: {{names}}.",
+    "orientation": "Choose portrait or landscape."
+  },
+  "document": {
+    "size": "The file is empty or larger than {{mb}} MB.",
+    "type": "Choose a PDF, JPEG or PNG file."
+  },
+  "notificationType": {
+    "tone": "Choose one of the listed tones.",
+    "code": "Start with a letter and use 2 to 41 letters, digits or dashes.",
+    "icon": "Choose one of the listed icons."
+  },
+  "referenceList": {
+    "code": "Use lower-case letters, digits and dashes, such as \"legal-forms\".",
+    "selfParent": "A list cannot be its own parent.",
+    "parentFixed": "The parent list cannot change once the list has items.",
+    "itemCode": "Use lower-case letters, digits, dashes, dots or underscores, such as \"llc\".",
+    "noParent": "This list has no parent list.",
+    "chooseParent": "Choose the parent item from \"{{list}}\".",
+    "externalCodes": "Each outside code needs a system name (at most 50 characters) and a value (at most 200).",
+    "maxItems": "A list holds at most {{max}} items."
+  },
+  "entity": {
+    "dataInvalid": "The registration data could not be read.",
+    "typeRequired": "Choose what to register.",
+    "typeNotForService": "This service does not register this kind of entity.",
+    "terms": "Accept the terms and conditions.",
+    "applicationEmiratesId": "The application has no valid Emirates ID for the person.",
+    "untilFuture": "The authorisation must end in the future.",
+    "ownerUnknown": "The person registering the entity must be known.",
+    "emiratesId": "Enter the person's Emirates ID (784-YYYY-NNNNNNN-C).",
+    "newOwnerEmiratesId": "Enter the new owner's Emirates ID (784-YYYY-NNNNNNN-C).",
+    "previousOwnerRole": "The previous owner cannot keep an owner role. Choose another role, or remove them.",
+    "freezeEnd": "The freeze must end after it starts.",
+    "chooseRole": "Choose one of these roles: {{roles}}.",
+    "unknownCategories": "These service categories do not exist: {{codes}}.",
+    "unknownChange": "This change to representatives is not recognised: {{action}}.",
+    "untilWithin": "An authorisation for this role must end within {{months}} months.",
+    "identifier": "Enter a value of at most 100 characters.",
+    "notActive": "This entity is not active, so you cannot apply on its behalf.",
+    "authorisationEnded": "Your authorisation for this entity has ended or is frozen.",
+    "notAuthorised": "You are not authorised for this service on behalf of this entity.",
+    "notRepresented": "This entity is not among those you represent."
+  },
+  "entityType": {
+    "identifiersFixed": "Identifying fields cannot be added, removed or reordered once entities of this type exist.",
+    "code": "Use lower-case letters, digits and dashes, such as \"organization\".",
+    "rolesInUse": "These roles are in use and cannot be removed: {{codes}}.",
+    "identifierCount": "Define 1 to {{max}} identifying fields.",
+    "identifiers": "Each field needs a unique camelCase key, a name, and a valid pattern (if any).",
+    "roleCount": "Define 1 to {{max}} representative roles.",
+    "oneOwner": "Make exactly one role the owner role.",
+    "authorisationMonths": "Set the longest authorisation to 1 to 120 months.",
+    "roles": "Each role needs a unique lower-case code and a name.",
+    "profileSchema": "The profile form must be a JSON object.",
+    "profileUiSchema": "The profile layout must be a JSON object."
+  },
+  "connector": {
+    "code": "Use lower-case letters, digits and dashes (at most 64 characters).",
+    "url": "Enter a full http(s) address. Placeholders such as {identifierKey} are filled from the entity's identifiers.",
+    "headers": "Header names use letters, digits and dashes.",
+    "timeout": "Use 1 to 60 seconds.",
+    "paths": "Write paths as property names joined by dots, such as licence.legalForm.",
+    "path": "Start the path with /, without a full address.",
+    "baseUrl": "Enter a full http(s) address without a query string."
+  },
+  "itemType": {
+    "remindersNeedValidity": "Items of this type do not expire. Set a validity first to add reminders.",
+    "reminders": "Use at most 10 reminders, each 1 to 365 days before expiry.",
+    "code": "Use lower-case letters, digits and dashes.",
+    "prefix": "Use 2 to 10 capital letters or digits, starting with a letter.",
+    "validity": "Use 1 to 1200 months.",
+    "validityOverMax": "The validity cannot be longer than the maximum term. Change the maximum first.",
+    "holders": "Choose who can hold this item.",
+    "certificate": "Use the layout's code, such as trade-licence-certificate.",
+    "termNeedsValidity": "Items of this type do not expire. Set a validity first, or leave the maximum term empty.",
+    "maxTerm": "Use {{min}} to 1200 months (at least the validity).",
+    "selfParent": "A type cannot be its own parent. Choose a different type.",
+    "prefixTaken": "{{prefix}} is already used by {{type}}."
+  },
+  "item": {
+    "noTerm": "A {{type}} does not expire, so it has no term to grant or renew.",
+    "term": "Choose 1 to {{max}} months.",
+    "parentRequired": "Choose the {{parent}} this belongs to.",
+    "parentNotAllowed": "A {{type}} does not belong to another item.",
+    "parentHolder": "The parent item must have the same holder.",
+    "personNotAllowed": "A person cannot hold a {{type}}.",
+    "entityNotAllowed": "This kind of entity cannot hold a {{type}}.",
+    "status": "Choose one of the listed statuses.",
+    "notYours": "The selected record is not held by you.",
+    "notEntitys": "The selected record is not held by this entity."
+  },
+  "process": {
+    "malformed": "The process is not in the expected format: {{detail}}",
+    "idFixed": "The process id cannot change (it is {{id}})."
+  },
+  "task": {
+    "reasonListMissing": "The reason list \"{{list}}\" does not exist.",
+    "unknownReason": "These reasons are no longer available: {{codes}}. Reload the page and choose again.",
+    "bulkCount": "Choose 1 to 200 tasks.",
+    "assignee": "Choose the officer.",
+    "queue": "A task must belong to a queue (role code).",
+    "title": "A task needs a title.",
+    "outcomes": "A task needs at least one outcome.",
+    "duplicateOutcome": "Outcome codes must be unique.",
+    "outcome": "Choose one of the decisions offered for this task.",
+    "note": "Write a note for this decision.",
+    "noReasons": "This decision takes no reasons.",
+    "reasons": "Choose at least one reason.",
+    "noFields": "This decision does not take fields to correct.",
+    "fields": "Choose at most 50 fields to correct."
+  },
+  "queue": {
+    "code": "The queue must be a role code.",
+    "leaders": "Choose at most 20 team leaders, each once."
+  },
+  "calendar": {
+    "timeZone": "Choose a time zone, such as Asia/Dubai.",
+    "oneDay": "Open at least one day.",
+    "dayOnce": "List each weekday at most once.",
+    "closeAfterOpen": "Each day must close after it opens.",
+    "period": "The last day must be on or after the first, and the period can last at most {{max}} days."
+  },
+  "draft": {
+    "size": "The saved form is empty or too large."
+  },
+  "application": {
+    "status": "Choose one of the listed statuses.",
+    "notReturned": "This part was not returned for correction, so it cannot change.",
+    "outsideCorrection": "Only the parts returned for correction can change.",
+    "ruleFailed": "This application does not meet the service's terms."
+  },
+  "upload": {
+    "rejected": "The file was rejected by the security scan. Choose another file."
   }
 }

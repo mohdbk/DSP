@@ -45,6 +45,10 @@ public sealed record Error(string Code, string Description, ErrorType Type = Err
             Details = fields.ToDictionary(f => f.Key, f => f.Value.Select(m => m.Format()).ToArray(), StringComparer.Ordinal),
         };
 
+    /// <summary>A validation error about the request as a whole (no single field).</summary>
+    public static Error Invalid(string code, Message description) =>
+        Invalid(code, description, new Dictionary<string, Message[]>(StringComparer.Ordinal));
+
     /// <summary>A validation error about one field.</summary>
     public static Error Invalid(string code, string field, Message message) =>
         Invalid(code, message, new Dictionary<string, Message[]>(StringComparer.Ordinal) { [field] = [message] });

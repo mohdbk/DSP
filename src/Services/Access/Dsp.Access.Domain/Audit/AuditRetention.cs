@@ -35,20 +35,20 @@ public sealed class AuditRetention : AggregateRoot<string>
 
     public Result Update(int keepYears, int? archiveYears, string updatedBy, DateTimeOffset now)
     {
-        var errors = new Dictionary<string, string[]>();
+        var errors = new FieldErrors();
         if (keepYears is < 1 or > MaxYears)
         {
-            errors["keepYears"] = [$"Keep entries in the log for 1 to {MaxYears} years."];
+            errors.Add("keepYears", "audit.keepYears", "Keep entries in the log for 1 to {{max}} years.", ("max", MaxYears));
         }
 
         if (archiveYears is < 1 or > MaxYears)
         {
-            errors["archiveYears"] = [$"Keep archived entries for 1 to {MaxYears} years, or leave it empty to keep them for good."];
+            errors.Add("archiveYears", "audit.archiveYears", "Keep archived entries for 1 to {{max}} years, or leave it empty to keep them for good.", ("max", MaxYears));
         }
 
-        if (errors.Count > 0)
+        if (errors.Any)
         {
-            return Error.Validation("Audit.InvalidRetention", "The retention policy is not valid.", errors);
+            return errors.ToError("Audit.InvalidRetention");
         }
 
         KeepYears = keepYears;

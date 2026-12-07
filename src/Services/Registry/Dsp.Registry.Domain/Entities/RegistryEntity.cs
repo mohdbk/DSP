@@ -74,7 +74,7 @@ public sealed class RegistryEntity : AggregateRoot<Guid>
 
         if (name is null || name.IsEmpty)
         {
-            return EntityErrors.Field("name", "The name is required.");
+            return EntityErrors.Field("name", Messages.Required);
         }
 
         var entity = new RegistryEntity
@@ -91,7 +91,7 @@ public sealed class RegistryEntity : AggregateRoot<Guid>
         };
         if (!owner.IsKnown)
         {
-            return EntityErrors.Field("owner", "The person registering the entity must be known.");
+            return EntityErrors.Field("owner", Message.Of("entity.ownerUnknown", "The person registering the entity must be known."));
         }
 
         var actor = owner.UserId ?? owner.EmiratesId!;
@@ -161,7 +161,7 @@ public sealed class RegistryEntity : AggregateRoot<Guid>
     {
         if (name is null || name.IsEmpty)
         {
-            return EntityErrors.Field("name", "The name is required.");
+            return EntityErrors.Field("name", Messages.Required);
         }
 
         if (Status == EntityStatus.Closed)
@@ -186,12 +186,12 @@ public sealed class RegistryEntity : AggregateRoot<Guid>
 
         if (type.FindRole(roleCode) is not { } role)
         {
-            return EntityErrors.Field("roleCode", $"Choose one of: {string.Join(", ", type.Roles.Select(r => r.Code))}.");
+            return EntityErrors.Field("roleCode", EntityErrors.ChooseRole(type.Roles.Select(r => r.Code)));
         }
 
         if (!person.IsKnown)
         {
-            return EntityErrors.Field("emiratesId", "Enter the person's Emirates ID (784-YYYY-NNNNNNN-C).");
+            return EntityErrors.Field("emiratesId", Message.Of("entity.emiratesId", "Enter the person's Emirates ID (784-YYYY-NNNNNNN-C)."));
         }
 
         if (_representatives.Any(r => r.RemovedAt is null && r.Matches(person)))
@@ -201,7 +201,7 @@ public sealed class RegistryEntity : AggregateRoot<Guid>
 
         if (validUntil is { } until && until <= now)
         {
-            return EntityErrors.Field("validUntil", "The authorisation must end in the future.");
+            return EntityErrors.Field("validUntil", Message.Of("entity.untilFuture", "The authorisation must end in the future."));
         }
 
         var representative = Representative.Create(person, name ?? LocalizedText.Empty, role, isMain: false, canManageOthers, Clean(allowedCategories), validUntil, actor, now);
@@ -249,7 +249,7 @@ public sealed class RegistryEntity : AggregateRoot<Guid>
 
         if (!to.IsKnown)
         {
-            return EntityErrors.Field("emiratesId", "Enter the new owner's Emirates ID (784-YYYY-NNNNNNN-C).");
+            return EntityErrors.Field("emiratesId", Message.Of("entity.newOwnerEmiratesId", "Enter the new owner's Emirates ID (784-YYYY-NNNNNNN-C)."));
         }
 
         var current = MainRepresentative;
@@ -261,12 +261,12 @@ public sealed class RegistryEntity : AggregateRoot<Guid>
         EntityRole? keepAs = null;
         if (previousOwnerRole is not null && (keepAs = type.FindRole(previousOwnerRole)) is null)
         {
-            return EntityErrors.Field("previousOwnerRole", $"Choose one of: {string.Join(", ", type.Roles.Select(r => r.Code))}.");
+            return EntityErrors.Field("previousOwnerRole", EntityErrors.ChooseRole(type.Roles.Select(r => r.Code)));
         }
 
         if (keepAs is { IsOwner: true })
         {
-            return EntityErrors.Field("previousOwnerRole", "The previous owner cannot keep an owner role: choose another role, or remove them.");
+            return EntityErrors.Field("previousOwnerRole", Message.Of("entity.previousOwnerRole", "The previous owner cannot keep an owner role. Choose another role, or remove them."));
         }
 
         if (_representatives.FirstOrDefault(r => r.RemovedAt is null && r.Matches(to)) is { } existing)
@@ -305,7 +305,7 @@ public sealed class RegistryEntity : AggregateRoot<Guid>
 
         if (until is { } u && u <= from)
         {
-            return EntityErrors.Field("frozenUntil", "The freeze must end after it starts.");
+            return EntityErrors.Field("frozenUntil", Message.Of("entity.freezeEnd", "The freeze must end after it starts."));
         }
 
         representative.Freeze(from, until);
@@ -486,6 +486,8 @@ public static class EntityErrors
     public static Error Duplicate(string typeName) =>
         Error.Conflict("Registry.EntityExists", $"A {typeName} with these identifiers is already registered.");
 
-    public static Error Field(string field, string message) =>
-        Error.Validation("Registry.Invalid", message, new Dictionary<string, string[]> { [field] = [message] });
+    public static Error Field(string field, Message message) => Error.Invalid("Registry.Invalid", field, message);
+
+    public static Message ChooseRole(IEnumerable<string> codes) =>
+        Message.Of("entity.chooseRole", "Choose one of these roles: {{roles}}.", ("roles", string.Join(", ", codes)));
 }

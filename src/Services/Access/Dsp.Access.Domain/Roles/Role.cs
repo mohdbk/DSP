@@ -41,15 +41,15 @@ public sealed partial class Role : AggregateRoot<Guid>
         string actor,
         DateTimeOffset now)
     {
-        code = code.Trim().ToLowerInvariant();
-        var errors = new Dictionary<string, string[]>();
+        code = (code ?? string.Empty).Trim().ToLowerInvariant();
+        var errors = new FieldErrors();
         if (!CodePattern().IsMatch(code))
         {
-            errors["code"] = ["Code must be 2-50 characters: lower-case letters, digits and dashes."];
+            errors.Add("code", "role.code", "Use 2 to 50 lower-case letters, digits and dashes.");
         }
 
         var validated = Validate(name, description, permissions, knownPermissions, requiredLanguages, errors);
-        if (errors.Count > 0)
+        if (errors.Any)
         {
             return Invalid(errors);
         }
@@ -75,9 +75,9 @@ public sealed partial class Role : AggregateRoot<Guid>
         string actor,
         DateTimeOffset now)
     {
-        var errors = new Dictionary<string, string[]>();
+        var errors = new FieldErrors();
         var validated = Validate(name, description, permissions, knownPermissions, requiredLanguages, errors);
-        if (errors.Count > 0)
+        if (errors.Any)
         {
             return Invalid(errors);
         }
@@ -122,11 +122,11 @@ public sealed partial class Role : AggregateRoot<Guid>
         IEnumerable<string> permissions,
         IReadOnlySet<string> knownPermissions,
         IReadOnlyCollection<string> requiredLanguages,
-        Dictionary<string, string[]> errors)
+        FieldErrors errors)
     {
         foreach (var language in name.MissingLanguages(requiredLanguages))
         {
-            errors[$"name/{language}"] = [$"Name is required in '{language}'."];
+            errors.Add($"name/{language}", Messages.TranslationMissing(language));
         }
 
         // The description is optional, but once given it must exist in every required language.
@@ -134,7 +134,7 @@ public sealed partial class Role : AggregateRoot<Guid>
         {
             foreach (var language in description.MissingLanguages(requiredLanguages))
             {
-                errors[$"description/{language}"] = [$"Description is required in '{language}' when a description is given."];
+                errors.Add($"description/{language}", Messages.TranslationMissing(language));
             }
         }
 
@@ -142,14 +142,13 @@ public sealed partial class Role : AggregateRoot<Guid>
         var unknown = distinct.Where(p => !knownPermissions.Contains(p)).ToList();
         if (unknown.Count > 0)
         {
-            errors["permissions"] = [$"Unknown permissions: {string.Join(", ", unknown)}."];
+            errors.Add("permissions", "role.unknownPermissions", "These permissions do not exist: {{names}}.", ("names", string.Join(", ", unknown)));
         }
 
         return distinct;
     }
 
-    private static Error Invalid(Dictionary<string, string[]> errors) =>
-        Error.Validation("Access.InvalidRole", "The role is invalid.", errors);
+    private static Error Invalid(FieldErrors errors) => errors.ToError("Access.InvalidRole");
 
     [GeneratedRegex("^[a-z0-9-]{2,50}$")]
     private static partial Regex CodePattern();

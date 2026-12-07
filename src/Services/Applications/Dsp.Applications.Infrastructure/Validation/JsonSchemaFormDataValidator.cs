@@ -14,19 +14,16 @@ internal sealed class JsonSchemaFormDataValidator(Dsp.Platform.Application.Abstr
     {
         if (data.ValueKind != JsonValueKind.Object)
         {
-            return Invalid(new() { [""] = ["Application data must be a JSON object."] });
+            return Error.Invalid("Applications.InvalidData", "", SchemaMessages.NotObject);
         }
 
         var json = data.GetRawText();
         if (json.Length > MaxDataBytes)
         {
-            return Invalid(new() { [""] = ["Application data is too large."] });
+            return Error.Invalid("Applications.InvalidData", "", SchemaMessages.TooLarge);
         }
 
-        var errors = JsonSchemaValidator.Validate(await JsonSchemaLists.ExpandAsync(schemaJson, lists, cancellationToken), json);
-        return errors.Count == 0 ? json : Invalid(errors);
+        var errors = JsonSchemaValidator.Check(await JsonSchemaLists.ExpandAsync(schemaJson, lists, cancellationToken), json);
+        return errors.Any ? errors.ToError("Applications.InvalidData") : json;
     }
-
-    private static Error Invalid(Dictionary<string, string[]> details) =>
-        Error.Validation("Applications.InvalidData", "Some fields are missing or invalid.", details);
 }

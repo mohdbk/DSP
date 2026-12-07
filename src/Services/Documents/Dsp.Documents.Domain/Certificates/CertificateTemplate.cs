@@ -44,7 +44,7 @@ public sealed partial class CertificateTemplate : AggregateRoot<string>
     {
         if (string.IsNullOrWhiteSpace(code) || code.Length > 64 || !CodePattern().IsMatch(code))
         {
-            return Error.Validation("Certificates.InvalidTemplate", "Use lower-case letters, digits and dashes.", new Dictionary<string, string[]> { ["code"] = ["Invalid code."] });
+            return Error.Invalid("Certificates.InvalidTemplate", "code", Message.Of("certificate.code", "Use lower-case letters, digits and dashes (at most 64 characters)."));
         }
 
         var template = new CertificateTemplate { Id = code, IsActive = true };
@@ -54,17 +54,17 @@ public sealed partial class CertificateTemplate : AggregateRoot<string>
 
     public Result Update(LocalizedText name, string html, PageOrientation orientation, string actor, DateTimeOffset now)
     {
-        var errors = new Dictionary<string, string[]>();
-        if (name is null || name.IsEmpty) errors["name"] = ["A name is required."];
-        if (string.IsNullOrWhiteSpace(html) || html.Length > MaxHtmlLength) errors["html"] = [$"The layout is required (at most {MaxHtmlLength / 1000} KB)."];
+        var errors = new FieldErrors();
+        if (name is null || name.IsEmpty) errors.Add("name", Messages.Required);
+        if (string.IsNullOrWhiteSpace(html) || html.Length > MaxHtmlLength) errors.Add("html", "certificate.html", "Add the layout (at most {{kb}} KB).", ("kb", MaxHtmlLength / 1000));
         else if (Unsafe().Match(html) is { Success: true } bad)
-            errors["html"] = [$"Not allowed in a certificate layout: \"{bad.Value.Trim()}\". Use inline styles and data: images; scripts and external resources are refused."];
+            errors.Add("html", "certificate.unsafe", "Not allowed in a certificate layout: \"{{found}}\". Use inline styles and data: images; scripts and outside files are refused.", ("found", bad.Value.Trim()));
         else if (TemplateRenderer.UnknownPlaceholders(html) is { Count: > 0 } unknown)
-            errors["html"] = [$"Unknown placeholders: {string.Join(", ", unknown.Select(p => "{{" + p + "}}"))}."];
-        if (!Enum.IsDefined(orientation)) errors["orientation"] = ["Portrait or landscape."];
-        if (errors.Count > 0)
+            errors.Add("html", "certificate.placeholders", "These placeholders do not exist: {{names}}.", ("names", string.Join(", ", unknown)));
+        if (!Enum.IsDefined(orientation)) errors.Add("orientation", "certificate.orientation", "Choose portrait or landscape.");
+        if (errors.Any)
         {
-            return Error.Validation("Certificates.InvalidTemplate", "The certificate layout is invalid.", errors);
+            return errors.ToError("Certificates.InvalidTemplate");
         }
 
         (Name, Html, Orientation, UpdatedAt, UpdatedBy) = (name!, html, orientation, now, actor);

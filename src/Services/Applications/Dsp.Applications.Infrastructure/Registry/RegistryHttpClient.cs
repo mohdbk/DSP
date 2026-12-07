@@ -17,9 +17,9 @@ internal sealed class RegistryHttpClient(HttpClient http) : IRegistryClient
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
     private sealed record ContextResponse(bool Allowed, string? Reason, Guid? EntityId, string? EntityTypeCode, int? EntityVersion, LocalizedText? EntityName,
-        Guid? ItemId, string? ItemNumber, string? ItemTypeCode);
+        Guid? ItemId, string? ItemNumber, string? ItemTypeCode, Message? ReasonText);
 
-    private sealed record CheckResponse(bool Valid, string? Code, string? Message, Dictionary<string, string[]>? Errors);
+    private sealed record CheckResponse(bool Valid, string? Code, string? Message, Dictionary<string, string[]>? Errors, Message? Text, Dictionary<string, Message[]>? Fields);
 
     public async Task<Result> CheckEntityRegistrationAsync(string serviceCode, string data, CancellationToken cancellationToken)
     {
@@ -28,9 +28,29 @@ internal sealed class RegistryHttpClient(HttpClient http) : IRegistryClient
         response.EnsureSuccessStatusCode();
         var check = await response.Content.ReadFromJsonAsync<CheckResponse>(Json, cancellationToken)
             ?? throw new InvalidOperationException("The registry returned no registration check.");
-        return check.Valid
-            ? Result.Success()
-            : Error.Validation(check.Code ?? "Applications.InvalidRegistration", check.Message ?? "The registration data is invalid.", check.Errors);
+        if (check.Valid)
+        {
+            return Result.Success();
+        }
+
+        // Rebuilt with the registry's translation keys, so the applicant reads the problems in their language.
+        var code = check.Code ?? "Applications.InvalidRegistration";
+        var text = check.Text ?? Message.Plain(check.Message ?? "The registration data is invalid.");
+        if (check.Fields is { Count: > 0 } fields)
+        {
+            return Error.Invalid(code, text, fields);
+        }
+
+        var errors = new FieldErrors();
+        foreach (var (field, list) in check.Errors ?? [])
+        {
+            foreach (var m in list)
+            {
+                errors.Add(field, Message.Plain(m));
+            }
+        }
+
+        return errors.Any ? errors.ToError(code, text) : Error.Invalid(code, text);
     }
 
     public async Task<Result<ApplicantContext>> ResolveAsync(Guid? organizationId, string serviceCode, Guid? itemId, CancellationToken cancellationToken)
@@ -49,8 +69,8 @@ internal sealed class RegistryHttpClient(HttpClient http) : IRegistryClient
             ?? throw new InvalidOperationException("The registry returned no applicant context.");
         if (!context.Allowed)
         {
-            return Error.Validation("Applications.CannotActFor", context.Reason ?? "You cannot apply for this organisation or item.",
-                new Dictionary<string, string[]> { [itemId is not null && organizationId is null ? "registryItemId" : "organizationId"] = [context.Reason ?? "Not allowed."] });
+            var reason = context.ReasonText ?? Message.Plain(context.Reason ?? "You cannot apply for this organisation or item.");
+            return Error.Invalid("Applications.CannotActFor", itemId is not null && organizationId is null ? "registryItemId" : "organizationId", reason);
         }
 
         return new ApplicantContext(

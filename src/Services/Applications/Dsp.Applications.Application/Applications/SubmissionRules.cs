@@ -2,6 +2,7 @@ using System.Text.Json.Nodes;
 using Dsp.Applications.Domain.Applications;
 using Dsp.Platform.Domain;
 using Dsp.Platform.Domain.Conditions;
+using Dsp.Platform.Domain.Localization;
 
 namespace Dsp.Applications.Application.Applications;
 
@@ -30,20 +31,21 @@ internal static class SubmissionRules
 
         // Messages are written by the service owner in each language; the client shows them in the reader's language
         // from "failedRules" (indices into the service's rules). The texts here are a fallback.
-        var details = new Dictionary<string, string[]>(StringComparer.Ordinal);
+        var errors = new FieldErrors();
         var messages = new List<string>();
         foreach (var index in failed)
         {
             var rule = rules[index];
-            var message = rule.Message.Get("en") is { Length: > 0 } en ? en : rule.Message.Values.Values.FirstOrDefault() ?? "This application does not meet the service's terms.";
-            messages.Add(message);
+            var text = rule.Message.Get(RequestLanguage.Current, "en") is { Length: > 0 } picked ? picked : rule.Message.Values.Values.FirstOrDefault();
+            var message = text is { Length: > 0 } ? Message.Plain(text) : Message.Of("application.ruleFailed", "This application does not meet the service's terms.");
+            messages.Add(message.Format());
             foreach (var field in rule.Conditions.Select(c => c.Field).Distinct(StringComparer.Ordinal))
             {
-                details[field] = details.TryGetValue(field, out var existing) ? [.. existing, message] : [message];
+                errors.Add(field, message);
             }
         }
 
-        return Error.Validation(ErrorCode, string.Join(" ", messages), details) with
+        return errors.ToError(ErrorCode, Message.Plain(string.Join(" ", messages))) with
         {
             Extensions = new Dictionary<string, object?> { ["failedRules"] = failed },
         };

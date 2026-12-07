@@ -40,13 +40,13 @@ public sealed class MediaAsset : AggregateRoot<Guid>
         if (!Allowed.TryGetValue(contentType, out var rule)
             || !rule.Extensions.Contains(Path.GetExtension(fileName), StringComparer.OrdinalIgnoreCase))
         {
-            return Invalid("Only MP4/WebM videos and JPEG/PNG/WebP images are accepted, with a matching file extension.");
+            return Invalid(MediaMessages.Type);
         }
 
         var max = rule.Kind == MediaKind.Video ? MaxVideoBytes : MaxImageBytes;
         if (size <= 0 || size > max)
         {
-            return Invalid($"{(rule.Kind == MediaKind.Video ? "Videos" : "Images")} must be between 1 byte and {max / 1024 / 1024} MB.");
+            return Invalid(rule.Kind == MediaKind.Video ? MediaMessages.VideoSize(max / 1024 / 1024) : MediaMessages.ImageSize(max / 1024 / 1024));
         }
 
         return rule.Kind;
@@ -79,8 +79,7 @@ public sealed class MediaAsset : AggregateRoot<Guid>
         var name = Path.GetFileNameWithoutExtension(typed).Trim();
         if (name.Length == 0 || name.Length > 200 || typed.Contains('/') || typed.Contains('\\') || name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
         {
-            const string message = "Give the file a name of 1 to 200 characters, without slashes.";
-            return Error.Validation("Content.InvalidMediaName", message, new Dictionary<string, string[]> { ["fileName"] = [message] });
+            return Error.Invalid("Content.InvalidMediaName", "fileName", MediaMessages.Name);
         }
 
         FileName = name + Path.GetExtension(FileName);
@@ -95,8 +94,7 @@ public sealed class MediaAsset : AggregateRoot<Guid>
     {
         if (kind != Kind)
         {
-            var message = Kind == MediaKind.Video ? "Replace a video with another video (MP4 or WebM)." : "Replace an image with another image (JPEG, PNG or WebP).";
-            return Error.Validation("Content.MediaKindChanged", message, new Dictionary<string, string[]> { ["file"] = [message] });
+            return Error.Invalid("Content.MediaKindChanged", "file", Kind == MediaKind.Video ? MediaMessages.KeepVideo : MediaMessages.KeepImage);
         }
 
         var oldKey = StorageKey;
@@ -110,6 +108,18 @@ public sealed class MediaAsset : AggregateRoot<Guid>
         return oldKey;
     }
 
-    private static Error Invalid(string message) =>
-        Error.Validation("Content.InvalidMedia", message, new Dictionary<string, string[]> { ["file"] = [message] });
+    private static Error Invalid(Message message) => Error.Invalid("Content.InvalidMedia", "file", message);
+}
+
+/// <summary>Messages in the Localization "errors" namespace (src/Web/locales/errors), translatable in the back office.</summary>
+public static class MediaMessages
+{
+    public static readonly Message Type = new("media.type", "Choose an MP4 or WebM video, or a JPEG, PNG or WebP image. The file name must end with a matching extension.");
+    public static readonly Message Name = new("media.name", "Give the file a name of 1 to 200 characters, without slashes.");
+    public static readonly Message KeepVideo = new("media.keepVideo", "Replace a video with another video (MP4 or WebM).");
+    public static readonly Message KeepImage = new("media.keepImage", "Replace an image with another image (JPEG, PNG or WebP).");
+
+    public static Message VideoSize(long mb) => Message.Of("media.videoSize", "Choose a video of at most {{mb}} MB.", ("mb", mb));
+
+    public static Message ImageSize(long mb) => Message.Of("media.imageSize", "Choose an image of at most {{mb}} MB.", ("mb", mb));
 }

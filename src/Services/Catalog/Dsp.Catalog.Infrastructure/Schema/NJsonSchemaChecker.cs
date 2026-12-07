@@ -1,5 +1,6 @@
 using Dsp.Catalog.Application.Abstractions;
 using Dsp.Platform.Domain;
+using Dsp.Catalog.Domain.Services;
 using NJsonSchema;
 
 namespace Dsp.Catalog.Infrastructure.Schema;
@@ -14,17 +15,16 @@ internal sealed class NJsonSchemaChecker : IJsonSchemaChecker
             var schema = await JsonSchema.FromJsonAsync(schemaJson, cancellationToken);
             if (schema.Type != JsonObjectType.Object && schema.Properties.Count == 0)
             {
-                return Invalid("The form schema must describe an object (\"type\": \"object\").");
+                return Invalid(ServiceMessages.FormObject);
             }
 
             return Result.Success();
         }
         catch (Exception ex) when (ex is Newtonsoft.Json.JsonException or InvalidOperationException or NotSupportedException)
         {
-            return Invalid($"The form schema is not a valid JSON Schema: {ex.Message}");
+            return Invalid(ServiceMessages.BadSchema(ex.Message));
         }
     }
 
-    private static Error Invalid(string message) => Error.Validation("Catalog.InvalidFormSchema", message,
-        new Dictionary<string, string[]> { ["application/form/schema"] = [message] });
+    private static Error Invalid(Message message) => Error.Invalid("Catalog.InvalidFormSchema", "application/form/schema", message);
 }

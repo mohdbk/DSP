@@ -21,14 +21,20 @@ public sealed partial class TranslationEntry : Entity<long>
 
     public static Result<TranslationEntry> Create(string @namespace, string key, LocalizedText values, string actor, DateTimeOffset now)
     {
-        if (!NamespacePattern().IsMatch(@namespace))
+        var errors = new FieldErrors();
+        if (!NamespacePattern().IsMatch(@namespace ?? string.Empty))
         {
-            return TranslationErrors.Invalid("namespace", "Namespace must be lower-case letters, digits and dashes.");
+            errors.Add("namespace", TranslationMessages.Namespace);
         }
 
-        if (!KeyPattern().IsMatch(key))
+        if (!KeyPattern().IsMatch(key ?? string.Empty))
         {
-            return TranslationErrors.Invalid("key", "Key may contain letters, digits, '.', '_' and '-' (max 200).");
+            errors.Add("key", TranslationMessages.Key);
+        }
+
+        if (errors.Any)
+        {
+            return errors.ToError("Localization.InvalidTranslation");
         }
 
         return new TranslationEntry { Namespace = @namespace, Key = key, Values = values, UpdatedAt = now, UpdatedBy = actor };
@@ -64,8 +70,18 @@ public static class TranslationErrors
 {
     public static Error NotFound(string ns, string key) => Error.NotFound("Localization.TranslationNotFound", $"Translation '{ns}/{key}' was not found.");
 
-    public static Error Invalid(string field, string message) =>
-        Error.Validation("Localization.InvalidTranslation", message, new Dictionary<string, string[]> { [field] = [message] });
+    public static Error Invalid(string field, Message message) => Error.Invalid("Localization.InvalidTranslation", field, message);
+}
+
+/// <summary>Messages in the Localization "errors" namespace (src/Web/locales/errors), translatable in the back office.</summary>
+public static class TranslationMessages
+{
+    public static readonly Message Namespace = new("translation.namespace", "Use lower-case letters, digits and dashes, starting with a letter (2 to 41 characters).");
+    public static readonly Message Key = new("translation.key", "Use letters, digits, dots, underscores and dashes (at most 200 characters).");
+
+    public static Message UnknownLanguages(string codes) => Message.Of("translation.unknownLanguages", "These languages are not enabled: {{codes}}.", ("codes", codes));
+
+    public static Message LanguageOff(string code) => Message.Of("translation.languageOff", "The language {{code}} is not enabled.", ("code", code));
 }
 
 /// <summary>Helpers for i18next-style resource files.</summary>

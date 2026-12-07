@@ -152,15 +152,13 @@ internal sealed class CompleteTaskHandler(IHumanTaskRepository repository, ICurr
         var items = await referenceLists.ActiveItemsAsync(listCode, cancellationToken);
         if (items is null)
         {
-            return Error.Validation("Tasks.ReasonListMissing", $"The reason list '{listCode}' does not exist.",
-                new Dictionary<string, string[]> { ["reasons"] = [$"The reason list '{listCode}' does not exist."] });
+            return Error.Invalid("Tasks.ReasonListMissing", "reasons", Message.Of("task.reasonListMissing", "The reason list \"{{list}}\" does not exist.", ("list", listCode)));
         }
 
         var unknown = codes.Where(c => items.All(i => i.Code != c)).ToList();
         if (unknown.Count > 0)
         {
-            return Error.Validation("Tasks.UnknownReason", "A chosen reason is not an active item of the list.",
-                new Dictionary<string, string[]> { ["reasons"] = [$"Unknown or inactive: {string.Join(", ", unknown)}."] });
+            return Error.Invalid("Tasks.UnknownReason", "reasons", Message.Of("task.unknownReason", "These reasons are no longer available: {{codes}}. Reload the page and choose again.", ("codes", string.Join(", ", unknown))));
         }
 
         return items.Where(i => codes.Contains(i.Code)).Select(i => new TaskReason(i.Code, LocalizedText.From(i.Labels))).ToList();
@@ -287,12 +285,12 @@ internal sealed class BulkTaskHandler(IHumanTaskRepository repository, ICurrentU
         var ids = (c.Ids ?? []).Distinct().ToList();
         if (ids.Count is 0 or > 200)
         {
-            return Error.Validation("Tasks.BulkInvalid", "Choose 1 to 200 tasks.", new Dictionary<string, string[]> { ["ids"] = ["Choose 1 to 200 tasks."] });
+            return Error.Invalid("Tasks.BulkInvalid", "ids", Message.Of("task.bulkCount", "Choose 1 to 200 tasks."));
         }
 
         if (c.Action == BulkTaskAction.Assign && string.IsNullOrWhiteSpace(c.UserId))
         {
-            return Error.Validation("Tasks.AssigneeRequired", "Choose the officer.", new Dictionary<string, string[]> { ["userId"] = ["An assignee is required."] });
+            return Error.Invalid("Tasks.AssigneeRequired", "userId", TaskMessages.Assignee);
         }
 
         var now = clock.GetUtcNow();

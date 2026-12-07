@@ -23,9 +23,9 @@ public static partial class ServiceContent
     private static partial Regex LeadingAmount();
 
     /// <summary>Field errors that block publishing (paths as in the document, e.g. documentGroups/0/documents/1/name).</summary>
-    public static IReadOnlyDictionary<string, string[]> PublishProblems(string json)
+    public static FieldErrors PublishProblems(string json)
     {
-        var errors = new Dictionary<string, string[]>();
+        var errors = new FieldErrors();
         if (JsonNode.Parse(json) is not JsonObject root)
         {
             return errors;
@@ -37,14 +37,14 @@ public static partial class ServiceContent
             {
                 if (Texts(document?["name"]).Any(t => t.Contains('\n') || t.Trim().Length > MaxDocumentNameLength))
                 {
-                    errors[$"documentGroups/{g}/documents/{d}/name"] = [$"Keep the name short (one line, at most {MaxDocumentNameLength} characters); put the rest in Details."];
+                    errors.Add($"documentGroups/{g}/documents/{d}/name", ServiceMessages.DocumentName(MaxDocumentNameLength));
                 }
             }
         }
 
         if (root["processingTime"] is JsonObject time && time["value"] is null)
         {
-            errors["processingTime/value"] = ["Give the processing time as a number and unit (the note explains the rest)."];
+            errors.Add("processingTime/value", ServiceMessages.ProcessingTime);
         }
 
         foreach (var (group, g) in Indexed(root["fees"]?["groups"]))
@@ -53,7 +53,7 @@ public static partial class ServiceContent
             {
                 if (item?["amount"] is JsonValue amount && amount.TryGetValue<decimal>(out var value) && Texts(item["label"]).Any(t => RepeatsAmount(t, value)))
                 {
-                    errors[$"fees/groups/{g}/items/{i}/label"] = ["The label repeats the amount; describe what the fee is for (the amount is shown separately)."];
+                    errors.Add($"fees/groups/{g}/items/{i}/label", ServiceMessages.FeeLabel);
                 }
             }
         }

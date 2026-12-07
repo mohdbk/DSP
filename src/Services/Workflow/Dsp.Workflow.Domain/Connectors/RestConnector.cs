@@ -33,7 +33,7 @@ public sealed partial class RestConnector : AggregateRoot<string>
     {
         if (string.IsNullOrWhiteSpace(code) || code.Length > 64 || !CodePattern().IsMatch(code))
         {
-            return Error.Validation("Workflow.InvalidConnector", "Use lower-case letters, digits and dashes.", new Dictionary<string, string[]> { ["code"] = ["Invalid code."] });
+            return Error.Invalid("Workflow.InvalidConnector", "code", Message.Of("connector.code", "Use lower-case letters, digits and dashes (at most 64 characters)."));
         }
 
         var connector = new RestConnector { Id = code, IsActive = true };
@@ -43,15 +43,15 @@ public sealed partial class RestConnector : AggregateRoot<string>
 
     public Result Update(LocalizedText name, string baseUrl, IReadOnlyDictionary<string, string>? headers, int timeoutSeconds, string actor, DateTimeOffset now)
     {
-        var errors = new Dictionary<string, string[]>();
-        if (name is null || name.IsEmpty) errors["name"] = ["A name is required."];
+        var errors = new FieldErrors();
+        if (name is null || name.IsEmpty) errors.Add("name", Messages.Required);
         if (!Uri.TryCreate(baseUrl?.Trim(), UriKind.Absolute, out var uri) || uri.Scheme is not ("https" or "http" or "https+http") || !string.IsNullOrEmpty(uri.Query))
-            errors["baseUrl"] = ["An absolute http(s) URL without a query string."];
-        if ((headers ?? new Dictionary<string, string>()).Keys.Any(k => !HeaderNamePattern().IsMatch(k))) errors["headers"] = ["Header names use letters, digits and dashes."];
-        if (timeoutSeconds is < 1 or > 60) errors["timeoutSeconds"] = ["Between 1 and 60 seconds."];
-        if (errors.Count > 0)
+            errors.Add("baseUrl", "connector.baseUrl", "Enter a full http(s) address without a query string.");
+        if ((headers ?? new Dictionary<string, string>()).Keys.Any(k => !HeaderNamePattern().IsMatch(k))) errors.Add("headers", "connector.headers", "Header names use letters, digits and dashes.");
+        if (timeoutSeconds is < 1 or > 60) errors.Add("timeoutSeconds", "connector.timeout", "Use 1 to 60 seconds.");
+        if (errors.Any)
         {
-            return Error.Validation("Workflow.InvalidConnector", "The connector is invalid.", errors);
+            return errors.ToError("Workflow.InvalidConnector");
         }
 
         (Name, BaseUrl, Headers, TimeoutSeconds, UpdatedAt, UpdatedBy) =

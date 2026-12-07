@@ -148,8 +148,13 @@ public sealed class ServiceApplication : AggregateRoot<Guid>
 
         if (_correctionFields.Count > 0 && ChangedOutsideScope(Data, validatedData, _correctionFields) is { Count: > 0 } outside)
         {
-            return Error.Validation("Applications.OutsideCorrection", "Only the parts returned for correction can change.",
-                new Dictionary<string, string[]> { ["data"] = [$"These parts were not returned for correction: {string.Join(", ", outside)}."] });
+            var errors = new FieldErrors();
+            foreach (var field in outside)
+            {
+                errors.Add(field, Message.Of("application.notReturned", "This part was not returned for correction, so it cannot change."));
+            }
+
+            return errors.ToError("Applications.OutsideCorrection", Message.Of("application.outsideCorrection", "Only the parts returned for correction can change."));
         }
 
         var previous = Status;

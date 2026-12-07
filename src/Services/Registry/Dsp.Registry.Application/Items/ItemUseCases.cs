@@ -189,8 +189,7 @@ internal sealed class UpsertItemTypeHandler(IRegistryItemTypeRepository types, I
         // refuse it here instead of failing later when a record is issued.
         if ((await types.ListAsync(cancellationToken)).FirstOrDefault(t => t.Id != c.Code && string.Equals(t.NumberPrefix, prefix, StringComparison.OrdinalIgnoreCase)) is { } clash)
         {
-            return Error.Validation("Registry.DuplicatePrefix", $"The number prefix {prefix} is already used by '{clash.Id}'.",
-                new Dictionary<string, string[]> { ["numberPrefix"] = [$"Already used by {clash.Id}."] });
+            return Error.Invalid("Registry.DuplicatePrefix", "numberPrefix", Message.Of("itemType.prefixTaken", "{{prefix}} is already used by {{type}}.", ("prefix", prefix), ("type", clash.Id)));
         }
 
         RegistryItemType type;
@@ -377,7 +376,7 @@ internal sealed class ChangeItemStatusFromWorkflowHandler(IRegistryItemRepositor
 
         if (!Enum.TryParse<RegistryItemStatus>(r.Status, ignoreCase: true, out var status))
         {
-            return Error.Validation("Registry.InvalidStatus", $"Unknown status '{r.Status}'.");
+            return Error.Invalid("Registry.InvalidStatus", "status", Message.Of("item.status", "Choose one of the listed statuses."));
         }
 
         var changed = item.ChangeStatus(status, r.Note, r.ApplicationId, $"workflow:{r.ApplicationId}", clock.GetUtcNow());
