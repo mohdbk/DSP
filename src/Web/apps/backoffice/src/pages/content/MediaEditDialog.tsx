@@ -69,7 +69,7 @@ export function MediaEditDialog({ media, onClose, onSaved }: { media: Media; onC
       }}
     >
       <DialogContent className="sm:max-w-lg">
-        <form
+        <form noValidate
           className="flex flex-col gap-4"
           onSubmit={(e) => {
             e.preventDefault()

@@ -117,7 +117,7 @@ function RetentionDialog({ policy, onClose, onSaved }: { policy: AuditRetention;
   return (
     <Dialog open onOpenChange={(o) => !o && !busy && onClose()}>
       <DialogContent>
-        <form
+        <form noValidate
           className="flex flex-col gap-4"
           onSubmit={(e) => {
             e.preventDefault()

@@ -12,7 +12,11 @@ public static class ResultExtensions
     public static IResult ToHttp(this Result result, Func<IResult>? onSuccess = null) =>
         result.IsSuccess ? (onSuccess?.Invoke() ?? TypedResults.NoContent()) : result.Error.ToProblem();
 
-    public static IResult ToProblem(this Error error)
+    /// <summary>The problem response; translatable messages (<see cref="Error.Text"/>, <see cref="Error.FieldMessages"/>) are written in the reader's language.</summary>
+    public static IResult ToProblem(this Error error) =>
+        error.Text is null && error.FieldMessages is null ? Render(error) : new LocalizedProblem(error);
+
+    internal static IResult Render(Error error)
     {
         var extensions = new Dictionary<string, object?> { ["code"] = error.Code };
         foreach (var (key, value) in error.Extensions ?? new Dictionary<string, object?>())

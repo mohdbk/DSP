@@ -46,7 +46,7 @@ export function RoleEditor({ role, permissions, onClose, onSaved }: { role?: Rol
   return (
     <Dialog open onOpenChange={(o) => !o && !busy && onClose()}>
       <DialogContent className="flex max-h-(--dialog-max-h) flex-col gap-0 p-0 sm:max-w-3xl">
-        <form
+        <form noValidate
           className="flex min-h-0 flex-col"
           onSubmit={(e) => {
             e.preventDefault()

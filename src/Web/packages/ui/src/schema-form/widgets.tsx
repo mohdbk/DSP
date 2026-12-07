@@ -77,6 +77,9 @@ export function BaseInputTemplate(p: BaseInputTemplateProps) {
         isDisabled={disabled}
         isReadonly={readonly}
         dir={ltr ? 'ltr' : undefined}
+        // Every keystroke reaches the form (not only on blur/enter), so nothing typed is lost when the page re-renders,
+        // e.g. on a language switch.
+        onAegovInputValue={(e) => update(e.detail.value)}
         onAegovInputChange={(e) => update(e.detail.value)}
         onAegovInputBlur={() => onBlur(id, value)}
         onAegovInputFocus={() => onFocus(id, value)}
@@ -97,6 +100,7 @@ export function TextareaWidget(p: WidgetProps) {
         isRequired={required}
         isDisabled={disabled}
         isReadonly={readonly}
+        onAegovTextareaValue={(e) => onChange(e.detail.value === '' ? options.emptyValue : e.detail.value)}
         onAegovTextareaChange={(e) => onChange(e.detail.value === '' ? options.emptyValue : e.detail.value)}
         onAegovTextareaBlur={() => onBlur(id, value)}
         onAegovTextareaFocus={() => onFocus(id, value)}

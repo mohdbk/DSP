@@ -66,7 +66,7 @@ export function TextInput({ id, label, hint, error, isRequired, isFilter, isDisa
         type={type}
         value={value}
         placeholder={placeholder}
-        required={isRequired}
+        aria-required={isRequired || undefined}
         disabled={isDisabled}
         readOnly={isReadonly}
         dir={dir}
@@ -95,7 +95,7 @@ export function TextAreaInput({ id, label, hint, error, isRequired, isDisabled, 
       <Textarea
         id={id}
         value={value}
-        required={isRequired}
+        aria-required={isRequired || undefined}
         disabled={isDisabled}
         readOnly={isReadonly}
         dir={dir}
@@ -114,7 +114,7 @@ export function TextAreaInput({ id, label, hint, error, isRequired, isDisabled, 
 export function SelectInput({ id, label, hint, error, isRequired, isFilter, isDisabled, value, onChange, options, placeholder, className }: Base & { value: string; onChange: (v: string) => void; options: Array<{ value: string; label: string }>; placeholder?: string }) {
   return (
     <FieldShell id={id} label={label} hint={hint} error={error} isRequired={isRequired} isFilter={isFilter} className={className}>
-      <Select value={value === '' ? (options.some((o) => o.value === '') ? EMPTY : '') : value} disabled={isDisabled} required={isRequired} onValueChange={(v) => onChange(v === EMPTY ? '' : v)}>
+      <Select value={value === '' ? (options.some((o) => o.value === '') ? EMPTY : '') : value} disabled={isDisabled} onValueChange={(v) => onChange(v === EMPTY ? '' : v)}>
         <SelectTrigger id={id} className="w-full" aria-invalid={!!error || undefined} aria-describedby={describedBy(id, hint, error)}>
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>

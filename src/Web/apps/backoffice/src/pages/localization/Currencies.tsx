@@ -152,7 +152,7 @@ export function Currencies({ canEdit }: { canEdit: boolean }) {
       <Dialog open={!!editing} onOpenChange={(o) => !o && !busy && setEditing(undefined)}>
         <DialogContent size="lg">
           {editing && (
-            <form
+            <form noValidate
               className="flex flex-col gap-4"
               onSubmit={(e) => {
                 e.preventDefault()
@@ -163,7 +163,20 @@ export function Currencies({ canEdit }: { canEdit: boolean }) {
                 <DialogTitle>{editing.isNew ? t('currencies.add') : t('currencies.edit')}</DialogTitle>
                 <DialogDescription>{t('currencies.rules')}</DialogDescription>
               </DialogHeader>
-              <ProblemAlert error={Object.keys(fieldErrors).length ? undefined : saveError} className="my-0" />
+              <ProblemAlert
+                error={saveError}
+                focus
+                className="my-0"
+                fields={{
+                  code: { label: t('currencies.code'), id: 'cur-code' },
+                  decimals: { label: t('currencies.decimals'), id: 'cur-decimals' },
+                  names: { label: t('currencies.names'), id: 'cur-names' },
+                  units: { label: t('currencies.units'), id: 'cur-units' },
+                  symbol: { label: t('currencies.symbol'), id: 'cur-symbol' },
+                  isEnabled: { label: t('l10n.enabled'), id: 'cur-enabled' },
+                  isDefault: { label: t('l10n.default'), id: 'cur-default' },
+                }}
+              />
               <div className="grid gap-4 md:grid-cols-3">
                 <TextInput
                   id="cur-code"
@@ -205,7 +218,7 @@ export function Currencies({ canEdit }: { canEdit: boolean }) {
                 <SwitchRow id="cur-enabled" label={t('l10n.enabled')} hint={t('currencies.enabledHint')} checked={editing.value.isEnabled} onChange={(isEnabled) => set({ isEnabled, ...(isEnabled ? {} : { isDefault: false }) })} />
                 <SwitchRow id="cur-default" label={t('l10n.default')} hint={t('currencies.defaultHint')} checked={editing.value.isDefault} onChange={(isDefault) => set({ isDefault })} />
               </div>
-              {fieldErrors.isDefault && <p className="text-sm text-destructive">{fieldErrors.isDefault}</p>}
+              {(fieldErrors.isDefault || fieldErrors.isEnabled) && <p className="text-sm text-destructive">{fieldErrors.isDefault ?? fieldErrors.isEnabled}</p>}
               <DialogFooter>
                 <Button type="button" variant="outline" disabled={busy} onClick={() => setEditing(undefined)}>
                   {t('common.cancel')}

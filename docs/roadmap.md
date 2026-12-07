@@ -174,27 +174,37 @@ ad-hoc scripts in earlier sessions, not a repo test suite. Original list:
 - 14 reference lists left by test runs (`test-areas-*`, `test-sizes-*`, all named "Areas" or "Sizes"). They crowd the
   Studio's reasons-list picker and the form designer's list picker.
 
-### 4a. Data validation and error messages everywhere (to do)
+### 4a. Data validation and error messages everywhere (in progress)
 
-Requested 2026-12-07. One consistent way to check data and explain problems, in the portal and the back office:
+Requested 2026-12-07. One consistent way to check data and explain problems, in the portal and the back office.
 
-- **Server:** every command validates its input completely and returns all field errors at once (ProblemDetails
-  `errors` keyed by field path), in the reader's language, with an error code; no generic "One or more validation
-  errors occurred" without details, and no English-only messages.
-- **Field errors:** each error sits beside its field, names what is wrong and how to fix it, and the page links to it
-  from a summary (GOV error-summary pattern). Server field paths map onto the right fields everywhere, including
-  nested lists (documents, fees, rules, form fields).
-- **Client checks** match the server's (required, lengths, formats, ranges) so most mistakes are caught before saving,
-  without blocking what the server would accept.
-- **Design of error messages:** one component per app for the summary, field errors, toasts and page-level failures
-  (AEGOV in the portal, shadcn in the back office), reviewed for tone (AEGOV error-message guidance), contrast and
-  screen-reader announcements.
-- A request body that does not match the endpoint (e.g. a missing wrapper object) returns 500 today; it should be a
-  400 that says what was expected.
-- Found while testing 4b: an AEGOV text field reports its value to the form on blur, so text typed and not yet left is
-  lost when the language is switched; and validation messages already shown stay in the old language after a switch
-  (they are translated once, when shown).
-- An audit of every form and action in both apps against the above.
+**Done (step 1, 2026-12-07):**
+
+- ✅ Translatable messages: `Message` (key in the Localization "errors" namespace + English text with `{{placeholders}}`)
+  and `FieldErrors`, which collects every field's problems before answering (`Error.Invalid`). The problem response
+  writes them in the reader's language (Accept-Language) when it is sent; English is the fallback. Texts are seeded from
+  `src/Web/locales/errors/{lang}.json` and editable in Localization → Translations.
+- ✅ An unreadable body or value (broken JSON, "abc" for a number) is a 400 naming the field (`decimals`), not a 500,
+  in every environment.
+- ✅ Currencies use the new model (all problems at once, translated): the pattern for the other modules.
+- ✅ Back office: the error summary has the app's translated title, the server's message, and each field error as a
+  link to its field (focus moves to the summary after a failed save); toasts show the server's message. Forms no longer
+  use the browser's own required/format bubbles (in the browser's language, one at a time): `noValidate` on every form,
+  `aria-required` on required fields.
+- ✅ Portal: alerts use the app's translated title; form fields report every keystroke (nothing typed is lost on a
+  language switch); messages already shown are shown again in the new language after a switch.
+
+**To do:**
+
+- Move the other modules' 108 `Error.Validation` sites (54 files) to `FieldErrors`/`Message`, module by module, with
+  Arabic texts; until then their English messages still show (unchanged).
+- A form shows errors for every field as soon as one field is left (RJSF `liveValidate` validates the whole form): show
+  a field's errors only once it was visited or the form was submitted.
+- Client checks match the server's: e.g. a currency's name is required in the required languages (settings) by the form
+  but in only one by the server; the server should follow the language settings.
+- Server field paths map onto the right fields everywhere, including nested lists (documents, fees, rules, form fields).
+- Review error wording for tone (AEGOV error-message guidance), contrast and screen-reader announcements; an audit of
+  every form and action in both apps.
 
 ### 4b. Language in the address — done 2026-12-07
 

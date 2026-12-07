@@ -106,7 +106,7 @@ export function TaskOutcomes({ task, onCompleted, size = 'sm', compact }: { task
       <Dialog open={!!outcome} onOpenChange={(open) => !open && !busy && setOutcome(undefined)}>
         <DialogContent>
           {outcome && (
-            <form
+            <form noValidate
               className="flex flex-col gap-4"
               onSubmit={(e) => {
                 e.preventDefault()

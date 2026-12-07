@@ -112,7 +112,7 @@ export function Assignments({ role, canManage, onChanged }: { role: Role; canMan
           empty={{ icon: UsersThreeIcon, title: t('access.noAssignments') }}
         />
         {canManage && (
-          <form
+          <form noValidate
             className="flex flex-col gap-4 rounded-lg border border-dashed bg-muted/40 p-4"
             onSubmit={(e) => {
               e.preventDefault()

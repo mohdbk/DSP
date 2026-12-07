@@ -59,4 +59,26 @@ public class CurrencyTests
         Assert.True(aed.IsDefault);
         Assert.False(off.IsDefault);
     }
+
+    [Fact]
+    public void Reports_every_field_problem_at_once_with_translation_keys()
+    {
+        var bad = new CurrencyDetails(LocalizedText.Empty, LocalizedText.Empty, 7, true, 1, "TOOLONG");
+
+        var result = Currency.Create("A1", bad);
+
+        Assert.True(result.IsFailure);
+        Assert.Equal(["code", "decimals", "names", "symbol"], result.Error.Details!.Keys.Order());
+        Assert.Equal("currency.decimals", result.Error.FieldMessages!["decimals"][0].Key);
+        Assert.Equal("validation.checkFields", result.Error.Text!.Key);
+    }
+
+    [Fact]
+    public void Duplicate_names_the_code_in_its_message()
+    {
+        var error = CurrencyErrors.Duplicate("AED");
+
+        Assert.Equal("AED already exists.", error.Details!["code"][0]);
+        Assert.Equal("العملة AED موجودة بالفعل.", error.FieldMessages!["code"][0].Format("العملة {{code}} موجودة بالفعل."));
+    }
 }

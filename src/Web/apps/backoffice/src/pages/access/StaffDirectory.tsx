@@ -165,7 +165,7 @@ export default function StaffDirectory() {
 
       <Dialog open={!!draft} onOpenChange={(o) => !o && !busy && setDraft(undefined)}>
         <DialogContent>
-          <form
+          <form noValidate
             className="flex flex-col gap-4"
             onSubmit={(e) => {
               e.preventDefault()

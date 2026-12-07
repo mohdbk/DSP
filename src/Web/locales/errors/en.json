@@ -1,0 +1,19 @@
+{
+  "validation": {
+    "checkFields": "Some details need to be corrected. Check the fields marked below."
+  },
+  "request": {
+    "malformed": "The request could not be read. Check the details and try again.",
+    "badValue": "This value is not in the expected format."
+  },
+  "currency": {
+    "code": "Use the three-letter ISO 4217 code, e.g. AED or USD.",
+    "names": "Give the currency's name in at least one language.",
+    "decimals": "Use 0 to 3 decimal places.",
+    "symbol": "Use a short sign of at most 4 characters, or leave it empty.",
+    "exists": "{{code}} already exists.",
+    "defaultEnabled": "Only an enabled currency can be the default.",
+    "keepDefault": "Make another currency the default first.",
+    "defaultStays": "The default currency must stay enabled and cannot be deleted. Make another currency the default first."
+  }
+}

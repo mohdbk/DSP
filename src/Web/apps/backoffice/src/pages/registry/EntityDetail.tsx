@@ -250,7 +250,7 @@ export default function EntityDetail() {
 
           <Dialog open={verifying} onOpenChange={(o) => !o && !busy && setVerifying(false)}>
             <DialogContent>
-              <form
+              <form noValidate
                 className="flex flex-col gap-4"
                 onSubmit={(e) => {
                   e.preventDefault()

@@ -47,7 +47,7 @@ function DataFieldFilters({ query, setQuery }: { query: ListQuery; setQuery: Ser
       </PopoverTrigger>
       <PopoverContent className="w-96 space-y-3" align="start">
         <p className="text-xs text-muted-foreground">{t('apps.fieldFiltersHint')}</p>
-        <form
+        <form noValidate
           className="flex flex-col gap-3"
           onSubmit={(e) => {
             e.preventDefault()

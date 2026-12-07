@@ -1,35 +1,84 @@
 import { ApiError, useLocale } from '@/shared'
 import { WarningCircleIcon } from '@phosphor-icons/react'
-import type { ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { cn } from '@/lib/utils'
 
+/** A form field the summary can link to: its label and the id of its input. */
+export type SummaryField = { label: string; id: string }
 
-/** Error callout (shadcn Alert, destructive) with ProblemDetails title, detail and field errors. */
-export function ProblemAlert({ error, actions, className, hideFieldErrors }: { error: unknown; actions?: ReactNode; className?: string; hideFieldErrors?: boolean }) {
+/**
+ * Error callout (shadcn Alert, destructive) for a failed request. The title is the app's own (translated); the server's
+ * detail is already in the reader's language. Field errors are listed as links to their fields (`fields`: server field
+ * path → label and input id), so the reader sees every problem at once and can jump to each; errors on paths the form
+ * does not show are listed as they are. With `focus`, the callout takes focus when it appears (after a submit).
+ */
+export function ProblemAlert({
+  error,
+  actions,
+  className,
+  hideFieldErrors,
+  fields,
+  focus,
+}: {
+  error: unknown
+  actions?: ReactNode
+  className?: string
+  hideFieldErrors?: boolean
+  fields?: Record<string, SummaryField>
+  focus?: boolean
+}) {
   const { t } = useLocale()
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (error && focus) ref.current?.focus()
+  }, [error, focus])
   if (!error) return null
-  let title = t('common.errorTitle')
   let detail: string | undefined
-  let fieldErrors: string[] = []
+  let items: { text: string; href?: string }[] = []
   if (error instanceof ApiError) {
-    title = error.problem.title || title
     detail = error.problem.detail
-    if (error.problem.errors && !hideFieldErrors) fieldErrors = Object.entries(error.problem.errors).flatMap(([k, v]) => v.map((m) => (k && !m.includes(k) ? `${k}: ${m}` : m)))
+    if (error.problem.errors && !hideFieldErrors) {
+      items = Object.entries(error.problem.errors).flatMap(([key, messages]) => {
+        const field = fields?.[key.replace(/^\//, '').replace(/\./g, '/')]
+        return messages.map((m) => (field ? { text: `${field.label}: ${m}`, href: `#${field.id}` } : { text: m }))
+      })
+      if (items.length === 1 && items[0].text === detail) items = []
+    }
   } else if (error instanceof Error) {
     detail = error.message
   }
   return (
-    <Alert variant="destructive" className={cn('my-4', className)}>
+    <Alert ref={ref} tabIndex={-1} variant="destructive" className={cn('my-4 outline-none', className)}>
       <WarningCircleIcon aria-hidden="true" />
-      <AlertTitle>{title}</AlertTitle>
-      {(detail || fieldErrors.length > 0 || actions) && (
+      <AlertTitle>{t('common.errorTitle')}</AlertTitle>
+      {(detail || items.length > 0 || actions) && (
         <AlertDescription>
           {detail && <p>{detail}</p>}
-          {fieldErrors.length > 0 && (
+          {items.length > 0 && (
             <ul className="list-disc ps-5">
-              {fieldErrors.map((e, i) => (
-                <li key={i}>{e}</li>
+              {items.map((e, i) => (
+                <li key={i}>
+                  {e.href ? (
+                    <a
+                      href={e.href}
+                      className="underline underline-offset-2"
+                      onClick={(ev) => {
+                        const id = e.href!.slice(1)
+                        // A field in several languages has one input per language (`${id}-en`): go to the first.
+                        const target = document.getElementById(id) ?? document.querySelector<HTMLElement>(`[id^="${CSS.escape(id)}-"]:is(input, textarea, select, button)`)
+                        if (!target) return
+                        ev.preventDefault()
+                        target.focus()
+                        target.scrollIntoView({ block: 'center' })
+                      }}
+                    >
+                      {e.text}
+                    </a>
+                  ) : (
+                    e.text
+                  )}
+                </li>
               ))}
             </ul>
           )}

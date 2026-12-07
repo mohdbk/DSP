@@ -29,4 +29,26 @@ public sealed record Error(string Code, string Description, ErrorType Type = Err
 
     public static Error Validation(string code, string description, IReadOnlyDictionary<string, string[]>? details = null) =>
         new(code, description, ErrorType.Validation) { Details = details };
+
+    /// <summary>The description as a translatable <see cref="Message"/> (written in the reader's language), if it has one.</summary>
+    public Message? Text { get; init; }
+
+    /// <summary>Translatable field messages (field → messages); <see cref="Details"/> holds the same in English.</summary>
+    public IReadOnlyDictionary<string, Message[]>? FieldMessages { get; init; }
+
+    /// <summary>A validation error with translatable messages: every field's problems at once (see <see cref="FieldErrors"/>).</summary>
+    public static Error Invalid(string code, Message description, IReadOnlyDictionary<string, Message[]> fields) =>
+        new(code, description.Format(), ErrorType.Validation)
+        {
+            Text = description,
+            FieldMessages = fields,
+            Details = fields.ToDictionary(f => f.Key, f => f.Value.Select(m => m.Format()).ToArray(), StringComparer.Ordinal),
+        };
+
+    /// <summary>A validation error about one field.</summary>
+    public static Error Invalid(string code, string field, Message message) =>
+        Invalid(code, message, new Dictionary<string, Message[]>(StringComparer.Ordinal) { [field] = [message] });
+
+    /// <summary>This error with a translatable description (any error type).</summary>
+    public Error Localized(Message text) => this with { Description = text.Format(), Text = text };
 }

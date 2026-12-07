@@ -101,7 +101,7 @@ internal sealed class SaveCurrencyHandler(ICurrencyRepository currencies, IUnitO
 
             if (currency.IsDefault && !command.Input.IsDefault)
             {
-                return CurrencyErrors.Invalid("isDefault", "Make another currency the default first.");
+                return CurrencyErrors.Invalid("isDefault", CurrencyMessages.KeepDefault);
             }
 
             if (currency.Update(details) is { IsFailure: true } failed)

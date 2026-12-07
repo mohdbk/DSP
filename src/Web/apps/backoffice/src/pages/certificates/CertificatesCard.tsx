@@ -110,7 +110,7 @@ export function CertificatesCard({ applicationId, itemId }: { applicationId?: st
       <AlertDialog open={!!revoking} onOpenChange={(o) => !o && !busy && setRevoking(undefined)}>
         <AlertDialogContent>
           {revoking && (
-            <form
+            <form noValidate
               className="flex flex-col gap-4"
               onSubmit={(e) => {
                 e.preventDefault()

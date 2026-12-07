@@ -37,18 +37,19 @@ public sealed partial class Currency : AggregateRoot<string>
     public static Result<Currency> Create(string code, CurrencyDetails details)
     {
         code = (code ?? string.Empty).Trim().ToUpperInvariant();
+        var errors = new FieldErrors();
         if (!CodePattern().IsMatch(code))
         {
-            return CurrencyErrors.Invalid("code", "Use the three-letter ISO 4217 code, e.g. AED or USD.");
+            errors.Add("code", CurrencyMessages.Code);
         }
 
         var currency = new Currency { Id = code };
-        var applied = currency.Apply(details);
+        var applied = currency.Apply(details, errors);
         return applied.IsSuccess ? currency : applied.Error;
     }
 
     /// <summary>Edits names, units, decimals, state and order. Default-ness changes only through <see cref="CurrencySet"/>.</summary>
-    public Result Update(CurrencyDetails details) => Apply(details);
+    public Result Update(CurrencyDetails details) => Apply(details, new FieldErrors());
 
     internal void SetDefault(bool isDefault)
     {
@@ -59,28 +60,34 @@ public sealed partial class Currency : AggregateRoot<string>
         }
     }
 
-    private Result Apply(CurrencyDetails d)
+    /// <summary>Checks every field before answering, so all problems are reported at once.</summary>
+    private Result Apply(CurrencyDetails d, FieldErrors errors)
     {
         var names = Clean(d.Names);
         if (names.IsEmpty)
         {
-            return CurrencyErrors.Invalid("names", "Give the currency's name in at least one language.");
+            errors.Add("names", CurrencyMessages.Names);
         }
 
         if (d.Decimals is < 0 or > 3)
         {
-            return CurrencyErrors.Invalid("decimals", "Use 0 to 3 decimal places.");
+            errors.Add("decimals", CurrencyMessages.Decimals);
         }
 
         var symbol = string.IsNullOrWhiteSpace(d.Symbol) ? null : d.Symbol.Trim();
         if (symbol is { Length: > 4 })
         {
-            return CurrencyErrors.Invalid("symbol", "Use a short sign of at most 4 characters, or leave it empty.");
+            errors.Add("symbol", CurrencyMessages.Symbol);
         }
 
         if (IsDefault && !d.IsEnabled)
         {
-            return CurrencyErrors.DefaultMustStayEnabled;
+            errors.Add("isEnabled", CurrencyMessages.DefaultStays);
+        }
+
+        if (errors.Any)
+        {
+            return errors.ToError("Localization.InvalidCurrency");
         }
 
         (Names, Units, Symbol, Decimals, IsEnabled, SortOrder) = (names, Clean(d.Units), symbol, d.Decimals, d.IsEnabled, d.SortOrder);
@@ -105,7 +112,7 @@ public static class CurrencySet
     {
         if (!target.IsEnabled)
         {
-            return CurrencyErrors.Invalid("isDefault", "Only an enabled currency can be the default.");
+            return CurrencyErrors.Invalid("isDefault", CurrencyMessages.DefaultEnabled);
         }
 
         foreach (var currency in all)
@@ -128,13 +135,25 @@ public static class CurrencySet
 public static class CurrencyErrors
 {
     public static readonly Error DefaultMustStayEnabled =
-        Error.Conflict("Localization.DefaultCurrency", "The default currency must stay enabled and cannot be deleted. Make another currency the default first.");
+        Error.Conflict("Localization.DefaultCurrency", CurrencyMessages.DefaultStays.Text).Localized(CurrencyMessages.DefaultStays);
 
     public static Error NotFound(string code) => Error.NotFound("Localization.CurrencyNotFound", $"Currency '{code}' was not found.");
 
-    public static Error Duplicate(string code) =>
-        Error.Validation("Localization.CurrencyExists", $"Currency '{code}' already exists.", new Dictionary<string, string[]> { ["code"] = [$"{code} already exists."] });
+    public static Error Duplicate(string code) => Error.Invalid("Localization.CurrencyExists", "code", CurrencyMessages.Exists(code));
 
-    public static Error Invalid(string field, string message) =>
-        Error.Validation("Localization.InvalidCurrency", message, new Dictionary<string, string[]> { [field] = [message] });
+    public static Error Invalid(string field, Message message) => Error.Invalid("Localization.InvalidCurrency", field, message);
+}
+
+/// <summary>Messages in the Localization "errors" namespace (src/Web/locales/errors), translatable in the back office.</summary>
+public static class CurrencyMessages
+{
+    public static readonly Message Code = new("currency.code", "Use the three-letter ISO 4217 code, e.g. AED or USD.");
+    public static readonly Message Names = new("currency.names", "Give the currency's name in at least one language.");
+    public static readonly Message Decimals = new("currency.decimals", "Use 0 to 3 decimal places.");
+    public static readonly Message Symbol = new("currency.symbol", "Use a short sign of at most 4 characters, or leave it empty.");
+    public static readonly Message DefaultEnabled = new("currency.defaultEnabled", "Only an enabled currency can be the default.");
+    public static readonly Message KeepDefault = new("currency.keepDefault", "Make another currency the default first.");
+    public static readonly Message DefaultStays = new("currency.defaultStays", "The default currency must stay enabled and cannot be deleted. Make another currency the default first.");
+
+    public static Message Exists(string code) => Message.Of("currency.exists", "{{code}} already exists.", ("code", code));
 }

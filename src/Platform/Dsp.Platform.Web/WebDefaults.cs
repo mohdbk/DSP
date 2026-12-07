@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using Dsp.Platform.Application.Audit;
+using Dsp.Platform.Domain;
 using Dsp.Platform.Domain.Localization;
 using Dsp.Platform.Web.Auth;
 using Dsp.Platform.Web.Endpoints;
@@ -35,6 +36,10 @@ public static class WebDefaults
         builder.Services.AddProblemDetails(o => o.CustomizeProblemDetails = ctx =>
             ctx.ProblemDetails.Extensions["traceId"] = ctx.HttpContext.TraceIdentifier);
         builder.Services.AddExceptionHandler<UnhandledExceptionHandler>();
+        builder.Services.AddMemoryCache();
+        // Unreadable bodies and parameters reach UnhandledExceptionHandler (a 400 with the field) in every environment.
+        builder.Services.Configure<Microsoft.AspNetCore.Routing.RouteHandlerOptions>(o => o.ThrowOnBadRequest = true);
+        builder.Services.AddSingleton<IErrorTexts, ErrorTexts>();
 
         builder.Services.ConfigureHttpJsonOptions(o =>
             o.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
@@ -86,6 +91,35 @@ internal sealed class UnhandledExceptionHandler(IProblemDetailsService problemDe
 {
     public async ValueTask<bool> TryHandleAsync(HttpContext httpContext, Exception exception, CancellationToken cancellationToken)
     {
+        // A body or parameter that cannot be read (malformed JSON, "abc" for a number) is the caller's mistake: 400 with
+        // the field it concerns, in the reader's language, not a 500.
+        if (exception is BadHttpRequestException bad)
+        {
+            logger.LogInformation("Bad request for {Method} {Path}: {Message}", httpContext.Request.Method, httpContext.Request.Path, bad.Message);
+            var field = (bad.InnerException as System.Text.Json.JsonException)?.Path is { } path ? FieldPath(path) : null;
+            var error = field is { Length: > 0 }
+                ? Error.Invalid("Request.BadValue", field, RequestMessages.BadValue)
+                : Error.Invalid("Request.Malformed", RequestMessages.Malformed, new Dictionary<string, Message[]>());
+            if (bad.StatusCode != StatusCodes.Status400BadRequest)
+            {
+                error = Error.Validation("Request.Rejected", bad.Message); // e.g. 413 body too large; status kept below
+            }
+
+            httpContext.Response.StatusCode = bad.StatusCode;
+            if (bad.StatusCode == StatusCodes.Status400BadRequest)
+            {
+                await error.ToProblem().ExecuteAsync(httpContext);
+                return true;
+            }
+
+            return await problemDetails.TryWriteAsync(new ProblemDetailsContext
+            {
+                HttpContext = httpContext,
+                Exception = exception,
+                ProblemDetails = { Title = "Bad request", Status = bad.StatusCode, Detail = bad.Message },
+            });
+        }
+
         logger.LogError(exception, "Unhandled exception for {Method} {Path}", httpContext.Request.Method, httpContext.Request.Path);
         httpContext.Response.StatusCode = StatusCodes.Status500InternalServerError;
 
@@ -104,4 +138,16 @@ internal sealed class UnhandledExceptionHandler(IProblemDetailsService problemDe
 
         return await problemDetails.TryWriteAsync(context);
     }
+
+    /// <summary>"$.fees.summary.currency" / "$.items[0].name" → "fees/summary/currency" / "items/0/name".</summary>
+    private static string FieldPath(string jsonPath) =>
+        string.Join('/', jsonPath.TrimStart('$').Replace("[", ".", StringComparison.Ordinal).Replace("]", string.Empty, StringComparison.Ordinal)
+            .Replace("'", string.Empty, StringComparison.Ordinal)
+            .Split('.', StringSplitOptions.RemoveEmptyEntries));
+}
+
+internal static class RequestMessages
+{
+    public static readonly Message Malformed = new("request.malformed", "The request could not be read. Check the details and try again.");
+    public static readonly Message BadValue = new("request.badValue", "This value is not in the expected format.");
 }

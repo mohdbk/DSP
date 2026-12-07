@@ -3,7 +3,10 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ApiError } from '../api/client'
 
-/** Shows an error (RFC 7807 ProblemDetails when available) in an AEGOV error callout. */
+/**
+ * Shows an error (RFC 7807 ProblemDetails when available) in an AEGOV error callout: the app's translated title, the
+ * server's detail and field messages (written in the reader's language, Accept-Language).
+ */
 export function ProblemAlert({ error, actions, className, hideFieldErrors }: { error: unknown; actions?: ReactNode; className?: string; hideFieldErrors?: boolean }) {
   const { t, i18n } = useTranslation()
   if (!error) return null
@@ -15,7 +18,7 @@ export function ProblemAlert({ error, actions, className, hideFieldErrors }: { e
     title = t('common.networkTitle')
     detail = t('common.networkText')
   } else if (error instanceof ApiError) {
-    title = error.problem.title || title
+    // The server's title is English and generic; its detail and field messages come in the reader's language.
     detail = error.problem.detail
     if (error.problem.errors && !hideFieldErrors) fieldErrors = Object.values(error.problem.errors).flat()
     // Known error codes have translated text ("problem.<code>"); the server's English wording is the fallback.

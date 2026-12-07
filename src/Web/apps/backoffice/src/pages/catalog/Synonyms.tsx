@@ -117,7 +117,7 @@ export default function Synonyms() {
       <Dialog open={!!editing} onOpenChange={(o) => !o && !busy && setEditing(undefined)}>
         <DialogContent>
           {editing && (
-            <form
+            <form noValidate
               className="flex flex-col gap-4"
               onSubmit={(e) => {
                 e.preventDefault()

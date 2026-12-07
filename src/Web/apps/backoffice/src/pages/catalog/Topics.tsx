@@ -98,7 +98,7 @@ export default function Topics() {
       <Dialog open={!!editing} onOpenChange={(o) => !o && !busy && setEditing(undefined)}>
         <DialogContent size="lg">
           {editing && (
-            <form
+            <form noValidate
               className="flex flex-col gap-4"
               onSubmit={(e) => {
                 e.preventDefault()

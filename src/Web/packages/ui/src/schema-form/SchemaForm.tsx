@@ -1,7 +1,7 @@
 import { withTheme, type FormProps, type IChangeEvent } from '@rjsf/core'
 import type { RJSFSchema, UiSchema } from '@rjsf/utils'
 import validator from '@rjsf/validator-ajv8'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { aegovRjsfTheme } from './theme'
 import { localizeErrors, translateUiSchema, type FormLanguage } from './translate'
 import { useResolvedSchema } from './useReferenceLists'
@@ -70,6 +70,14 @@ export function SchemaForm<T = Record<string, unknown>>({ schema, uiSchema, lang
   const [formContext] = useState<{ files: Record<string, File> }>(() => ({ files: {} }))
   // Fields with "x-dsp-list" take their choices from back-office reference lists, labelled in the current language.
   const resolved = useResolvedSchema(schema, lang)
+  // Messages are translated when shown: after a language switch, show the ones on screen again in the new language.
+  const form = useRef<{ state: { errors?: unknown[] }; validateForm: () => boolean } | null>(null)
+  const shownIn = useRef(lang)
+  useEffect(() => {
+    if (shownIn.current === lang) return
+    shownIn.current = lang
+    if (form.current?.state.errors?.length) form.current.validateForm()
+  }, [lang])
 
   if (!resolved.ready) {
     return <Skeleton className="h-24 rounded-md" />
@@ -77,6 +85,7 @@ export function SchemaForm<T = Record<string, unknown>>({ schema, uiSchema, lang
 
   return (
     <ThemedForm
+      ref={form as never}
       showErrorList="top"
       focusOnFirstError
       noHtml5Validate
