@@ -190,7 +190,7 @@ export default function HeroSlides() {
           )}
         </TabsContent>
         <TabsContent value="media" className="mt-4">
-          <MediaLibrary media={library} loading={media.loading && !media.data} error={media.error} canEdit={canEdit} onChanged={media.reload} />
+          <MediaLibrary canEdit={canEdit} onChanged={media.reload} refreshKey={uploaded.length} />
         </TabsContent>
       </Tabs>
 

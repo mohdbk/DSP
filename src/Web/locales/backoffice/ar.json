@@ -848,7 +848,14 @@
     "noMediaHint": "تظهر هنا الملفات التي ترفعها من محرر الشرائح.",
     "deleteMedia": "حذف الملف",
     "deleteMediaConfirm": "هل تريد حذف {{file}}؟ لا يمكن التراجع عن ذلك.",
-    "mediaInUse": "{{file}} مستخدم في شريحة. أزله من الشريحة أولاً."
+    "mediaInUse": "{{file}} مستخدم في شريحة. أزله من الشريحة أولاً.",
+    "searchMedia": "ابحث باسم الملف",
+    "mediaKind": "النوع",
+    "sortNewest": "الأحدث أولاً",
+    "sortOldest": "الأقدم أولاً",
+    "sortName": "اسم الملف",
+    "sortLargest": "الأكبر حجماً أولاً",
+    "mediaCaption": "الوسائط المرفوعة"
   },
   "validation": {
     "required": "هذا الحقل مطلوب."
@@ -1557,7 +1564,8 @@
     "fromDate": "من {{date}}",
     "toDate": "حتى {{date}}",
     "activeFilters": "المرشحات المطبقة",
-    "removeFilter": "إزالة المرشح {{filter}}"
+    "removeFilter": "إزالة المرشح {{filter}}",
+    "sortBy": "الترتيب حسب"
   },
   "inbox": {
     "claimNext": "استلام المهمة التالية",

@@ -1,5 +1,4 @@
-import { fetchAll } from '@/shared'
-import { ApiError, apiJson, type L } from '@/shared'
+import { ApiError, apiJson, fetchAll, fetchList, type L, type ListQuery } from '@/shared'
 
 /* Content service (docs/api-contract.md §9): portal hero carousel slides and their media. */
 
@@ -69,6 +68,8 @@ export const contentApi = {
   setActive: (id: string, active: boolean) => apiJson<void>(`/content/admin/hero-slides/${enc(id)}/${active ? 'activate' : 'deactivate'}`, { method: 'POST' }),
   reorder: (ids: string[]) => apiJson<void>('/content/admin/hero-slides/reorder', { method: 'POST', body: { ids } }),
   media: (kind?: MediaKind, signal?: AbortSignal) => fetchAll<Media>('/content/admin/media', signal, { sort: ['-uploadedAt'], filters: kind ? { kind: [kind] } : {} }),
+  /** One page of the media library (search by file name, filter and facet by kind, sort by uploadedAt, fileName or size). */
+  mediaList: (query: ListQuery, signal?: AbortSignal) => fetchList<Media>('/content/admin/media', query, signal),
   deleteMedia: (id: string) => apiJson<void>(`/content/admin/media/${enc(id)}`, { method: 'DELETE' }),
 }
 

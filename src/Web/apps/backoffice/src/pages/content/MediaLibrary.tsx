@@ -1,19 +1,23 @@
 import { FileVideoIcon, ImagesIcon, TrashIcon } from '@phosphor-icons/react'
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { toast } from 'sonner'
 import { formatBytes } from '@/lib/format'
 import { ConfirmDialog } from '@/components/app/ConfirmDialog'
-import { CardsSkeleton, EmptyState } from '@/components/app/Page'
+import { DataTable, type FilterDef } from '@/components/app/DataTable'
 import { problemText } from '@/components/app/problem'
-import { ProblemAlert } from '@/components/app/ProblemAlert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { ApiError, useLocale } from '@/shared'
+import { ApiError, useLocale, useServerList, type ListQuery } from '@/shared'
 import { contentApi, type Media } from './contentApi'
 
-/** Uploaded media (GET /api/content/admin/media); delete is refused (409) while a slide uses the file. */
-export function MediaLibrary({ media, loading, error, canEdit, onChanged }: { media: Media[]; loading: boolean; error: unknown; canEdit: boolean; onChanged: () => void }) {
+/**
+ * Uploaded media (GET /api/content/admin/media) as a server list shown as cards: search by file name, filter by kind,
+ * sort and page like every other list. Delete is refused (409) while a slide uses the file.
+ */
+export function MediaLibrary({ canEdit, onChanged, refreshKey }: { canEdit: boolean; onChanged: () => void; refreshKey?: number }) {
   const { t, locale, formatDateTime } = useLocale()
+  const fetcher = useCallback((query: ListQuery, signal: AbortSignal) => contentApi.mediaList(query, signal), [])
+  const list = useServerList<Media>(fetcher, { prefix: 'media.', key: String(refreshKey ?? 0), defaults: { sort: ['-uploadedAt'], pageSize: 20, facets: ['kind'] } })
   const [deleting, setDeleting] = useState<Media>()
   const [busy, setBusy] = useState(false)
 
@@ -23,6 +27,7 @@ export function MediaLibrary({ media, loading, error, canEdit, onChanged }: { me
     try {
       await contentApi.deleteMedia(deleting.id)
       toast.success(t('toast.deleted', { name: deleting.fileName }))
+      list.reload()
       onChanged()
     } catch (err) {
       toast.error(err instanceof ApiError && err.status === 409 ? t('content.mediaInUse', { file: deleting.fileName }) : problemText(err, t('common.errorTitle')))
@@ -32,13 +37,37 @@ export function MediaLibrary({ media, loading, error, canEdit, onChanged }: { me
     }
   }
 
-  if (loading) return <CardsSkeleton count={4} />
+  const filters: FilterDef[] = [
+    {
+      field: 'kind',
+      label: t('content.mediaKind'),
+      kind: 'select',
+      facet: true,
+      options: [
+        { value: 'image', label: t('content.kindImage') },
+        { value: 'video', label: t('content.kindVideo') },
+      ],
+    },
+  ]
+
   return (
-    <div className="flex flex-col gap-4">
-      <ProblemAlert error={error} />
-      {media.length === 0 ? (
-        <EmptyState icon={ImagesIcon} title={t('content.noMedia')} description={t('content.noMediaHint')} />
-      ) : (
+    <>
+      <DataTable<Media>
+        id="media"
+        list={list}
+        caption={t('content.mediaCaption')}
+        columns={[]}
+        rowKey={(m) => m.id}
+        searchLabel={t('content.searchMedia')}
+        filters={filters}
+        empty={{ icon: ImagesIcon, title: t('content.noMedia'), description: t('content.noMediaHint') }}
+        sortOptions={[
+          { value: '-uploadedAt', label: t('content.sortNewest') },
+          { value: 'uploadedAt', label: t('content.sortOldest') },
+          { value: 'fileName', label: t('content.sortName') },
+          { value: '-size', label: t('content.sortLargest') },
+        ]}
+        grid={(media) => (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {media.map((m) => (
             <li key={m.id} className="flex flex-col overflow-hidden rounded-xl border bg-card shadow-xs">
@@ -72,7 +101,8 @@ export function MediaLibrary({ media, loading, error, canEdit, onChanged }: { me
             </li>
           ))}
         </ul>
-      )}
+        )}
+      />
       <ConfirmDialog
         open={!!deleting}
         onOpenChange={(o) => !o && setDeleting(undefined)}
@@ -83,6 +113,6 @@ export function MediaLibrary({ media, loading, error, canEdit, onChanged }: { me
         busy={busy}
         onConfirm={() => void remove()}
       />
-    </div>
+    </>
   )
 }

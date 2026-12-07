@@ -38,6 +38,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Input } from '@/components/ui/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { cn } from '@/lib/utils'
@@ -132,6 +133,39 @@ export interface DataTableProps<T> {
   /** Hide the search box (lists that are short by nature). */
   noSearch?: boolean
   rowClassName?: (row: T) => string | undefined
+  /**
+   * Show the rows as cards (e.g. a media library) instead of a table: `grid` renders the page's rows, and `sortOptions`
+   * replace the column headers for sorting. Search, filters, empty states and paging stay the same.
+   */
+  grid?: (rows: T[]) => ReactNode
+  sortOptions?: Array<{ value: string; label: string }>
+}
+
+/* ------------------------------------------------------------------ grid sort */
+
+/** Sort choice for card grids, which have no column headers. */
+function SortSelect({ options, value, onChange }: { options: Array<{ value: string; label: string }>; value: string; onChange: (value: string) => void }) {
+  const { t, dir } = useLocale()
+  const labelId = useId()
+  return (
+    <div className="flex items-center gap-2">
+      <span id={labelId} className="text-sm text-muted-foreground">
+        {t('dataTable.sortBy')}
+      </span>
+      <Select dir={dir} value={value} onValueChange={onChange}>
+        <SelectTrigger size="sm" className="min-w-36" aria-labelledby={labelId}>
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent align="end">
+          {options.map((o) => (
+            <SelectItem key={o.value} value={o.value}>
+              {o.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
+  )
 }
 
 /* ------------------------------------------------------------------ remembered view settings */
@@ -183,6 +217,8 @@ export function DataTable<T>({
   empty,
   noSearch,
   rowClassName,
+  grid,
+  sortOptions,
 }: DataTableProps<T>) {
   const { t, formatNumber } = useLocale()
   const searchId = useId()
@@ -199,6 +235,21 @@ export function DataTable<T>({
   const allSelected = selection && selectableKeys.length > 0 && selectableKeys.every((k) => selection.selected.has(k))
   const someSelected = selection && selectableKeys.some((k) => selection.selected.has(k))
   const colCount = visible.length + (selection ? 1 : 0) + (rowActions ? 1 : 0)
+  const emptyState = filtered ? (
+    <EmptyState
+      className="rounded-none border-0"
+      icon={FunnelSimpleIcon}
+      title={t('dataTable.noMatchTitle')}
+      description={t('dataTable.noMatchBody')}
+      action={
+        <Button variant="outline" size="sm" onClick={() => (setSearch(''), setQuery({ q: '', filters: {}, ranges: {} }))}>
+          {t('dataTable.clearAll')}
+        </Button>
+      }
+    />
+  ) : (
+    <EmptyState className="rounded-none border-0" icon={empty.icon} title={empty.title} description={empty.description} action={empty.action} />
+  )
 
   return (
     <div className="flex flex-col gap-3">
@@ -225,7 +276,11 @@ export function DataTable<T>({
         ))}
         <div className="ms-auto flex items-center gap-1">
           {toolbarEnd}
-          <ViewMenu columns={columns} hidden={hidden} onHiddenChange={setHidden} density={density} onDensityChange={setDensity} />
+          {grid ? (
+            sortOptions?.length ? <SortSelect options={sortOptions} value={query.sort[0] ?? sortOptions[0].value} onChange={(v) => setQuery({ sort: [v] })} /> : null
+          ) : (
+            <ViewMenu columns={columns} hidden={hidden} onHiddenChange={setHidden} density={density} onDensityChange={setDensity} />
+          )}
         </div>
       </div>
 
@@ -244,6 +299,27 @@ export function DataTable<T>({
         }
       />
 
+      {grid ? (
+        <section className="relative" aria-label={caption} aria-busy={loading || undefined}>
+          {firstLoad ? (
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-hidden="true">
+              {Array.from({ length: Math.min(query.pageSize, 8) }, (_, i) => (
+                <div key={i} className="overflow-hidden rounded-xl border bg-card">
+                  <Skeleton className="aspect-video w-full rounded-none" />
+                  <div className="space-y-2 p-3">
+                    <Skeleton className="h-4 w-32" />
+                    <Skeleton className="h-3 w-20" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : rows.length === 0 ? (
+            !error && <div className="rounded-xl border bg-card">{emptyState}</div>
+          ) : (
+            <div className={cn(loading && data && 'opacity-60 transition-opacity')}>{grid(rows)}</div>
+          )}
+        </section>
+      ) : (
       <div className="relative overflow-hidden rounded-xl border bg-card shadow-xs" aria-busy={loading || undefined}>
         {loading && data && <div className="absolute inset-x-0 top-0 z-10 h-0.5 overflow-hidden bg-primary/15" aria-hidden="true"><div className="h-full w-full bg-primary/70 motion-safe:animate-pulse" /></div>}
         <Table className={cn(compact && '[&_td]:py-1.5 [&_th]:h-9')}>
@@ -288,21 +364,7 @@ export function DataTable<T>({
             {!firstLoad && rows.length === 0 && !error && (
               <TableRow>
                 <TableCell colSpan={colCount} className="p-0">
-                  {filtered ? (
-                    <EmptyState
-                      className="rounded-none border-0"
-                      icon={FunnelSimpleIcon}
-                      title={t('dataTable.noMatchTitle')}
-                      description={t('dataTable.noMatchBody')}
-                      action={
-                        <Button variant="outline" size="sm" onClick={() => (setSearch(''), setQuery({ q: '', filters: {}, ranges: {} }))}>
-                          {t('dataTable.clearAll')}
-                        </Button>
-                      }
-                    />
-                  ) : (
-                    <EmptyState className="rounded-none border-0" icon={empty.icon} title={empty.title} description={empty.description} action={empty.action} />
-                  )}
+                  {emptyState}
                 </TableCell>
               </TableRow>
             )}
@@ -344,6 +406,7 @@ export function DataTable<T>({
           </TableBody>
         </Table>
       </div>
+      )}
 
       {data && (
         <DataPagination

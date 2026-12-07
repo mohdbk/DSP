@@ -64,9 +64,10 @@ screen, a sensible seeded default, and an audit trail of changes.
   sign in (name, email, groups from their token) and can be added ahead of time, corrected or hidden. Bulk assign, queue
   team leaders and user role assignments pick from it instead of typing ids; tasks keep the assignee's name in every
   language.
-- Still open from the critique: the media grid and hero slide reordering
-  outside DataTable (both still server-backed), and the language switch in the phone header (AEGOV's header has no slot
-  for it).
+- ✅ The media library is a server list like every other: search by file name, filter by type (with counts), sort
+  (newest, oldest, name, largest) and paging, shown as cards (DataTable's grid mode). Hero slides keep their own
+  ordered list on purpose (drag or up/down arrows set the carousel order).
+- Still open from the critique: the language switch in the phone header (AEGOV's header has no slot for it).
 
 ## Remaining
 

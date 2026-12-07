@@ -828,7 +828,14 @@
     "noMediaHint": "Files you upload in the slide editor appear here.",
     "deleteMedia": "Delete file",
     "deleteMediaConfirm": "Delete {{file}}? This cannot be undone.",
-    "mediaInUse": "{{file}} is used by a slide. Remove it from the slide first."
+    "mediaInUse": "{{file}} is used by a slide. Remove it from the slide first.",
+    "searchMedia": "Search by file name",
+    "mediaKind": "Type",
+    "sortNewest": "Newest first",
+    "sortOldest": "Oldest first",
+    "sortName": "File name",
+    "sortLargest": "Largest first",
+    "mediaCaption": "Uploaded media"
   },
   "validation": {
     "required": "This field is required."
@@ -1529,7 +1536,8 @@
     "fromDate": "From {{date}}",
     "toDate": "Until {{date}}",
     "activeFilters": "Active filters",
-    "removeFilter": "Remove filter {{filter}}"
+    "removeFilter": "Remove filter {{filter}}",
+    "sortBy": "Sort by"
   },
   "inbox": {
     "claimNext": "Claim next task",
