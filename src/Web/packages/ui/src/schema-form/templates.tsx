@@ -198,7 +198,29 @@ export function ArrayFieldItemTemplate({ children, buttonsProps, hasToolbar, ind
 }
 
 /** Error summary shown above the form on a failed submit (RJSF then focuses the first invalid field). */
-export function ErrorListTemplate({ errors }: ErrorListProps) {
+/**
+ * The summary text of an error. Validation errors already read "Title: message"; errors added from outside the form
+ * (server field errors, service terms) arrive as "<.path> message", so name the field from the schema instead.
+ */
+function errorText(e: ErrorListProps['errors'][number], schema: ErrorListProps['schema'], uiSchema: ErrorListProps['uiSchema']): string {
+  const stack = e.stack ?? ''
+  if (!e.property || !stack.startsWith(e.property)) return stack
+  let node: unknown = schema
+  let ui: unknown = uiSchema
+  let title: string | undefined
+  let key = ''
+  for (const part of e.property.split(/[.[\]]+/).filter(Boolean)) {
+    key = part
+    const props = (node as { properties?: Record<string, unknown> } | undefined)?.properties
+    node = props?.[part] ?? (node as { items?: unknown } | undefined)?.items
+    ui = (ui as Record<string, unknown> | undefined)?.[part]
+    const uiTitle = (ui as Record<string, unknown> | undefined)?.['ui:title']
+    title = typeof uiTitle === 'string' ? uiTitle : ((node as { title?: string } | undefined)?.title ?? undefined)
+  }
+  return `${title || key}: ${e.message ?? stack.slice(e.property.length).trim()}`
+}
+
+export function ErrorListTemplate({ errors, schema, uiSchema }: ErrorListProps) {
   const t = useUiStrings()
   return (
     <AegovCallout variant="error" className="mb-6" role="alert">
@@ -221,10 +243,10 @@ export function ErrorListTemplate({ errors }: ErrorListProps) {
                     el.focus({ preventScroll: true })
                   }}
                 >
-                  {e.stack}
+                  {errorText(e, schema, uiSchema)}
                 </a>
               ) : (
-                e.stack
+                errorText(e, schema, uiSchema)
               )}
             </li>
           )
