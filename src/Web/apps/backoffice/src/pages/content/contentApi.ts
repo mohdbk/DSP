@@ -62,7 +62,7 @@ export interface Media {
 const enc = encodeURIComponent
 
 export const contentApi = {
-  slides: (signal?: AbortSignal) => fetchAll<HeroSlide>('/content/admin/hero-slides', signal, { sort: ['order'] }),
+  slides: (signal?: AbortSignal) => fetchAll<HeroSlide>('/content/admin/hero-slides', signal, { sort: ['sortOrder'] }),
   createSlide: (body: HeroSlideInput) => apiJson<HeroSlide>('/content/admin/hero-slides', { method: 'POST', body }),
   updateSlide: (id: string, body: HeroSlideInput) => apiJson<HeroSlide>(`/content/admin/hero-slides/${enc(id)}`, { method: 'PUT', body }),
   deleteSlide: (id: string) => apiJson<void>(`/content/admin/hero-slides/${enc(id)}`, { method: 'DELETE' }),
