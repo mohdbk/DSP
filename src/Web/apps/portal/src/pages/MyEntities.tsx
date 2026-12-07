@@ -1,5 +1,5 @@
 import { AegovButton, AegovCallout, AegovModal } from '@aegov/designsystem-react'
-import { ApiError, ProblemAlert, problemToErrorSchema, registryApi, useAsync, useLocale, useServerList, type EntitySummary, type EntityType, type RegistryEntity } from '@dsp/shared'
+import { ApiError, ProblemAlert, problemToErrorSchema, registryApi, useAsync, useLocale, useServerList, type EntitySummary, type EntityType, type RegistryEntity, localePath } from '@dsp/shared'
 import { BuildingsIcon, EmptyState, LinkCard, Loadable, PageContainer, PageHeader, PlusIcon, RefreshIcon, SchemaForm, Surface, cn, useEnterOnce } from '@dsp/ui'
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router'
@@ -215,7 +215,7 @@ export default function MyEntities() {
           {rows.map((e) => (
             <li key={e.id} className="min-w-0">
               <LinkCard
-                href={`/entities/${e.id}`}
+                href={localePath(`/entities/${e.id}`)}
                 icon={BuildingsIcon}
                 level={2}
                 title={l(e.name)}

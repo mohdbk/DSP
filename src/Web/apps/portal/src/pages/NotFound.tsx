@@ -1,5 +1,5 @@
 import { AegovLink } from '@aegov/designsystem-react'
-import { useLocale } from '@dsp/shared'
+import { useLocale, localePath } from '@dsp/shared'
 import { CompassIcon, ErrorPage, PageContainer, SearchIcon } from '@dsp/ui'
 import { useErrorLinks } from '../components/errorLinks'
 
@@ -17,11 +17,11 @@ export default function NotFound() {
         linksTitle={t('notFound.helpful')}
         actions={
           <>
-            <AegovLink href="/services" appearance="solid" variant="primary">
+            <AegovLink href={localePath('/services')} appearance="solid" variant="primary">
               <SearchIcon className="size-5" />
               {t('notFound.searchServices')}
             </AegovLink>
-            <AegovLink href="/" appearance="outline" variant="neutral-max">
+            <AegovLink href={localePath('/')} appearance="outline" variant="neutral-max">
               {t('common.goHome')}
             </AegovLink>
           </>

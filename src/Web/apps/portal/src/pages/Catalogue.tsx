@@ -1,5 +1,5 @@
 import { AegovBreadcrumbs, AegovBreadcrumbsItem, AegovButton, AegovButtonGroup, AegovLink } from '@aegov/designsystem-react'
-import { AUDIENCES, listQuery, useAsync, useLocale, useServerList, usePlaceholders, type ServiceSummary, type Topic } from '@dsp/shared'
+import { AUDIENCES, listQuery, useAsync, useLocale, useServerList, usePlaceholders, type ServiceSummary, type Topic, localePath } from '@dsp/shared'
 import { EmptyState, GridIcon, Loadable, MagnifyingGlassMinusIcon, PageContainer, PhoneIcon, RowsIcon, Surface, cn, useEnterOnce } from '@dsp/ui'
 import { useSearchParams } from 'react-router'
 import { useTopics } from '../catalog/hooks'
@@ -67,7 +67,7 @@ export default function Catalogue() {
     <main id="main-content">
       <PageContainer className="pt-4 pb-6">
         <AegovBreadcrumbs separator="chevron">
-          <AegovBreadcrumbsItem href="/">{t('nav.home')}</AegovBreadcrumbsItem>
+          <AegovBreadcrumbsItem href={localePath('/')}>{t('nav.home')}</AegovBreadcrumbsItem>
           <AegovBreadcrumbsItem>{t('catalogue.title')}</AegovBreadcrumbsItem>
         </AegovBreadcrumbs>
         <h1 className="mt-6 text-h4 leading-tight font-bold tracking-tight text-balance text-aeblack-800 sm:text-h3">{t('catalogue.title')}</h1>

@@ -1,5 +1,5 @@
 import { AegovButton, AegovLink } from '@aegov/designsystem-react'
-import { useLocale, useToast } from '@dsp/shared'
+import { useLocale, useToast, localePath } from '@dsp/shared'
 import { ArrowEndIcon, BellIcon, CheckIcon, CoinsIcon, CopyIcon, IconTile, QueueIcon, SuccessCheck, Surface, TrayIcon } from '@dsp/ui'
 import { useEffect, useRef, useState } from 'react'
 
@@ -85,11 +85,11 @@ export function SubmitSuccess({ applicationId, referenceNumber, serviceName, has
       </div>
 
       <div className="flex w-full flex-col gap-3 sm:flex-row sm:justify-center">
-        <AegovLink href={`/applications/${applicationId}`} appearance="solid" variant="primary" size="lg">
+        <AegovLink href={localePath(`/applications/${applicationId}`)} appearance="solid" variant="primary" size="lg">
           {t('success.view')}
           <ArrowEndIcon className="size-5" />
         </AegovLink>
-        <AegovLink href="/applications" appearance="outline" variant="neutral-max" size="lg">
+        <AegovLink href={localePath('/applications')} appearance="outline" variant="neutral-max" size="lg">
           <TrayIcon className="size-5" />
           {t('nav.myApplications')}
         </AegovLink>

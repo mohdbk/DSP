@@ -1,5 +1,5 @@
 import { AegovFooter, AegovLink } from '@aegov/designsystem-react'
-import { useLocale } from '@dsp/shared'
+import { useLocale, localePath } from '@dsp/shared'
 import { ArrowEndIcon, BrandLogo, ExternalIcon, IconTile, SquaresIcon, TrayIcon } from '@dsp/ui'
 
 const CURRENT_YEAR = new Date().getFullYear()
@@ -62,11 +62,11 @@ export function PortalFooter() {
           <p className="mt-2 max-w-md text-aeblack-600">{t('footerX.highlightText')}</p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <AegovLink className="group/cta" href="/services" appearance="outline" variant="primary" size="sm">
+          <AegovLink className="group/cta" href={localePath('/services')} appearance="outline" variant="primary" size="sm">
             {t('footerX.highlightServices')}
             <ArrowEndIcon className="size-4 transition-transform duration-200 ease-out motion-safe:group-hover/cta:translate-x-1 motion-safe:rtl:group-hover/cta:-translate-x-1" />
           </AegovLink>
-          <AegovLink href="/applications" appearance="link" variant="primary" size="sm">
+          <AegovLink href={localePath('/applications')} appearance="link" variant="primary" size="sm">
             <TrayIcon className="size-4" />
             {t('footerX.highlightTrack')}
           </AegovLink>
@@ -85,7 +85,7 @@ export function PortalFooter() {
             {col.links.map((l) => (
               <li key={l.href}>
                 {/* 44 px touch targets on phones (WCAG 2.5.8). */}
-                <a href={l.href} className="group/link inline-flex min-h-11 items-center gap-1.5" {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                <a href={localePath(l.href)} className="group/link inline-flex min-h-11 items-center gap-1.5" {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
                   {l.label}
                   {l.external && (
                     <>
@@ -103,10 +103,10 @@ export function PortalFooter() {
         {t('footerX.copyright', { year: CURRENT_YEAR })}
       </p>
       <div slot="legal">
-        <a href="/privacy" className="inline-flex min-h-11 items-center">{t('footer.privacy')}</a>
-        <a href="/terms" className="inline-flex min-h-11 items-center">{t('footer.terms')}</a>
-        <a href="/accessibility" className="inline-flex min-h-11 items-center">{t('legal.accessibilityTitle')}</a>
-        <a href="/sitemap" className="inline-flex min-h-11 items-center">{t('legal.sitemap')}</a>
+        <a href={localePath('/privacy')} className="inline-flex min-h-11 items-center">{t('footer.privacy')}</a>
+        <a href={localePath('/terms')} className="inline-flex min-h-11 items-center">{t('footer.terms')}</a>
+        <a href={localePath('/accessibility')} className="inline-flex min-h-11 items-center">{t('legal.accessibilityTitle')}</a>
+        <a href={localePath('/sitemap')} className="inline-flex min-h-11 items-center">{t('legal.sitemap')}</a>
       </div>
     </AegovFooter>
   )

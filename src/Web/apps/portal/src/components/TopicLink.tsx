@@ -1,4 +1,4 @@
-import { useLocale, type Topic } from '@dsp/shared'
+import { useLocale, type Topic, localePath } from '@dsp/shared'
 import { LinkCard } from '@dsp/ui'
 import { CountUp } from './Motion'
 import { topicIcon } from './TopicIcon'
@@ -9,7 +9,7 @@ export function TopicLink({ topic }: { topic: Topic }) {
   const count = `${topic.serviceCount} ${t('home.servicesWord', { count: topic.serviceCount })}`
   return (
     <LinkCard
-      href={`/services?f.topic=${encodeURIComponent(topic.slug)}`}
+      href={localePath(`/services?f.topic=${encodeURIComponent(topic.slug)}`)}
       size="sm"
       icon={topicIcon(topic.icon)}
       title={

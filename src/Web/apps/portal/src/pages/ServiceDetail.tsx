@@ -1,5 +1,5 @@
 import { AegovAccordion, AegovAccordionItem, AegovBadge, AegovBreadcrumbs, AegovBreadcrumbsItem, AegovButton, AegovCallout, AegovLink } from '@aegov/designsystem-react'
-import { ApiError, ProblemAlert, draftsApi, referenceApi, useAsync, useLocale, useToast, type PublishedService, usePageTitle } from '@dsp/shared'
+import { ApiError, ProblemAlert, draftsApi, referenceApi, useAsync, useLocale, useToast, type PublishedService, usePageTitle, localePath } from '@dsp/shared'
 import { useAuth } from 'react-oidc-context'
 import {
   BuildingsIcon,
@@ -320,9 +320,9 @@ function ServiceBody({ service }: { service: PublishedService }) {
   return (
     <div className="pb-28 lg:pb-0 print:pb-0">
       <AegovBreadcrumbs key={topic?.slug ?? '-'} separator="chevron" className="print:hidden">
-        <AegovBreadcrumbsItem href="/">{t('nav.home')}</AegovBreadcrumbsItem>
-        <AegovBreadcrumbsItem href="/services">{t('nav.services')}</AegovBreadcrumbsItem>
-        {topic && <AegovBreadcrumbsItem href={`/services?f.topic=${encodeURIComponent(topic.slug)}`}>{l(topic.name)}</AegovBreadcrumbsItem>}
+        <AegovBreadcrumbsItem href={localePath('/')}>{t('nav.home')}</AegovBreadcrumbsItem>
+        <AegovBreadcrumbsItem href={localePath('/services')}>{t('nav.services')}</AegovBreadcrumbsItem>
+        {topic && <AegovBreadcrumbsItem href={localePath(`/services?f.topic=${encodeURIComponent(topic.slug)}`)}>{l(topic.name)}</AegovBreadcrumbsItem>}
         <AegovBreadcrumbsItem>{l(doc.name)}</AegovBreadcrumbsItem>
       </AegovBreadcrumbs>
       <header className="enter mt-6 print:mt-0">
@@ -618,7 +618,7 @@ export default function ServiceDetail() {
           links={errorLinks}
           linksTitle={t('notFound.helpful')}
           actions={
-            <AegovLink href="/services" appearance="solid" variant="primary">
+            <AegovLink href={localePath('/services')} appearance="solid" variant="primary">
               {t('nav.allServices')}
             </AegovLink>
           }

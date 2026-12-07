@@ -1,5 +1,5 @@
 import { AegovBadge, AegovButton, AegovLink } from '@aegov/designsystem-react'
-import { StatusBadge, getClaim, maskEmiratesId, useAsync, useLocale, useServerList, type ApplicationSummary } from '@dsp/shared'
+import { StatusBadge, getClaim, maskEmiratesId, useAsync, useLocale, useServerList, type ApplicationSummary, localePath } from '@dsp/shared'
 import { BuildingsIcon, CoinsIcon, DataTable, EditIcon, EmptyState, IconTile, IdCardIcon, LinkCard, Loadable, PageContainer, PageHeader, Panel, PlusIcon, RefreshIcon, Surface, TBody, THead, Td, Th, Tr, TrayIcon, WarningIcon, cn, useEnterOnce } from '@dsp/ui'
 import { useMemo } from 'react'
 import { useAuth } from 'react-oidc-context'
@@ -49,7 +49,7 @@ export default function MyApplications() {
         actions={
           !nothingAtAll &&
           !firstLoad && (
-            <AegovLink href="/services" appearance="solid" variant="primary">
+            <AegovLink href={localePath('/services')} appearance="solid" variant="primary">
               <PlusIcon className="size-5" />
               {t('applications.newApplication')}
             </AegovLink>
@@ -91,11 +91,11 @@ export default function MyApplications() {
                   </div>
                   <div className="w-full sm:w-auto">
                     {pay ? (
-                      <AegovLink href={`/applications/${a.id}#owed-action`} appearance="soft" variant="primary" size="sm">
+                      <AegovLink href={localePath(`/applications/${a.id}#owed-action`)} appearance="soft" variant="primary" size="sm">
                         {t('applications.pay')} {a.amountDue ? money(a.amountDue, a.currency) : ''}
                       </AegovLink>
                     ) : (
-                      <AegovLink href={`/applications/${a.id}/correct`} appearance="outline" variant="primary" size="sm">
+                      <AegovLink href={localePath(`/applications/${a.id}/correct`)} appearance="outline" variant="primary" size="sm">
                         {t('applications.correct')}
                       </AegovLink>
                     )}
@@ -112,7 +112,7 @@ export default function MyApplications() {
           icon={<TrayIcon weight="duotone" className="size-9" />}
           title={t('applications.empty')}
           actions={
-            <AegovLink href="/services" appearance="solid" variant="primary">
+            <AegovLink href={localePath('/services')} appearance="solid" variant="primary">
               {t('applications.browse')}
             </AegovLink>
           }
@@ -167,7 +167,7 @@ export default function MyApplications() {
                 {rows.map((a) => (
                   <li key={a.id}>
                     <LinkCard
-                      href={`/applications/${a.id}`}
+                      href={localePath(`/applications/${a.id}`)}
                       size="sm"
                       level={2}
                       title={l(a.serviceName)}
@@ -211,7 +211,7 @@ export default function MyApplications() {
                     {rows.map((a) => (
                       <Tr key={a.id}>
                         <Th scope="row" className="font-normal">
-                          <AegovLink href={`/applications/${a.id}`}>
+                          <AegovLink href={localePath(`/applications/${a.id}`)}>
                             <span dir="ltr">{a.referenceNumber}</span>
                           </AegovLink>
                         </Th>
@@ -230,7 +230,7 @@ export default function MyApplications() {
                         <Td className="whitespace-nowrap text-aeblack-600">{formatDateTime(a.submittedAt)}</Td>
                         <Td>
                           {a.actionRequired ? (
-                            <AegovLink href={a.actionRequired.type === 'Pay' ? `/applications/${a.id}#owed-action` : `/applications/${a.id}/correct`} appearance="soft" variant="primary" size="sm">
+                            <AegovLink href={localePath(a.actionRequired.type === 'Pay' ? `/applications/${a.id}#owed-action` : `/applications/${a.id}/correct`)} appearance="soft" variant="primary" size="sm">
                               {a.actionRequired.type === 'Pay' ? <CoinsIcon className="size-4" /> : <EditIcon className="size-4" />}
                               {a.actionRequired.type === 'Pay' ? t('applications.pay') : t('applications.correct')}
                             </AegovLink>

@@ -1,5 +1,5 @@
 import { AegovBreadcrumbs, AegovBreadcrumbsItem, AegovCallout, AegovLink } from '@aegov/designsystem-react'
-import { useLocale, AccessibilitySettings } from '@dsp/shared'
+import { useLocale, AccessibilitySettings, localePath } from '@dsp/shared'
 import { CheckIcon, ClockIcon, EmailIcon, Fact, PageContainer, PageHeader, Panel, PhoneIcon, Surface } from '@dsp/ui'
 import { useTopics } from '../catalog/hooks'
 
@@ -111,7 +111,7 @@ function Sitemap() {
             <ul className="flex flex-col gap-1">
               {g.links.map(([href, label]) => (
                 <li key={href}>
-                  <AegovLink href={href} isBold={false} extraClass="inline-flex min-h-10 items-center">
+                  <AegovLink href={localePath(href)} isBold={false} extraClass="inline-flex min-h-10 items-center">
                     {label}
                   </AegovLink>
                 </li>
@@ -125,7 +125,7 @@ function Sitemap() {
           <ul className="grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
             {topics.data!.map((tp) => (
               <li key={tp.slug}>
-                <AegovLink href={`/services?f.topic=${encodeURIComponent(tp.slug)}`} isBold={false} extraClass="inline-flex min-h-10 items-center">
+                <AegovLink href={localePath(`/services?f.topic=${encodeURIComponent(tp.slug)}`)} isBold={false} extraClass="inline-flex min-h-10 items-center">
                   {l(tp.name)}
                 </AegovLink>
               </li>
@@ -144,7 +144,7 @@ export default function Legal({ kind }: { kind: Kind }) {
   return (
     <PageContainer as="main" id="main-content" className="pt-4 pb-16">
       <AegovBreadcrumbs key={kind} separator="chevron">
-        <AegovBreadcrumbsItem href="/">{t('nav.home')}</AegovBreadcrumbsItem>
+        <AegovBreadcrumbsItem href={localePath('/')}>{t('nav.home')}</AegovBreadcrumbsItem>
         <AegovBreadcrumbsItem>{title}</AegovBreadcrumbsItem>
       </AegovBreadcrumbs>
       <PageHeader className="mt-6" title={title} lead={kind === 'sitemap' ? t('legal.sitemapLead') : t(`legal.${kind}Lead`)} />

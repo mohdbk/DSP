@@ -1,5 +1,5 @@
 import { AegovButton, AegovLink } from '@aegov/designsystem-react'
-import { useAsync, useLocale } from '@dsp/shared'
+import { useAsync, useLocale, localePath } from '@dsp/shared'
 import { ArrowEndIcon, CaretEndIcon, CaretStartIcon, PauseIcon, PlayIcon, cn, useReducedMotion } from '@dsp/ui'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTopics } from '../catalog/hooks'
@@ -152,7 +152,7 @@ export function HeroCarousel({ className, serviceCount }: { className?: string; 
                 {s.subtitle && <p className="hidden text-sm text-whitely-200 sm:block">{fill(l(s.subtitle))}</p>}
                 {s.cta && active && (
                   <div className="mt-1">
-                    <AegovLink href={s.cta.href} appearance="solid" variant="secondary" size="sm">
+                    <AegovLink href={localePath(s.cta.href)} appearance="solid" variant="secondary" size="sm">
                       {l(s.cta.label)}
                       <ArrowEndIcon className="size-4" />
                     </AegovLink>

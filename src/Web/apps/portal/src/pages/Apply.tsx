@@ -11,7 +11,7 @@ import {
   type ApplicationDraft,
   type CreateApplicationResponse,
   type PublishedService,
-  type ServiceDocumentItem, usePageTitle } from '@dsp/shared'
+  type ServiceDocumentItem, usePageTitle, localePath } from '@dsp/shared'
 import { ArrowEndIcon, ArrowStartIcon, ClockIcon, CoinsIcon, EditIcon, FileTextIcon, InlineEmpty, PageContainer, Panel, SchemaForm, SkeletonDetail, SuccessIcon, UploadIcon, WarningIcon, type RJSFSchema, type UiSchema } from '@dsp/ui'
 import { useEffect, useRef, useState } from 'react'
 import { useBlocker, useNavigate, useParams } from 'react-router'
@@ -340,7 +340,7 @@ function ApplyForm({ service, onDone }: { service: PublishedService; onDone: (ap
                 {t('apply.continueToReview')}
                 <ArrowEndIcon className="size-5" />
               </AegovButton>
-              <AegovLink href={`/services/${doc.slug}`} appearance="outline" variant="neutral-max" size="lg">
+              <AegovLink href={localePath(`/services/${doc.slug}`)} appearance="outline" variant="neutral-max" size="lg">
                 <ArrowStartIcon className="size-5" />
                 {t('common.back')}
               </AegovLink>
@@ -415,9 +415,9 @@ export default function Apply() {
   return (
     <PageContainer as="main" id="main-content" className="pt-4 pb-16">
       <AegovBreadcrumbs key={doc?.slug ?? '-'} separator="chevron">
-        <AegovBreadcrumbsItem href="/">{t('nav.home')}</AegovBreadcrumbsItem>
-        <AegovBreadcrumbsItem href="/services">{t('nav.services')}</AegovBreadcrumbsItem>
-        {doc && <AegovBreadcrumbsItem href={`/services/${doc.slug}`}>{l(doc.name)}</AegovBreadcrumbsItem>}
+        <AegovBreadcrumbsItem href={localePath('/')}>{t('nav.home')}</AegovBreadcrumbsItem>
+        <AegovBreadcrumbsItem href={localePath('/services')}>{t('nav.services')}</AegovBreadcrumbsItem>
+        {doc && <AegovBreadcrumbsItem href={localePath(`/services/${doc.slug}`)}>{l(doc.name)}</AegovBreadcrumbsItem>}
       </AegovBreadcrumbs>
       {loading && !service && <SkeletonDetail facts={0} />}
       <LoadProblem error={error} reload={reload} className="my-6" notFoundTitle={t('detail.serviceNotFound')} backHref={'/services'} backLabel={t('nav.allServices')} />
@@ -432,10 +432,10 @@ export default function Apply() {
                   {t('detail.notAvailable')}
                 </AegovCallout>
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-                  <AegovLink href={`/services/${doc.slug}`} appearance="outline" variant="neutral-max" size="lg">
+                  <AegovLink href={localePath(`/services/${doc.slug}`)} appearance="outline" variant="neutral-max" size="lg">
                     {t('apply.backToService')}
                   </AegovLink>
-                  <AegovLink href="/services">
+                  <AegovLink href={localePath('/services')}>
                     {t('nav.allServices')}
                     <ArrowEndIcon className="size-4" />
                   </AegovLink>

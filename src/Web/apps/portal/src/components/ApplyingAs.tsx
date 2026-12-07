@@ -1,5 +1,5 @@
 import { AegovCallout, AegovFormField, AegovLabel, AegovLink, AegovRadio, AegovRadioGroup, AegovSelect, AegovSelectOption } from '@aegov/designsystem-react'
-import { registryApi, useAsync, useLocale, type ServiceDocument } from '@dsp/shared'
+import { registryApi, useAsync, useLocale, type ServiceDocument, localePath } from '@dsp/shared'
 import { allEntities, allRecords } from '../lib/accountLists'
 import { BuildingsIcon, Panel } from '@dsp/ui'
 import { useEffect, useMemo } from 'react'
@@ -113,7 +113,7 @@ export function ApplyingAs({ doc, value, onChange, disabled }: { doc: ServiceDoc
         )}
         {showItems && holderItems.length === 0 && (
           <p className="text-sm text-aeblack-500">
-            {t('registryX.noMatchingRecords')} <AegovLink href="/licences">{t('registryX.recordsTitle')}</AegovLink>
+            {t('registryX.noMatchingRecords')} <AegovLink href={localePath('/licences')}>{t('registryX.recordsTitle')}</AegovLink>
           </p>
         )}
       </div>

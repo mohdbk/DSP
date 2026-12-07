@@ -1,5 +1,5 @@
 import { AegovAvatar, AegovButton, AegovDropdown, AegovHeader, AegovLink, AegovNavbar, AegovNavbarItem, AegovTooltip } from '@aegov/designsystem-react'
-import { LanguageSwitch, displayName, useLocale } from '@dsp/shared'
+import { LanguageSwitch, displayName, useLocale, localePath } from '@dsp/shared'
 import { AccessibilityIcon, ArrowStartIcon, BellIcon, SearchIcon, BrandLogo, BuildingsIcon, CertificateIcon, ChevronDownIcon, HomeIcon, IdCardIcon, SignOutIcon, SquaresIcon, UserIcon, TrayIcon, cn } from '@dsp/ui'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useAuth } from 'react-oidc-context'
@@ -86,13 +86,13 @@ function AccountArea({ placement = 'bar' }: { placement?: 'bar' | 'drawer' }) {
   if (!auth.isAuthenticated) {
     const active = pathname.startsWith('/sign-in') || pathname.startsWith('/dev/sign-in')
     return placement === 'drawer' ? (
-      <AegovLink href={signInHref} isBold={false} aria-current={active ? 'page' : undefined} extraClass={cn('flex min-h-12 items-center gap-3 rounded-lg px-3 text-lg no-underline!', active ? 'bg-primary-50 font-semibold text-primary-800!' : 'text-aeblack-800! hover:bg-aeblack-50')}>
+      <AegovLink href={localePath(signInHref)} isBold={false} aria-current={active ? 'page' : undefined} extraClass={cn('flex min-h-12 items-center gap-3 rounded-lg px-3 text-lg no-underline!', active ? 'bg-primary-50 font-semibold text-primary-800!' : 'text-aeblack-800! hover:bg-aeblack-50')}>
         <UserIcon className={cn('size-5', active ? 'text-primary-700' : 'text-aeblack-500')} weight={active ? 'fill' : 'regular'} />
         {t('signIn.header')}
       </AegovLink>
     ) : (
       <AegovNavbar key={active ? 'on' : 'off'} labelNav={t('signIn.header')} size="sm lg:base">
-        <AegovNavbarItem href={signInHref} isActive={active}>
+        <AegovNavbarItem href={localePath(signInHref)} isActive={active}>
           <span slot="icon-start">
             <UserIcon className="size-5" weight={active ? 'fill' : 'regular'} />
           </span>
@@ -123,7 +123,7 @@ function AccountArea({ placement = 'bar' }: { placement?: 'bar' | 'drawer' }) {
 function AccessibilityLink({ className, labelClassName }: { className?: string; labelClassName?: string }) {
   const { t } = useLocale()
   return (
-    <a href="/accessibility" className={className}>
+    <a href={localePath('/accessibility')} className={className}>
       <AccessibilityIcon aria-hidden="true" className="size-4" />
       <span className={labelClassName}>{t('a11y.button')}</span>
     </a>
@@ -223,13 +223,13 @@ export function PortalHeader() {
         {/* Navigation row (AEGOV's own layout): the active item's underline sits on the header's bottom edge. */}
         <div slot="navigation">
         <AegovNavbar key={navKey} labelNav={t('nav.main')} size="sm lg:base" gap="gap-2 lg:gap-3">
-          <AegovNavbarItem href="/" isActive={section === 'home'}>
+          <AegovNavbarItem href={localePath('/')} isActive={section === 'home'}>
             <span slot="icon-start">
               <HomeIcon className="size-5" weight={section === 'home' ? 'fill' : 'regular'} />
             </span>
             {t('nav.home')}
           </AegovNavbarItem>
-          <AegovNavbarItem href="/services" isActive={section === 'services'}>
+          <AegovNavbarItem href={localePath('/services')} isActive={section === 'services'}>
             <span slot="icon-start">
               <SquaresIcon className="size-5" weight={section === 'services' ? 'fill' : 'regular'} />
             </span>
@@ -241,7 +241,7 @@ export function PortalHeader() {
             </AegovDropdown>
           </AegovNavbarItem>
           {accountLinks.map(({ href, Icon, label }) => (
-            <AegovNavbarItem key={href} href={href} isActive={section === href}>
+            <AegovNavbarItem key={href} href={localePath(href)} isActive={section === href}>
               <span slot="icon-start">
                 <Icon className="size-5" weight={section === href ? 'fill' : 'regular'} />
               </span>
@@ -270,7 +270,7 @@ export function PortalHeader() {
                 ...(auth.isAuthenticated ? [{ href: '/notifications', label: t('nav.notifications'), Icon: BellIcon, active: pathname.startsWith('/notifications') }] : []),
               ].map(({ href, label, Icon, active }) => (
                 <li key={href}>
-                  <AegovLink href={href} isBold={false} aria-current={active ? 'page' : undefined} extraClass={cn(drawerRow, active ? 'bg-primary-50 font-semibold text-primary-800!' : 'text-aeblack-800! hover:bg-aeblack-50')}>
+                  <AegovLink href={localePath(href)} isBold={false} aria-current={active ? 'page' : undefined} extraClass={cn(drawerRow, active ? 'bg-primary-50 font-semibold text-primary-800!' : 'text-aeblack-800! hover:bg-aeblack-50')}>
                     <Icon className={cn('size-5', active ? 'text-primary-700' : 'text-aeblack-500')} weight={active ? 'fill' : 'regular'} />
                     {label}
                   </AegovLink>

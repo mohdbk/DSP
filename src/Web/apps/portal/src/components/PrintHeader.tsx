@@ -7,8 +7,9 @@ import { useLocation } from 'react-router'
  */
 export function PrintHeader() {
   const { t, formatDateTime } = useLocale()
-  const location = useLocation()
-  const address = `${window.location.origin}${location.pathname}`
+  useLocation() // re-render on navigation
+  // The real address, with its language (the router's path has none).
+  const address = `${window.location.origin}${window.location.pathname}`
   return (
     <div className="dsp-print-header hidden print:flex">
       <div>

@@ -9,7 +9,7 @@ import {
   useToast,
   type EntityType,
   type RegistryEntity,
-  type Representative, usePageTitle } from '@dsp/shared'
+  type Representative, usePageTitle, localePath } from '@dsp/shared'
 import {
   TransferIcon,
   BuildingsIcon,
@@ -313,8 +313,8 @@ export default function EntityDetail() {
   return (
     <PageContainer as="main" id="main-content" className="pt-4 pb-16">
       <AegovBreadcrumbs key={entity?.id ?? '-'} separator="chevron">
-        <AegovBreadcrumbsItem href="/">{t('nav.home')}</AegovBreadcrumbsItem>
-        <AegovBreadcrumbsItem href="/entities">{t('entitiesX.title')}</AegovBreadcrumbsItem>
+        <AegovBreadcrumbsItem href={localePath('/')}>{t('nav.home')}</AegovBreadcrumbsItem>
+        <AegovBreadcrumbsItem href={localePath('/entities')}>{t('entitiesX.title')}</AegovBreadcrumbsItem>
         {entity && <AegovBreadcrumbsItem>{l(entity.name)}</AegovBreadcrumbsItem>}
       </AegovBreadcrumbs>
       {loading && !entity && <SkeletonDetail />}
@@ -333,7 +333,7 @@ export default function EntityDetail() {
               </p>
               <h1 className="mt-3 text-h4 leading-tight font-bold tracking-tight text-balance text-aeblack-800 sm:text-h3">{l(entity.name)}</h1>
             </div>
-            <AegovLink href="/licences" appearance="outline" variant="primary" size="sm">
+            <AegovLink href={localePath('/licences')} appearance="outline" variant="primary" size="sm">
               <SealCheckIcon className="size-4" />
               {t('registryX.viewRecords')}
             </AegovLink>

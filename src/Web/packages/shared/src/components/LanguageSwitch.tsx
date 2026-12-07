@@ -1,6 +1,7 @@
 import { AegovButton, AegovDropdown } from '@aegov/designsystem-react'
 import { CheckIcon, ChevronDownIcon, GlobeIcon, cn } from '@dsp/ui'
 import { useLocale } from '../i18n/useLocale'
+import { appPath, isPathLanguageEnabled, localePath } from '../routing/pathLanguage'
 
 /**
  * Language switcher built from the database-managed language list.
@@ -17,7 +18,7 @@ export function LanguageSwitch({ className, variant = 'menu' }: { className?: st
     const other = others[0]
     return (
       <a
-        href={typeof window === 'undefined' ? '#' : window.location.pathname + window.location.search}
+        href={typeof window === 'undefined' ? '#' : isPathLanguageEnabled() ? localePath(appPath() + window.location.search, other.code) : window.location.pathname + window.location.search}
         hrefLang={other.code}
         lang={other.code}
         className={cn('inline-flex h-5 items-center gap-2 text-sm! text-aeblack-100! focus-visible:text-aeblack-800! no-underline', className)}

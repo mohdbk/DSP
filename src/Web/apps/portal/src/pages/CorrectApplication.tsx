@@ -1,5 +1,5 @@
 import { AegovBreadcrumbs, AegovBreadcrumbsItem, AegovButton, AegovCallout, AegovLink } from '@aegov/designsystem-react'
-import { ApiError, ProblemAlert, applicationsApi, formParts, isEntityRegistrationData, problemToErrorSchema, useAsync, useLocale, useToast, type ApplicationDetail, type EntityRegistrationData, usePageTitle } from '@dsp/shared'
+import { ApiError, ProblemAlert, applicationsApi, formParts, isEntityRegistrationData, problemToErrorSchema, useAsync, useLocale, useToast, type ApplicationDetail, type EntityRegistrationData, usePageTitle, localePath } from '@dsp/shared'
 import { RulesNotMet, useSubmissionRules } from '../components/RulesNotMet'
 import { PageHeader, Panel, SchemaForm, SkeletonDetail, UploadIcon, type RJSFSchema, type UiSchema } from '@dsp/ui'
 import { useState } from 'react'
@@ -112,7 +112,7 @@ function CorrectForm({ app }: { app: ApplicationDetail }) {
           <AegovButton type="submit" size="lg" isLoading={busy}>
             {t('apply.resubmit')}
           </AegovButton>
-          <AegovLink href={`/applications/${app.id}`} appearance="outline" variant="neutral-max" size="lg">
+          <AegovLink href={localePath(`/applications/${app.id}`)} appearance="outline" variant="neutral-max" size="lg">
             {t('common.cancel')}
           </AegovLink>
         </div>
@@ -146,7 +146,7 @@ function CorrectRegistration({ app, data }: { app: ApplicationDetail; data: Enti
           error={error}
           submitLabel={t('apply.resubmit')}
           actions={
-            <AegovLink href={`/applications/${app.id}`} appearance="outline" variant="neutral-max" size="lg">
+            <AegovLink href={localePath(`/applications/${app.id}`)} appearance="outline" variant="neutral-max" size="lg">
               {t('common.cancel')}
             </AegovLink>
           }
@@ -183,8 +183,8 @@ export default function CorrectApplication() {
   return (
     <main id="main-content" className="aegov-container pt-4 pb-16">
       <AegovBreadcrumbs key={app?.id ?? '-'} separator="chevron">
-        <AegovBreadcrumbsItem href="/applications">{t('nav.myApplications')}</AegovBreadcrumbsItem>
-        {app && <AegovBreadcrumbsItem href={`/applications/${app.id}`}>{app.referenceNumber}</AegovBreadcrumbsItem>}
+        <AegovBreadcrumbsItem href={localePath('/applications')}>{t('nav.myApplications')}</AegovBreadcrumbsItem>
+        {app && <AegovBreadcrumbsItem href={localePath(`/applications/${app.id}`)}>{app.referenceNumber}</AegovBreadcrumbsItem>}
       </AegovBreadcrumbs>
       {loading && !app && <SkeletonDetail facts={0} />}
       <LoadProblem error={error} reload={reload} notFoundTitle={t('details.notFoundTitle')} backHref={'/applications'} backLabel={t('nav.myApplications')} />
@@ -197,7 +197,7 @@ export default function CorrectApplication() {
             <AegovCallout variant="info" className="block">
               <p>{t(`status.${app.status}`)}</p>
               <div slot="actions">
-                <AegovLink href={`/applications/${app.id}`}>{t('apply.goToApplication')}</AegovLink>
+                <AegovLink href={localePath(`/applications/${app.id}`)}>{t('apply.goToApplication')}</AegovLink>
               </div>
             </AegovCallout>
           )}

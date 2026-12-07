@@ -1,7 +1,7 @@
-import { PageTitleProvider, useLocale, type PageTitleRoutes } from '@dsp/shared'
+import { PageTitleProvider, localePath, useLocale, type PageTitleRoutes } from '@dsp/shared'
 import { PageContainer, SkeletonDetail } from '@dsp/ui'
 import { Suspense, useEffect } from 'react'
-import { Outlet, ScrollRestoration } from 'react-router'
+import { Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { PageFeedback } from './PageFeedback'
 import { PortalFooter } from './PortalFooter'
 import { PortalHeader } from './PortalHeader'
@@ -89,9 +89,35 @@ const TITLES: PageTitleRoutes = [
   ['*', 'pageTitle.notFound'],
 ]
 
+/**
+ * `<link rel="alternate" hreflang>` for every enabled language, plus `x-default` (the address without a language, which
+ * sends each visitor to their own), so search engines index the page in each language (roadmap 4b).
+ */
+function useLanguageAlternates() {
+  const { languages } = useLocale()
+  const { pathname, search } = useLocation()
+  useEffect(() => {
+    const origin = window.location.origin
+    const links = [
+      ...languages.map((l) => ({ hreflang: l.code, href: origin + localePath(pathname + search, l.code) })),
+      { hreflang: 'x-default', href: origin + pathname + search },
+    ].map(({ hreflang, href }) => {
+      const link = document.createElement('link')
+      link.rel = 'alternate'
+      link.hreflang = hreflang
+      link.href = href
+      link.dataset.dsp = 'alternate'
+      document.head.appendChild(link)
+      return link
+    })
+    return () => links.forEach((l) => l.remove())
+  }, [languages, pathname, search])
+}
+
 export function PortalLayout() {
   const { t } = useLocale()
   useStickyHeaderOffset()
+  useLanguageAlternates()
   return (
     <PageTitleProvider routes={TITLES}>
     <div className="flex min-h-screen flex-col bg-whitely-200 print:bg-whitely-50">

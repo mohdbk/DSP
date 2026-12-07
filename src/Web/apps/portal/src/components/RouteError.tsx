@@ -1,5 +1,5 @@
 import { AegovButton, AegovLink } from '@aegov/designsystem-react'
-import { formatPageTitle, useLocale } from '@dsp/shared'
+import { formatPageTitle, useLocale, localePath } from '@dsp/shared'
 import { ErrorPage, PageContainer, WarningIcon } from '@dsp/ui'
 import { useErrorLinks } from './errorLinks'
 import { useEffect } from 'react'
@@ -30,7 +30,7 @@ export function RouteError() {
         actions={
           <>
             <AegovButton onAegovButtonClick={() => window.location.reload()}>{t('common.reload')}</AegovButton>
-            <AegovLink href="/" appearance="outline" variant="neutral-max">
+            <AegovLink href={localePath('/')} appearance="outline" variant="neutral-max">
               {t('common.goHome')}
             </AegovLink>
           </>

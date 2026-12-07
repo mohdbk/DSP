@@ -1,5 +1,5 @@
 import { AegovBreadcrumbs, AegovBreadcrumbsItem, AegovButton, AegovCallout, AegovLink, AegovTimeline, AegovTimelineStep } from '@aegov/designsystem-react'
-import { registryApi, useAsync, useLocale, usePageTitle, useToast } from '@dsp/shared'
+import { registryApi, useAsync, useLocale, usePageTitle, useToast, localePath } from '@dsp/shared'
 import { BuildingsIcon, CalendarIcon, CheckIcon, ClockIcon, DescriptionList, Fact, FactGrid, FileTextIcon, InfoIcon, InlineEmpty, LinkIcon, ListChecksIcon, PageContainer, Panel, QueueIcon, SealCheckIcon, SkeletonDetail, UserIcon } from '@dsp/ui'
 import { useParams } from 'react-router'
 import { ItemStatusBadge } from '../lib/registry'
@@ -18,8 +18,8 @@ export default function LicenceDetail() {
   return (
     <PageContainer as="main" id="main-content" className="pt-4 pb-16">
       <AegovBreadcrumbs key={item?.id ?? '-'} separator="chevron">
-        <AegovBreadcrumbsItem href="/">{t('nav.home')}</AegovBreadcrumbsItem>
-        <AegovBreadcrumbsItem href="/licences">{t('registryX.recordsTitle')}</AegovBreadcrumbsItem>
+        <AegovBreadcrumbsItem href={localePath('/')}>{t('nav.home')}</AegovBreadcrumbsItem>
+        <AegovBreadcrumbsItem href={localePath('/licences')}>{t('registryX.recordsTitle')}</AegovBreadcrumbsItem>
         {item && <AegovBreadcrumbsItem>{item.number}</AegovBreadcrumbsItem>}
       </AegovBreadcrumbs>
       {loading && !item && <SkeletonDetail />}
@@ -40,7 +40,7 @@ export default function LicenceDetail() {
             <Fact label={t('registryX.issuedOn')} icon={CalendarIcon}>{formatDate(item.issuedAt)}</Fact>
             <Fact label={t('registryX.heldBy')} icon={item.holder.kind === 'Entity' ? BuildingsIcon : UserIcon} valueKey={item.holder.id}>
               {item.holder.kind === 'Entity' ? (
-                <AegovLink href={`/entities/${item.holder.id}`}>{l(item.holder.name)}</AegovLink>
+                <AegovLink href={localePath(`/entities/${item.holder.id}`)}>{l(item.holder.name)}</AegovLink>
               ) : (
                 t('registryX.heldByMe')
               )}
@@ -67,7 +67,7 @@ export default function LicenceDetail() {
                 <Panel title={t('registryX.related')} id="related" icon={LinkIcon}>
                   {item.parentItemId && (
                     <p className="mb-4">
-                      <AegovLink href={`/licences/${item.parentItemId}`}>{t('registryX.viewParent')}</AegovLink>
+                      <AegovLink href={localePath(`/licences/${item.parentItemId}`)}>{t('registryX.viewParent')}</AegovLink>
                     </p>
                   )}
                   {item.children.length > 0 && (
@@ -77,7 +77,7 @@ export default function LicenceDetail() {
                         {item.children.map((c) => (
                           <li key={c.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
                             <span>
-                              <AegovLink href={`/licences/${c.id}`}>
+                              <AegovLink href={localePath(`/licences/${c.id}`)}>
                                 <span dir="ltr">{c.number}</span>
                               </AegovLink>
                               <span className="ms-2 text-sm text-aeblack-500">{l(c.typeName)}</span>
@@ -101,7 +101,7 @@ export default function LicenceDetail() {
                     { term: t('registryX.validUntil'), value: item.expiresAt ? formatDate(item.expiresAt) : t('registryX.noExpiry') },
                     ...(item.holder.entityVersion ? [{ term: t('registryX.profileVersion'), value: item.holder.entityVersion }] : []),
                     ...(item.sourceApplicationId
-                      ? [{ term: t('registryX.fromApplication'), value: <AegovLink href={`/applications/${item.sourceApplicationId}`}>{t('registryX.viewApplication')}</AegovLink> }]
+                      ? [{ term: t('registryX.fromApplication'), value: <AegovLink href={localePath(`/applications/${item.sourceApplicationId}`)}>{t('registryX.viewApplication')}</AegovLink> }]
                       : []),
                   ]}
                 />
@@ -158,7 +158,7 @@ function VerificationPanel({ code }: { code: string }) {
           <LinkIcon className="size-4" />
           {t('verifyX.copyLink')}
         </AegovButton>
-        <AegovLink href={`/verify/${code}`}>{t('verifyX.openVerify')}</AegovLink>
+        <AegovLink href={localePath(`/verify/${code}`)}>{t('verifyX.openVerify')}</AegovLink>
       </div>
     </Panel>
   )

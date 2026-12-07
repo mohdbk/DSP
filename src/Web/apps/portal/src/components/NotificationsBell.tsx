@@ -1,5 +1,5 @@
 import { AegovBadge, AegovButton, AegovLink, AegovPopover } from '@aegov/designsystem-react'
-import { listQuery, notificationsApi, useAsync, useLocale, type NotificationItem } from '@dsp/shared'
+import { listQuery, notificationsApi, useAsync, useLocale, type NotificationItem, localePath } from '@dsp/shared'
 import { BellIcon, Skeleton, cn } from '@dsp/ui'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { dayGroup, listNotifications, unreadOf } from '../lib/notifications'
@@ -67,7 +67,7 @@ export function NotificationsBell({ className }: { className?: string }) {
           {list.map((n) => (
             <li key={n.id} data-row>
               <AegovLink
-                href={n.applicationId ? `/applications/${n.applicationId}` : '/notifications'}
+                href={localePath(n.applicationId ? `/applications/${n.applicationId}` : '/notifications')}
                 isBold={false}
                 onAegovLinkClick={() => open(n)}
                 extraClass={cn('flex! items-start gap-3 rounded-lg px-2 py-2.5 text-aeblack-800! no-underline! hover:bg-aeblack-50', !n.readAt && 'bg-primary-50/40')}
@@ -151,7 +151,7 @@ export function NotificationsBell({ className }: { className?: string }) {
           )}
         </div>
         <div className="border-t border-aeblack-100 pt-2.5">
-          <AegovLink href="/notifications" onAegovLinkClick={() => void popover.current?.closePopover()}>
+          <AegovLink href={localePath('/notifications')} onAegovLinkClick={() => void popover.current?.closePopover()}>
             {t('notifications.viewAll')}
           </AegovLink>
         </div>

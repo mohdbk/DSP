@@ -16,7 +16,9 @@
   if (s.motion === 'reduce') html.setAttribute('data-motion', 'reduce')
   if (s.textSize === 'lg' || s.textSize === 'xl') html.setAttribute('data-text-size', s.textSize)
   try {
-    var lang = window.localStorage.getItem('dsp.portal.lang')
+    // The language in the address wins (/ar/…), then the remembered one; the app applies the full rules once it boots.
+    var fromPath = /^\/([a-z]{2,3})(\/|$)/i.exec(window.location.pathname)
+    var lang = fromPath ? fromPath[1].toLowerCase() : window.localStorage.getItem('dsp.portal.lang')
     if (lang === 'ar') {
       html.setAttribute('lang', 'ar')
       html.setAttribute('dir', 'rtl')

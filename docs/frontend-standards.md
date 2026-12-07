@@ -43,6 +43,10 @@ We follow the UAE Design System (AEGOV 4.x) usage rules (MCP resource `aegov://g
 - Labels: verb first, ≤ 4 words, sentence case, British English ("Submit application", not "SUBMIT").
 - Loading: keep the label, show a spinner (`isPending`), don't disable silently.
 - Links navigate, buttons act.
+- Portal links carry the language (`/en/…`, `/ar/…`): write raw links as `href={localePath('/services')}` (AEGOV links,
+  `<a>`); `navigate('/x')`, `<Navigate>` and `useLocation()` stay language-free, because the router runs on a stand-in
+  window that hides the prefix (`packages/shared/src/routing/pathLanguage.ts`). Keep link data (`href:` in arrays) without
+  the language and wrap it where it is rendered.
 
 **Forms**
 - Validate on blur, change and submit — never on every keystroke. On a failed submit, focus the first invalid field and show an error summary.

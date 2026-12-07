@@ -20,8 +20,7 @@ import {
   type ApplicationStatus,
   type DecisionReason,
   type DocumentInfo,
-  type Payment,
-} from '@dsp/shared'
+  type Payment, localePath } from '@dsp/shared'
 import { ActionCard, ArrowEndIcon, Fact, FactGrid, InlineEmpty, Panel, CalendarIcon, CheckIcon, ClockIcon, CloseIcon, CoinsIcon, CreditCardIcon, DescriptionList, EditIcon, FileIcon, FileTextIcon, InfoIcon, ListChecksIcon, PageContainer, PhoneIcon, ProhibitIcon, QuestionIcon, RefreshIcon, SkeletonDetail, WarningIcon, cn } from '@dsp/ui'
 import { useEffect, useState } from 'react'
 import { useAuth } from 'react-oidc-context'
@@ -171,8 +170,8 @@ export default function ApplicationDetail() {
       <div>
         <PageContainer className="pt-5 pb-6">
           <AegovBreadcrumbs key={app?.id ?? '-'} separator="chevron">
-            <AegovBreadcrumbsItem href="/">{t('nav.home')}</AegovBreadcrumbsItem>
-            <AegovBreadcrumbsItem href="/applications">{t('nav.myApplications')}</AegovBreadcrumbsItem>
+            <AegovBreadcrumbsItem href={localePath('/')}>{t('nav.home')}</AegovBreadcrumbsItem>
+            <AegovBreadcrumbsItem href={localePath('/applications')}>{t('nav.myApplications')}</AegovBreadcrumbsItem>
             {app && <AegovBreadcrumbsItem>{app.referenceNumber}</AegovBreadcrumbsItem>}
           </AegovBreadcrumbs>
           {app && (
@@ -251,7 +250,7 @@ export default function ApplicationDetail() {
                 title={t('details.correctionRequired')}
                 action={
                   canManage ? (
-                    <AegovLink href={`/applications/${app.id}/correct`} appearance="solid" variant="primary" size="lg">
+                    <AegovLink href={localePath(`/applications/${app.id}/correct`)} appearance="solid" variant="primary" size="lg">
                       <EditIcon className="size-5" />
                       {t('details.correctAndResubmit')}
                     </AegovLink>
@@ -323,9 +322,9 @@ export default function ApplicationDetail() {
                     columns={1}
                     items={[
                       { term: t('applications.submitted'), value: formatDateTime(app.submittedAt) },
-                      ...(app.onBehalfOf ? [{ term: t('registryX.appliedFor'), value: <AegovLink href={`/entities/${app.onBehalfOf.organizationId}`}>{l(app.onBehalfOf.name)}</AegovLink> }] : []),
+                      ...(app.onBehalfOf ? [{ term: t('registryX.appliedFor'), value: <AegovLink href={localePath(`/entities/${app.onBehalfOf.organizationId}`)}>{l(app.onBehalfOf.name)}</AegovLink> }] : []),
                       ...(app.submittedBy ? [{ term: t('registryX.submittedBy'), value: l(app.submittedBy) }] : []),
-                      ...(app.subjectItem ? [{ term: t('registryX.aboutItem'), value: <AegovLink href={`/licences/${app.subjectItem.itemId}`}><span dir="ltr">{app.subjectItem.number}</span></AegovLink> }] : []),
+                      ...(app.subjectItem ? [{ term: t('registryX.aboutItem'), value: <AegovLink href={localePath(`/licences/${app.subjectItem.itemId}`)}><span dir="ltr">{app.subjectItem.number}</span></AegovLink> }] : []),
                     ]}
                   />
                   {canCancel && (
@@ -385,7 +384,7 @@ export default function ApplicationDetail() {
                 className={cn('pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-aeblack-100 bg-whitely-50 p-4 transition-transform duration-200 ease-out lg:hidden', actionInView && 'translate-y-full')}
               >
                 {mustCorrect ? (
-                  <AegovLink href={`/applications/${app.id}/correct`} appearance="solid" variant="primary" className="flex w-full justify-center">
+                  <AegovLink href={localePath(`/applications/${app.id}/correct`)} appearance="solid" variant="primary" className="flex w-full justify-center">
                     <EditIcon className="size-5" />
                     {t('details.correctAndResubmit')}
                   </AegovLink>

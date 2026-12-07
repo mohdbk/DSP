@@ -1,5 +1,5 @@
 import { AegovLink } from '@aegov/designsystem-react'
-import { useLocale, type ServiceDocument } from '@dsp/shared'
+import { useLocale, type ServiceDocument, localePath } from '@dsp/shared'
 import { ArrowEndIcon, ArrowUpEndIcon } from '@dsp/ui'
 
 /** Where an external service continues: its configured platform name, else the address's domain. */
@@ -23,7 +23,7 @@ export function StartServiceLink({ doc, size = 'base', full = false, hasDraft = 
   if (!href) return null
   return (
     <AegovLink
-      href={href}
+      href={localePath(href)}
       target={external ? '_blank' : undefined}
       rel={external ? 'noopener noreferrer' : undefined}
       appearance="solid"

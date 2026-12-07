@@ -191,19 +191,28 @@ Requested 2026-12-07. One consistent way to check data and explain problems, in 
   screen-reader announcements.
 - A request body that does not match the endpoint (e.g. a missing wrapper object) returns 500 today; it should be a
   400 that says what was expected.
+- Found while testing 4b: an AEGOV text field reports its value to the form on blur, so text typed and not yet left is
+  lost when the language is switched; and validation messages already shown stay in the old language after a switch
+  (they are translated once, when shown).
 - An audit of every form and action in both apps against the above.
 
-### 4b. Language in the address (to do)
+### 4b. Language in the address — done 2026-12-07
 
-Requested 2026-12-07. The portal's language is part of every link: `/en/services/…` and `/ar/services/…`, so a shared
-link opens in the language it was copied in and search engines index both languages.
+The portal's language is part of every address: `/en/services/…` and `/ar/services/…`.
 
-- A visit to an address without a language goes to the remembered language (saved on the device when the visitor
-  switches), otherwise the browser's preferred language, otherwise the default from the language settings.
-- Switching language keeps the visitor on the same page (`/en/x` ↔ `/ar/x`) and remembers the choice for next time.
-- Old links without a language keep working (redirect); `<html lang dir>`, `hreflang` alternates and the sitemap
-  follow the address. Languages come from the database settings, so a third language works without code changes.
-- Decide whether the back office follows (it has no public links; it may keep the remembered choice only).
+- ✅ An address without a language (old links, typed addresses, links in emails) goes to the remembered language (saved
+  when the visitor switches), else the browser's, else the default from the language settings; query and anchor are
+  kept. The identity provider's return address (`/auth/callback`) stays as it is.
+- ✅ Switching language rewrites the prefix on the same page and history entry, without re-mounting it (a half-filled
+  form keeps its data); back/forward to an address in another language switches to it.
+- ✅ Every raw link carries the language (`localePath()`); the top-bar switch links to the same page in the other language
+  (`hreflang`). `<html lang dir>` follows the address (also before first paint), and each page has `<link rel=alternate
+  hreflang>` for every enabled language plus `x-default`. Printed pages show the address with its language. Languages
+  come from the database settings, so a third language works without code changes.
+- How: React Router runs on a stand-in `window` whose `location` hides the prefix and whose `history` adds it
+  (`packages/shared/src/routing/pathLanguage.ts`), so routes, `navigate()` and sign-in return paths stay language-free.
+- Back office: keeps the remembered choice only (no public links to share or index).
+- Not done: an XML sitemap for search engines (the portal has none yet; the human sitemap page exists).
 
 ### 5. Housekeeping
 

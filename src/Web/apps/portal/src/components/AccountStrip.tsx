@@ -1,5 +1,5 @@
 import { AegovLink } from '@aegov/designsystem-react'
-import { StatusBadge, fetchList, listQuery, useAsync, useLocale, type ApplicationDraftSummary, type ApplicationSummary, type Certificate } from '@dsp/shared'
+import { StatusBadge, fetchList, listQuery, useAsync, useLocale, type ApplicationDraftSummary, type ApplicationSummary, type Certificate, localePath } from '@dsp/shared'
 import { ArrowEndIcon, CertificateIcon, CoinsIcon, EditIcon, FileTextIcon, LinkRow, Loadable, PageContainer, Panel, TrayIcon } from '@dsp/ui'
 import { useAuth } from 'react-oidc-context'
 import { placeholderApplications } from '../lib/accountPlaceholders'
@@ -60,7 +60,7 @@ function Strip({ data }: { data: AccountSnapshot }) {
         id="account-strip"
         title={t('accountStrip.title')}
         action={
-          <AegovLink href="/applications">
+          <AegovLink href={localePath('/applications')}>
             {t('nav.myApplications')}
             <ArrowEndIcon className="size-4" />
           </AegovLink>
@@ -78,7 +78,7 @@ function Strip({ data }: { data: AccountSnapshot }) {
                   return (
                     <li key={a.id} className="min-w-0">
                       <LinkRow
-                        href={pay ? `/applications/${a.id}#owed-action` : `/applications/${a.id}/correct`}
+                        href={localePath(pay ? `/applications/${a.id}#owed-action` : `/applications/${a.id}/correct`)}
                         icon={pay ? CoinsIcon : EditIcon}
                         value={
                           <>
@@ -111,7 +111,7 @@ function Strip({ data }: { data: AccountSnapshot }) {
                 {data.recent.map((a) => (
                   <li key={a.id} className="min-w-0">
                     <LinkRow
-                      href={`/applications/${a.id}`}
+                      href={localePath(`/applications/${a.id}`)}
                       icon={TrayIcon}
                       value={
                         <span className="flex min-w-0 items-center justify-between gap-3 font-normal">
@@ -137,7 +137,7 @@ function Strip({ data }: { data: AccountSnapshot }) {
                     {data.drafts.map((d) => (
                       <li key={d.serviceId} className="min-w-0">
                         <LinkRow
-                            href={`/services/${d.serviceId}/apply`}
+                            href={localePath(`/services/${d.serviceId}/apply`)}
                             icon={FileTextIcon}
                             value={
                               <span className="flex min-w-0 items-center justify-between gap-3 font-normal">
@@ -152,7 +152,7 @@ function Strip({ data }: { data: AccountSnapshot }) {
                 </>
               )}
               {data.certificate && (
-                <LinkRow href="/certificates" icon={CertificateIcon} label={t('accountStrip.latestCertificate')} value={<span className="block truncate">{l(data.certificate.title)}</span>} />
+                <LinkRow href={localePath('/certificates')} icon={CertificateIcon} label={t('accountStrip.latestCertificate')} value={<span className="block truncate">{l(data.certificate.title)}</span>} />
               )}
             </section>
           )}

@@ -3,6 +3,7 @@ import { AuthContext, type AuthContextProps } from 'react-oidc-context'
 import { useNavigate } from 'react-router'
 import { configureApi } from '../api/client'
 import { DEV_SIGN_IN_PATH, readToken, subscribeToken, toUser, writeToken } from './devAuthCore'
+import { appPath } from '../routing/pathLanguage'
 import type { SigninState } from './oidc'
 
 /**
@@ -16,7 +17,7 @@ export function DevAuthProvider({ storageKey, children }: { storageKey: string; 
     const user = token ? toUser(token) : null
     configureApi({ getAccessToken: async () => (user ? token : null) })
     const signin = async (args?: { state?: unknown }) => {
-      const returnTo = (args?.state as SigninState | undefined)?.returnTo ?? window.location.pathname + window.location.search
+      const returnTo = (args?.state as SigninState | undefined)?.returnTo ?? appPath() + window.location.search
       navigate(`${DEV_SIGN_IN_PATH}?returnTo=${encodeURIComponent(returnTo)}`)
     }
     const signout = async () => {

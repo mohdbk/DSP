@@ -1,5 +1,5 @@
 import { AegovBadge } from '@aegov/designsystem-react'
-import { useLocale, type ServiceSummary } from '@dsp/shared'
+import { useLocale, type ServiceSummary, localePath } from '@dsp/shared'
 import { ClockIcon, CoinsIcon, LinkCard, SparkleIcon } from '@dsp/ui'
 import { useServiceFormat } from '../catalog/format'
 import { topicIcon } from './TopicIcon'
@@ -32,7 +32,7 @@ function Meta({ service, topic }: { service: ServiceSummary; topic?: boolean }) 
  */
 export function ServiceCard({ service, featured }: { service: ServiceSummary; featured?: boolean }) {
   const { l, t } = useLocale()
-  const href = `/services/${service.slug}`
+  const href = localePath(`/services/${service.slug}`)
 
   if (featured) {
     return (
@@ -65,5 +65,5 @@ export function ServiceCard({ service, featured }: { service: ServiceSummary; fe
 /** Compact row: icon chip, title, topic · time · fee, arrow. */
 export function ServiceRow({ service }: { service: ServiceSummary }) {
   const { l } = useLocale()
-  return <LinkCard href={`/services/${service.slug}`} size="sm" icon={topicIcon(service.icon)} title={l(service.name)} meta={<Meta service={service} topic />} />
+  return <LinkCard href={localePath(`/services/${service.slug}`)} size="sm" icon={topicIcon(service.icon)} title={l(service.name)} meta={<Meta service={service} topic />} />
 }

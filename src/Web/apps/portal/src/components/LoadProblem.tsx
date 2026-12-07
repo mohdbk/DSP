@@ -1,5 +1,5 @@
 import { AegovButton, AegovLink } from '@aegov/designsystem-react'
-import { ApiError, ProblemAlert, useLocale, usePageTitle } from '@dsp/shared'
+import { ApiError, ProblemAlert, useLocale, usePageTitle, localePath } from '@dsp/shared'
 import { CompassIcon, ErrorPage } from '@dsp/ui'
 import { useErrorLinks } from './errorLinks'
 
@@ -33,7 +33,7 @@ export function LoadProblem({ error, reload, notFoundTitle, notFoundText, backHr
         links={links}
         linksTitle={t('notFound.helpful')}
         actions={
-          <AegovLink href={backHref} appearance="solid" variant="primary">
+          <AegovLink href={localePath(backHref)} appearance="solid" variant="primary">
             {backLabel}
           </AegovLink>
         }

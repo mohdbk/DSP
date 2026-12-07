@@ -1,5 +1,5 @@
 import { AegovBreadcrumbs, AegovBreadcrumbsItem, AegovButton, AegovCallout, AegovLink } from '@aegov/designsystem-react'
-import { ProblemAlert, applicationsApi, catalogApi, useAsync, useLocale, type CreateApplicationResponse, type ServiceDocumentItem } from '@dsp/shared'
+import { ProblemAlert, applicationsApi, catalogApi, useAsync, useLocale, type CreateApplicationResponse, type ServiceDocumentItem, localePath } from '@dsp/shared'
 import { SuccessIcon, PageContainer, PageHeader, SkeletonDetail } from '@dsp/ui'
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
@@ -32,7 +32,7 @@ export default function RegisterEntityPage() {
   return (
     <PageContainer as="main" id="main-content" className="pt-4 pb-16">
       <AegovBreadcrumbs separator="chevron">
-        <AegovBreadcrumbsItem href="/entities">{t('entitiesX.title')}</AegovBreadcrumbsItem>
+        <AegovBreadcrumbsItem href={localePath('/entities')}>{t('entitiesX.title')}</AegovBreadcrumbsItem>
         <AegovBreadcrumbsItem>{t('entityRegX.breadcrumb')}</AegovBreadcrumbsItem>
       </AegovBreadcrumbs>
       {loading && <SkeletonDetail facts={0} aside={false} />}
@@ -46,7 +46,7 @@ export default function RegisterEntityPage() {
         <AegovCallout variant="info" className="mt-6 block">
           <p>{t('entityRegX.directRegistration')}</p>
           <div slot="actions">
-            <AegovLink href="/entities">{t('entitiesX.title')}</AegovLink>
+            <AegovLink href={localePath('/entities')}>{t('entitiesX.title')}</AegovLink>
           </div>
         </AegovCallout>
       )}
@@ -62,7 +62,7 @@ export default function RegisterEntityPage() {
             {done.failed.length > 0 && <p>{t('apply.uploadFailedText', { ref: done.app.referenceNumber, docs: formatList(done.failed.map((d) => l(d.name))) })}</p>}
             <div slot="actions" className="flex flex-wrap gap-3">
               <AegovButton onAegovButtonClick={() => navigate(`/applications/${done.app.id}`)}>{t('apply.goToApplication')}</AegovButton>
-              <AegovLink href="/entities">{t('entitiesX.title')}</AegovLink>
+              <AegovLink href={localePath('/entities')}>{t('entitiesX.title')}</AegovLink>
             </div>
           </AegovCallout>
         </div>
@@ -79,7 +79,7 @@ export default function RegisterEntityPage() {
             error={error}
             submitLabel={busy ? t('apply.submitting') : t('entityRegX.submit')}
             actions={
-              <AegovLink href="/entities" appearance="outline" variant="neutral-max" size="lg">
+              <AegovLink href={localePath('/entities')} appearance="outline" variant="neutral-max" size="lg">
                 {t('common.cancel')}
               </AegovLink>
             }

@@ -12,7 +12,8 @@ export const SHARED_NAMESPACE = 'shared'
 /** Bundled fallback strings (src/Web/locales/shared/{lang}.json). */
 const sharedLocales: Record<string, Resource> = { ar: sharedAr, en: sharedEn }
 
-function initialLanguage(storageKey: string): string {
+/** The remembered language (saved on this device when the visitor switches), else the browser's, else the default. */
+export function preferredLanguage(storageKey: string): string {
   const { languages, default: def } = getLanguageConfig()
   const codes = languages.map((l) => l.code)
   try {
@@ -32,7 +33,7 @@ function initialLanguage(storageKey: string): string {
  * Missing keys fall back to the default language, then English. Keeps <html lang dir> in sync.
  * Call after `loadLanguageConfig()`.
  */
-export function initI18n(options: { namespace: string; locales: Record<string, Resource>; storageKey: string; titleKey?: string }) {
+export function initI18n(options: { namespace: string; locales: Record<string, Resource>; storageKey: string; titleKey?: string; language?: string }) {
   const config = getLanguageConfig()
   const codes = config.languages.map((l) => l.code)
   const namespaces = [options.namespace, SHARED_NAMESPACE]
@@ -64,7 +65,7 @@ export function initI18n(options: { namespace: string; locales: Record<string, R
     ns: namespaces,
     defaultNS: options.namespace,
     fallbackNS: SHARED_NAMESPACE,
-    lng: initialLanguage(options.storageKey),
+    lng: options.language ?? preferredLanguage(options.storageKey),
     fallbackLng: [...new Set([config.default, 'en'])],
     supportedLngs: allLangs,
     interpolation: { escapeValue: false },

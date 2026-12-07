@@ -1,5 +1,5 @@
 import { AegovButton, AegovLink } from '@aegov/designsystem-react'
-import { useLocale, useServerList, type RegistryItemSummary } from '@dsp/shared'
+import { useLocale, useServerList, type RegistryItemSummary, localePath } from '@dsp/shared'
 import { BuildingsIcon, EmptyState, IdCardIcon, LinkCard, Loadable, PageContainer, PageHeader, RefreshIcon, Surface, UserIcon, cn, useEnterOnce } from '@dsp/ui'
 import { FacetFilter, ListPagination, ListSearch, ListSort, ListStatus } from '../components/ListControls'
 import { LoadProblem } from '../components/LoadProblem'
@@ -45,7 +45,7 @@ export default function MyLicences() {
           icon={<IdCardIcon weight="duotone" className="size-9" />}
           title={t('registryX.recordsEmpty')}
           actions={
-            <AegovLink href="/services" appearance="solid" variant="primary">
+            <AegovLink href={localePath('/services')} appearance="solid" variant="primary">
               {t('applications.browse')}
             </AegovLink>
           }
@@ -104,7 +104,7 @@ export default function MyLicences() {
                 return (
                   <li key={item.id} className="min-w-0">
                     <LinkCard
-                      href={`/licences/${item.id}`}
+                      href={localePath(`/licences/${item.id}`)}
                       size="sm"
                       level={2}
                       title={l(item.typeName)}

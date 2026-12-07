@@ -1,5 +1,5 @@
 import { AegovLink } from '@aegov/designsystem-react'
-import { useLocale } from '@dsp/shared'
+import { useLocale, localePath } from '@dsp/shared'
 import { ChevronEndIcon } from '@dsp/ui'
 import { useServiceQuery, useTopics } from '../catalog/hooks'
 import { onListArrowKeys } from './NotificationsBell'
@@ -27,7 +27,7 @@ export function ServicesMegaMenu() {
         <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2">
           {(topics.data ?? []).map((topic) => (
             <li key={topic.slug} data-row>
-              <AegovLink href={`/services?f.topic=${encodeURIComponent(topic.slug)}`} isBold={false} extraClass="group flex! items-start gap-3 rounded-xl p-2 no-underline!">
+              <AegovLink href={localePath(`/services?f.topic=${encodeURIComponent(topic.slug)}`)} isBold={false} extraClass="group flex! items-start gap-3 rounded-xl p-2 no-underline!">
                 <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary-50">
                   <TopicIcon icon={topic.icon} className="size-6 text-primary-700 group-hover:text-primary-500" />
                 </span>
@@ -48,12 +48,12 @@ export function ServicesMegaMenu() {
           {popular.map((s) => (
             <li key={s.id} data-row className="flex items-center gap-3">
               <ChevronEndIcon aria-hidden="true" className="size-3 shrink-0 text-primary-600" />
-              <AegovLink href={`/services/${s.slug}`}>{l(s.name)}</AegovLink>
+              <AegovLink href={localePath(`/services/${s.slug}`)}>{l(s.name)}</AegovLink>
             </li>
           ))}
           <li data-row className="flex items-center gap-3">
             <ChevronEndIcon aria-hidden="true" className="size-3 shrink-0 text-primary-600" />
-            <AegovLink href="/services">{t('nav.allServices')}</AegovLink>
+            <AegovLink href={localePath('/services')}>{t('nav.allServices')}</AegovLink>
           </li>
         </ul>
       </section>

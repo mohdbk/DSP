@@ -1,5 +1,5 @@
 import { AegovButton, AegovLink } from '@aegov/designsystem-react'
-import { certificatesApi, fetchList, ProblemAlert, useLocale, useServerList, type Certificate } from '@dsp/shared'
+import { certificatesApi, fetchList, ProblemAlert, useLocale, useServerList, type Certificate, localePath } from '@dsp/shared'
 import { DownloadIcon, EmptyState, Loadable, PageContainer, PageHeader, RefreshIcon, SealCheckIcon, Surface, cn, useEnterOnce } from '@dsp/ui'
 import { useState } from 'react'
 import { FacetFilter, ListPagination, ListSearch, ListSort, ListStatus } from '../components/ListControls'
@@ -55,7 +55,7 @@ export default function MyCertificates() {
           icon={<SealCheckIcon weight="duotone" className="size-9" />}
           title={t('certificatesX.empty')}
           actions={
-            <AegovLink href="/services" appearance="solid" variant="primary">
+            <AegovLink href={localePath('/services')} appearance="solid" variant="primary">
               {t('applications.browse')}
             </AegovLink>
           }
@@ -134,7 +134,7 @@ export default function MyCertificates() {
                   <DownloadIcon className="size-4" />
                   {t('certificatesX.download')}
                 </AegovButton>
-                <AegovLink href={`/verify/${c.verificationCode}`} size="sm">
+                <AegovLink href={localePath(`/verify/${c.verificationCode}`)} size="sm">
                   {t('certificatesX.verifyLink')}
                 </AegovLink>
               </div>

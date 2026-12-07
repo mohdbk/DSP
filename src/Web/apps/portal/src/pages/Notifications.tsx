@@ -1,5 +1,5 @@
 import { AegovButton, AegovLink } from '@aegov/designsystem-react'
-import { ProblemAlert, notificationsApi, useLocale, useServerList, type NotificationItem } from '@dsp/shared'
+import { ProblemAlert, notificationsApi, useLocale, useServerList, type NotificationItem, localePath } from '@dsp/shared'
 import { BellIcon, CheckIcon, EmptyState, PageContainer, Loadable, PageHeader, Panel, cn, useEnterOnce } from '@dsp/ui'
 import { useMemo, useState } from 'react'
 import { onListArrowKeys } from '../components/NotificationsBell'
@@ -97,7 +97,7 @@ export default function Notifications() {
                   {inGroup.map((n) => (
                     <li key={n.id} data-row className="py-2">
                       <AegovLink
-                        href={n.applicationId ? `/applications/${n.applicationId}` : '/notifications'}
+                        href={localePath(n.applicationId ? `/applications/${n.applicationId}` : '/notifications')}
                         isBold={false}
                         onAegovLinkClick={() => markRead(n)}
                         extraClass={cn('-mx-3 flex! items-start gap-4 rounded-lg px-3 py-3 text-aeblack-800! no-underline! transition-colors duration-200 hover:bg-whitely-200', !n.readAt && 'bg-primary-50')}

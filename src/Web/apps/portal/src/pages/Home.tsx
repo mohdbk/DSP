@@ -1,5 +1,5 @@
 import { AegovButton, AegovButtonGroup, AegovInput, AegovLink } from '@aegov/designsystem-react'
-import { AUDIENCES, ProblemAlert, useLocale, usePlaceholders, type ServiceSummary, type Topic } from '@dsp/shared'
+import { AUDIENCES, ProblemAlert, useLocale, usePlaceholders, type ServiceSummary, type Topic, localePath } from '@dsp/shared'
 import {
   ArrowEndIcon,
   Loadable,
@@ -83,7 +83,7 @@ export default function Home() {
                   <ul className="flex flex-wrap gap-2" aria-labelledby="popular-services">
                     {quick.map((s, i) => (
                       <li key={pending ? i : s.id} className="min-w-0 max-w-full">
-                        <AegovLink href={`/services/${s.slug}`} appearance="outline" variant="neutral-min" size="sm" isBold={false} className="block max-w-full" extraClass="max-w-full shrink! flex-nowrap! justify-start!">
+                        <AegovLink href={localePath(`/services/${s.slug}`)} appearance="outline" variant="neutral-min" size="sm" isBold={false} className="block max-w-full" extraClass="max-w-full shrink! flex-nowrap! justify-start!">
                           <TopicIcon icon={s.icon} className="size-4 shrink-0 text-primary-700" />
                           <span className="min-w-0 truncate">{l(s.name)}</span>
                         </AegovLink>
@@ -114,7 +114,7 @@ export default function Home() {
             title={t('more.servicesTitle')}
             lead={t('home.mostRequestedLead')}
             action={
-              <AegovLink href="/services">
+              <AegovLink href={localePath('/services')}>
                 {pending ? t('home.viewAll') : t('more.viewAllCount', { count: services.data?.totalCount ?? all.length })}
                 <ArrowEndIcon className="size-4" />
               </AegovLink>
@@ -186,7 +186,7 @@ export default function Home() {
             <div id="for-you-services">
               <AudienceServices key={audience} audience={audience} />
               <div className="mt-6">
-                <AegovLink href={`/services?f.audience=${audience}`}>
+                <AegovLink href={localePath(`/services?f.audience=${audience}`)}>
                   {t('more.allForAudience', { audience: t(`audience.${audience}`) })}
                   <ArrowEndIcon className="size-4" />
                 </AegovLink>
