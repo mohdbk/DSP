@@ -11,7 +11,11 @@ public interface IAuditStore
 {
     IQueryable<AuditEntry> Query();
 
+    IQueryable<ArchivedAuditEntry> QueryArchive();
+
     Task<AuditEntry?> GetAsync(Guid id, CancellationToken cancellationToken);
+
+    Task<ArchivedAuditEntry?> GetArchivedAsync(Guid id, CancellationToken cancellationToken);
 
     Task<bool> ExistsAsync(Guid id, CancellationToken cancellationToken);
 
@@ -33,7 +37,8 @@ public sealed record AuditEntryDetailDto(
 /// <summary>Sortable / filterable fields of the audit log (all translated to SQL).</summary>
 public static class AuditLists
 {
-    public static readonly ListSpec<AuditEntry> Entries = new ListSpec<AuditEntry>()
+    /// <summary>The same fields for the live log and its archive.</summary>
+    public static readonly ListSpec<AuditRecord> Entries = new ListSpec<AuditRecord>()
         .Search((q, text) => q.Where(e => (e.ActorSearch != null && e.ActorSearch.Contains(text)) || (e.ActorId != null && e.ActorId.Contains(text))
             || (e.Action != null && e.Action.Contains(text)) || e.Subjects.Contains(text)))
         .Sort("at", e => e.At)
@@ -54,13 +59,15 @@ public static class AuditLists
         .Facet("actorKind", e => e.ActorKind);
 }
 
-public sealed record SearchAuditQuery(ListRequest List) : IQuery<ListPage<AuditEntryDto>>;
+/// <param name="Archive">Search the archive (entries moved out of the log by the retention policy) instead of the log.</param>
+public sealed record SearchAuditQuery(ListRequest List, bool Archive = false) : IQuery<ListPage<AuditEntryDto>>;
 
 internal sealed class SearchAuditHandler(IAuditStore store, IListExecutor lists) : IQueryHandler<SearchAuditQuery, ListPage<AuditEntryDto>>
 {
     public async Task<Result<ListPage<AuditEntryDto>>> Handle(SearchAuditQuery query, CancellationToken cancellationToken)
     {
-        var page = await lists.ExecuteAsync(store.Query(), AuditLists.Entries, query.List,
+        IQueryable<AuditRecord> source = query.Archive ? store.QueryArchive() : store.Query();
+        var page = await lists.ExecuteAsync(source, AuditLists.Entries, query.List,
             e => new { e.Id, e.At, e.Module, e.Action, e.ActorKind, e.ActorId, e.ActorName, e.ClientAddress, e.ChangeCount, e.Subjects }, cancellationToken);
         return page.IsFailure ? page.Error : page.Value.Map(e => new AuditEntryDto(
             e.Id, e.At, e.Module, e.Action, AuditMapping.Actor(e.ActorKind, e.ActorId, e.ActorName), e.ClientAddress, e.ChangeCount,
@@ -68,13 +75,14 @@ internal sealed class SearchAuditHandler(IAuditStore store, IListExecutor lists)
     }
 }
 
-public sealed record GetAuditEntryQuery(Guid Id) : IQuery<AuditEntryDetailDto>;
+public sealed record GetAuditEntryQuery(Guid Id, bool Archive = false) : IQuery<AuditEntryDetailDto>;
 
 internal sealed class GetAuditEntryHandler(IAuditStore store) : IQueryHandler<GetAuditEntryQuery, AuditEntryDetailDto>
 {
     public async Task<Result<AuditEntryDetailDto>> Handle(GetAuditEntryQuery query, CancellationToken cancellationToken)
     {
-        if (await store.GetAsync(query.Id, cancellationToken) is not { } e)
+        AuditRecord? found = query.Archive ? await store.GetArchivedAsync(query.Id, cancellationToken) : await store.GetAsync(query.Id, cancellationToken);
+        if (found is not { } e)
         {
             return Error.NotFound("Audit.NotFound", $"Audit entry '{query.Id}' was not found.");
         }

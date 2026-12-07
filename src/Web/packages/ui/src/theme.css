@@ -464,6 +464,12 @@ aegov-button.search-field::part(button) {
   top: var(--dsp-sticky-top, 0px);
 }
 
+/* The same, with breathing room: side panels (On this page, Ready to apply?) stop 1.5rem below the header instead of
+   touching it. Full-width bars (the catalogue filter row) keep top-sticky and sit flush. */
+@utility top-sticky-gap {
+  top: calc(var(--dsp-sticky-top, 0px) + 1.5rem);
+}
+
 /* Popover widths that never exceed the viewport. */
 @utility w-pop-sm {
   width: min(24rem, calc(100vw - 2rem));

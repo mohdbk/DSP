@@ -1,4 +1,4 @@
-import { FileVideoIcon, ImagesIcon, TrashIcon } from '@phosphor-icons/react'
+import { FileVideoIcon, ImagesIcon, PencilSimpleIcon, TrashIcon } from '@phosphor-icons/react'
 import { useCallback, useState } from 'react'
 import { toast } from 'sonner'
 import { formatBytes } from '@/lib/format'
@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { ApiError, useLocale, useServerList, type ListQuery } from '@/shared'
 import { contentApi, type Media } from './contentApi'
+import { MediaEditDialog } from './MediaEditDialog'
 
 /**
  * Uploaded media (GET /api/content/admin/media) as a server list shown as cards: search by file name, filter by kind,
@@ -19,6 +20,7 @@ export function MediaLibrary({ canEdit, onChanged, refreshKey }: { canEdit: bool
   const fetcher = useCallback((query: ListQuery, signal: AbortSignal) => contentApi.mediaList(query, signal), [])
   const list = useServerList<Media>(fetcher, { prefix: 'media.', key: String(refreshKey ?? 0), defaults: { sort: ['-uploadedAt'], pageSize: 20, facets: ['kind'] } })
   const [deleting, setDeleting] = useState<Media>()
+  const [editing, setEditing] = useState<Media>()
   const [busy, setBusy] = useState(false)
 
   const remove = async () => {
@@ -93,9 +95,14 @@ export function MediaLibrary({ canEdit, onChanged, refreshKey }: { canEdit: bool
                   <p className="text-xs text-muted-foreground">{formatDateTime(m.uploadedAt)}</p>
                 </div>
                 {canEdit && (
+                  <div className="flex shrink-0 flex-col gap-1">
+                  <Button variant="ghost" size="icon-sm" aria-label={t('content.editMediaLabel', { file: m.fileName })} onClick={() => setEditing(m)}>
+                    <PencilSimpleIcon aria-hidden="true" />
+                  </Button>
                   <Button variant="ghost" size="icon-sm" className="text-destructive hover:bg-destructive/10 hover:text-destructive" aria-label={t('content.removeMedia', { file: m.fileName })} onClick={() => setDeleting(m)}>
                     <TrashIcon aria-hidden="true" />
                   </Button>
+                  </div>
                 )}
               </div>
             </li>
@@ -103,6 +110,17 @@ export function MediaLibrary({ canEdit, onChanged, refreshKey }: { canEdit: bool
         </ul>
         )}
       />
+      {editing && (
+        <MediaEditDialog
+          media={editing}
+          onClose={() => setEditing(undefined)}
+          onSaved={() => {
+            setEditing(undefined)
+            list.reload()
+            onChanged()
+          }}
+        />
+      )}
       <ConfirmDialog
         open={!!deleting}
         onOpenChange={(o) => !o && setDeleting(undefined)}

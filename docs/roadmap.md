@@ -64,6 +64,9 @@ screen, a sensible seeded default, and an audit trail of changes.
   sign in (name, email, groups from their token) and can be added ahead of time, corrected or hidden. Bulk assign, queue
   team leaders and user role assignments pick from it instead of typing ids; tasks keep the assignee's name in every
   language.
+- ✅ Media can be edited: rename (extension kept) or replace with a file of the same kind; the id stays, so slides pick up the new file, and addresses carry a content version so caches refresh.
+- ✅ Service "Who can apply" and "How to apply" are codes of reference lists (applicant-types, application-channels), checked on save, picked from checklists in the editor and shown as tags in the portal; optional note for conditions.
+- ✅ Print: one portal print stylesheet (no site chrome or side panels, paper header, cards kept whole); receipts and certificate checks print only their card.
 - ✅ The media library is a server list like every other: search by file name, filter by type (with counts), sort
   (newest, oldest, name, largest) and paging, shown as cards (DataTable's grid mode). Hero slides keep their own
   ordered list on purpose (drag or up/down arrows set the carousel order).
@@ -87,7 +90,7 @@ screen, a sensible seeded default, and an audit trail of changes.
 ### 2. Platform
 
 - ~~Virus scanning of uploads (ClamAV)~~ **done**: documents and media are scanned before they are stored; infected files are refused, and uploads are refused (fail closed) when the scanner is down or not configured outside Development. Opt-in local container: `Dsp:ClamAv:Enabled=true`. Production needs a clamd service with signature updates (freshclam) and about 1.5 GB of memory.
-- ~~Audit log of staff and citizen actions~~ **done**: every saved change in every module (who, which action, old and new values, address), written through the module's outbox in the same transaction. Back office → Administration → Audit log (`audit.view`). Still open: retention and archiving policy.
+- ~~Audit log of staff and citizen actions~~ **done**: every saved change in every module (who, which action, old and new values, address), written through the module's outbox in the same transaction. Back office → Administration → Audit log (`audit.view`). Retention is a back-office setting (`audit.retention.manage`, default 7 years in the log, then the archive keeps entries for good unless a period is set); a daily job moves and deletes in batches, "Apply now" runs it on demand, and the Archive tab browses moved entries.
 - Optional: call Catalog in-process from Applications (both run in the Delivery host).
 
 ### 3. Registry: dynamic entity types (done)
@@ -155,7 +158,11 @@ Currencies become configuration, managed in the back office like languages:
   is refused on purpose, because numbers are sequential.
 - Optional: refuse payment of a fee once its application is closed (e.g. cancelled by a time-out).
 
-### 4. Clean-up (only with the owner's confirmation)
+### 4. Clean-up — done 2026-12-07
+
+Done with the owner's confirmation: only the 3 databases remain, RabbitMQ holds only Rebus objects, the test entity types and
+reference lists are gone, and "E2E organisation" is deactivated (it keeps its 69 test applications). The leftovers came from
+ad-hoc scripts in earlier sessions, not a repo test suite. Original list:
 
 - The 9 old per-module databases from before the modular monolith.
 - Leftover MassTransit queues and exchanges in RabbitMQ.
@@ -164,6 +171,35 @@ Currencies become configuration, managed in the back office like languages:
   them all in "What would you like to register?". The test runs should also clean up after themselves.
 - 14 reference lists left by test runs (`test-areas-*`, `test-sizes-*`, all named "Areas" or "Sizes"). They crowd the
   Studio's reasons-list picker and the form designer's list picker.
+
+### 4a. Data validation and error messages everywhere (to do)
+
+Requested 2026-12-07. One consistent way to check data and explain problems, in the portal and the back office:
+
+- **Server:** every command validates its input completely and returns all field errors at once (ProblemDetails
+  `errors` keyed by field path), in the reader's language, with an error code; no generic "One or more validation
+  errors occurred" without details, and no English-only messages.
+- **Field errors:** each error sits beside its field, names what is wrong and how to fix it, and the page links to it
+  from a summary (GOV error-summary pattern). Server field paths map onto the right fields everywhere, including
+  nested lists (documents, fees, rules, form fields).
+- **Client checks** match the server's (required, lengths, formats, ranges) so most mistakes are caught before saving,
+  without blocking what the server would accept.
+- **Design of error messages:** one component per app for the summary, field errors, toasts and page-level failures
+  (AEGOV in the portal, shadcn in the back office), reviewed for tone (AEGOV error-message guidance), contrast and
+  screen-reader announcements.
+- An audit of every form and action in both apps against the above.
+
+### 4b. Language in the address (to do)
+
+Requested 2026-12-07. The portal's language is part of every link: `/en/services/…` and `/ar/services/…`, so a shared
+link opens in the language it was copied in and search engines index both languages.
+
+- A visit to an address without a language goes to the remembered language (saved on the device when the visitor
+  switches), otherwise the browser's preferred language, otherwise the default from the language settings.
+- Switching language keeps the visitor on the same page (`/en/x` ↔ `/ar/x`) and remembers the choice for next time.
+- Old links without a language keep working (redirect); `<html lang dir>`, `hreflang` alternates and the sitemap
+  follow the address. Languages come from the database settings, so a third language works without code changes.
+- Decide whether the back office follows (it has no public links; it may keep the remembered choice only).
 
 ### 5. Housekeeping
 

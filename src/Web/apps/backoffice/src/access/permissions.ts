@@ -14,6 +14,7 @@ export const P = {
   accessRolesManage: 'access.roles.manage',
   accessAssignmentsManage: 'access.assignments.manage',
   auditView: 'audit.view',
+  auditRetentionManage: 'audit.retention.manage',
   workflowsView: 'workflows.view',
   workflowsDesign: 'workflows.design',
   workflowsPublish: 'workflows.publish',

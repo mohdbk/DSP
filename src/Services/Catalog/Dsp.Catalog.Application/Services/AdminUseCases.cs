@@ -71,8 +71,15 @@ internal sealed class GetServiceVersionHandler(IServiceRepository services) : IQ
 // ---------- Commands ----------
 
 /// <summary>Validates a raw document: JSON shape, topic exists, form schema is a valid JSON Schema, code/slug unique.</summary>
-internal sealed class DocumentValidator(IServiceRepository services, ITopicRepository topics, IJsonSchemaChecker schemaChecker, LanguageSettings languages)
+internal sealed class DocumentValidator(IServiceRepository services, ITopicRepository topics, IJsonSchemaChecker schemaChecker, LanguageSettings languages, IReferenceLists referenceLists)
 {
+    /// <summary>Document fields that hold codes of a reference list.</summary>
+    private static readonly (string Field, string List, string What)[] ListFields =
+    [
+        ("applicantTypes", "applicant-types", "applicant type"),
+        ("channels", "application-channels", "channel"),
+    ];
+
     public async Task<Result<ServiceDocument>> ValidateAsync(JsonElement raw, Guid? serviceId, CancellationToken cancellationToken)
     {
         var parsed = ServiceDocument.Parse(raw.GetRawText(), ContentLanguages.From(languages));
@@ -85,6 +92,27 @@ internal sealed class DocumentValidator(IServiceRepository services, ITopicRepos
         if (await topics.GetAsync(h.Topic, cancellationToken) is null)
         {
             return CatalogErrors.UnknownTopic(h.Topic);
+        }
+
+        var listErrors = new Dictionary<string, string[]>();
+        foreach (var (field, list, what) in ListFields)
+        {
+            if (!raw.TryGetProperty(field, out var values) || values.ValueKind != JsonValueKind.Array
+                || await referenceLists.ActiveCodesAsync(list, cancellationToken) is not { } known)
+            {
+                continue; // a list that does not exist (yet) checks nothing
+            }
+
+            var unknown = values.EnumerateArray().Select(v => v.ValueKind == JsonValueKind.String ? v.GetString()! : v.GetRawText()).Where(c => !known.Contains(c)).ToList();
+            if (unknown.Count > 0)
+            {
+                listErrors[field] = [$"Not an active {what} in the \"{list}\" reference list: {string.Join(", ", unknown)}."];
+            }
+        }
+
+        if (listErrors.Count > 0)
+        {
+            return Error.Validation("Catalog.UnknownListCodes", "Some values are not in their reference list.", listErrors);
         }
 
         if (h.FormSchemaJson is not null && await schemaChecker.CheckSchemaAsync(h.FormSchemaJson, cancellationToken) is { IsFailure: true } bad)

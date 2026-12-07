@@ -1,5 +1,5 @@
-import { AegovAccordion, AegovAccordionItem, AegovBreadcrumbs, AegovBreadcrumbsItem, AegovButton, AegovCallout, AegovLink } from '@aegov/designsystem-react'
-import { ApiError, ProblemAlert, draftsApi, useAsync, useLocale, useToast, type PublishedService, usePageTitle } from '@dsp/shared'
+import { AegovAccordion, AegovAccordionItem, AegovBadge, AegovBreadcrumbs, AegovBreadcrumbsItem, AegovButton, AegovCallout, AegovLink } from '@aegov/designsystem-react'
+import { ApiError, ProblemAlert, draftsApi, referenceApi, useAsync, useLocale, useToast, type PublishedService, usePageTitle } from '@dsp/shared'
 import { useAuth } from 'react-oidc-context'
 import {
   BuildingsIcon,
@@ -114,6 +114,32 @@ function useScrollSpy(ids: string[]) {
 }
 
 /** "At a glance" key facts (shared `Fact` cards). */
+/** Labels of a reference list's items in the reader's language (code when unknown). */
+function useListLabels(list: string) {
+  const { l } = useLocale()
+  const { data } = useAsync((signal) => referenceApi.list(list, signal), `ref-list:${list}`)
+  return (code: string) => {
+    const item = data?.items.find((i) => i.code === code)
+    return item ? l(item.labels) || code : undefined
+  }
+}
+
+/** Short values shown as tags (applicant types, channels). */
+function Tags({ values }: { values: string[] }) {
+  return (
+    <ul className="mt-1 flex flex-wrap gap-1.5">
+      {values.map((v) => (
+        <li key={v} className="max-w-full">
+          {/* AEGOV badges never wrap (nowrap in their shadow root); long labels wrap here instead of being cut. */}
+          <AegovBadge variant="aeblack" size="sm" className="max-w-full">
+            <span className="whitespace-normal">{v}</span>
+          </AegovBadge>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 function AtAGlance({ facts }: { facts: Array<{ key: string; icon: Icon; label: string; value: ReactNode }> }) {
   const { t } = useLocale()
   if (!facts.length) return null
@@ -135,9 +161,14 @@ function AtAGlance({ facts }: { facts: Array<{ key: string; icon: Icon; label: s
 
 function ServiceBody({ service }: { service: PublishedService }) {
   const doc = service.document
-  const { t, l, formatDate, formatMoney, formatList } = useLocale()
+  const { t, l, formatDate, formatMoney } = useLocale()
   const toast = useToast()
   const { fee, time, channel } = useServiceFormat()
+  const channelLabel = useListLabels('application-channels')
+  const applicantLabel = useListLabels('applicant-types')
+  const channels = (doc.channels ?? []).map((c) => channelLabel(c) ?? channel(c))
+  const applicants = (doc.applicantTypes ?? []).map((c) => applicantLabel(c)).filter((x): x is string => !!x)
+  const applicantNote = doc.eligibleApplicants ? l(doc.eligibleApplicants) : ''
   const topics = useTopics()
   const explicitSlugs = doc.relatedServices ?? []
   const explicit = useServiceQuery({ filters: { slug: explicitSlugs }, pageSize: 4 }, explicitSlugs.length > 0)
@@ -254,13 +285,21 @@ function ServiceBody({ service }: { service: PublishedService }) {
       key: 'channels',
       icon: DevicesIcon,
       label: t('detail.howToApply'),
-      value: formatList((doc.channels ?? []).map(channel)),
+      value: channels.length ? <Tags values={channels} /> : '',
     },
     {
       key: 'who',
       icon: UsersIcon,
       label: t('detail.whoCanApply'),
-      value: doc.eligibleApplicants ? l(doc.eligibleApplicants) : '',
+      value:
+        applicants.length || applicantNote ? (
+          <>
+            {applicants.length > 0 && <Tags values={applicants} />}
+            {applicantNote && <span className={cn('block text-sm font-normal text-aeblack-600', applicants.length > 0 && 'mt-2')}>{applicantNote}</span>}
+          </>
+        ) : (
+          ''
+        ),
     },
     {
       key: 'docs',
@@ -279,20 +318,20 @@ function ServiceBody({ service }: { service: PublishedService }) {
   const startLink = (size: 'base' | 'lg', full = true) => (canStart ? <StartServiceLink doc={doc} size={size} full={full} hasDraft={!!draft.data} /> : null)
 
   return (
-    <div className="pb-28 lg:pb-0">
-      <AegovBreadcrumbs key={topic?.slug ?? '-'} separator="chevron">
+    <div className="pb-28 lg:pb-0 print:pb-0">
+      <AegovBreadcrumbs key={topic?.slug ?? '-'} separator="chevron" className="print:hidden">
         <AegovBreadcrumbsItem href="/">{t('nav.home')}</AegovBreadcrumbsItem>
         <AegovBreadcrumbsItem href="/services">{t('nav.services')}</AegovBreadcrumbsItem>
         {topic && <AegovBreadcrumbsItem href={`/services?f.topic=${encodeURIComponent(topic.slug)}`}>{l(topic.name)}</AegovBreadcrumbsItem>}
         <AegovBreadcrumbsItem>{l(doc.name)}</AegovBreadcrumbsItem>
       </AegovBreadcrumbs>
-      <header className="enter mt-6">
+      <header className="enter mt-6 print:mt-0">
         <h1 className="max-w-4xl text-h4 leading-tight font-bold tracking-tight text-balance text-aeblack-800 sm:text-h3">{l(doc.name)}</h1>
         <p className="mt-3 max-w-3xl text-lg text-aeblack-600">{lead}</p>
         {/* The primary action and its cost sit in the title block, above the fold, between sm and lg (phones use the
             bottom bar; from lg the sticky "Ready to apply?" panel carries it, so one gold button per viewport). */}
         {canStart && (
-          <div className="mt-6 hidden flex-wrap items-center gap-x-5 gap-y-3 sm:flex lg:hidden">
+          <div className="mt-6 hidden flex-wrap items-center gap-x-5 gap-y-3 sm:flex lg:hidden print:hidden">
             <StartServiceLink doc={doc} size="lg" hasDraft={!!draft.data} />
             <p className="flex items-center gap-2 text-aeblack-600">
               <CoinsIcon aria-hidden="true" className="size-5 text-aeblack-500" />
@@ -309,10 +348,10 @@ function ServiceBody({ service }: { service: PublishedService }) {
 
       <AtAGlance facts={facts} />
 
-      <div className="grid grid-cols-1 gap-6 pt-6 pb-16 lg:grid-cols-service-md lg:gap-8 xl:grid-cols-service">
+      <div className="grid grid-cols-1 gap-6 pt-6 pb-16 lg:grid-cols-service-md lg:gap-8 xl:grid-cols-service print:block print:pb-0">
         {/* On this page */}
-        <nav aria-label={t('detail.onThisPage')} className="hidden xl:block">
-          <div className="sticky top-sticky">
+        <nav aria-label={t('detail.onThisPage')} className="hidden xl:block print:hidden">
+          <div className="sticky top-sticky-gap">
             <p className="mb-2 text-sm font-semibold text-aeblack-500">{t('detail.onThisPage')}</p>
             <ul className="grid border-s border-aeblack-100">
               {shown.map((s) => (
@@ -460,13 +499,22 @@ function ServiceBody({ service }: { service: PublishedService }) {
 
           {sec.faqs.show && (
             <Part id="faqs" title={sec.faqs.title} icon={sec.faqs.icon}>
-              <AegovAccordion headingLevel={3} isBordered isMultiple>
+              <AegovAccordion headingLevel={3} isBordered isMultiple className="print:hidden">
                 {doc.faqs!.map((f, i) => (
                   <AegovAccordionItem key={i} heading={l(f.question)}>
                     <p className="text-aeblack-600">{l(f.answer)}</p>
                   </AegovAccordionItem>
                 ))}
               </AegovAccordion>
+              {/* On paper the answers are written out (closed accordion panels would print empty). */}
+              <dl className="hidden space-y-4 print:block">
+                {doc.faqs!.map((f, i) => (
+                  <div key={i} className="break-inside-avoid">
+                    <dt className="font-semibold text-aeblack-800">{l(f.question)}</dt>
+                    <dd className="mt-1 text-aeblack-600">{l(f.answer)}</dd>
+                  </div>
+                ))}
+              </dl>
             </Part>
           )}
 
@@ -489,8 +537,8 @@ function ServiceBody({ service }: { service: PublishedService }) {
         </div>
 
         {/* Ready to apply? (sticky under the header) */}
-        <aside aria-labelledby="ready-h" className="min-w-0">
-          <div className="sticky top-sticky">
+        <aside aria-labelledby="ready-h" className="min-w-0 print:hidden">
+          <div className="sticky top-sticky-gap">
             <Panel id="ready-h" title={t('detail.readyToApply')}>
               <div className="flex flex-col gap-4">
                 {/* Below lg the fixed bottom bar carries the start button; the panel keeps the context only. */}
@@ -524,7 +572,7 @@ function ServiceBody({ service }: { service: PublishedService }) {
       </div>
 
       {relatedServices.length > 0 && (
-        <section className="border-t border-aeblack-100 pt-12 pb-16" aria-labelledby="related">
+        <section className="border-t border-aeblack-100 pt-12 pb-16 print:hidden" aria-labelledby="related">
           <SectionHead id="related" className="mb-6" title={t('detail.related')} />
           <ul className="stagger-children grid gap-4 grid-cols-related">
             {relatedServices.map((s) => (

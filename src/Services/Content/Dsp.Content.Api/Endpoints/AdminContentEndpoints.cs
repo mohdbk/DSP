@@ -69,6 +69,21 @@ internal sealed class AdminContentEndpoints : IEndpointModule
                 h.Handle(new ListMediaQuery(null), ct).ToListHttpAsync(ContentLists.Media, list, lists, ct))
             .RequirePermission(Permissions.Content.View);
 
+        group.MapPatch("/media/{id:guid}", async (Guid id, MediaRenameInput input, ICommandHandler<RenameMediaCommand, MediaDto> h, CancellationToken ct) =>
+                (await h.Handle(new RenameMediaCommand(id, input), ct)).ToHttp())
+            .RequirePermission(Permissions.Content.Edit);
+
+        // Replace the bytes, keeping the id (slides using the file show the new one). Same kind only.
+        group.MapPost("/media/{id:guid}/replace", async (Guid id, IFormFile file, ICommandHandler<ReplaceMediaCommand, MediaDto> h, CancellationToken ct) =>
+            {
+                await using var stream = file.OpenReadStream();
+                return (await h.Handle(new ReplaceMediaCommand(id, file.FileName, file.ContentType, file.Length, stream), ct)).ToHttp();
+            })
+            .RequirePermission(Permissions.Content.Edit)
+            .DisableAntiforgery() // bearer-token API
+            .WithMetadata(new RequestSizeLimitAttribute(MaxUploadBytes))
+            .WithMetadata(new RequestFormLimitsAttribute { MultipartBodyLengthLimit = MaxUploadBytes });
+
         group.MapDelete("/media/{id:guid}", async (Guid id, ICommandHandler<DeleteMediaCommand, Unit> h, CancellationToken ct) =>
                 (await h.Handle(new DeleteMediaCommand(id), ct)).ToHttp(_ => TypedResults.NoContent()))
             .RequirePermission(Permissions.Content.Edit);

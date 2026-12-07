@@ -69,6 +69,47 @@ public sealed class MediaAsset : AggregateRoot<Guid>
         };
     }
 
+    /// <summary>The address version: changes whenever the bytes do, so the address can be cached for good.</summary>
+    public string Version => Sha256[..12];
+
+    /// <summary>Renames the file as shown in the back office; the extension stays (it must match the type).</summary>
+    public Result Rename(string fileName)
+    {
+        var typed = (fileName ?? string.Empty).Trim();
+        var name = Path.GetFileNameWithoutExtension(typed).Trim();
+        if (name.Length == 0 || name.Length > 200 || typed.Contains('/') || typed.Contains('\\') || name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
+        {
+            const string message = "Give the file a name of 1 to 200 characters, without slashes.";
+            return Error.Validation("Content.InvalidMediaName", message, new Dictionary<string, string[]> { ["fileName"] = [message] });
+        }
+
+        FileName = name + Path.GetExtension(FileName);
+        return Result.Success();
+    }
+
+    /// <summary>
+    /// Replaces the bytes with a new file of the same kind (a video stays a video), keeping the id so every slide that
+    /// uses it shows the new file. Returns the storage key of the old bytes, to delete once saved.
+    /// </summary>
+    public Result<string> Replace(MediaKind kind, string fileName, string contentType, long size, string sha256, string replacedBy, DateTimeOffset now)
+    {
+        if (kind != Kind)
+        {
+            var message = Kind == MediaKind.Video ? "Replace a video with another video (MP4 or WebM)." : "Replace an image with another image (JPEG, PNG or WebP).";
+            return Error.Validation("Content.MediaKindChanged", message, new Dictionary<string, string[]> { ["file"] = [message] });
+        }
+
+        var oldKey = StorageKey;
+        FileName = Path.GetFileName(fileName);
+        ContentType = contentType.ToLowerInvariant();
+        Size = size;
+        Sha256 = sha256;
+        StorageKey = $"media/{Id:N}-{sha256[..12]}{Path.GetExtension(fileName).ToLowerInvariant()}";
+        UploadedAt = now;
+        UploadedBy = replacedBy;
+        return oldKey;
+    }
+
     private static Error Invalid(string message) =>
         Error.Validation("Content.InvalidMedia", message, new Dictionary<string, string[]> { ["file"] = [message] });
 }

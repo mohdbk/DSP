@@ -14,6 +14,9 @@ public sealed class AccessDbContext(DbContextOptions<AccessDbContext> options, I
     public DbSet<RoleAssignment> Assignments => Set<RoleAssignment>();
     public DbSet<Dsp.Access.Domain.Staff.StaffMember> Staff => Set<Dsp.Access.Domain.Staff.StaffMember>();
     public DbSet<Dsp.Access.Domain.Audit.AuditEntry> AuditEntries => Set<Dsp.Access.Domain.Audit.AuditEntry>();
+    public DbSet<Dsp.Access.Domain.Audit.ArchivedAuditEntry> AuditArchive => Set<Dsp.Access.Domain.Audit.ArchivedAuditEntry>();
+    public DbSet<Dsp.Access.Domain.Audit.AuditRetention> AuditRetention => Set<Dsp.Access.Domain.Audit.AuditRetention>();
+    public DbSet<Dsp.Access.Domain.Audit.AuditRetentionRun> AuditRetentionRuns => Set<Dsp.Access.Domain.Audit.AuditRetentionRun>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

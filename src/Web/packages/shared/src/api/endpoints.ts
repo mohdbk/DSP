@@ -4,6 +4,8 @@ import type {
   ReferenceListSummary,
   AuditEntry,
   AuditEntryDetail,
+  AuditRetention,
+  AuditRetentionRun,
   AccessMe,
   ActingAs,
   ApplicantContext,
@@ -328,6 +330,12 @@ export const accessApi = {
   /** The audit log: every saved change on the platform, newest first. */
   audit: (query: ListQuery, signal?: AbortSignal) => fetchList<AuditEntry>('/access/audit', query, signal),
   auditEntry: (id: string, signal?: AbortSignal) => apiJson<AuditEntryDetail>(`/access/audit/${enc(id)}`, { signal }),
+  /** Entries moved out of the log by the retention policy (same fields, read-only). */
+  auditArchive: (query: ListQuery, signal?: AbortSignal) => fetchList<AuditEntry>('/access/audit/archive', query, signal),
+  auditArchivedEntry: (id: string, signal?: AbortSignal) => apiJson<AuditEntryDetail>(`/access/audit/archive/${enc(id)}`, { signal }),
+  auditRetention: (signal?: AbortSignal) => apiJson<AuditRetention>('/access/audit/retention', { signal }),
+  updateAuditRetention: (body: { keepYears: number; archiveYears: number | null }) => apiJson<AuditRetention>('/access/audit/retention', { method: 'PUT', body }),
+  applyAuditRetention: () => apiJson<AuditRetentionRun>('/access/audit/retention/apply', { method: 'POST' }),
 }
 
 /* Localization (languages, UI strings, notification templates) */

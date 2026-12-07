@@ -5,13 +5,15 @@ import { Outlet, ScrollRestoration } from 'react-router'
 import { PageFeedback } from './PageFeedback'
 import { PortalFooter } from './PortalFooter'
 import { PortalHeader } from './PortalHeader'
+import { PrintHeader } from './PrintHeader'
 
 /**
  * Sticky header geometry.
  * - `--dsp-header-offset`: exact (sub-pixel) height of the official top bar + brand row, so the navigation row stays
  *   pinned (AEGOV rounds its own offset to whole pixels, which let a strip of content show above the stuck row).
- * - `--dsp-sticky-top`: visible bottom edge of the header, so page-level sticky elements (catalogue filter bar,
- *   "On this page", "Ready to apply?") sit flush under it (`top-sticky` utility). Not rounded, for the same reason.
+ * - `--dsp-sticky-top`: visible bottom edge of the header. Full-width sticky bars (catalogue filter bar) sit flush under
+ *   it (`top-sticky`); side panels ("On this page", "Ready to apply?") keep a gap (`top-sticky-gap`). Not rounded, for
+ *   the same reason.
  */
 function useStickyHeaderOffset() {
   useEffect(() => {
@@ -92,7 +94,7 @@ export function PortalLayout() {
   useStickyHeaderOffset()
   return (
     <PageTitleProvider routes={TITLES}>
-    <div className="flex min-h-screen flex-col bg-whitely-200">
+    <div className="flex min-h-screen flex-col bg-whitely-200 print:bg-white">
       {/* Skip link: first focusable element, visible on focus, AA in both appearances (the AEGOV banner's own
           skip link renders gold-600 text inside its shadow root at 4.3:1, which can't be restyled). */}
       <a
@@ -112,6 +114,7 @@ export function PortalLayout() {
         {t('common.skipToContent')}
       </a>
       <PortalHeader />
+      <PrintHeader />
       <div className="flex-1">
         <Suspense
           fallback={

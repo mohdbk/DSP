@@ -18,6 +18,8 @@ public static class DependencyInjection
         builder.Services.AddScoped<IAccessRepository, AccessRepository>();
         builder.Services.AddScoped<Dsp.Access.Application.Staff.IStaffRepository, StaffRepository>();
         builder.Services.AddScoped<Dsp.Access.Application.Audit.IAuditStore, Audit.AuditStore>();
+        builder.Services.AddScoped<Dsp.Access.Application.Audit.IAuditRetentionStore, Audit.AuditRetentionStore>();
+        builder.Services.AddHostedService<Audit.AuditRetentionService>();
         return builder;
     }
 }

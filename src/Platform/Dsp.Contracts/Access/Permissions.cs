@@ -83,6 +83,7 @@ public static class Permissions
     public static class Audit
     {
         public const string View = "audit.view";
+        public const string ManageRetention = "audit.retention.manage";
     }
 
     public static class Registry
@@ -121,6 +122,7 @@ public static class Permissions
         new(Access.ManageRoles, "Access", Names(en: "Create and edit roles", ar: "إنشاء الأدوار وتعديلها")),
         new(Access.ManageAssignments, "Access", Names(en: "Assign roles to users and groups", ar: "إسناد الأدوار للمستخدمين والمجموعات")),
         new(Audit.View, "Audit", Names(en: "View the audit log of staff and applicant actions", ar: "عرض سجل التدقيق لإجراءات الموظفين والمتعاملين")),
+        new(Audit.ManageRetention, "Audit", Names(en: "Set how long the audit log keeps entries", ar: "تحديد مدة الاحتفاظ بسجل التدقيق")),
         new(Reference.Manage, "Reference data", Names(en: "Manage reference lists (legal forms, sectors, emirates…)", ar: "إدارة القوائم المرجعية (الأشكال القانونية والقطاعات والإمارات…)")),
         new(Registry.View, "Registry", Names(en: "View organisations and registry items", ar: "عرض المنشآت وسجلات الترخيص")),
         new(Registry.Manage, "Registry", Names(en: "Verify organisations and change registry items", ar: "التحقق من المنشآت وتعديل سجلات الترخيص")),

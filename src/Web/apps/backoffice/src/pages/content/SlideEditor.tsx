@@ -11,7 +11,7 @@ import { Label } from '@/components/ui/label'
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { Switch } from '@/components/ui/switch'
 import { problemFieldErrors, useLocale, type L } from '@/shared'
-import { contentApi, mediaUrl, normaliseErrorKeys, type HeroSlide, type HeroSlideInput, type Media, type SlideKind } from './contentApi'
+import { contentApi, mediaSrc, normaliseErrorKeys, type HeroSlide, type HeroSlideInput, type Media, type SlideKind } from './contentApi'
 import { MediaSlot } from './MediaSlot'
 
 /** ISO timestamp ⇄ value of <input type="datetime-local"> (local time, minutes). */
@@ -176,9 +176,9 @@ export function SlideEditor({ slide, library, onLibraryChange, onClose, onSaved 
                   {previewSources.length > 0 && (
                     <figure className="flex flex-col gap-2">
                       <figcaption className="text-sm font-medium">{t('content.livePreview')}</figcaption>
-                      <video key={previewSources.map((s) => s.id).join()} className="aspect-9/16 max-h-96 w-auto self-start rounded-lg border bg-muted object-cover" muted loop autoPlay playsInline controls poster={draft.posterMediaId ? mediaUrl(draft.posterMediaId) : undefined}>
+                      <video key={previewSources.map((s) => s.id).join()} className="h-auto max-h-96 w-auto max-w-full self-start rounded-lg border bg-muted object-contain" muted loop autoPlay playsInline controls poster={draft.posterMediaId ? mediaSrc(draft.posterMediaId, library) : undefined}>
                         {previewSources.map((s) => (
-                          <source key={s.id} src={mediaUrl(s.id)} type={s.type} />
+                          <source key={s.id} src={mediaSrc(s.id, library)} type={s.type} />
                         ))}
                       </video>
                     </figure>
@@ -187,7 +187,7 @@ export function SlideEditor({ slide, library, onLibraryChange, onClose, onSaved 
               ) : (
                 <section className="flex flex-col gap-4 rounded-lg border p-4">
                   <MediaSlot id="slide-image" label={t('content.image')} kind="image" isRequired value={draft.imageMediaId ? [draft.imageMediaId] : []} onChange={(ids) => set({ imageMediaId: ids[0] ?? null })} library={library} onUploaded={onLibraryChange} error={errors.imageMediaId} />
-                  {draft.imageMediaId && <img src={mediaUrl(draft.imageMediaId)} alt="" className="max-h-64 w-auto self-start rounded-lg border object-cover" />}
+                  {draft.imageMediaId && <img src={mediaSrc(draft.imageMediaId, library)} alt="" className="h-auto max-h-96 w-auto max-w-full self-start rounded-lg border object-contain" />}
                   <TextInput id="slide-duration" type="number" label={t('content.duration')} hint={t('content.durationHint')} isRequired value={String(draft.durationSeconds)} onChange={(v) => set({ durationSeconds: Number(v) || 0 })} error={errors.durationSeconds} className="max-w-48" />
                 </section>
               )}

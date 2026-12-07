@@ -1,11 +1,14 @@
 import { accessApi, humanizeKey, useAsync, useLocale, useServerList, type AuditActor, type AuditChange, type AuditEntry, type ListQuery } from '@/shared'
 import { ClockCounterClockwiseIcon, GearSixIcon, IdentificationBadgeIcon, UserIcon } from '@phosphor-icons/react'
 import { useCallback, useState } from 'react'
+import { useSearchParams } from 'react-router'
 import { DataTable } from '@/components/app/DataTable'
 import { Page, PageHeader } from '@/components/app/Page'
 import { ToneBadge, type Tone } from '@/components/app/StatusBadges'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { Skeleton } from '@/components/ui/skeleton'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { AuditRetentionPanel } from './AuditRetentionPanel'
 
 const actorTone: Record<string, Tone> = { staff: 'techblue', citizen: 'gold', system: 'slate' }
 const actorIcon = { staff: IdentificationBadgeIcon, citizen: UserIcon, system: GearSixIcon }
@@ -24,8 +27,10 @@ const shortKey = (key: string) => (key.length > 13 ? `${key.slice(0, 8)}…` : k
  */
 export default function AuditLog() {
   const { t, formatDateTime, formatNumber } = useLocale()
-  const fetcher = useCallback((query: ListQuery, signal: AbortSignal) => accessApi.audit(query, signal), [])
-  const list = useServerList<AuditEntry>(fetcher, { defaults: { sort: ['-at'], facets: ['module', 'actorKind'] } })
+  const [params, setParams] = useSearchParams()
+  const archive = params.get('view') === 'archive'
+  const fetcher = useCallback((query: ListQuery, signal: AbortSignal) => (archive ? accessApi.auditArchive(query, signal) : accessApi.audit(query, signal)), [archive])
+  const list = useServerList<AuditEntry>(fetcher, { key: archive ? 'archive' : 'log', defaults: { sort: ['-at'], facets: ['module', 'actorKind'] } })
   const [open, setOpen] = useState<string | null>(null)
 
   const moduleName = (m: string) => t(`audit.module.${m}`, { defaultValue: humanizeKey(m) })
@@ -40,7 +45,25 @@ export default function AuditLog() {
   return (
     <Page>
       <PageHeader title={t('audit.title')} description={t('audit.lead')} />
+      <AuditRetentionPanel onApplied={list.reload} />
       <DataTable
+        toolbarStart={
+          <Tabs
+            value={archive ? 'archive' : 'log'}
+            onValueChange={(v) => {
+              const next = new URLSearchParams(params)
+              if (v === 'archive') next.set('view', 'archive')
+              else next.delete('view')
+              next.delete('page')
+              setParams(next, { replace: true })
+            }}
+          >
+            <TabsList>
+              <TabsTrigger value="log">{t('auditRetention.log')}</TabsTrigger>
+              <TabsTrigger value="archive">{t('auditRetention.archive')}</TabsTrigger>
+            </TabsList>
+          </Tabs>
+        }
         id="audit-log"
         list={list}
         caption={t('audit.title')}
@@ -88,9 +111,9 @@ export default function AuditLog() {
           { field: 'subject', label: t('audit.record'), kind: 'text' },
           { field: 'at', label: t('audit.when'), kind: 'dateRange' },
         ]}
-        empty={{ icon: ClockCounterClockwiseIcon, title: t('audit.empty'), description: t('audit.emptyLead') }}
+        empty={archive ? { icon: ClockCounterClockwiseIcon, title: t('auditRetention.archiveEmpty'), description: t('auditRetention.archiveEmptyLead') } : { icon: ClockCounterClockwiseIcon, title: t('audit.empty'), description: t('audit.emptyLead') }}
       />
-      {open && <AuditEntrySheet id={open} onClose={() => setOpen(null)} actionName={actionName} moduleName={moduleName} entityName={entityName} />}
+      {open && <AuditEntrySheet id={open} archive={archive} onClose={() => setOpen(null)} actionName={actionName} moduleName={moduleName} entityName={entityName} />}
     </Page>
   )
 }
@@ -107,15 +130,16 @@ function Actor({ actor }: { actor: AuditActor }) {
   )
 }
 
-function AuditEntrySheet({ id, onClose, actionName, moduleName, entityName }: {
+function AuditEntrySheet({ id, archive, onClose, actionName, moduleName, entityName }: {
   id: string
+  archive: boolean
   onClose: () => void
   actionName: (action?: string | null) => string
   moduleName: (module: string) => string
   entityName: (entity: string) => string
 }) {
   const { t, formatDateTime } = useLocale()
-  const { data, error, loading } = useAsync((signal) => accessApi.auditEntry(id, signal), id)
+  const { data, error, loading } = useAsync((signal) => (archive ? accessApi.auditArchivedEntry(id, signal) : accessApi.auditEntry(id, signal)), `${archive ? 'a' : 'l'}:${id}`)
 
   return (
     <Sheet open onOpenChange={(o) => !o && onClose()}>

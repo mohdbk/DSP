@@ -122,7 +122,10 @@
   "channel": {
     "website": "Website",
     "smartApp": "Smart app",
-    "serviceCentre": "Service centre"
+    "serviceCentre": "Service centre",
+    "smart-app": "Smart app",
+    "service-centre": "Service centre",
+    "call-centre": "Call centre"
   },
   "serviceType": {
     "procedural": "Procedural",
@@ -865,5 +868,8 @@
     "linkCopied": "Verification link copied",
     "openVerify": "Open the verification page",
     "copyFailed": "The link could not be copied. Open the verification page and copy its address instead."
+  },
+  "print": {
+    "printedAt": "Printed {{time}}"
   }
 }

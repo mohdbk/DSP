@@ -51,14 +51,15 @@ A service has an immutable history of **versions** (`Draft → Published → Ret
   "topic": "certificates",                 // topic slug
   "audiences": ["individuals"],            // individuals | businesses | government
   "serviceType": "procedural",             // procedural | informational | inquiry
-  "eligibleApplicants": L,
+  "applicantTypes": ["chartered-accountants", "local-accounting-firms"], // codes of the "applicant-types" reference list; checked on save
+  "eligibleApplicants": L,                  // optional: conditions the types cannot express
   "processingTime": { "value": 5, "unit": "workingDays", "note": L },   // unit: instant | minutes | hours | workingDays | days
   "fees": {
     "summary": { "type": "fixed", "amount": 150, "currency": "AED" },  // type: none | fixed | from
     "groups": [ { "title": L, "items": [ { "label": L, "amount": 150 } ] } ],
     "fines":  [ { "text": L, "amounts": [500] } ]
   },
-  "channels": ["website", "smartApp", "serviceCentre"],
+  "channels": ["website", "smart-app"],     // codes of the "application-channels" reference list; checked on save
   "availability": L,
   "requirements": [ L ],
   "documentGroups": [

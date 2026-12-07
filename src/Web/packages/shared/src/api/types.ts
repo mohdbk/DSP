@@ -9,7 +9,8 @@ export type Audience = 'individuals' | 'businesses' | 'government'
 export const AUDIENCES: Audience[] = ['individuals', 'businesses', 'government']
 export type ServiceType = 'procedural' | 'informational' | 'inquiry'
 export type TimeUnit = 'instant' | 'minutes' | 'hours' | 'workingDays' | 'days'
-export type Channel = 'website' | 'smartApp' | 'serviceCentre' | (string & {})
+/** Code of the "application-channels" reference list (website, smart-app, service-centre, …). */
+export type Channel = string
 export type FeeType = 'none' | 'fixed' | 'from'
 export type StepActor = 'applicant' | 'entity'
 export type ApplicationMode = 'internal' | 'external'
@@ -75,6 +76,9 @@ export interface ServiceDocument {
   topic: string
   audiences: Audience[]
   serviceType?: ServiceType
+  /** Codes of the "applicant-types" reference list (shown as tags). */
+  applicantTypes?: string[]
+  /** Optional conditions on who can apply, beyond the applicant types. */
   eligibleApplicants?: L
   processingTime?: ProcessingTime
   fees: {
@@ -1264,4 +1268,20 @@ export interface AuditChange {
 export interface AuditEntryDetail extends Omit<AuditEntry, 'changeCount' | 'subjects'> {
   traceId?: string | null
   changes: AuditChange[]
+}
+
+/** How long the audit log keeps entries: years in the log, then years in the archive (null = for good). Applied daily. */
+export interface AuditRetention {
+  keepYears: number
+  archiveYears: number | null
+  updatedAt: string
+  updatedBy: string
+  lastRun?: AuditRetentionRun | null
+  counts: { live: number; archived: number; oldestLiveAt?: string | null; oldestArchivedAt?: string | null }
+}
+
+export interface AuditRetentionRun {
+  ranAt: string
+  archived: number
+  deleted: number
 }

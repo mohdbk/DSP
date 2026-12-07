@@ -2,6 +2,7 @@ import { AegovButton, AegovModal } from '@aegov/designsystem-react'
 import { useAsync, useLocale, type ApplicationDetail, type Payment } from '@dsp/shared'
 import { CreditCardIcon, DescriptionList, Inset, PrintIcon, ShieldIcon, SuccessIcon } from '@dsp/ui'
 import { catalog } from '../catalog/source'
+import { printPart } from '../lib/print'
 
 /**
  * Payment review: before money moves, the citizen sees the amount, what it is for, the fee breakdown, who pays and where
@@ -75,7 +76,7 @@ export function PaymentReview({ app, amount, currency, payer, open, busy, onClos
 export function PaymentReceipt({ app, payment }: { app: ApplicationDetail; payment: Payment }) {
   const { t, l, formatMoney, formatDateTime } = useLocale()
   return (
-    <section aria-labelledby="receipt-h" className="flex flex-col gap-4">
+    <section aria-labelledby="receipt-h" className="flex flex-col gap-4" data-printable>
       <h3 id="receipt-h" className="flex items-center gap-2 text-base font-semibold text-aegreen-700">
         <SuccessIcon className="size-5 text-aegreen-700" />
         {t('payReview.receiptTitle')}
@@ -91,7 +92,7 @@ export function PaymentReceipt({ app, payment }: { app: ApplicationDetail; payme
         ]}
       />
       <div className="print:hidden">
-        <AegovButton appearance="outline" variant="primary" size="sm" onAegovButtonClick={() => window.print()}>
+        <AegovButton appearance="outline" variant="primary" size="sm" onAegovButtonClick={(e) => printPart(e.target)}>
           <PrintIcon className="size-4" />
           {t('payReview.printReceipt')}
         </AegovButton>

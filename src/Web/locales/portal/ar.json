@@ -125,7 +125,10 @@
   "channel": {
     "website": "الموقع الإلكتروني",
     "smartApp": "التطبيق الذكي",
-    "serviceCentre": "مركز الخدمة"
+    "serviceCentre": "مركز الخدمة",
+    "smart-app": "التطبيق الذكي",
+    "service-centre": "مركز الخدمة",
+    "call-centre": "مركز الاتصال"
   },
   "serviceType": {
     "procedural": "إجرائية",
@@ -880,5 +883,8 @@
     "linkCopied": "تم نسخ رابط التحقق",
     "openVerify": "فتح صفحة التحقق",
     "copyFailed": "تعذّر نسخ الرابط. افتح صفحة التحقق وانسخ عنوانها بدلاً من ذلك."
+  },
+  "print": {
+    "printedAt": "طُبعت في {{time}}"
   }
 }

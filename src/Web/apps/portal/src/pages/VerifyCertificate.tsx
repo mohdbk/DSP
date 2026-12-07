@@ -4,6 +4,7 @@ import { AutoSkeleton, PageContainer, PageHeader, PrintIcon, SealCheckIcon, Surf
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { CertificateStatusBadge } from '../lib/certificates'
+import { printPart } from '../lib/print'
 import { ItemStatusBadge } from '../lib/registry'
 
 const CODE = /^[A-Z2-9]{12}$/
@@ -103,7 +104,7 @@ export default function VerifyCertificate() {
       {!notFound && <ProblemAlert error={error} />}
       {data?.kind === 'record' && <RecordResult record={data.result} checkedAt={checkedAt} />}
       {data?.kind === 'certificate' && (
-        <AegovCallout variant={calloutVariant(data.result.status)} className="block max-w-2xl" role="status">
+        <AegovCallout variant={calloutVariant(data.result.status)} className="block max-w-2xl" role="status" data-printable>
           <p className="flex flex-wrap items-center gap-3 text-lg font-semibold">
             {data.result.status === 'Valid' && <SealCheckIcon weight="fill" className="size-8 shrink-0" />}
             {t(`certificatesX.verdict.${data.result.status}`)}
@@ -138,7 +139,7 @@ export default function VerifyCertificate() {
           </dl>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-current/15 pt-3 text-sm">
             <p>{t('certificatesX.checkedAt', { time: formatDateTime(checkedAt) })}</p>
-            <AegovButton appearance="outline" variant="neutral-max" size="sm" className="print:hidden" onAegovButtonClick={() => window.print()}>
+            <AegovButton appearance="outline" variant="neutral-max" size="sm" className="print:hidden" onAegovButtonClick={(e) => printPart(e.target)}>
               <PrintIcon className="size-4" />
               {t('certificatesX.printResult')}
             </AegovButton>
@@ -152,7 +153,7 @@ export default function VerifyCertificate() {
 function RecordResult({ record, checkedAt }: { record: RecordVerification; checkedAt: string }) {
   const { t, l, formatDate, formatDateTime } = useLocale()
   return (
-    <AegovCallout variant={recordVariant(record.status)} className="block max-w-2xl" role="status">
+    <AegovCallout variant={recordVariant(record.status)} className="block max-w-2xl" role="status" data-printable>
       <p className="flex flex-wrap items-center gap-3 text-lg font-semibold">
         {record.status === 'Active' && <SealCheckIcon weight="fill" className="size-8 shrink-0" />}
         {t(`verifyX.recordVerdict.${record.status}`, { type: l(record.typeName) })}
@@ -195,7 +196,7 @@ function RecordResult({ record, checkedAt }: { record: RecordVerification; check
       </dl>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-current/15 pt-3 text-sm">
         <p>{t('certificatesX.checkedAt', { time: formatDateTime(checkedAt) })}</p>
-        <AegovButton appearance="outline" variant="neutral-max" size="sm" className="print:hidden" onAegovButtonClick={() => window.print()}>
+        <AegovButton appearance="outline" variant="neutral-max" size="sm" className="print:hidden" onAegovButtonClick={(e) => printPart(e.target)}>
           <PrintIcon className="size-4" />
           {t('certificatesX.printResult')}
         </AegovButton>

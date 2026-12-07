@@ -4,3 +4,100 @@
 body {
   background-color: var(--color-canvas);
 }
+
+/*
+ * Paper. The page content only, on white: no site header, footer, feedback, side panels or floating bars (PrintHeader
+ * stands in for the header), nothing sticky or fixed, no shadows, and cards kept whole across pages. Elements mark
+ * themselves `print:hidden` (screen only) or `hidden print:block` (paper only). `printPart()` (lib/print.ts) prints a
+ * single part, e.g. a receipt.
+ */
+@page {
+  margin: 14mm 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  aegov-header,
+  aegov-footer,
+  aegov-toast,
+  .dsp-skip-link,
+  [data-print="hide"] {
+    display: none !important;
+  }
+
+  /* Sticky and fixed elements would repeat on every page or land mid-page. */
+  .sticky,
+  .fixed,
+  [class*="sticky"] {
+    position: static !important;
+  }
+
+  /* Motion never prints half-way. */
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .enter {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  * {
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  section,
+  li,
+  [class*="rounded-"] {
+    break-inside: avoid;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .dsp-print-header {
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 6mm;
+    padding-bottom: 3mm;
+    border-bottom: 1px solid var(--color-aeblack-200);
+    font-size: 9pt;
+    color: var(--color-aeblack-700);
+  }
+
+  /* printPart(): only the marked part (and the paper header) prints. */
+  html[data-print-part] body * {
+    visibility: hidden;
+  }
+  html[data-print-part] [data-print-part],
+  html[data-print-part] [data-print-part] *,
+  html[data-print-part] .dsp-print-header,
+  html[data-print-part] .dsp-print-header * {
+    visibility: visible;
+  }
+  html[data-print-part] [data-print-part] {
+    position: absolute;
+    inset-inline: 0;
+    top: 22mm;
+    margin: 0;
+  }
+  html[data-print-part] .dsp-print-header {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+  }
+}

@@ -3,39 +3,46 @@ using Dsp.Platform.Domain;
 namespace Dsp.Access.Domain.Audit;
 
 /// <summary>
-/// One saved change anywhere on the platform, as its module reported it: who, through which use case, when, from where,
-/// and what changed. Append-only: entries are never edited or deleted by the application.
+/// What every audit record holds, in the log and in its archive: who, through which use case, when, from where, and
+/// what changed.
 /// </summary>
-[NotAudited]
-public sealed class AuditEntry
+public abstract class AuditRecord
 {
-    private AuditEntry() { } // EF Core
-
-    public Guid Id { get; private set; }
-    public DateTimeOffset At { get; private set; }
-    public string Module { get; private set; } = null!;
-    public string? Action { get; private set; }
+    public Guid Id { get; protected set; }
+    public DateTimeOffset At { get; protected set; }
+    public string Module { get; protected set; } = null!;
+    public string? Action { get; protected set; }
 
     /// <summary>"staff", "citizen" or "system".</summary>
-    public string ActorKind { get; private set; } = null!;
-    public string? ActorId { get; private set; }
+    public string ActorKind { get; protected set; } = null!;
+    public string? ActorId { get; protected set; }
 
     /// <summary>The actor's name per language (JSON), for display.</summary>
-    public string? ActorName { get; private set; }
+    public string? ActorName { get; protected set; }
 
     /// <summary>All the actor's names in one text, for search.</summary>
-    public string? ActorSearch { get; private set; }
+    public string? ActorSearch { get; protected set; }
 
-    public string? ClientAddress { get; private set; }
-    public string? TraceId { get; private set; }
+    public string? ClientAddress { get; protected set; }
+    public string? TraceId { get; protected set; }
 
     /// <summary>" Entity:key " for every changed record, for "everything that happened to this record" filters.</summary>
-    public string Subjects { get; private set; } = null!;
+    public string Subjects { get; protected set; } = null!;
 
-    public int ChangeCount { get; private set; }
+    public int ChangeCount { get; protected set; }
 
     /// <summary>The changes with old and new values (JSON).</summary>
-    public string Changes { get; private set; } = null!;
+    public string Changes { get; protected set; } = null!;
+}
+
+/// <summary>
+/// One saved change anywhere on the platform, as its module reported it. Append-only: entries are never edited; the
+/// retention policy (<see cref="AuditRetention"/>) moves old ones to the archive.
+/// </summary>
+[NotAudited]
+public sealed class AuditEntry : AuditRecord
+{
+    private AuditEntry() { } // EF Core
 
     public static AuditEntry Record(
         Guid id, DateTimeOffset at, string module, string? action,

@@ -348,7 +348,10 @@
     "workflowUnknown": "not published",
     "workflowInactiveHint": "This workflow is deactivated; the service cannot be published with it.",
     "workflowUnknownHint": "This workflow has not been published in the Service Studio; the service cannot be published with it.",
-    "rules": "Terms"
+    "rules": "Terms",
+    "eligibleHint": "Tick everyone this service is for. The list is managed under Reference data → Applicant types.",
+    "eligibleNote": "Conditions on who can apply (optional)",
+    "eligibleNoteHint": "Only for conditions the types above cannot express, e.g. \"within 90 days of publication\"."
   },
   "studio": {
     "statuses": "Statuses ({{count}})",
@@ -835,7 +838,17 @@
     "sortOldest": "Oldest first",
     "sortName": "File name",
     "sortLargest": "Largest first",
-    "mediaCaption": "Uploaded media"
+    "mediaCaption": "Uploaded media",
+    "editMedia": "Edit media",
+    "editMediaLead": "Rename the file, or replace it with a new one. Slides that use it show the new file straight away.",
+    "fileName": "File name",
+    "replaceFile": "Replace the file",
+    "replaceVideoHint": "Another MP4 or WebM video, up to {{max}}. The file keeps its place in every slide.",
+    "replaceImageHint": "Another JPEG, PNG or WebP image, up to {{max}}. The file keeps its place in every slide.",
+    "chooseFile": "Choose a file",
+    "replaceKind": "Choose a file of the same kind: a video for a video, an image for an image.",
+    "replacedToast": "Replaced with {{file}}.",
+    "editMediaLabel": "Edit {{file}}"
   },
   "validation": {
     "required": "This field is required."
@@ -1808,7 +1821,9 @@
         "delete-assignment": "Remove role assignment",
         "delete-role": "Delete role",
         "record-audit": "Record audit entry",
-        "update-role": "Update role"
+        "update-role": "Update role",
+        "apply-audit-retention": "Apply audit retention",
+        "update-audit-retention": "Change audit retention"
       },
       "applications": {
         "attach-payment": "Link payment",
@@ -1838,7 +1853,9 @@
         "reorder-hero-slides": "Reorder slides",
         "submit-feedback": "Page feedback",
         "update-hero-slide": "Update slide",
-        "upload-media": "Upload media"
+        "upload-media": "Upload media",
+        "rename-media": "Rename media",
+        "replace-media": "Replace media"
       },
       "documents": {
         "apply-record-change": "Apply record change",
@@ -2012,5 +2029,35 @@
     "tryPassed": "These answers meet every term.",
     "tryFailed": "Not met: {{messages}}",
     "externalNote": "Applications for this service are made on another platform, so terms are checked there."
+  },
+  "auditRetention": {
+    "title": "How long entries are kept",
+    "summaryForGood_one": "Entries stay in the log for {{n}} year, then move to the archive and are kept for good.",
+    "summaryForGood_other": "Entries stay in the log for {{n}} years, then move to the archive and are kept for good.",
+    "summary_one": "Entries stay in the log for {{n}} year, then in the archive for {{archive}} more years before they are deleted.",
+    "summary_other": "Entries stay in the log for {{n}} years, then in the archive for {{archive}} more years before they are deleted.",
+    "counts": "{{live}} in the log, {{archived}} in the archive",
+    "lastRun": "Last applied {{at}}: {{archived}} archived, {{deleted}} deleted",
+    "neverRun": "Not applied yet (it runs once a day)",
+    "applyNow": "Apply now",
+    "change": "Change",
+    "appliedToast": "Applied: {{archived}} entries archived, {{deleted}} deleted.",
+    "nothingToApply": "Applied: no entries were old enough to move.",
+    "savedToast": "Saved. Entries now stay in the log for {{n}} years.",
+    "dialogLead": "Applied once a day. Entries past the log period move to the archive, where they stay searchable but read-only.",
+    "keepYears": "Years in the log",
+    "keepYearsHint": "1 to 50 years.",
+    "forGood": "Keep archived entries for good",
+    "forGoodHint": "Leave this ticked unless a records policy says when audit entries must be destroyed.",
+    "archiveYears": "Years in the archive before deletion",
+    "archiveYearsHint": "Counted after the log period. 1 to 50 years.",
+    "log": "Log",
+    "archive": "Archive",
+    "archiveEmpty": "The archive is empty",
+    "archiveEmptyLead": "Entries move here once they are older than the log period."
+  },
+  "referenceChecklist": {
+    "loadError": "The list could not be loaded. Try again later.",
+    "inactive": "No longer in the list"
   }
 }

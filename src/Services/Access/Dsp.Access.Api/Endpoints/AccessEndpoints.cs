@@ -90,5 +90,27 @@ internal sealed class AccessEndpoints : IEndpointModule
         audit.MapGet("/{id:guid}", async (Guid id, IQueryHandler<GetAuditEntryQuery, AuditEntryDetailDto> handler, CancellationToken ct) =>
                 (await handler.Handle(new GetAuditEntryQuery(id), ct)).ToHttp())
             .RequirePermission(Permissions.Audit.View);
+
+        // Entries moved out of the log by the retention policy (read-only, same fields).
+        audit.MapGet("/archive", async (ListQuery list, IQueryHandler<SearchAuditQuery, ListPage<AuditEntryDto>> handler, CancellationToken ct) =>
+                (await handler.Handle(new SearchAuditQuery(list.Request, Archive: true), ct)).ToHttp())
+            .RequirePermission(Permissions.Audit.View);
+
+        audit.MapGet("/archive/{id:guid}", async (Guid id, IQueryHandler<GetAuditEntryQuery, AuditEntryDetailDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new GetAuditEntryQuery(id, Archive: true), ct)).ToHttp())
+            .RequirePermission(Permissions.Audit.View);
+
+        // How long entries are kept: years in the log, then years in the archive (empty = for good). Applied daily.
+        audit.MapGet("/retention", async (IQueryHandler<GetAuditRetentionQuery, AuditRetentionDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new GetAuditRetentionQuery(), ct)).ToHttp())
+            .RequirePermission(Permissions.Audit.View);
+
+        audit.MapPut("/retention", async (AuditRetentionInput input, ICommandHandler<UpdateAuditRetentionCommand, AuditRetentionDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new UpdateAuditRetentionCommand(input), ct)).ToHttp())
+            .RequirePermission(Permissions.Audit.ManageRetention);
+
+        audit.MapPost("/retention/apply", async (ICommandHandler<ApplyAuditRetentionCommand, AuditRetentionRunDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new ApplyAuditRetentionCommand(), ct)).ToHttp())
+            .RequirePermission(Permissions.Audit.ManageRetention);
     }
 }

@@ -38,24 +38,28 @@ public sealed record MediaDto(Guid Id, string Kind, string FileName, string Cont
 
 internal static class ContentMapping
 {
-    public static string Url(Guid mediaId) => $"/api/content/media/{mediaId}";
+    /// <summary>The public address of a file, versioned by its content so it can be cached for good and still change when replaced.</summary>
+    public static string Url(MediaAsset m) => $"/api/content/media/{m.Id}?v={m.Version}";
+
+    private static string Url(Guid id, IReadOnlyDictionary<Guid, MediaAsset> media) =>
+        media.TryGetValue(id, out var m) ? Url(m) : $"/api/content/media/{id}";
 
     public static MediaDto ToDto(this MediaAsset m) =>
-        new(m.Id, m.Kind.ToString().ToLowerInvariant(), m.FileName, m.ContentType, m.Size, Url(m.Id), m.UploadedAt);
+        new(m.Id, m.Kind.ToString().ToLowerInvariant(), m.FileName, m.ContentType, m.Size, Url(m), m.UploadedAt);
 
     private static IReadOnlyList<MediaSourceDto> Sources(HeroSlide s, IReadOnlyDictionary<Guid, MediaAsset> media) =>
-        [.. s.VideoMediaIds.Where(media.ContainsKey).Select(id => new MediaSourceDto(Url(id), media[id].ContentType))];
+        [.. s.VideoMediaIds.Where(media.ContainsKey).Select(id => new MediaSourceDto(Url(media[id]), media[id].ContentType))];
 
     private static CtaDto? Cta(HeroSlide s) => s.Cta is { } c ? new CtaDto(c.Label, c.Href) : null;
 
     public static HeroSlideDto ToPublic(this HeroSlide s, IReadOnlyDictionary<Guid, MediaAsset> media) =>
         new(s.Id, s.Kind.ToString().ToLowerInvariant(), Sources(s, media),
-            s.PosterMediaId is { } p ? Url(p) : null, s.ImageMediaId is { } i ? Url(i) : null,
+            s.PosterMediaId is { } p ? Url(p, media) : null, s.ImageMediaId is { } i ? Url(i, media) : null,
             s.Title, s.Subtitle.IsEmpty ? null : s.Subtitle, s.AltText, Cta(s), s.DurationSeconds);
 
     public static AdminHeroSlideDto ToAdmin(this HeroSlide s, IReadOnlyDictionary<Guid, MediaAsset> media, DateTimeOffset now) =>
         new(s.Id, s.SortOrder, s.IsActive, s.IsVisibleAt(now), s.StartsAt, s.EndsAt, s.Kind.ToString().ToLowerInvariant(),
             s.VideoMediaIds, s.PosterMediaId, s.ImageMediaId, Sources(s, media),
-            s.PosterMediaId is { } p ? Url(p) : null, s.ImageMediaId is { } i ? Url(i) : null,
+            s.PosterMediaId is { } p ? Url(p, media) : null, s.ImageMediaId is { } i ? Url(i, media) : null,
             s.Title, s.Subtitle.IsEmpty ? null : s.Subtitle, s.AltText, Cta(s), s.DurationSeconds, s.UpdatedAt, s.UpdatedBy);
 }

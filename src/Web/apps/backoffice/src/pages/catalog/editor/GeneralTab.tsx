@@ -1,5 +1,6 @@
 import { AUDIENCES, fetchList, useLocale, type Audience, type ListQuery, type ServiceDocument, type Topic, type WorkflowOption } from '@/shared'
 import { useCallback } from 'react'
+import { ReferenceChecklist } from '@/components/app/ReferenceChecklist'
 import { ServerCombobox } from '@/components/app/ServerCombobox'
 import { FormSection } from '@/components/app/Page'
 import { CheckboxInput, LField, RadioChoice, SelectInput, TextInput } from '@/components/fields'
@@ -7,7 +8,6 @@ import { useEmptyL } from '@/components/useEmptyL'
 import { ListEditor } from '@/components/ListEditor'
 import { fromCsv, fromCsvNumbers, toCsv } from './utils'
 
-const CHANNELS = ['website', 'smartApp', 'serviceCentre']
 const UNITS = ['instant', 'minutes', 'hours', 'workingDays', 'days']
 
 export function GeneralTab({ doc, onChange, topics, codeLocked, showErrors, errors = {} }: { doc: ServiceDocument; onChange: (d: ServiceDocument) => void; topics: Topic[]; codeLocked: boolean; showErrors?: boolean; errors?: Record<string, string> }) {
@@ -45,7 +45,16 @@ export function GeneralTab({ doc, onChange, topics, codeLocked, showErrors, erro
           onChange={(serviceType) => set({ serviceType })}
           options={(['procedural', 'informational', 'inquiry'] as const).map((v) => ({ value: v, label: t(`editor.serviceTypes.${v}`, { defaultValue: v }) }))}
         />
-        <LField id="svc-eligible" label={t('editor.eligible')} value={doc.eligibleApplicants} onChange={(eligibleApplicants) => set({ eligibleApplicants })} />
+        <ReferenceChecklist
+          id="svc-applicants"
+          list="applicant-types"
+          legend={t('editor.eligible')}
+          hint={t('editor.eligibleHint')}
+          value={doc.applicantTypes}
+          onChange={(applicantTypes) => set({ applicantTypes })}
+          error={errors.applicantTypes}
+        />
+        <LField id="svc-eligible" label={t('editor.eligibleNote')} hint={t('editor.eligibleNoteHint')} value={doc.eligibleApplicants} onChange={(eligibleApplicants) => set({ eligibleApplicants })} />
         <div className="grid gap-4 md:grid-cols-2">
           <TextInput
             id="svc-pt-value"
@@ -58,14 +67,7 @@ export function GeneralTab({ doc, onChange, topics, codeLocked, showErrors, erro
           <SelectInput id="svc-pt-unit" label={t('editor.processingUnit')} value={doc.processingTime?.unit ?? ''} onChange={(unit) => set({ processingTime: { ...doc.processingTime, unit: unit || 'workingDays' } })} options={UNITS.map((u) => ({ value: u, label: t(`editor.units.${u}`, { defaultValue: u }) }))} />
         </div>
         <LField id="svc-pt-note" label={t('editor.processingNote')} hint={t('editor2.processingNoteHint')} error={errors['processingTime.note']} value={doc.processingTime?.note} onChange={(note) => set({ processingTime: { unit: 'workingDays', ...doc.processingTime, note } })} />
-        <fieldset className="flex flex-col gap-2">
-          <legend className="mb-2 text-sm font-medium">{t('editor.channels')}</legend>
-          <div className="flex flex-wrap gap-6">
-            {CHANNELS.map((c) => (
-              <CheckboxInput key={c} id={`ch-${c}`} label={t(`editor.channelNames.${c}`, { defaultValue: c })} checked={(doc.channels ?? []).includes(c)} onChange={(on) => set({ channels: toggle(doc.channels as string[] | undefined, c, on) })} />
-            ))}
-          </div>
-        </fieldset>
+        <ReferenceChecklist id="svc-channels" list="application-channels" legend={t('editor.channels')} value={doc.channels} onChange={(channels) => set({ channels })} error={errors.channels} columns={2} />
         <LField id="svc-availability" label={t('editor.availability')} value={doc.availability} onChange={(availability) => set({ availability })} />
       </FormSection>
 

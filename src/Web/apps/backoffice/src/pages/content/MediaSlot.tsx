@@ -11,7 +11,7 @@ import { Label } from '@/components/ui/label'
 import { Progress } from '@/components/ui/progress'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { useLocale } from '@/shared'
-import { IMAGE_TYPES, MAX_IMAGE_BYTES, MAX_VIDEO_BYTES, VIDEO_TYPES, mediaUrl, uploadMedia, type Media, type MediaKind } from './contentApi'
+import { IMAGE_TYPES, MAX_IMAGE_BYTES, MAX_VIDEO_BYTES, VIDEO_TYPES, mediaSrc, uploadMedia, type Media, type MediaKind } from './contentApi'
 
 interface Upload {
   key: string
@@ -109,7 +109,7 @@ export function MediaSlot({
             return (
               <li key={mid} className="flex items-center gap-3 rounded-lg border bg-background p-2">
                 {kind === 'image' ? (
-                  <img src={mediaUrl(mid)} alt="" className="size-12 shrink-0 rounded-md object-cover" />
+                  <img src={mediaSrc(mid, library)} alt="" className="size-12 shrink-0 rounded-md object-cover" />
                 ) : (
                   <span className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand-soft-foreground">
                     <KindIcon className="size-6" aria-hidden="true" />

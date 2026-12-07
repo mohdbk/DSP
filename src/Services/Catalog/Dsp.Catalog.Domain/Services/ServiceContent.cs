@@ -149,8 +149,128 @@ public static partial class ServiceContent
             }
         }
 
+        changed |= NormalizeChannels(root);
+        changed |= NormalizeApplicantTypes(root);
         return changed;
     }
+
+    /// <summary>Channel codes follow the "application-channels" reference list (lower-case, dashed).</summary>
+    private static bool NormalizeChannels(JsonObject root)
+    {
+        if (root["channels"] is not JsonArray channels)
+        {
+            return false;
+        }
+
+        var changed = false;
+        for (var i = 0; i < channels.Count; i++)
+        {
+            if (channels[i]?.GetValue<string>() is { } code && LegacyChannels.TryGetValue(code, out var renamed))
+            {
+                channels[i] = renamed;
+                changed = true;
+            }
+        }
+
+        return changed;
+    }
+
+    private static readonly Dictionary<string, string> LegacyChannels = new(StringComparer.Ordinal)
+    {
+        ["smartApp"] = "smart-app",
+        ["serviceCentre"] = "service-centre",
+    };
+
+    /// <summary>
+    /// "Who can apply" moved from free text to codes of the "applicant-types" reference list. Migrated texts that are just
+    /// a list of applicant types become codes; texts that also carry conditions keep them as the note
+    /// (eligibleApplicants). Unknown texts are left as they are, for an editor to sort out.
+    /// </summary>
+    private static bool NormalizeApplicantTypes(JsonObject root)
+    {
+        if (root["applicantTypes"] is JsonArray || root["eligibleApplicants"] is not JsonObject note)
+        {
+            return false;
+        }
+
+        var english = note["en"] is JsonValue value && value.TryGetValue<string>(out var en) ? en : string.Empty;
+        if (!MigratedApplicants.TryGetValue(ApplicantKey(english), out var mapped))
+        {
+            return false;
+        }
+
+        root["applicantTypes"] = new JsonArray([.. mapped.Codes.Select(c => (JsonNode)JsonValue.Create(c)!)]);
+        if (!mapped.KeepNote)
+        {
+            root.Remove("eligibleApplicants");
+        }
+
+        return true;
+    }
+
+    private static string ApplicantKey(string text) =>
+        WhiteSpace().Replace(text.Replace('’', '\'').Trim().TrimEnd('.').Trim(), " ").ToLowerInvariant();
+
+    [GeneratedRegex(@"\s+")]
+    private static partial Regex WhiteSpace();
+
+    private static (string[] Codes, bool KeepNote) Types(params string[] codes) => (codes, false);
+
+    private static (string[] Codes, bool KeepNote) TypesWithNote(params string[] codes) => (codes, true);
+
+    /// <summary>The "Who can apply" texts of the migrated catalogue (English, normalised) and their applicant types.</summary>
+    private static readonly Dictionary<string, (string[] Codes, bool KeepNote)> MigratedApplicants = new(StringComparer.Ordinal)
+    {
+        ["companies, establishments and individuals"] = Types("companies", "establishments", "individuals"),
+        ["companies, establishments and individuals ip agent"] = Types("companies", "establishments", "individuals", "ip-agents"),
+        ["companies, institutions and individuals holders of trademarks in the country"] = Types("trademark-owners"),
+        ["national corporations and companies"] = Types("national-companies"),
+        ["national companies"] = Types("national-companies"),
+        ["national companies local accounting firms"] = Types("national-companies", "local-accounting-firms"),
+        ["private joint stock companies"] = Types("private-joint-stock-companies"),
+        ["private joint stock companies - or agents thereof"] = Types("private-joint-stock-companies", "company-agents"),
+        ["individuals and companies"] = Types("individuals", "companies"),
+        ["individuals and companies in uae or from abroad"] = TypesWithNote("individuals", "companies"),
+        ["natural persons"] = Types("individuals"),
+        ["natural person and company"] = Types("individuals", "companies"),
+        ["companies"] = Types("companies"),
+        ["company"] = Types("companies"),
+        ["all companies"] = Types("companies"),
+        ["foreign companies"] = Types("foreign-companies"),
+        ["uae nationals residents foreign companies"] = Types("uae-nationals", "uae-residents", "foreign-companies", "free-zone-companies"),
+        ["uae resident applicants"] = Types("uae-residents"),
+        ["uae nationals – owners of small and medium enterprises"] = Types("uae-nationals", "sme-owners"),
+        ["all categories"] = Types("everyone"),
+        ["all customers"] = Types("everyone"),
+        ["users of the ministry's electronic services"] = Types("everyone"),
+        ["owners, partners and authorised representatives"] = Types("owners-partners", "authorised-representatives"),
+        ["designated non-financial businesses & professions"] = Types("dnfbp"),
+        ["any third party (within 90 days from publication date) or concerned party with substantial interest (after 90 days from publication date)"] =
+            TypesWithNote("third-parties", "concerned-parties"),
+        ["the agent and the principal listed in the commercial agency registration certificate issued by the ministry only"] = TypesWithNote("commercial-agents"),
+        ["owners of commercial agencies registered in the moe's commercial agencies registry"] = Types("agency-owners"),
+        ["registered ip agent"] = Types("ip-agents"),
+        ["pledger or pledgee"] = Types("pledgers-pledgees"),
+        ["pledgee or pledger"] = Types("pledgers-pledgees"),
+        ["owner, agent or licensee"] = Types("ip-owners", "ip-agents", "ip-licensees"),
+        ["chartered accountant / accounting firm / accounting firm branch"] = Types("chartered-accountants", "local-accounting-firms", "foreign-accounting-firm-branches"),
+        ["chartered accountants who are professionally licensed to practice the profession"] = Types("chartered-accountants"),
+        ["chartered accountant with a professional license"] = Types("chartered-accountants"),
+        ["chartered accountants holding a professional license from the ministry"] = Types("chartered-accountants"),
+        ["certified public accountants (cpas) - professionally licensed accountants"] = Types("chartered-accountants"),
+        ["chartered accountants with a temporarily suspended professional license"] = Types("suspended-chartered-accountants"),
+        ["licensed chartered accountants - temporarily suspended"] = Types("suspended-chartered-accountants"),
+        ["qualified individuals who wish to obtain a professional license from the ministry of economy and tourism to practice the profession"] =
+            Types("professional-licence-applicants"),
+        ["local accounting firm with professional license"] = Types("local-accounting-firms"),
+        ["local accounting firm"] = Types("local-accounting-firms"),
+        ["local accounting firms"] = Types("local-accounting-firms"),
+        ["local companies"] = Types("local-accounting-firms"), // the Arabic reads "local accounting offices and firms"
+        ["branch of foreign accounting firms holding a professional license"] = Types("foreign-accounting-firm-branches"),
+        ["branch of foreign accounting firm"] = Types("foreign-accounting-firm-branches"),
+        ["branch of foregin accounting firms"] = Types("foreign-accounting-firm-branches"),
+        ["branches of foreign companies to audit accounts"] = Types("foreign-accounting-firm-branches"),
+    };
 
     private static bool RepeatsAmount(string label, decimal amount)
     {

@@ -70,11 +70,16 @@ export const contentApi = {
   media: (kind?: MediaKind, signal?: AbortSignal) => fetchAll<Media>('/content/admin/media', signal, { sort: ['-uploadedAt'], filters: kind ? { kind: [kind] } : {} }),
   /** One page of the media library (search by file name, filter and facet by kind, sort by uploadedAt, fileName or size). */
   mediaList: (query: ListQuery, signal?: AbortSignal) => fetchList<Media>('/content/admin/media', query, signal),
+  /** Renames a file (the extension stays). */
+  renameMedia: (id: string, fileName: string) => apiJson<Media>(`/content/admin/media/${enc(id)}`, { method: 'PATCH', body: { fileName } }),
   deleteMedia: (id: string) => apiJson<void>(`/content/admin/media/${enc(id)}`, { method: 'DELETE' }),
 }
 
-/** Public URL of a media file (Range-capable stream). */
+/** Public URL of a media file (Range-capable stream). Prefer `mediaSrc`, whose address changes when the file is replaced. */
 export const mediaUrl = (id: string) => `/api/content/media/${enc(id)}`
+
+/** The file's versioned address from the library when known (so a replaced file is not served from cache). */
+export const mediaSrc = (id: string, library: Media[]) => library.find((m) => m.id === id)?.url ?? mediaUrl(id)
 
 export const VIDEO_TYPES = ['video/mp4', 'video/webm']
 export const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
@@ -85,10 +90,11 @@ export const MAX_IMAGE_BYTES = 10 * 1024 * 1024
  * POST /api/content/admin/media with upload progress (XMLHttpRequest — fetch has no upload progress).
  * Resolves with the stored media; rejects with ApiError (ProblemDetails) like the shared client.
  */
-export function uploadMedia(file: File, token: string | undefined, onProgress: (percent: number) => void, signal?: AbortSignal): Promise<Media> {
+export function uploadMedia(file: File, token: string | undefined, onProgress: (percent: number) => void, signal?: AbortSignal, replaceId?: string): Promise<Media> {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest()
-    xhr.open('POST', '/api/content/admin/media')
+    // replaceId: POST …/media/{id}/replace keeps the id (slides using the file show the new one)
+    xhr.open('POST', replaceId ? `/api/content/admin/media/${enc(replaceId)}/replace` : '/api/content/admin/media')
     xhr.setRequestHeader('Accept', 'application/json')
     if (token) xhr.setRequestHeader('Authorization', `Bearer ${token}`)
     xhr.upload.onprogress = (e) => e.lengthComputable && onProgress(Math.round((e.loaded / e.total) * 100))

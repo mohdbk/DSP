@@ -47,7 +47,7 @@ export function DocumentsChecklist({ slug, groups }: { slug: string; groups: Doc
   const done = all.length > 0 && ready === all.length
   return (
     <div className="flex flex-col gap-6">
-      <Inset className="flex items-center gap-4">
+      <Inset className="flex items-center gap-4 print:hidden">
         <ProgressRing value={ready} max={all.length}>
           {done ? <SealCheckIcon className="size-6 text-success" /> : `${formatNumber(ready)}/${formatNumber(all.length)}`}
         </ProgressRing>
