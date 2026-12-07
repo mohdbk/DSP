@@ -21,6 +21,8 @@ ENV ASPNETCORE_HTTP_PORTS=8080 \
     DOTNET_RUNNING_IN_CONTAINER=true
 WORKDIR /app
 COPY --from=build /app .
+# Elsa keeps its startup lock files in App_Data; the app runs as a non-root user, so that folder must be writable.
+RUN mkdir -p /app/App_Data && chown "$APP_UID" /app/App_Data
 EXPOSE 8080
 USER $APP_UID
 ENTRYPOINT ["/app/entry"]
