@@ -23,6 +23,7 @@ const ServiceEditor = lazy(() => import('./pages/catalog/editor/ServiceEditor'))
 const Topics = lazy(() => import('./pages/catalog/Topics'))
 const AccessAdmin = lazy(() => import('./pages/access/AccessAdmin'))
 const AuditLog = lazy(() => import('./pages/audit/AuditLog'))
+const StaffDirectory = lazy(() => import('./pages/access/StaffDirectory'))
 const StudioList = lazy(() => import('./pages/studio/StudioList'))
 const ProcessDesigner = lazy(() => import('./pages/studio/ProcessDesigner'))
 const WorkingCalendarPage = lazy(() => import('./pages/calendar/WorkingCalendarPage'))
@@ -112,6 +113,7 @@ export default function App() {
               <Route path="catalog/:id" element={detail([P.catalogView], <ServiceEditor />)} />
               <Route path="access" element={list([P.accessView], <AccessAdmin />)} />
               <Route path="audit" element={list([P.auditView], <AuditLog />)} />
+              <Route path="staff" element={list([P.accessView], <StaffDirectory />)} />
               <Route path="localization" element={list([P.localizationView], <LocalizationAdmin />)} />
               <Route path="content/hero-slides" element={list([P.contentView], <HeroSlides />)} />
               <Route path="content" element={<Navigate to="/content/hero-slides" replace />} />

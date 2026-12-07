@@ -16,6 +16,7 @@ public static class DependencyInjection
         builder.AddDspSqlServer<AccessDbContext>(DatabaseResource);
         builder.AddDspMessaging<AccessDbContext>("access", typeof(DependencyInjection).Assembly); // keeps the platform's audit log
         builder.Services.AddScoped<IAccessRepository, AccessRepository>();
+        builder.Services.AddScoped<Dsp.Access.Application.Staff.IStaffRepository, StaffRepository>();
         builder.Services.AddScoped<Dsp.Access.Application.Audit.IAuditStore, Audit.AuditStore>();
         return builder;
     }

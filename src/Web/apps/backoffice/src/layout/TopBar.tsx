@@ -37,6 +37,7 @@ function useCrumbs(): Crumb[] {
     applications: t('nav.applications'),
     catalog: t('nav.catalog'),
     access: t('nav.access'),
+    staff: t('nav.staff'),
     localization: t('nav.localization'),
     studio: t('nav.studio'),
     calendar: t('nav.workingCalendar'),

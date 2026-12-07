@@ -1,10 +1,10 @@
-import { tasksApi, useLocale, type BulkTaskAction, type BulkTaskResult, type HumanTask } from '@/shared'
+import { tasksApi, useLocale, type BulkTaskAction, type BulkTaskResult, type HumanTask, type StaffMember } from '@/shared'
 import { ArrowUUpLeftIcon, UserSwitchIcon, XIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { toast } from 'sonner'
-import { TextInput } from '@/components/fields'
 import { problemText } from '@/components/app/problem'
 import { Spinner } from '@/components/app/Spinner'
+import { StaffPicker } from '@/components/app/StaffPicker'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
@@ -23,8 +23,7 @@ export function BulkTaskBar({
 }) {
   const { t, formatNumber } = useLocale()
   const [assignOpen, setAssignOpen] = useState(false)
-  const [userId, setUserId] = useState('')
-  const [userName, setUserName] = useState('')
+  const [officer, setOfficer] = useState<StaffMember>()
   const [busy, setBusy] = useState<BulkTaskAction>()
   const [failures, setFailures] = useState<{ ref: string; error: string }[]>([])
 
@@ -43,7 +42,7 @@ export function BulkTaskBar({
     setFailures([])
     try {
       const targets = action === 'Release' ? chosen.filter((x) => x.status === 'Claimed').map((x) => x.id) : ids
-      const results: BulkTaskResult[] = await tasksApi.bulk(action, targets, action === 'Assign' ? userId.trim() : undefined, action === 'Assign' ? userName.trim() : undefined)
+      const results: BulkTaskResult[] = await tasksApi.bulk(action, targets, action === 'Assign' ? officer?.userId : undefined, undefined, action === 'Assign' ? officer?.name : undefined)
       const failed = results.filter((r) => !r.succeeded)
       const ok = results.length - failed.length
       if (ok > 0) toast.success(t(action === 'Assign' ? 'tasksBulk.assignedToast' : 'tasksBulk.releasedToast', { count: ok, n: formatNumber(ok) }))
@@ -103,20 +102,19 @@ export function BulkTaskBar({
             className="flex flex-col gap-4"
             onSubmit={(e) => {
               e.preventDefault()
-              if (userId.trim()) void run('Assign')
+              if (officer) void run('Assign')
             }}
           >
             <DialogHeader>
               <DialogTitle>{t('tasksBulk.assignTitle', { count: selected.size, n: formatNumber(selected.size) })}</DialogTitle>
               <DialogDescription>{t('tasksBulk.assignDescription')}</DialogDescription>
             </DialogHeader>
-            <TextInput id="bulk-assign-user" label={t('tasksBulk.officerId')} hint={t('tasksBulk.officerIdHint')} isRequired value={userId} onChange={setUserId} dir="ltr" />
-            <TextInput id="bulk-assign-name" label={t('tasksBulk.officerName')} value={userName} onChange={setUserName} />
+            <StaffPicker id="bulk-assign-user" label={t('tasksBulk.officer')} hint={t('staff.pickerHint')} isRequired value={officer?.userId ?? null} onChange={(_, member) => setOfficer(member)} />
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setAssignOpen(false)} disabled={!!busy}>
                 {t('common.cancel')}
               </Button>
-              <Button type="submit" disabled={!userId.trim() || !!busy}>
+              <Button type="submit" disabled={!officer || !!busy}>
                 {busy === 'Assign' && <Spinner />}
                 {t('tasksBulk.assignConfirm')}
               </Button>

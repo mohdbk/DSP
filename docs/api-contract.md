@@ -189,7 +189,7 @@ Every submitted application starts the Elsa workflow named in its service versio
 | GET | `/api/workflow/tasks/{id}` | `tasks.view` | `HumanTask` |
 | POST | `/api/workflow/tasks/{id}/claim` · `/release` | `tasks.work` | → 204 |
 | POST | `/api/workflow/tasks/{id}/complete` | `tasks.work` | `{ outcome: string, note?: string, reasons?: string[], correctionFields?: string[] }` → 204. `reasons` are item codes of the outcome's `reasonList` (active items only); `correctionFields` only when the outcome has `selectFields` |
-| POST | `/api/workflow/tasks/{id}/assign` | `tasks.reassign` | `{ userId, userName }` → 204 |
+| POST | `/api/workflow/tasks/{id}/assign` | `tasks.reassign` | `{ userId, userName?, names?: L }` → 204 (`names`, per language from the staff directory, wins over `userName`) |
 
 ```ts
 type HumanTask = { id: string; title: L; instructions?: L; applicationId: string; referenceNumber: string; serviceName: L;
@@ -348,8 +348,8 @@ In Development, the connection `licensing-dev` points at the registry's mock lic
 
 | Method | Path | Permission |
 |---|---|---|
-| POST | `/api/workflow/tasks/{id}/assign` `{ userId, userName? }` | `tasks.reassign` |
-| POST | `/api/workflow/tasks/bulk` `{ action: Assign\|Release, ids: [], userId?, userName? }` → `[{ id, succeeded, error }]` (at most 200) | `tasks.reassign` |
+| POST | `/api/workflow/tasks/{id}/assign` `{ userId, userName?, names? }` | `tasks.reassign` |
+| POST | `/api/workflow/tasks/bulk` `{ action: Assign\|Release, ids: [], userId?, userName?, names? }` → `[{ id, succeeded, error }]` (at most 200) | `tasks.reassign` |
 | GET | `/api/workflow/queues` → `[{ queue, leaders: [{ userId, name }], updatedAt, updatedBy }]` | `tasks.view` |
 | PUT | `/api/workflow/queues/{queue}` `{ leaders: [{ userId, name }] }` | `tasks.reassign` |
 
@@ -425,7 +425,7 @@ external codes (e.g. the old system's value) for the eventual data migration.
 
 | Method | Path | Permission | Body → Response |
 |---|---|---|---|
-| GET | `/api/access/me` | any staff | `{ userId, name: L, groups: string[], roles: string[] /* role codes */, permissions: string[] }` |
+| GET | `/api/access/me` | any staff | `{ userId, name: L, groups: string[], roles: string[] /* role codes */, permissions: string[] }`. Also records the caller in the staff directory (saves only when their name, email or groups changed, or every 12 hours). |
 | GET | `/api/access/permissions` | `access.view` | `{ code, group, name: L }[]` |
 | GET | `/api/access/roles` | `access.view` | `Role[]` |
 | POST | `/api/access/roles` | `access.roles.manage` | `{ code, name: L, description?: L, permissions: string[] }` → 201 `Role` |
@@ -434,6 +434,10 @@ external codes (e.g. the old system's value) for the eventual data migration.
 | GET | `/api/access/assignments?roleId=` | `access.view` | `Assignment[]` |
 | POST | `/api/access/assignments` | `access.assignments.manage` | `{ roleId, principalType: "User"\|"Group", principalId, principalName }` → 201 `Assignment` |
 | DELETE | `/api/access/assignments/{id}` | `access.assignments.manage` | → 204 |
+| GET | `/api/access/staff` | any staff | List of `StaffMember { id, userId, name: L, email?, groups[], source: "SignIn"\|"Added", isActive, createdAt, createdBy, lastSeenAt? }`. Search covers name, email and user id; filters `isActive`, `source`, `group`, `userId`. Pickers ask for `f.isActive=true`. |
+| POST | `/api/access/staff` | `access.assignments.manage` | `{ userId, name: L, email? }` → 201 `StaffMember` (someone who has not signed in yet); 409 `Access.DuplicateStaff` |
+| PUT | `/api/access/staff/{id}` | `access.assignments.manage` | `{ name: L, email? }` → `StaffMember` (a later sign-in replaces them with the account's details) |
+| PUT | `/api/access/staff/{id}/active` | `access.assignments.manage` | `{ isActive }` → `StaffMember`. Hidden members keep their history but are not offered in pickers. |
 
 ```ts
 type Role = { id: string; code: string; name: L; description?: L; permissions: string[]; isSystem: boolean; assignmentCount: number };

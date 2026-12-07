@@ -2,6 +2,7 @@ using Dsp.Platform.Application.Lists;
 using Dsp.Platform.Web.Lists;
 using Dsp.Access.Application.Audit;
 using Dsp.Access.Application.Roles;
+using Dsp.Access.Application.Staff;
 using Dsp.Contracts.Access;
 using Dsp.Platform.Application.Messaging;
 using Dsp.Platform.Web.Auth;
@@ -15,10 +16,33 @@ internal sealed class AccessEndpoints : IEndpointModule
     {
         var group = app.MapGroup("/api/access").WithTags("Access");
 
-        // Every staff member may read their own access (the back office uses it to show/hide features).
-        group.MapGet("/me", async (IQueryHandler<GetMyAccessQuery, MeDto> handler, CancellationToken ct) =>
-                (await handler.Handle(new GetMyAccessQuery(), ct)).ToHttp())
+        // Every staff member may read their own access (the back office uses it to show/hide features). Loading it also
+        // records them in the staff directory, so colleagues can pick them when assigning work.
+        group.MapGet("/me", async (IQueryHandler<GetMyAccessQuery, MeDto> handler, ICommandHandler<RecordStaffSignInCommand, Unit> record, CancellationToken ct) =>
+            {
+                await record.Handle(new RecordStaffSignInCommand(), ct);
+                return (await handler.Handle(new GetMyAccessQuery(), ct)).ToHttp();
+            })
             .RequireAuthorization(DspPolicies.Staff);
+
+        // The staff directory: every staff member may search it (the "assign to" pickers); managing it is an access task.
+        var staff = group.MapGroup("/staff");
+
+        staff.MapGet("/", (ListQuery list, IListExecutor lists, IQueryHandler<ListStaffQuery, IReadOnlyList<StaffMemberDto>> handler, CancellationToken ct) =>
+                handler.Handle(new ListStaffQuery(), ct).ToListHttpAsync(StaffLists.Members, list, lists, ct))
+            .RequireAuthorization(DspPolicies.Staff);
+
+        staff.MapPost("/", async (StaffMemberInput input, ICommandHandler<AddStaffMemberCommand, StaffMemberDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new AddStaffMemberCommand(input), ct)).ToHttp(s => TypedResults.Created($"/api/access/staff/{s.Id}", s)))
+            .RequirePermission(Permissions.Access.ManageAssignments);
+
+        staff.MapPut("/{id:guid}", async (Guid id, StaffMemberInput input, ICommandHandler<UpdateStaffMemberCommand, StaffMemberDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new UpdateStaffMemberCommand(id, input), ct)).ToHttp())
+            .RequirePermission(Permissions.Access.ManageAssignments);
+
+        staff.MapPut("/{id:guid}/active", async (Guid id, StaffActiveInput input, ICommandHandler<SetStaffMemberActiveCommand, StaffMemberDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new SetStaffMemberActiveCommand(id, input.IsActive), ct)).ToHttp())
+            .RequirePermission(Permissions.Access.ManageAssignments);
 
         group.MapGet("/permissions", (ListQuery list, IListExecutor lists, IQueryHandler<ListPermissionsQuery, IReadOnlyList<PermissionDto>> handler, CancellationToken ct) =>
                 handler.Handle(new ListPermissionsQuery(), ct).ToListHttpAsync(AccessLists.Permissions, list, lists, ct))

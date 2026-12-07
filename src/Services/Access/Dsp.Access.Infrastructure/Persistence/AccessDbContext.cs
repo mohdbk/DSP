@@ -12,6 +12,7 @@ public sealed class AccessDbContext(DbContextOptions<AccessDbContext> options, I
 
     public DbSet<Role> Roles => Set<Role>();
     public DbSet<RoleAssignment> Assignments => Set<RoleAssignment>();
+    public DbSet<Dsp.Access.Domain.Staff.StaffMember> Staff => Set<Dsp.Access.Domain.Staff.StaffMember>();
     public DbSet<Dsp.Access.Domain.Audit.AuditEntry> AuditEntries => Set<Dsp.Access.Domain.Audit.AuditEntry>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

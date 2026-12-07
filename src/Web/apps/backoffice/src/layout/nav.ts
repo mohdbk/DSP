@@ -1,4 +1,4 @@
-import { ChatCircleTextIcon, ClockCounterClockwiseIcon, MagnifyingGlassPlusIcon, ListBulletsIcon, BuildingsIcon, CalendarDotsIcon, CertificateIcon, ChartPieSliceIcon, FilmSlateIcon, FilesIcon, FlowArrowIcon, SquaresFourIcon, StackIcon, TrayIcon, TreeStructureIcon, TranslateIcon, ShieldCheckIcon, TagIcon, PlugsConnectedIcon, PlugIcon, SealCheckIcon, UsersThreeIcon, type Icon } from '@phosphor-icons/react'
+import { ChatCircleTextIcon, ClockCounterClockwiseIcon, MagnifyingGlassPlusIcon, ListBulletsIcon, BuildingsIcon, CalendarDotsIcon, CertificateIcon, ChartPieSliceIcon, FilmSlateIcon, FilesIcon, FlowArrowIcon, SquaresFourIcon, StackIcon, TrayIcon, TreeStructureIcon, TranslateIcon, ShieldCheckIcon, IdentificationCardIcon, TagIcon, PlugsConnectedIcon, PlugIcon, SealCheckIcon, UsersThreeIcon, type Icon } from '@phosphor-icons/react'
 import { P } from '@/access/permissions'
 
 export interface NavItem {
@@ -52,6 +52,7 @@ export const NAV: NavGroup[] = [
     items: [
       { href: '/localization', labelKey: 'nav.localization', icon: TranslateIcon, permission: P.localizationView },
       { href: '/access', labelKey: 'nav.access', icon: ShieldCheckIcon, permission: P.accessView },
+      { href: '/staff', labelKey: 'nav.staff', icon: IdentificationCardIcon, permission: P.accessView },
       { href: '/audit', labelKey: 'nav.auditLog', icon: ClockCounterClockwiseIcon, permission: P.auditView },
       { href: '/studio', labelKey: 'nav.studio', icon: FlowArrowIcon, permission: P.workflowsView },
       { href: '/queues', labelKey: 'nav.queues', icon: UsersThreeIcon, permission: P.tasksView },

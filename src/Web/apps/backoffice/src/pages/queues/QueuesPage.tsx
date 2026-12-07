@@ -9,7 +9,8 @@ import { DataTable, NameCell, type DataColumn, type FilterDef, type RowAction } 
 import { Page, PageHeader } from '@/components/app/Page'
 import { problemText } from '@/components/app/problem'
 import { Spinner } from '@/components/app/Spinner'
-import { LField, TextInput } from '@/components/fields'
+import { StaffPicker } from '@/components/app/StaffPicker'
+import { LField } from '@/components/fields'
 import { useEmptyL } from '@/components/useEmptyL'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
@@ -59,16 +60,20 @@ function QueueDialog({ queue, onClose, onSaved }: { queue: QueueOverview; onClos
           </div>
           {leaders.length === 0 && <p className="text-sm text-muted-foreground">{t('queues.noLeaders')}</p>}
           {leaders.map((leader, i) => (
-            <div key={i} className="flex flex-col gap-3 rounded-lg border p-3">
-              <div className="flex items-end gap-2">
-                <div className="flex-1">
-                  <TextInput id={`leader-${i}-id`} label={t('queues.leaderId')} hint={t('queues.leaderIdHint')} isRequired value={leader.userId} onChange={(userId) => update(i, { ...leader, userId })} dir="ltr" />
-                </div>
-                <Button type="button" size="icon-sm" variant="ghost" aria-label={t('queues.removeLeader')} onClick={() => setLeaders((all) => all.filter((_, j) => j !== i))}>
-                  <TrashIcon aria-hidden="true" />
-                </Button>
-              </div>
-              <LField id={`leader-${i}-name`} label={t('queues.leaderName')} value={leader.name} onChange={(n) => update(i, { ...leader, name: n })} />
+            <div key={i} className="flex items-end gap-2">
+              <StaffPicker
+                id={`leader-${i}`}
+                label={t('staff.leader', { n: i + 1 })}
+                hint={i === 0 ? t('staff.pickerHint') : undefined}
+                isRequired
+                className="flex-1"
+                value={leader.userId || null}
+                fallbackLabel={l(leader.name) || undefined}
+                onChange={(userId, member) => update(i, { userId: userId ?? '', name: member?.name ?? leader.name })}
+              />
+              <Button type="button" size="icon-sm" variant="ghost" className="mb-1" aria-label={t('queues.removeLeader')} onClick={() => setLeaders((all) => all.filter((_, j) => j !== i))}>
+                <TrashIcon aria-hidden="true" />
+              </Button>
             </div>
           ))}
           <Button type="button" variant="outline" size="sm" className="self-start" onClick={() => setLeaders((all) => [...all, { userId: '', name: emptyL() }])}>

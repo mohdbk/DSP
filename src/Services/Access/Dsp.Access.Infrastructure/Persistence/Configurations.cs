@@ -54,3 +54,27 @@ internal sealed class RoleAssignmentConfiguration : IEntityTypeConfiguration<Rol
         builder.HasOne<Role>().WithMany().HasForeignKey(a => a.RoleId).OnDelete(DeleteBehavior.Cascade);
     }
 }
+
+internal sealed class StaffMemberConfiguration : IEntityTypeConfiguration<Dsp.Access.Domain.Staff.StaffMember>
+{
+    private static readonly ValueComparer<LocalizedText> TextComparer =
+        new((a, b) => Equals(a, b), t => t.GetHashCode(), t => t);
+
+    public void Configure(EntityTypeBuilder<Dsp.Access.Domain.Staff.StaffMember> builder)
+    {
+        builder.ToTable("StaffMembers");
+        builder.HasKey(s => s.Id);
+        builder.Property(s => s.Id).ValueGeneratedNever();
+        builder.Property(s => s.UserId).HasMaxLength(Dsp.Access.Domain.Staff.StaffMember.MaxIdLength);
+        builder.HasIndex(s => s.UserId).IsUnique(); // case-insensitive under SQL Server's default collation, like AD
+        builder.Property(s => s.Name)
+            .HasConversion(t => t.ToJson(), json => LocalizedText.FromJson(json))
+            .HasColumnType("nvarchar(max)")
+            .Metadata.SetValueComparer(TextComparer);
+        builder.Property(s => s.Email).HasMaxLength(256);
+        builder.Property(s => s.Source).HasConversion<string>().HasMaxLength(10);
+        builder.Property(s => s.CreatedBy).HasMaxLength(256);
+        builder.Property<List<string>>("_groups").HasColumnName("Groups").HasJsonConversion();
+        builder.Ignore(s => s.Groups);
+    }
+}

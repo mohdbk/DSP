@@ -60,7 +60,11 @@ screen, a sensible seeded default, and an audit trail of changes.
   value and unit; fee labels don't repeat the amount. Publishing refuses prose in these fields, and migrated seed
   content was cleaned automatically. Catalogue search uses synonyms stored in the database ("trade mark" ↔
   "trademark" ↔ "علامة تجارية") and spacing variants.
-- Still open from the critique: a staff directory for "assign to" pickers, the media grid and hero slide reordering
+- ✅ **Staff directory** for the "assign to" pickers (Administration → Staff directory): staff are recorded when they
+  sign in (name, email, groups from their token) and can be added ahead of time, corrected or hidden. Bulk assign, queue
+  team leaders and user role assignments pick from it instead of typing ids; tasks keep the assignee's name in every
+  language.
+- Still open from the critique: the media grid and hero slide reordering
   outside DataTable (both still server-backed), and the language switch in the phone header (AEGOV's header has no slot
   for it).
 
@@ -76,7 +80,7 @@ screen, a sensible seeded default, and an audit trail of changes.
 | 4 | ~~Conditions on form data~~ **done** | Condition steps test form fields, earlier task outcomes and application facts, several at once with all/any. Checking terms at submission is still open. |
 | 5 | ~~REST call step with connectors~~ **done** | Connections are managed in the back office, and conditions can test the answer. Calls can retry transient failures with back-off (`retries`, 0–5), and the Studio and publishing refuse a missing or inactive connection. |
 | 6 | Fee engine and real payment gateway | **Needs a decision: which payment provider the ministry uses.** |
-| 7 | ~~Certificates~~ **done** | Layouts are stored in the database and edited in the back office (HTML with placeholders and a preview). PDFs are rendered by Gotenberg. Each certificate has a QR code and public verification, and record certificates follow their record's status. Still open: a UAE PASS e-seal / digital signature on the PDF, and a staff directory for assignment. |
+| 7 | ~~Certificates~~ **done** | Layouts are stored in the database and edited in the back office (HTML with placeholders and a preview). PDFs are rendered by Gotenberg. Each certificate has a QR code and public verification, and record certificates follow their record's status. Still open: a UAE PASS e-seal / digital signature on the PDF. |
 | 8 | ~~Per-service statuses, rejection-reason lists, correction limited to specific fields~~ **done** | **Own statuses:** a process defines its own statuses under the fixed stages (Studio, Process settings), with a name for officers and one for the applicant; status steps set them, and filters, SLAs and reports keep using the stage. **Reasons and correction scope:** an outcome takes its reasons from a reference list (`rejection-reasons` and `correction-reasons` are seeded, edited under Reference data); the officer ticks them, and the applicant sees them in their language in the portal, the history and the notification. A return for correction can name the parts of the form to fix; the portal locks the rest, and on resubmission the server keeps every other part exactly as it was. Set per outcome in the Studio. |
 
 ### 2. Platform
@@ -162,7 +166,8 @@ Currencies become configuration, managed in the back office like languages:
 
 ### 5. Housekeeping
 
-- The repository is not under git yet: run `git init` and make a first commit.
+- ✅ The repository is under git (github.com/mohdbk/DSP) and deploys a password-protected preview to Railway
+  (`deploy/railway.md`).
 
 ## Done in the latest phase: timers and SLA (verified end to end)
 

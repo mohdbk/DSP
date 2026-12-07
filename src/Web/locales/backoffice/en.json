@@ -39,7 +39,8 @@
     "certificateLayouts": "Certificate layouts",
     "synonyms": "Search synonyms",
     "pageFeedback": "Page feedback",
-    "auditLog": "Audit log"
+    "auditLog": "Audit log",
+    "staff": "Staff directory"
   },
   "access": {
     "forbidden": "You do not have permission to view this page",
@@ -1280,7 +1281,8 @@
     "releasedToast_one": "{{n}} task released to its queue",
     "releasedToast_other": "{{n}} tasks released to their queues",
     "failedTitle_one": "{{n}} task could not be changed",
-    "failedTitle_other": "{{n}} tasks could not be changed"
+    "failedTitle_other": "{{n}} tasks could not be changed",
+    "officer": "Officer"
   },
   "taskHistory": {
     "title": "Task history",
@@ -1949,5 +1951,40 @@
     "entityNeeded": "The application must be made on behalf of an entity (the applicant chooses it when applying).",
     "dataAdd": "The form must have person/emiratesId and person/name, and representative/roleCode. It can also have representative/validUntil and representative/allowedCategories.",
     "dataPerson": "The form must have person/emiratesId (and person/name for a new owner)."
+  },
+  "staff": {
+    "title": "Staff directory",
+    "lead": "Everyone who can be picked when assigning tasks, team leaders and roles. People are added when they first sign in to the back office.",
+    "add": "Add staff member",
+    "addLead": "Add someone who hasn't signed in yet, so they can be picked now. Their details are updated from their account when they sign in.",
+    "editTitle": "Edit {{name}}",
+    "editLead": "Correct the name or email shown in pickers.",
+    "signInOverwrites": "These details came from their sign-in. The next time they sign in, their account's name and email replace what you enter here.",
+    "name": "Name",
+    "userId": "User ID",
+    "userIdHint": "The ID they sign in with, usually their work email (UPN).",
+    "userIdRequired": "Enter the user ID.",
+    "email": "Email",
+    "groups": "Groups",
+    "status": "In pickers",
+    "shown": "Shown",
+    "hidden": "Hidden",
+    "shownInPickers": "Shown in pickers",
+    "source": "Added by",
+    "sourceSignIn": "Signing in",
+    "sourceAdded": "An administrator",
+    "lastSeen": "Last signed in",
+    "neverSignedIn": "Not yet",
+    "edit": "Edit details",
+    "hide": "Hide from pickers",
+    "show": "Show in pickers",
+    "savedToast": "{{name}} updated",
+    "addedToast": "{{name}} added to the staff directory",
+    "hiddenToast": "{{name}} is hidden from pickers",
+    "shownToast": "{{name}} is shown in pickers again",
+    "empty": "No staff members match",
+    "choose": "Choose a staff member",
+    "pickerHint": "Not in the list? Add them under Administration, Staff directory.",
+    "leader": "Team leader {{n}}"
   }
 }

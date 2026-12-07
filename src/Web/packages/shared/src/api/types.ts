@@ -475,6 +475,28 @@ export interface Assignment {
   createdBy: string
 }
 
+/** A back-office user in the staff directory (recorded at sign-in, or added by an administrator). */
+export interface StaffMember {
+  id: string
+  /** The id tasks and role assignments use (UPN or subject). */
+  userId: string
+  name: L
+  email?: string | null
+  groups: string[]
+  source: 'SignIn' | 'Added'
+  /** Hidden members stay in history but are not offered in pickers. */
+  isActive: boolean
+  createdAt: string
+  createdBy: string
+  lastSeenAt?: string | null
+}
+
+export interface StaffMemberInput {
+  userId?: string
+  name: L
+  email?: string | null
+}
+
 export interface AssignmentInput {
   roleId: string
   principalType: PrincipalType

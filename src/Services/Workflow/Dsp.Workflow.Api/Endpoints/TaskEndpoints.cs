@@ -1,3 +1,4 @@
+using Dsp.Platform.Domain.Localization;
 using Dsp.Platform.Application.Lists;
 using Dsp.Platform.Web.Lists;
 using Dsp.Contracts.Access;
@@ -13,7 +14,8 @@ internal sealed class TaskEndpoints : IEndpointModule
 {
     public sealed record CompleteTaskRequest(string? Outcome, string? Note, string[]? Reasons = null, string[]? CorrectionFields = null);
 
-    public sealed record AssignTaskRequest(string? UserId, string? UserName);
+    /// <summary>Who gets the task. <c>Names</c> (per language, from the staff directory) wins over the single <c>UserName</c>.</summary>
+    public sealed record AssignTaskRequest(string? UserId, string? UserName, LocalizedText? Names = null);
 
     public void MapEndpoints(IEndpointRouteBuilder app)
     {
@@ -59,12 +61,12 @@ internal sealed class TaskEndpoints : IEndpointModule
             .RequirePermission(Permissions.Tasks.Work);
 
         tasks.MapPost("/{id:guid}/assign", async (Guid id, AssignTaskRequest request, ICommandHandler<AssignTaskCommand, Unit> handler, CancellationToken ct) =>
-            (await handler.Handle(new AssignTaskCommand(id, request.UserId ?? string.Empty, request.UserName), ct)).ToHttp(_ => TypedResults.NoContent()))
+            (await handler.Handle(new AssignTaskCommand(id, request.UserId ?? string.Empty, request.UserName, request.Names), ct)).ToHttp(_ => TypedResults.NoContent()))
             .RequirePermission(Permissions.Tasks.Reassign);
 
         // Supervisors: assign or release many tasks at once (each task's result is reported).
         tasks.MapPost("/bulk", async (BulkTaskRequest request, ICommandHandler<BulkTaskCommand, IReadOnlyList<BulkTaskResultDto>> handler, CancellationToken ct) =>
-            (await handler.Handle(new BulkTaskCommand(request.Action, request.Ids ?? [], request.UserId, request.UserName), ct)).ToHttp())
+            (await handler.Handle(new BulkTaskCommand(request.Action, request.Ids ?? [], request.UserId, request.UserName, request.Names), ct)).ToHttp())
             .RequirePermission(Permissions.Tasks.Reassign);
 
         // Queues and their team leaders (used by the "team leader of" assignment rule).
@@ -77,7 +79,7 @@ internal sealed class TaskEndpoints : IEndpointModule
             .RequirePermission(Permissions.Tasks.Reassign);
     }
 
-    public sealed record BulkTaskRequest(BulkTaskAction Action, IReadOnlyList<Guid>? Ids, string? UserId, string? UserName);
+    public sealed record BulkTaskRequest(BulkTaskAction Action, IReadOnlyList<Guid>? Ids, string? UserId, string? UserName, LocalizedText? Names = null);
 
     public sealed record QueueLeadersRequest(IReadOnlyList<QueueLeaderDto>? Leaders, Dsp.Platform.Domain.Localization.LocalizedText? Name = null);
 }

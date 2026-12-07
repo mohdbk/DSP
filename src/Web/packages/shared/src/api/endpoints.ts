@@ -35,6 +35,9 @@ import type {
   ApplicationSummary,
   Assignment,
   AssignmentInput,
+  StaffMember,
+  StaffMemberInput,
+  L,
   BackofficeApplicationDetail,
   BackofficeApplicationQuery,
   BackofficeApplicationSummary,
@@ -183,10 +186,11 @@ export const tasksApi = {
       method: 'POST',
       body: { outcome, note: note || undefined, reasons: decision?.reasons?.length ? decision.reasons : undefined, correctionFields: decision?.correctionFields?.length ? decision.correctionFields : undefined },
     }),
-  assign: (id: string, userId: string, userName: string) => apiJson<void>(`/workflow/tasks/${enc(id)}/assign`, { method: 'POST', body: { userId, userName } }),
+  /** `names` (per language, from the staff directory) wins over the single `userName`. */
+  assign: (id: string, userId: string, userName: string, names?: L) => apiJson<void>(`/workflow/tasks/${enc(id)}/assign`, { method: 'POST', body: { userId, userName, names } }),
   /** Supervisors: assign or release up to 200 tasks; each task's result is reported. */
-  bulk: (action: BulkTaskAction, ids: string[], userId?: string, userName?: string) =>
-    apiJson<BulkTaskResult[]>('/workflow/tasks/bulk', { method: 'POST', body: { action, ids, userId: userId || undefined, userName: userName || undefined } }),
+  bulk: (action: BulkTaskAction, ids: string[], userId?: string, userName?: string, names?: L) =>
+    apiJson<BulkTaskResult[]>('/workflow/tasks/bulk', { method: 'POST', body: { action, ids, userId: userId || undefined, userName: userName || undefined, names } }),
 }
 
 /* Task queues and their team leaders */
@@ -316,6 +320,11 @@ export const accessApi = {
   assignments: (roleId?: string, signal?: AbortSignal) => fetchAll<Assignment>('/access/assignments', signal, { filters: roleId ? { roleId: [roleId] } : {} }),
   assign: (body: AssignmentInput) => apiJson<Assignment>('/access/assignments', { method: 'POST', body }),
   unassign: (id: string) => apiJson<void>(`/access/assignments/${enc(id)}`, { method: 'DELETE' }),
+  /** The staff directory (searchable by every staff member; managed with access.assignments.manage). */
+  staff: (query: ListQuery, signal?: AbortSignal) => fetchList<StaffMember>('/access/staff', query, signal),
+  addStaff: (body: StaffMemberInput) => apiJson<StaffMember>('/access/staff', { method: 'POST', body }),
+  updateStaff: (id: string, body: StaffMemberInput) => apiJson<StaffMember>(`/access/staff/${enc(id)}`, { method: 'PUT', body }),
+  setStaffActive: (id: string, isActive: boolean) => apiJson<StaffMember>(`/access/staff/${enc(id)}/active`, { method: 'PUT', body: { isActive } }),
   /** The audit log: every saved change on the platform, newest first. */
   audit: (query: ListQuery, signal?: AbortSignal) => fetchList<AuditEntry>('/access/audit', query, signal),
   auditEntry: (id: string, signal?: AbortSignal) => apiJson<AuditEntryDetail>(`/access/audit/${enc(id)}`, { signal }),

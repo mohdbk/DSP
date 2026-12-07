@@ -63,7 +63,7 @@ internal sealed class ReleaseTaskHandler(IHumanTaskRepository repository, ICurre
     }
 }
 
-public sealed record AssignTaskCommand(Guid Id, string UserId, string? UserName) : ICommand<Unit>;
+public sealed record AssignTaskCommand(Guid Id, string UserId, string? UserName, LocalizedText? Names = null) : ICommand<Unit>;
 
 internal sealed class AssignTaskHandler(IHumanTaskRepository repository, ICurrentUser user, IUnitOfWork unitOfWork, TimeProvider clock, LanguageSettings languages) : ICommandHandler<AssignTaskCommand, Unit>
 {
@@ -75,7 +75,7 @@ internal sealed class AssignTaskHandler(IHumanTaskRepository repository, ICurren
             return HumanTaskErrors.NotFound(command.Id);
         }
 
-        var result = task.Assign(command.UserId?.Trim() ?? string.Empty, string.IsNullOrWhiteSpace(command.UserName) ? LocalizedText.Empty : LocalizedText.Of((languages.Default, command.UserName.Trim())), user.UserId, clock.GetUtcNow());
+        var result = task.Assign(command.UserId?.Trim() ?? string.Empty, AssigneeName.Of(command.Names, command.UserName, languages.Default), user.UserId, clock.GetUtcNow());
         if (result.IsFailure)
         {
             return result.Error;
@@ -277,7 +277,7 @@ public enum BulkTaskAction
 
 public sealed record BulkTaskResultDto(Guid Id, bool Succeeded, string? Error);
 
-public sealed record BulkTaskCommand(BulkTaskAction Action, IReadOnlyList<Guid> Ids, string? UserId, string? UserName) : ICommand<IReadOnlyList<BulkTaskResultDto>>;
+public sealed record BulkTaskCommand(BulkTaskAction Action, IReadOnlyList<Guid> Ids, string? UserId, string? UserName, LocalizedText? Names = null) : ICommand<IReadOnlyList<BulkTaskResultDto>>;
 
 internal sealed class BulkTaskHandler(IHumanTaskRepository repository, ICurrentUser user, IUnitOfWork unitOfWork, TimeProvider clock, LanguageSettings languages)
     : ICommandHandler<BulkTaskCommand, IReadOnlyList<BulkTaskResultDto>>
@@ -297,7 +297,7 @@ internal sealed class BulkTaskHandler(IHumanTaskRepository repository, ICurrentU
 
         var now = clock.GetUtcNow();
         var found = (await repository.GetManyAsync(ids, cancellationToken)).ToDictionary(t => t.Id);
-        var name = string.IsNullOrWhiteSpace(c.UserName) ? LocalizedText.Empty : LocalizedText.Of((languages.Default, c.UserName.Trim()));
+        var name = AssigneeName.Of(c.Names, c.UserName, languages.Default);
         var results = new List<BulkTaskResultDto>();
         foreach (var id in ids)
         {
@@ -340,5 +340,23 @@ internal sealed class ClaimNextTaskHandler(IHumanTaskRepository tasks, ICurrentU
         }
 
         return Error.NotFound("Tasks.NoneAvailable", "There are no open tasks in your queues.");
+    }
+}
+
+/// <summary>The assignee's name as given: per language (from the staff directory), else one name in the default language.</summary>
+internal static class AssigneeName
+{
+    public static LocalizedText Of(LocalizedText? names, string? name, string defaultLanguage)
+    {
+        if (names is { IsEmpty: false })
+        {
+            var trimmed = names.Values.Where(v => !string.IsNullOrWhiteSpace(v.Value)).Select(v => (v.Key, v.Value.Trim())).ToArray();
+            if (trimmed.Length > 0)
+            {
+                return LocalizedText.Of(trimmed);
+            }
+        }
+
+        return string.IsNullOrWhiteSpace(name) ? LocalizedText.Empty : LocalizedText.Of((defaultLanguage, name.Trim()));
     }
 }

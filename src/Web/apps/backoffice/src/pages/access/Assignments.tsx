@@ -7,6 +7,7 @@ import { DataTable } from '@/components/app/DataTable'
 import { problemText } from '@/components/app/problem'
 import { ProblemAlert } from '@/components/app/ProblemAlert'
 import { Spinner } from '@/components/app/Spinner'
+import { StaffPicker } from '@/components/app/StaffPicker'
 import { RadioChoice, TextInput } from '@/components/fields'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -124,16 +125,36 @@ export function Assignments({ role, canManage, onChanged }: { role: Role; canMan
               id="principal-type"
               label={t('access.principalType')}
               value={type}
-              onChange={setType}
+              onChange={(next) => {
+                setType(next)
+                setPrincipalId('')
+                setPrincipalName('')
+              }}
               options={[
                 { value: 'Group' as const, label: t('access.group') },
                 { value: 'User' as const, label: t('access.user') },
               ]}
             />
-            <div className="grid gap-4 md:grid-cols-2">
-              <TextInput id="principal-id" label={t('access.principalId')} hint={t('access2.principalHint')} isRequired dir="ltr" value={principalId} onChange={setPrincipalId} />
-              <TextInput id="principal-name" label={t('access.principalName')} value={principalName} onChange={setPrincipalName} />
-            </div>
+            {type === 'User' ? (
+              // Users come from the staff directory (people who signed in, or were added under Staff directory).
+              <StaffPicker
+                id="principal-user"
+                label={t('access.user')}
+                hint={t('staff.pickerHint')}
+                isRequired
+                className="md:max-w-md"
+                value={principalId || null}
+                onChange={(userId, member) => {
+                  setPrincipalId(userId ?? '')
+                  setPrincipalName(member ? l(member.name) : '')
+                }}
+              />
+            ) : (
+              <div className="grid gap-4 md:grid-cols-2">
+                <TextInput id="principal-id" label={t('access.principalId')} hint={t('access2.principalHint')} isRequired dir="ltr" value={principalId} onChange={setPrincipalId} />
+                <TextInput id="principal-name" label={t('access.principalName')} value={principalName} onChange={setPrincipalName} />
+              </div>
+            )}
             <div>
               <Button type="submit" disabled={busy === 'add' || !principalId.trim()}>
                 {busy === 'add' ? <Spinner /> : <UserPlusIcon aria-hidden="true" />}

@@ -31,6 +31,8 @@ export interface ServerComboboxProps<T> {
   placeholder?: string
   /** Offer "None" (clears the value). */
   allowClear?: boolean
+  /** Shown for a value the list does not have (e.g. a name saved with it), instead of the raw value. */
+  fallbackLabel?: string
   className?: string
 }
 
@@ -56,6 +58,7 @@ export function ServerCombobox<T>({
   sort,
   placeholder,
   allowClear,
+  fallbackLabel,
   className,
 }: ServerComboboxProps<T>) {
   const { t, formatNumber, dir } = useLocale()
@@ -80,7 +83,7 @@ export function ServerCombobox<T>({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value, filterKey, valueField, known])
   const current = known ?? (selected && value && valueOf(selected) === value ? selected : undefined)
-  const shown = current ? labelOf(current) : value || ''
+  const shown = current ? labelOf(current) : value ? fallbackLabel || value : ''
 
   return (
     <FieldShell id={id} label={label} hint={hint} error={error} isRequired={isRequired} className={className}>
