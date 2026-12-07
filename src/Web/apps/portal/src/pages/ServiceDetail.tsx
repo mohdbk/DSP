@@ -161,7 +161,7 @@ function AtAGlance({ facts }: { facts: Array<{ key: string; icon: Icon; label: s
 
 function ServiceBody({ service }: { service: PublishedService }) {
   const doc = service.document
-  const { t, l, formatDate, formatMoney } = useLocale()
+  const { t, l, formatDate, money } = useLocale()
   const toast = useToast()
   const { fee, time, channel } = useServiceFormat()
   const channelLabel = useListLabels('application-channels')
@@ -466,7 +466,7 @@ function ServiceBody({ service }: { service: PublishedService }) {
                       {g.items.map((it, j) => (
                         <li key={j} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2.5 text-aeblack-600">
                           <span>{feeLabel(l(it.label), l(g.title))}</span>
-                          <strong className="font-semibold text-aeblack-800 tabular-nums">{formatMoney(it.amount, doc.fees.summary.currency)}</strong>
+                          <strong className="font-semibold text-aeblack-800 tabular-nums">{money(it.amount, doc.fees.summary.currency)}</strong>
                         </li>
                       ))}
                     </ul>
@@ -484,7 +484,7 @@ function ServiceBody({ service }: { service: PublishedService }) {
                             {l(f.text)}
                             {f.amounts?.map((a) => (
                               <strong key={a} className="ms-2 font-semibold text-aeblack-800 tabular-nums">
-                                {formatMoney(a, doc.fees.summary.currency)}
+                                {money(a, doc.fees.summary.currency)}
                               </strong>
                             ))}
                           </span>

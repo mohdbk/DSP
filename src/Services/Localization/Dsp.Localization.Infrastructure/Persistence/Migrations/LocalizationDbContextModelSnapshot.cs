@@ -48,6 +48,10 @@ namespace Dsp.Localization.Infrastructure.Persistence.Migrations
                     b.Property<int>("SortOrder")
                         .HasColumnType("int");
 
+                    b.Property<string>("Symbol")
+                        .HasMaxLength(4)
+                        .HasColumnType("nvarchar(4)");
+
                     b.Property<string>("Units")
                         .IsRequired()
                         .HasMaxLength(1000)

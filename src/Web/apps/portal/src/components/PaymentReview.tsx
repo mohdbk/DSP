@@ -19,7 +19,7 @@ export function PaymentReview({ app, amount, currency, payer, open, busy, onClos
   onClose: () => void
   onConfirm: () => void
 }) {
-  const { t, l, formatMoney } = useLocale()
+  const { t, l, formatMoney, money: moneyNode } = useLocale()
   const service = useAsync((signal) => (open ? catalog.service(app.serviceId, signal) : Promise.resolve(null)), `pay-review:${app.serviceId}:${open}`)
   const lines = (service.data?.document.fees.groups ?? []).flatMap((g) => g.items.map((it) => ({ label: l(it.label), amount: it.amount })))
   const money = formatMoney(amount, currency)
@@ -29,7 +29,7 @@ export function PaymentReview({ app, amount, currency, payer, open, busy, onClos
         <h2 className="text-lg font-bold text-aeblack-800">{t('payReview.title')}</h2>
         <Inset>
           <p className="text-sm text-aeblack-500">{t('payReview.amount')}</p>
-          <p className="text-3xl font-semibold text-aeblack-800 tabular-nums">{money}</p>
+          <p className="text-3xl font-semibold text-aeblack-800 tabular-nums">{moneyNode(amount, currency)}</p>
         </Inset>
         <DescriptionList
           columns={1}
@@ -49,7 +49,7 @@ export function PaymentReview({ app, amount, currency, payer, open, busy, onClos
               {lines.map((line, i) => (
                 <li key={i} className="flex justify-between gap-4 py-2 text-aeblack-600">
                   <span>{line.label}</span>
-                  <span className="font-medium text-aeblack-800 tabular-nums">{formatMoney(line.amount, currency)}</span>
+                  <span className="font-medium text-aeblack-800 tabular-nums">{moneyNode(line.amount, currency)}</span>
                 </li>
               ))}
             </ul>
@@ -75,7 +75,7 @@ export function PaymentReview({ app, amount, currency, payer, open, busy, onClos
 
 /** Receipt for a completed payment (printable). */
 export function PaymentReceipt({ app, payment }: { app: ApplicationDetail; payment: Payment }) {
-  const { t, l, formatMoney, formatDateTime } = useLocale()
+  const { t, l, money, formatDateTime } = useLocale()
   return (
     <section aria-labelledby="receipt-h" className="flex flex-col gap-4" data-printable>
       <h3 id="receipt-h" className="flex items-center gap-2 text-base font-semibold text-aegreen-700">
@@ -85,7 +85,7 @@ export function PaymentReceipt({ app, payment }: { app: ApplicationDetail; payme
       <DescriptionList
         columns={1}
         items={[
-          { term: t('details.amount'), value: <span className="tabular-nums">{formatMoney(payment.amount, payment.currency)}</span> },
+          { term: t('details.amount'), value: <span className="tabular-nums">{money(payment.amount, payment.currency)}</span> },
           { term: t('payReview.for'), value: l(app.serviceName) },
           { term: t('payReview.reference'), value: <span dir="ltr">{app.referenceNumber}</span> },
           ...(payment.transactionReference ? [{ term: t('details.transaction'), value: <span dir="ltr">{payment.transactionReference}</span> }] : []),

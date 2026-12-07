@@ -77,7 +77,7 @@ export function SearchPalette({ open, onClose }: { open: boolean; onClose: () =>
   const navigate = useNavigate()
   const auth = useAuth()
   const suggestions = useServiceQuery({ filters: { isMostRequested: ['true'] }, sort: ['name'], pageSize: 5 })
-  const { fee } = useServiceFormat()
+  const { feeText } = useServiceFormat()
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
   const [recent, setRecent] = useState<string[]>(() => readRecent())
@@ -118,12 +118,12 @@ export function SearchPalette({ open, onClose }: { open: boolean; onClose: () =>
       id: `svc-${s.id}`,
       kind: 'service',
       label: l(s.name),
-      sub: [l(s.topic.name), fee(s.feeSummary)].filter(Boolean).join(' · '),
+      sub: [l(s.topic.name), feeText(s.feeSummary)].filter(Boolean).join(' · '),
       href: `/services/${s.slug}`,
       icon: <TopicIcon icon={s.icon} className="size-5" />,
       highlight: true,
     }),
-    [l, fee],
+    [l, feeText],
   )
 
   const groups = useMemo<Group[]>(() => {

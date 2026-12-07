@@ -10,7 +10,8 @@ using Language = Dsp.Localization.Domain.Languages.Language;
 namespace Dsp.Localization.Infrastructure.Persistence;
 
 /// <summary>
-/// Idempotent seeding — only ADDS what is missing, never overwrites administrators' edits:
+/// Idempotent seeding — adds what is missing and refreshes UI text nobody has edited (UpdatedBy "seed"), never
+/// overwrites administrators' edits:
 /// languages (ar default, en), UI text from the embedded frontend locale files
 /// (<c>src/Web/locales/{namespace}/{lang}.json</c>, nested or flat), and notification templates (<c>Seed/notifications.json</c>).
 /// </summary>
@@ -36,7 +37,7 @@ public static class LocalizationSeeder
             var aed = Currency.Create("AED", new CurrencyDetails(
                 LocalizedText.Of(("en", "UAE dirham"), ("ar", "درهم إماراتي")),
                 LocalizedText.Of(("en", "AED"), ("ar", "درهم")),
-                Decimals: 2, IsEnabled: true, SortOrder: 1)).Value;
+                Decimals: 2, IsEnabled: true, SortOrder: 1, Symbol: "\u20C3")).Value; // the UAE dirham sign
             CurrencySet.MakeDefault([aed], aed);
             db.Currencies.Add(aed);
         }
@@ -78,7 +79,20 @@ public static class LocalizationSeeder
                 var text = LocalizedText.From(values);
                 if (existing.TryGetValue((ns, key), out var entry))
                 {
-                    entry.AddMissing(text, Actor, now);
+                    if (entry.UpdatedBy == Actor)
+                    {
+                        // Never edited in the back office: follow the text shipped with the code (renamed labels, fixes).
+                        if (!entry.Values.Equals(text))
+                        {
+                            entry.SetValues(text, Actor, now);
+                        }
+                    }
+                    else
+                    {
+                        // Edited by someone: only add languages it lacks, and keep them as its author so later seeding
+                        // still leaves the edit alone.
+                        entry.AddMissing(text, entry.UpdatedBy, now);
+                    }
                 }
                 else if (TranslationEntry.Create(ns, key, text, Actor, now) is { IsSuccess: true } created)
                 {

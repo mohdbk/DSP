@@ -135,19 +135,21 @@ rejection reasons — managed in the back office instead of repeated inside each
   validates against them.
 - Not for business data: entities, records and applications keep their own tables.
 
-### 3d. Currencies — done 2026-12-07; Dirham sign still to do
+### 3d. Currencies and the Dirham sign — done 2026-12-07
 
 - ✅ **Currency** table in the Localization module (ISO 4217 code, name and unit text per language, decimals, order,
-  enabled, exactly one default; AED seeded). Back office → Languages and translations → Currencies.
+  enabled, exactly one default; AED seeded). Back office → Localization → Currencies.
 - ✅ Published to the apps (`GET /api/localization/currencies`, loaded at start like the languages); `formatMoney` writes
   every amount from it (AEGOV pattern via the `common.money` text: "AED 1,500" / "1,500 درهم"). No `'AED'` literals
   left in the apps; a missing currency means the default.
 - ✅ The catalogue refuses a paid fee without an enabled currency; the service editor picks from the enabled currencies.
   Workflow payment requests fall back to the default currency from the settings.
-- **Dirham sign (to do):** needs the official Central Bank artwork (SVG) in the repo; the AEGOV tools gave the
-  `currency-symbol` pattern's headings but no rule text. Then: render the sign beside AED amounts on screen with the
-  text kept for screen readers, plain-text emails and SMS. Compare with
-  [pooyagolchian/dirham](https://github.com/pooyagolchian/dirham) and the AEGOV pattern before choosing.
+- ✅ **Dirham sign** (U+20C3, Unicode 18.0): each currency has an optional sign (AED seeded with it; editable in the back
+  office). On screen `money()` shows the sign per the CBUAE guideline v1.0: always left of the number in both languages
+  (an isolated LTR group), a no-break space, the numerals' height, baseline and weight, text colour, never together with
+  "AED"; screen readers read the currency's name. Plain text (toasts, emails, SMS, the timeline) keeps "AED 50" / "50 درهم".
+  The glyph comes from the `dirham` package's font (MIT, covers only U+20C3) until system and brand fonts include it.
+- Follow-up: show the sign in PDFs (receipts, certificates) once those are generated server-side.
 
 ### 3b. Registry follow-ups
 

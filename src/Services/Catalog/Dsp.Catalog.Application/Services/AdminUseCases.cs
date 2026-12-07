@@ -110,7 +110,7 @@ internal sealed class DocumentValidator(IServiceRepository services, ITopicRepos
             }
         }
 
-        // A paid fee needs an enabled currency (Administration → Languages and translations → Currencies).
+        // A paid fee needs an enabled currency (Administration → Localization → Currencies).
         if (h.FeeType != FeeType.None && await currencies.GetAsync(cancellationToken) is { } money)
         {
             if (h.Currency.Length == 0)

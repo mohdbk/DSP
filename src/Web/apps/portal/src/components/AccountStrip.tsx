@@ -53,7 +53,7 @@ const placeholderSnapshot: AccountSnapshot = {
 }
 
 function Strip({ data }: { data: AccountSnapshot }) {
-  const { t, l, formatMoney, formatDate } = useLocale()
+  const { t, l, money, formatDate } = useLocale()
   return (
     <PageContainer className="pt-4">
       <Panel
@@ -84,7 +84,14 @@ function Strip({ data }: { data: AccountSnapshot }) {
                           <>
                             <span className="block truncate">{l(a.serviceName)}</span>
                             <span className="block text-sm font-normal text-aeblack-600">
-                              {pay ? `${t('applications.pay')}${a.amountDue ? ` ${formatMoney(a.amountDue, a.currency)}` : ''}` : t('applications.correct')}
+                              {pay ? (
+                                <>
+                                  {t('applications.pay')}
+                                  {a.amountDue ? <> {money(a.amountDue, a.currency)}</> : null}
+                                </>
+                              ) : (
+                                t('applications.correct')
+                              )}
                             </span>
                           </>
                         }

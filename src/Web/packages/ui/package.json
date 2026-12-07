@@ -11,7 +11,8 @@
     ".": "./src/index.ts",
     "./theme.css": "./src/theme.css",
     "./assets/*": "./assets/*",
-    "./kit/*": "./src/kit/*.tsx"
+    "./kit/*": "./src/kit/*.tsx",
+    "./currency.css": "./src/currency.css"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -24,14 +25,15 @@
     "@rjsf/core": "^6.11.1",
     "@rjsf/utils": "^6.11.1",
     "@rjsf/validator-ajv8": "^6.11.1",
-    "radix-ui": "^1.8.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "tailwind-merge": "^3.7.2",
     "cmdk": "^1.1.1",
-    "react-day-picker": "^10.0.2",
     "date-fns": "^4.4.0",
-    "recharts": "^3.8.0"
+    "dirham": "1.5.3",
+    "radix-ui": "^1.8.1",
+    "react-day-picker": "^10.0.2",
+    "recharts": "^3.8.0",
+    "tailwind-merge": "^3.7.2"
   },
   "peerDependencies": {
     "react": "^19.0.0",

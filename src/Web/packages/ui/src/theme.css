@@ -37,6 +37,7 @@
 
 /* Dark appearance, high contrast, text size, reduced motion. */
 @import "./display.css";
+@import "./currency.css";
 
 /* Class sources outside the app folder: the shared packages. */
 @source "./";

@@ -55,6 +55,7 @@ internal sealed class CurrencyConfiguration : IEntityTypeConfiguration<Currency>
         builder.Property(c => c.Id).HasColumnName("Code").HasMaxLength(3).IsFixedLength().ValueGeneratedNever();
         builder.Ignore(c => c.Code);
         builder.Property(c => c.Names).HasConversion(v => v.ToJson(), v => LocalizedText.FromJson(v), Comparer).HasMaxLength(2000);
+        builder.Property(c => c.Symbol).HasMaxLength(4);
         builder.Property(c => c.Units).HasConversion(v => v.ToJson(), v => LocalizedText.FromJson(v), Comparer).HasMaxLength(1000);
     }
 }

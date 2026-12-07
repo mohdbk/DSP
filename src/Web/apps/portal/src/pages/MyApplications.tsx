@@ -10,7 +10,7 @@ import { listApplications, listNeedsAction } from '../lib/applicationLists'
 import { useLiveList } from '../lib/useLiveList'
 
 export default function MyApplications() {
-  const { t, l, formatDateTime, formatMoney } = useLocale()
+  const { t, l, formatDateTime, money } = useLocale()
   const auth = useAuth()
   const emiratesId = maskEmiratesId(getClaim(auth.user, 'EmiratesId', 'emirates_id'))
   const list = useServerList<ApplicationSummary>((q, signal) => listApplications(q, signal), {
@@ -92,7 +92,7 @@ export default function MyApplications() {
                   <div className="w-full sm:w-auto">
                     {pay ? (
                       <AegovLink href={`/applications/${a.id}#owed-action`} appearance="soft" variant="primary" size="sm">
-                        {t('applications.pay')} {a.amountDue ? formatMoney(a.amountDue, a.currency) : ''}
+                        {t('applications.pay')} {a.amountDue ? money(a.amountDue, a.currency) : ''}
                       </AegovLink>
                     ) : (
                       <AegovLink href={`/applications/${a.id}/correct`} appearance="outline" variant="primary" size="sm">

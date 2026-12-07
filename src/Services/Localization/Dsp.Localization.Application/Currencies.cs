@@ -17,25 +17,25 @@ public interface ICurrencyRepository
 /// <summary>GET /api/localization/currencies: enabled currencies (by order) and the default, for formatting amounts.</summary>
 public sealed record CurrenciesDto(string Default, IReadOnlyList<PublicCurrencyDto> Currencies);
 
-public sealed record PublicCurrencyDto(string Code, LocalizedText Names, LocalizedText Units, int Decimals);
+public sealed record PublicCurrencyDto(string Code, LocalizedText Names, LocalizedText Units, string? Symbol, int Decimals);
 
-public sealed record AdminCurrencyDto(string Code, LocalizedText Names, LocalizedText Units, int Decimals, bool IsEnabled, bool IsDefault, int SortOrder);
+public sealed record AdminCurrencyDto(string Code, LocalizedText Names, LocalizedText Units, string? Symbol, int Decimals, bool IsEnabled, bool IsDefault, int SortOrder);
 
-public sealed record CurrencyInput(string? Code, LocalizedText? Names, LocalizedText? Units, int Decimals, bool IsEnabled, bool IsDefault, int SortOrder)
+public sealed record CurrencyInput(string? Code, LocalizedText? Names, LocalizedText? Units, string? Symbol, int Decimals, bool IsEnabled, bool IsDefault, int SortOrder)
 {
-    public CurrencyDetails ToDetails() => new(Names ?? LocalizedText.Empty, Units ?? LocalizedText.Empty, Decimals, IsEnabled, SortOrder);
+    public CurrencyDetails ToDetails() => new(Names ?? LocalizedText.Empty, Units ?? LocalizedText.Empty, Decimals, IsEnabled, SortOrder, Symbol);
 }
 
 public static class CurrencyMapping
 {
-    public static AdminCurrencyDto ToAdmin(this Currency c) => new(c.Code, c.Names, c.Units, c.Decimals, c.IsEnabled, c.IsDefault, c.SortOrder);
+    public static AdminCurrencyDto ToAdmin(this Currency c) => new(c.Code, c.Names, c.Units, c.Symbol, c.Decimals, c.IsEnabled, c.IsDefault, c.SortOrder);
 
     public static CurrenciesDto ToPublic(IEnumerable<Currency> all)
     {
         var enabled = all.Where(c => c.IsEnabled).OrderBy(c => c.SortOrder).ThenBy(c => c.Code, StringComparer.Ordinal).ToList();
         return new CurrenciesDto(
             enabled.FirstOrDefault(c => c.IsDefault)?.Code ?? enabled.FirstOrDefault()?.Code ?? string.Empty,
-            [.. enabled.Select(c => new PublicCurrencyDto(c.Code, c.Names, c.Units, c.Decimals))]);
+            [.. enabled.Select(c => new PublicCurrencyDto(c.Code, c.Names, c.Units, c.Symbol, c.Decimals))]);
     }
 
     public static readonly ListSpec<AdminCurrencyDto> List = new ListSpec<AdminCurrencyDto>()

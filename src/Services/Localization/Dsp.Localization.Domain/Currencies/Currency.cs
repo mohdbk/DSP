@@ -21,6 +21,12 @@ public sealed partial class Currency : AggregateRoot<string>
     /// <summary>What is written beside an amount, per language ("AED" / "درهم"); the code where a language has none.</summary>
     public LocalizedText Units { get; private set; } = LocalizedText.Empty;
 
+    /// <summary>
+    /// The currency's own sign, shown on screen in place of the unit text (e.g. U+20C3, the UAE dirham sign); null for
+    /// none. The unit text stays for screen readers, emails and SMS.
+    /// </summary>
+    public string? Symbol { get; private set; }
+
     /// <summary>Decimal places shown for amounts that are not whole (whole amounts show none).</summary>
     public int Decimals { get; private set; }
 
@@ -66,12 +72,18 @@ public sealed partial class Currency : AggregateRoot<string>
             return CurrencyErrors.Invalid("decimals", "Use 0 to 3 decimal places.");
         }
 
+        var symbol = string.IsNullOrWhiteSpace(d.Symbol) ? null : d.Symbol.Trim();
+        if (symbol is { Length: > 4 })
+        {
+            return CurrencyErrors.Invalid("symbol", "Use a short sign of at most 4 characters, or leave it empty.");
+        }
+
         if (IsDefault && !d.IsEnabled)
         {
             return CurrencyErrors.DefaultMustStayEnabled;
         }
 
-        (Names, Units, Decimals, IsEnabled, SortOrder) = (names, Clean(d.Units), d.Decimals, d.IsEnabled, d.SortOrder);
+        (Names, Units, Symbol, Decimals, IsEnabled, SortOrder) = (names, Clean(d.Units), symbol, d.Decimals, d.IsEnabled, d.SortOrder);
         return Result.Success();
     }
 
@@ -84,7 +96,7 @@ public sealed partial class Currency : AggregateRoot<string>
     private static partial Regex CodePattern();
 }
 
-public sealed record CurrencyDetails(LocalizedText Names, LocalizedText Units, int Decimals, bool IsEnabled, int SortOrder);
+public sealed record CurrencyDetails(LocalizedText Names, LocalizedText Units, int Decimals, bool IsEnabled, int SortOrder, string? Symbol = null);
 
 /// <summary>Rules across all currencies: exactly one default, which is enabled and cannot be removed.</summary>
 public static class CurrencySet

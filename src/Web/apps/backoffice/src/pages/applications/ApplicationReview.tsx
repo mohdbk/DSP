@@ -108,7 +108,7 @@ function DecisionDone({ outcome, reference }: { outcome: string; reference: stri
 export default function ApplicationReview() {
   const { id = '' } = useParams()
   const [done, setDone] = useState<{ id: string; outcome: string }>()
-  const { t, l, formatDateTime, formatMoney, formatNumber } = useLocale()
+  const { t, l, formatDateTime, money, formatNumber } = useLocale()
   const { has, me } = useAccess()
 
   const { data, error, loading, reload } = useAsync(async (signal): Promise<Bundle> => {
@@ -283,7 +283,7 @@ export default function ApplicationReview() {
                         columns={1}
                         items={[
                           { term: t('apps.payment'), value: <PaymentStatusBadge status={data.payment?.status ?? app.paymentStatus} /> },
-                          ...(data.payment ? [{ term: t('apps.amount'), value: formatMoney(data.payment.amount, data.payment.currency) }] : app.amountDue ? [{ term: t('apps.amount'), value: formatMoney(app.amountDue, app.currency) }] : []),
+                          ...(data.payment ? [{ term: t('apps.amount'), value: money(data.payment.amount, data.payment.currency) }] : app.amountDue ? [{ term: t('apps.amount'), value: money(app.amountDue, app.currency) }] : []),
                           ...(data.payment?.paidAt ? [{ term: t('apps.paidAt'), value: formatDateTime(data.payment.paidAt) }] : []),
                           ...(data.payment?.transactionReference ? [{ term: t('apps.transaction'), value: <span dir="ltr">{data.payment.transactionReference}</span> }] : []),
                         ]}

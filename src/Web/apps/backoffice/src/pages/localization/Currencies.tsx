@@ -14,14 +14,14 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
 
-const blank: AdminCurrency = { code: '', names: {}, units: {}, decimals: 2, isEnabled: true, isDefault: false, sortOrder: 10 }
+const blank: AdminCurrency = { code: '', names: {}, units: {}, symbol: null, decimals: 2, isEnabled: true, isDefault: false, sortOrder: 10 }
 
 /**
  * Currencies amounts can be shown in (Localization service): list, add, edit, delete (not the default). Every amount in
  * the portal and back office is formatted from these settings: the unit per language and the decimals.
  */
 export function Currencies({ canEdit }: { canEdit: boolean }) {
-  const { t, l, formatNumber, formatMoney } = useLocale()
+  const { t, l, formatNumber, money } = useLocale()
   const fetcher = useCallback((query: ListQuery, signal: AbortSignal) => fetchList<AdminCurrency>('/localization/admin/currencies', query, signal), [])
   const list = useServerList<AdminCurrency>(fetcher, { prefix: 'cur.', defaults: { sort: ['sortOrder'], pageSize: 100 } })
   const [editing, setEditing] = useState<{ isNew: boolean; value: AdminCurrency }>()
@@ -115,7 +115,7 @@ export function Currencies({ canEdit }: { canEdit: boolean }) {
             ),
           },
           // How 1,500 reads with this currency in the current language.
-          { id: 'example', header: t('currencies.example'), hideBelow: 'md', cell: (c: AdminCurrency) => <span className="tabular-nums">{formatMoney(1500.5, c.code)}</span> },
+          { id: 'example', header: t('currencies.example'), hideBelow: 'md', cell: (c: AdminCurrency) => <span className="tabular-nums">{money(1500.5, c.code)}</span> },
           { id: 'decimals', header: t('currencies.decimals'), numeric: true, hideBelow: 'md', cell: (c: AdminCurrency) => formatNumber(c.decimals) },
           { id: 'sortOrder', header: t('catalog.order'), sortable: true, numeric: true, cell: (c: AdminCurrency) => formatNumber(c.sortOrder) },
           {
@@ -190,6 +190,15 @@ export function Currencies({ canEdit }: { canEdit: boolean }) {
               </div>
               <LField id="cur-names" label={t('currencies.names')} hint={t('currencies.namesHint')} isRequired value={editing.value.names} onChange={(names) => set({ names })} error={fieldErrors.names} />
               <LField id="cur-units" label={t('currencies.units')} hint={t('currencies.unitsHint')} value={editing.value.units} onChange={(units) => set({ units })} error={fieldErrors.units} />
+              <TextInput
+                id="cur-symbol"
+                label={t('currencies.symbol')}
+                hint={t('currencies.symbolHint')}
+                value={editing.value.symbol ?? ''}
+                onChange={(symbol) => set({ symbol: symbol || null })}
+                error={fieldErrors.symbol}
+                className="max-w-48"
+              />
               <div className="grid gap-3 md:grid-cols-2">
                 <SwitchRow id="cur-enabled" label={t('l10n.enabled')} hint={t('currencies.enabledHint')} checked={editing.value.isEnabled} onChange={(isEnabled) => set({ isEnabled, ...(isEnabled ? {} : { isDefault: false }) })} />
                 <SwitchRow id="cur-default" label={t('l10n.default')} hint={t('currencies.defaultHint')} checked={editing.value.isDefault} onChange={(isDefault) => set({ isDefault })} />

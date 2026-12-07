@@ -534,6 +534,8 @@ export interface AdminCurrency {
   code: string
   names: L
   units: L
+  /** Sign shown on screen instead of the unit (e.g. U+20C3, the UAE dirham sign); empty for none. */
+  symbol?: string | null
   decimals: number
   isEnabled: boolean
   isDefault: boolean

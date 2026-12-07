@@ -57,7 +57,7 @@ async function load(id: string, signal: AbortSignal): Promise<Bundle> {
 
 export default function ApplicationDetail() {
   const { id = '' } = useParams()
-  const { t, l, formatDate, formatDateTime, formatMoney } = useLocale()
+  const { t, l, formatDate, formatDateTime, formatMoney, money, tNode } = useLocale()
   const { data, error, loading, reload } = useAsync((signal) => load(id, signal), id)
   const [polls, setPolls] = useState(0)
   const [busy, setBusy] = useState<'pay' | 'cancel'>()
@@ -213,7 +213,7 @@ export default function ApplicationDetail() {
                   t('track.noFee')
                 ) : (
                   <>
-                    {amount ? formatMoney(amount, currency) : '—'}
+                    {amount ? money(amount, currency) : '—'}
                     <span className="ms-2 align-middle text-sm font-normal text-aeblack-500">{t(`paymentStatus.${app.paymentStatus}`, { defaultValue: app.paymentStatus })}</span>
                   </>
                 )}
@@ -239,7 +239,7 @@ export default function ApplicationDetail() {
                   ) : undefined
                 }
               >
-                <p>{amount && app.paymentId ? t('track.payText', { amount: formatMoney(amount, currency) }) : t('details.paymentPreparing')}</p>
+                <p>{amount && app.paymentId ? tNode('track.payText', { amount: money(amount, currency) }) : t('details.paymentPreparing')}</p>
               </ActionCard>
             )}
             {app.status === 'ReturnedForCorrection' && (
@@ -349,7 +349,7 @@ export default function ApplicationDetail() {
                       <DescriptionList
                         columns={1}
                         items={[
-                          ...(amount ? [{ term: app.paymentStatus === 'Paid' ? t('details.amount') : t('details.amountDue'), value: <span className="text-lg tabular-nums">{formatMoney(amount, currency)}</span> }] : []),
+                          ...(amount ? [{ term: app.paymentStatus === 'Paid' ? t('details.amount') : t('details.amountDue'), value: <span className="text-lg tabular-nums">{money(amount, currency)}</span> }] : []),
                           { term: t('details.paymentStatus'), value: <PaymentStatusBadge status={data.payment?.status ?? app.paymentStatus} /> },
                           ...(data.payment?.paidAt ? [{ term: t('details.paidAt'), value: formatDateTime(data.payment.paidAt) }] : []),
                           ...(data.payment?.transactionReference ? [{ term: t('details.transaction'), value: <span dir="ltr" className="tabular-nums">{data.payment.transactionReference}</span> }] : []),

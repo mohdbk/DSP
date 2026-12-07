@@ -7,6 +7,8 @@ export interface CurrencyInfo {
   names: Record<string, string>
   /** Written beside amounts per language ("AED" / "درهم"); the code where a language has none. */
   units: Record<string, string>
+  /** The currency's own sign shown on screen instead of the unit (U+20C3 for the dirham); the unit stays for screen readers. */
+  symbol?: string | null
   /** Decimal places for amounts that are not whole. */
   decimals: number
 }

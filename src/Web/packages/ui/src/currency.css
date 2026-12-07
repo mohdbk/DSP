@@ -1,0 +1,30 @@
+/*
+ * Currency signs. The UAE dirham sign (U+20C3, Central Bank of the UAE, 2025) is not in the system or brand fonts yet;
+ * the `dirham` package (MIT) supplies fonts that cover only that character (unicode-range), so they never change other
+ * text. useLocale().money() puts the sign in a `.dsp-currency-symbol` span labelled with the currency's name for screen readers,
+ * left of the number in every language (see the rules below). Shared by the portal and the back office.
+ */
+@import "dirham/css";
+
+.dsp-money {
+  white-space: nowrap;
+  unicode-bidi: isolate;
+}
+
+/*
+ * CBUAE "National Currency Symbol" guideline v1.0: same height, baseline and stroke weight as the numerals (so size and
+ * weight are inherited, never set here), text colour (no colour of its own, no effects), no superscript, at least 12px.
+ */
+.dsp-currency-symbol {
+  /*
+   * Measured with the fonts loaded: the digits of every app font (Roboto, Inter, Noto Kufi Arabic, Alexandria) stand
+   * 0.71-0.74em above the baseline and ~0.01em below; the package's sign (all its faces alike) is 1em tall, 0.90em above
+   * and 0.10em below. So 0.74em gives it the digits' height, and raising it 0.065em puts its foot on their baseline:
+   * top and bottom level with the numbers. The weight is inherited (synthesised to match bold amounts).
+   */
+  font-family: "Dirham", sans-serif;
+  font-size: 0.74em;
+  vertical-align: 0.065em;
+  line-height: 1;
+  font-style: normal;
+}

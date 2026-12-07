@@ -1,11 +1,22 @@
 import { useLocale, type FeeSummary, type ProcessingTime } from '@dsp/shared'
-import { useCallback } from 'react'
+import { useCallback, type ReactNode } from 'react'
 
 /** Display helpers for service attributes (fees, processing time, channels). */
 export function useServiceFormat() {
-  const { t, formatMoney } = useLocale()
+  const { t, formatMoney, money, tNode } = useLocale()
 
+  /** The fee for the screen (the currency's sign where it has one). */
   const fee = useCallback(
+    (summary: FeeSummary | undefined): ReactNode => {
+      if (!summary || summary.type === 'none' || !summary.amount) return t('card.noFee')
+      const amount = money(summary.amount, summary.currency)
+      return summary.type === 'from' ? tNode('card.fromFee', { amount }) : amount
+    },
+    [t, money, tNode],
+  )
+
+  /** The fee as plain text (search results, labels). */
+  const feeText = useCallback(
     (summary: FeeSummary | undefined) => {
       if (!summary || summary.type === 'none' || !summary.amount) return t('card.noFee')
       const amount = formatMoney(summary.amount, summary.currency)
@@ -27,5 +38,5 @@ export function useServiceFormat() {
 
   const channel = useCallback((c: string) => t(`channel.${c}`, { defaultValue: c }), [t])
 
-  return { fee, time, channel }
+  return { fee, feeText, time, channel }
 }

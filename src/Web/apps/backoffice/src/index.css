@@ -8,6 +8,7 @@
 @import "tailwindcss";
 @import "@aegov/designsystem/theme";
 @import "tw-animate-css";
+@import "@dsp/ui/currency.css";
 
 /* The shared packages render a few class names (citizen-form preview, logo). */
 @source "../../../packages/ui/src";

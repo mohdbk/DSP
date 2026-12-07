@@ -15,7 +15,7 @@
     "topics": "Topics",
     "access": "Roles and permissions",
     "studio": "Service Studio",
-    "localization": "Languages and translations",
+    "localization": "Localization",
     "groupWork": "Work",
     "groupCatalogue": "Catalogue",
     "groupAdmin": "Administration",
@@ -352,7 +352,7 @@
     "eligibleHint": "Tick everyone this service is for. The list is managed under Reference data → Applicant types.",
     "eligibleNote": "Conditions on who can apply (optional)",
     "eligibleNoteHint": "Only for conditions the types above cannot express, e.g. \"within 90 days of publication\".",
-    "currencyHint": "Managed under Languages and translations → Currencies.",
+    "currencyHint": "Managed under Localization → Currencies.",
     "currencyDisabled": "no longer enabled"
   },
   "studio": {
@@ -682,7 +682,7 @@
     "copyright": "© {{year}} Digital Services Platform"
   },
   "l10n": {
-    "lead": "Languages, UI text and notification templates. Changes apply to the portal and Backoffice without a release.",
+    "lead": "Languages, currencies, UI text and notification templates. Changes apply to the portal and back office without a release.",
     "languages": "Languages",
     "translations": "Translations",
     "addLanguage": "Add language",
@@ -2082,6 +2082,8 @@
     "rules": "One currency is the default; it stays enabled and cannot be deleted.",
     "none": "No currencies yet",
     "deleteTitle": "Delete this currency?",
-    "deleteConfirm": "{{code}} will no longer be offered. Amounts already stored in {{code}} will show the code only. Disable it instead to keep its names."
+    "deleteConfirm": "{{code}} will no longer be offered. Amounts already stored in {{code}} will show the code only. Disable it instead to keep its names.",
+    "symbol": "Sign",
+    "symbolHint": "Shown on screen instead of the unit text, e.g. ⃃ (U+20C3) for the UAE dirham. Screen readers, emails and SMS keep the unit text. Leave empty for none."
   }
 }
