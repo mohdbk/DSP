@@ -359,6 +359,16 @@ aegov-footer {
 @utility grid-cols-hero {
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 }
+/* Key facts row (FactGrid): as many 13rem-plus columns as fit. */
+@utility grid-cols-facts {
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+}
+/* Carousel position dots: the active dot widens and brightens. */
+@utility transition-dot {
+  transition-property: width, background-color;
+  transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+  transition-duration: var(--tw-duration, var(--default-transition-duration));
+}
 @utility grid-cols-mega {
   grid-template-columns: minmax(0, 1fr) 18rem;
 }

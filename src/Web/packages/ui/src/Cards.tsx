@@ -73,7 +73,7 @@ export function Panel({ title, id, icon, action, level = 2, children, className 
  * the first (the most important fact, e.g. the next step) across the full width, so the facts stay compact.
  */
 export function FactGrid({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn('stagger-children grid grid-cols-2 gap-3 *:first:col-span-2 sm:grid-cols-[repeat(auto-fit,minmax(13rem,1fr))] sm:gap-4 sm:*:first:col-span-1', className)}>{children}</div>
+  return <div className={cn('stagger-children grid grid-cols-2 gap-3 *:first:col-span-2 sm:grid-cols-facts sm:gap-4 sm:*:first:col-span-1', className)}>{children}</div>
 }
 
 /**
@@ -146,7 +146,7 @@ export function LinkCard({ href, onClick, title, children, icon, meta, badge, le
   className?: string
 }) {
   const Heading = `h${level}` as 'h2' | 'h3' | 'h4'
-  const titleClass = "text-aeblack-800 no-underline outline-none after:absolute after:inset-0 after:z-10 after:content-[''] group-hover:text-primary-800"
+  const titleClass = "text-aeblack-800 no-underline outline-none after:absolute after:inset-0 after:z-10 group-hover:text-primary-800"
   const title_ = (
     <Heading className={cn('font-bold text-aeblack-800', size === 'sm' ? 'text-base' : 'text-lg leading-snug')}>
       {onClick ? (

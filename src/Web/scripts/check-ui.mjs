@@ -46,8 +46,11 @@ const FORBIDDEN_ASSETS = ['moet-horizontal-bilingual', 'moet-vertical-bilingual'
 
 /** AEGOV scope: files allowed to use `style={{` (computed geometry only). */
 const STYLE_ALLOW = []
-/** AEGOV scope: files allowed to render raw interactive elements (none). */
-const RAW_ALLOW = []
+/**
+ * AEGOV scope: files allowed to render raw interactive elements. Cards.tsx: LinkCard's `onClick` title is a <button>
+ * stretched over the card (choosing in place, e.g. the entity type picker); AEGOV has no stretched-button component.
+ */
+const RAW_ALLOW = ['packages/ui/src/Cards.tsx']
 /** AEGOV scope: files allowed to draw inline <svg> (data graphics and brand marks, never icons). */
 const SVG_ALLOW = ['packages/ui/src/ProgressRing.tsx']
 /** Back office: CSS files that hold the theme (hex allowed there). */

@@ -26,5 +26,5 @@ export function topicIcon(icon?: string | null): ComponentType<IconProps> {
 
 /** Topic icon in the shared gold-tint `IconTile` (cards, topic links, mega menu). `lg` is the larger 56px chip. */
 export function TopicTile({ icon, size = 'md' }: { icon?: string; size?: 'md' | 'lg' }) {
-  return <IconTile icon={topicIcon(icon)} className={cn(size === 'lg' && 'size-14 [&>svg]:size-7')} />
+  return <IconTile icon={topicIcon(icon)} className={cn(size === 'lg' && 'size-14 *:size-7')} />
 }

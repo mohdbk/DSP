@@ -179,7 +179,7 @@ export function HeroCarousel({ className, serviceCount }: { className?: string; 
                   aria-current={i === current ? 'true' : undefined}
                   onAegovButtonClick={() => go(i)}
                 >
-                  <span aria-hidden="true" className={cn('block h-1 rounded-full transition-[width,background-color] duration-300 ease-out', i === current ? 'w-7 bg-whitely-50' : 'w-3 bg-whitely-50/60')} />
+                  <span aria-hidden="true" className={cn('block h-1 rounded-full transition-dot duration-300 ease-out', i === current ? 'w-7 bg-whitely-50' : 'w-3 bg-whitely-50/60')} />
                 </AegovButton>
               ))}
           </div>
