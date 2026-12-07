@@ -37,7 +37,7 @@ internal sealed class ListRestConnectorsHandler(IRestConnectorRepository connect
 public sealed record SaveRestConnectorCommand(string Code, LocalizedText Name, string BaseUrl, IReadOnlyDictionary<string, string>? Headers, int TimeoutSeconds)
     : ICommand<RestConnectorDto>;
 
-internal sealed class SaveRestConnectorHandler(IRestConnectorRepository connectors, ICurrentUser user, IUnitOfWork uow, TimeProvider clock)
+internal sealed class SaveRestConnectorHandler(IRestConnectorRepository connectors, ICurrentUser user, IUnitOfWork uow, TimeProvider clock, LanguageSettings languages)
     : ICommandHandler<SaveRestConnectorCommand, RestConnectorDto>
 {
     public async Task<Result<RestConnectorDto>> Handle(SaveRestConnectorCommand c, CancellationToken cancellationToken)
@@ -46,7 +46,7 @@ internal sealed class SaveRestConnectorHandler(IRestConnectorRepository connecto
         RestConnector connector;
         if (await connectors.GetAsync(c.Code, cancellationToken) is { } existing)
         {
-            var updated = existing.Update(c.Name, c.BaseUrl, c.Headers, c.TimeoutSeconds, user.UserId, now);
+            var updated = existing.Update(c.Name, c.BaseUrl, c.Headers, c.TimeoutSeconds, user.UserId, now, languages.RequiredCodes);
             if (updated.IsFailure)
             {
                 return updated.Error;
@@ -56,7 +56,7 @@ internal sealed class SaveRestConnectorHandler(IRestConnectorRepository connecto
         }
         else
         {
-            var created = RestConnector.Create(c.Code, c.Name, c.BaseUrl, c.Headers, c.TimeoutSeconds, user.UserId, now);
+            var created = RestConnector.Create(c.Code, c.Name, c.BaseUrl, c.Headers, c.TimeoutSeconds, user.UserId, now, languages.RequiredCodes);
             if (created.IsFailure)
             {
                 return created.Error;

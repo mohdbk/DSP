@@ -81,4 +81,21 @@ public class CurrencyTests
         Assert.Equal("AED already exists.", error.Details!["code"][0]);
         Assert.Equal("العملة AED موجودة بالفعل.", error.FieldMessages!["code"][0].Format("العملة {{code}} موجودة بالفعل."));
     }
+
+    [Fact]
+    public void The_name_is_required_in_every_required_language()
+    {
+        string[] required = ["ar", "en"];
+        var englishOnly = Details() with { Names = LocalizedText.Of(("en", "UAE dirham")) };
+
+        var missing = Currency.Create("AED", englishOnly, required);
+        Assert.Equal(["names/ar"], missing.Error.Details!.Keys);
+        Assert.Equal("validation.translationMissing", missing.Error.FieldMessages!["names/ar"][0].Key);
+
+        var empty = Currency.Create("AED", Details() with { Names = LocalizedText.Empty }, required);
+        Assert.Equal(["names/ar", "names/en"], empty.Error.Details!.Keys.Order());
+
+        var both = Details() with { Names = LocalizedText.Of(("en", "UAE dirham"), ("ar", "درهم إماراتي")) };
+        Assert.True(Currency.Create("AED", both, required).IsSuccess);
+    }
 }

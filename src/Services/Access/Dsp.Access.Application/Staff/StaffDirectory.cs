@@ -103,12 +103,12 @@ internal sealed class RecordStaffSignInHandler(IStaffRepository repository, ICur
 
 public sealed record AddStaffMemberCommand(StaffMemberInput Input) : ICommand<StaffMemberDto>;
 
-internal sealed class AddStaffMemberHandler(IStaffRepository repository, ICurrentUser user, IUnitOfWork unitOfWork, TimeProvider clock)
+internal sealed class AddStaffMemberHandler(IStaffRepository repository, ICurrentUser user, IUnitOfWork unitOfWork, TimeProvider clock, LanguageSettings languages)
     : ICommandHandler<AddStaffMemberCommand, StaffMemberDto>
 {
     public async Task<Result<StaffMemberDto>> Handle(AddStaffMemberCommand command, CancellationToken cancellationToken)
     {
-        var member = StaffMember.Add(command.Input.UserId ?? string.Empty, command.Input.Name ?? LocalizedText.Empty, command.Input.Email, user.UserId, clock.GetUtcNow());
+        var member = StaffMember.Add(command.Input.UserId ?? string.Empty, command.Input.Name ?? LocalizedText.Empty, command.Input.Email, user.UserId, clock.GetUtcNow(), languages.RequiredCodes);
         if (member.IsFailure)
         {
             return member.Error;
@@ -127,7 +127,7 @@ internal sealed class AddStaffMemberHandler(IStaffRepository repository, ICurren
 
 public sealed record UpdateStaffMemberCommand(Guid Id, StaffMemberInput Input) : ICommand<StaffMemberDto>;
 
-internal sealed class UpdateStaffMemberHandler(IStaffRepository repository, IUnitOfWork unitOfWork) : ICommandHandler<UpdateStaffMemberCommand, StaffMemberDto>
+internal sealed class UpdateStaffMemberHandler(IStaffRepository repository, IUnitOfWork unitOfWork, LanguageSettings languages) : ICommandHandler<UpdateStaffMemberCommand, StaffMemberDto>
 {
     public async Task<Result<StaffMemberDto>> Handle(UpdateStaffMemberCommand command, CancellationToken cancellationToken)
     {
@@ -137,7 +137,7 @@ internal sealed class UpdateStaffMemberHandler(IStaffRepository repository, IUni
             return StaffErrors.NotFound(command.Id);
         }
 
-        var result = member.Update(command.Input.Name ?? LocalizedText.Empty, command.Input.Email);
+        var result = member.Update(command.Input.Name ?? LocalizedText.Empty, command.Input.Email, languages.RequiredCodes);
         if (result.IsFailure)
         {
             return result.Error;

@@ -66,7 +66,7 @@ public sealed class StaffMember : AggregateRoot<Guid>
     }
 
     /// <summary>Adds a staff member by hand, before their first sign-in.</summary>
-    public static Result<StaffMember> Add(string userId, LocalizedText name, string? email, string actor, DateTimeOffset now)
+    public static Result<StaffMember> Add(string userId, LocalizedText name, string? email, string actor, DateTimeOffset now, IReadOnlyCollection<string>? requiredLanguages = null)
     {
         var id = NormalizeId(userId);
         if (id is null)
@@ -74,9 +74,9 @@ public sealed class StaffMember : AggregateRoot<Guid>
             return InvalidId;
         }
 
-        if (name.IsEmpty)
+        if (new FieldErrors() is var errors && !errors.RequireText("name", name, requiredLanguages))
         {
-            return Error.Invalid("Access.StaffNameRequired", "name", Messages.Required);
+            return errors.ToError("Access.StaffNameRequired");
         }
 
         return new StaffMember
@@ -127,11 +127,11 @@ public sealed class StaffMember : AggregateRoot<Guid>
     }
 
     /// <summary>Corrects the details an administrator entered (a sign-in later replaces them with the token's).</summary>
-    public Result Update(LocalizedText name, string? email)
+    public Result Update(LocalizedText name, string? email, IReadOnlyCollection<string>? requiredLanguages = null)
     {
-        if (name.IsEmpty)
+        if (new FieldErrors() is var errors && !errors.RequireText("name", name, requiredLanguages))
         {
-            return Error.Invalid("Access.StaffNameRequired", "name", Messages.Required);
+            return errors.ToError("Access.StaffNameRequired");
         }
 
         Name = name;

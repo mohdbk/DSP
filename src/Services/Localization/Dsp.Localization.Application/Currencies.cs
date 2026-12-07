@@ -66,7 +66,7 @@ internal sealed class ListAdminCurrenciesHandler(ICurrencyRepository currencies)
 /// <summary>Add (IsNew) or edit (Code = route) a currency.</summary>
 public sealed record SaveCurrencyCommand(string Code, CurrencyInput Input, bool IsNew) : ICommand<AdminCurrencyDto>;
 
-internal sealed class SaveCurrencyHandler(ICurrencyRepository currencies, IUnitOfWork uow) : ICommandHandler<SaveCurrencyCommand, AdminCurrencyDto>
+internal sealed class SaveCurrencyHandler(ICurrencyRepository currencies, ILanguageRepository languages, IUnitOfWork uow) : ICommandHandler<SaveCurrencyCommand, AdminCurrencyDto>
 {
     public async Task<Result<AdminCurrencyDto>> Handle(SaveCurrencyCommand command, CancellationToken cancellationToken)
     {
@@ -75,6 +75,9 @@ internal sealed class SaveCurrencyHandler(ICurrencyRepository currencies, IUnitO
         var currency = all.FirstOrDefault(c => c.Code == code);
         var details = command.Input.ToDetails();
 
+        // The same rule as the form: the name in every required language (Localization → Languages).
+        var required = (await languages.ListAsync(cancellationToken)).Where(l => l.IsEnabled && l.IsRequired).Select(l => l.Code).ToList();
+
         if (command.IsNew)
         {
             if (currency is not null)
@@ -82,7 +85,7 @@ internal sealed class SaveCurrencyHandler(ICurrencyRepository currencies, IUnitO
                 return CurrencyErrors.Duplicate(code);
             }
 
-            var created = Currency.Create(code, details);
+            var created = Currency.Create(code, details, required);
             if (created.IsFailure)
             {
                 return created.Error;
@@ -104,7 +107,7 @@ internal sealed class SaveCurrencyHandler(ICurrencyRepository currencies, IUnitO
                 return CurrencyErrors.Invalid("isDefault", CurrencyMessages.KeepDefault);
             }
 
-            if (currency.Update(details) is { IsFailure: true } failed)
+            if (currency.Update(details, required) is { IsFailure: true } failed)
             {
                 return failed.Error;
             }

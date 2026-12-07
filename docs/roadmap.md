@@ -203,13 +203,17 @@ Requested 2026-12-07. One consistent way to check data and explain problems, in 
   profiles) are translated once for all. Registry errors relayed through Applications (registration check, "cannot act
   for") keep their keys, so they too arrive in the reader's language; submission-rule messages are the service owner's
   text in the reader's language. A test fails when the code names a message without a text in every seeded language.
+- ✅ Names in several languages are checked on the server as the forms check them (`FieldErrors.RequireText`): every
+  required language from the settings, else at least one. Applied to currencies, staff, calendar periods, certificate
+  layouts, workflow and registry connections, reference lists and items, entity types and registry item types. The
+  back-office error summary names the language of a per-language error ("Name (العربية)") and links to that input.
 
 **To do:**
 
 - Still English only: the Service Studio's process checks (~60 messages, admin only; issues already carry codes), list
   query errors (developer-facing), and Payments (on hold).
-- Client checks match the server's: e.g. a currency's name is required in the required languages (settings) by the form
-  but in only one by the server; the server should follow the language settings.
+- Client checks match the server's for the remaining forms: identifier labels and role names of entity types, the
+  Service Studio, and a full audit of every form.
 - Server field paths map onto the right fields everywhere, including nested lists (documents, fees, rules, form fields).
 - Review error wording for tone (AEGOV error-message guidance), contrast and screen-reader announcements; an audit of
   every form and action in both apps.

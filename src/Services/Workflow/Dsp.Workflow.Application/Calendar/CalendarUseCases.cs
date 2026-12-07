@@ -60,13 +60,13 @@ internal sealed class UpdateWorkingCalendarHandler(IWorkingCalendarRepository ca
 
 public sealed record AddHolidayCommand(DateOnly From, DateOnly? To, LocalizedText Name) : ICommand<WorkingCalendarDto>;
 
-internal sealed class AddHolidayHandler(IWorkingCalendarRepository calendars, ICurrentUser user, IUnitOfWork uow, TimeProvider clock)
+internal sealed class AddHolidayHandler(IWorkingCalendarRepository calendars, ICurrentUser user, IUnitOfWork uow, TimeProvider clock, LanguageSettings languages)
     : ICommandHandler<AddHolidayCommand, WorkingCalendarDto>
 {
     public async Task<Result<WorkingCalendarDto>> Handle(AddHolidayCommand c, CancellationToken cancellationToken)
     {
         var calendar = await calendars.GetOrCreateAsync(cancellationToken);
-        var added = calendar.AddHoliday(c.From, c.To ?? c.From, c.Name ?? LocalizedText.Empty, user.UserId, clock.GetUtcNow());
+        var added = calendar.AddHoliday(c.From, c.To ?? c.From, c.Name ?? LocalizedText.Empty, user.UserId, clock.GetUtcNow(), languages.RequiredCodes);
         if (added.IsFailure)
         {
             return added.Error;
@@ -98,13 +98,13 @@ internal sealed class RemoveHolidayHandler(IWorkingCalendarRepository calendars,
 
 public sealed record AddSpecialHoursCommand(DateOnly From, DateOnly To, TimeOnly Start, TimeOnly End, LocalizedText Name) : ICommand<WorkingCalendarDto>;
 
-internal sealed class AddSpecialHoursHandler(IWorkingCalendarRepository calendars, ICurrentUser user, IUnitOfWork uow, TimeProvider clock)
+internal sealed class AddSpecialHoursHandler(IWorkingCalendarRepository calendars, ICurrentUser user, IUnitOfWork uow, TimeProvider clock, LanguageSettings languages)
     : ICommandHandler<AddSpecialHoursCommand, WorkingCalendarDto>
 {
     public async Task<Result<WorkingCalendarDto>> Handle(AddSpecialHoursCommand c, CancellationToken cancellationToken)
     {
         var calendar = await calendars.GetOrCreateAsync(cancellationToken);
-        var added = calendar.AddSpecialHours(c.From, c.To, c.Start, c.End, c.Name ?? LocalizedText.Empty, user.UserId, clock.GetUtcNow());
+        var added = calendar.AddSpecialHours(c.From, c.To, c.Start, c.End, c.Name ?? LocalizedText.Empty, user.UserId, clock.GetUtcNow(), languages.RequiredCodes);
         if (added.IsFailure)
         {
             return added.Error;

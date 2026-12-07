@@ -40,7 +40,7 @@ public sealed partial class CertificateTemplate : AggregateRoot<string>
         RegexOptions.IgnoreCase)]
     private static partial Regex Unsafe();
 
-    public static Result<CertificateTemplate> Create(string code, LocalizedText name, string html, PageOrientation orientation, string actor, DateTimeOffset now)
+    public static Result<CertificateTemplate> Create(string code, LocalizedText name, string html, PageOrientation orientation, string actor, DateTimeOffset now, IReadOnlyCollection<string>? requiredLanguages = null)
     {
         if (string.IsNullOrWhiteSpace(code) || code.Length > 64 || !CodePattern().IsMatch(code))
         {
@@ -48,14 +48,14 @@ public sealed partial class CertificateTemplate : AggregateRoot<string>
         }
 
         var template = new CertificateTemplate { Id = code, IsActive = true };
-        var updated = template.Update(name, html, orientation, actor, now);
+        var updated = template.Update(name, html, orientation, actor, now, requiredLanguages);
         return updated.IsFailure ? updated.Error : template;
     }
 
-    public Result Update(LocalizedText name, string html, PageOrientation orientation, string actor, DateTimeOffset now)
+    public Result Update(LocalizedText name, string html, PageOrientation orientation, string actor, DateTimeOffset now, IReadOnlyCollection<string>? requiredLanguages = null)
     {
         var errors = new FieldErrors();
-        if (name is null || name.IsEmpty) errors.Add("name", Messages.Required);
+        errors.RequireText("name", name, requiredLanguages);
         if (string.IsNullOrWhiteSpace(html) || html.Length > MaxHtmlLength) errors.Add("html", "certificate.html", "Add the layout (at most {{kb}} KB).", ("kb", MaxHtmlLength / 1000));
         else if (Unsafe().Match(html) is { Success: true } bad)
             errors.Add("html", "certificate.unsafe", "Not allowed in a certificate layout: \"{{found}}\". Use inline styles and data: images; scripts and outside files are refused.", ("found", bad.Value.Trim()));

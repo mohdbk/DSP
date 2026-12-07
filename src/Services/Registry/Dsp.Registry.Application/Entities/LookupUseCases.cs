@@ -82,7 +82,7 @@ public sealed record UpsertLookupConnectorCommand(
     string Code, LocalizedText Name, string UrlTemplate, IReadOnlyDictionary<string, string>? Headers, int TimeoutSeconds,
     IReadOnlyDictionary<string, string>? NamePaths, IReadOnlyDictionary<string, string>? ProfileMapping, bool IsActive) : ICommand<LookupConnectorDto>;
 
-internal sealed class UpsertLookupConnectorHandler(ILookupConnectorRepository connectors, ICurrentUser user, IUnitOfWork uow, TimeProvider clock)
+internal sealed class UpsertLookupConnectorHandler(ILookupConnectorRepository connectors, ICurrentUser user, IUnitOfWork uow, TimeProvider clock, LanguageSettings languages)
     : ICommandHandler<UpsertLookupConnectorCommand, LookupConnectorDto>
 {
     public async Task<Result<LookupConnectorDto>> Handle(UpsertLookupConnectorCommand c, CancellationToken cancellationToken)
@@ -91,7 +91,7 @@ internal sealed class UpsertLookupConnectorHandler(ILookupConnectorRepository co
         LookupConnector connector;
         if (await connectors.GetAsync(c.Code, cancellationToken) is { } existing)
         {
-            var updated = existing.Update(c.Name, c.UrlTemplate, c.Headers, c.TimeoutSeconds, c.NamePaths, c.ProfileMapping, user.UserId, now);
+            var updated = existing.Update(c.Name, c.UrlTemplate, c.Headers, c.TimeoutSeconds, c.NamePaths, c.ProfileMapping, user.UserId, now, languages.RequiredCodes);
             if (updated.IsFailure)
             {
                 return updated.Error;
@@ -101,7 +101,7 @@ internal sealed class UpsertLookupConnectorHandler(ILookupConnectorRepository co
         }
         else
         {
-            var created = LookupConnector.Create(c.Code, c.Name, c.UrlTemplate, c.Headers, c.TimeoutSeconds, c.NamePaths, c.ProfileMapping, user.UserId, now);
+            var created = LookupConnector.Create(c.Code, c.Name, c.UrlTemplate, c.Headers, c.TimeoutSeconds, c.NamePaths, c.ProfileMapping, user.UserId, now, languages.RequiredCodes);
             if (created.IsFailure)
             {
                 return created.Error;

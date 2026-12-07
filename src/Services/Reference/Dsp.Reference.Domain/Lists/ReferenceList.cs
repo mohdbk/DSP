@@ -36,7 +36,7 @@ public sealed partial class ReferenceList : AggregateRoot<string>
     [GeneratedRegex("^[a-z0-9]+([-_.][a-z0-9]+)*$")]
     private static partial Regex ItemCodePattern();
 
-    public static Result<ReferenceList> Create(string code, LocalizedText name, LocalizedText? description, string? parentListCode, string actor, DateTimeOffset now)
+    public static Result<ReferenceList> Create(string code, LocalizedText name, LocalizedText? description, string? parentListCode, string actor, DateTimeOffset now, IReadOnlyCollection<string>? requiredLanguages = null)
     {
         var errors = new FieldErrors();
         if (string.IsNullOrWhiteSpace(code) || code.Length > 64 || !CodePattern().IsMatch(code))
@@ -45,19 +45,16 @@ public sealed partial class ReferenceList : AggregateRoot<string>
         }
 
         var list = new ReferenceList { Id = code ?? string.Empty };
-        var updated = list.Apply(name, description, parentListCode, actor, now, errors);
+        var updated = list.Apply(name, description, parentListCode, actor, now, errors, requiredLanguages);
         return updated.IsFailure ? updated.Error : list;
     }
 
-    public Result Update(LocalizedText name, LocalizedText? description, string? parentListCode, string actor, DateTimeOffset now) =>
-        Apply(name, description, parentListCode, actor, now, new FieldErrors());
+    public Result Update(LocalizedText name, LocalizedText? description, string? parentListCode, string actor, DateTimeOffset now, IReadOnlyCollection<string>? requiredLanguages = null) =>
+        Apply(name, description, parentListCode, actor, now, new FieldErrors(), requiredLanguages);
 
-    private Result Apply(LocalizedText name, LocalizedText? description, string? parentListCode, string actor, DateTimeOffset now, FieldErrors errors)
+    private Result Apply(LocalizedText name, LocalizedText? description, string? parentListCode, string actor, DateTimeOffset now, FieldErrors errors, IReadOnlyCollection<string>? requiredLanguages)
     {
-        if (name is null || name.IsEmpty)
-        {
-            errors.Add("name", Messages.Required);
-        }
+        errors.RequireText("name", name, requiredLanguages);
 
         var parent = string.IsNullOrWhiteSpace(parentListCode) ? null : parentListCode.Trim();
         if (parent == Id)
@@ -81,7 +78,7 @@ public sealed partial class ReferenceList : AggregateRoot<string>
 
     /// <summary>Adds an item or updates its labels, order, parent and external codes (the code itself never changes).</summary>
     public Result<ReferenceItem> UpsertItem(
-        string code, LocalizedText labels, int order, string? parentCode, IReadOnlyDictionary<string, string>? externalCodes, string actor, DateTimeOffset now)
+        string code, LocalizedText labels, int order, string? parentCode, IReadOnlyDictionary<string, string>? externalCodes, string actor, DateTimeOffset now, IReadOnlyCollection<string>? requiredLanguages = null)
     {
         var itemCode = (code ?? string.Empty).Trim();
         var errors = new FieldErrors();
@@ -90,10 +87,7 @@ public sealed partial class ReferenceList : AggregateRoot<string>
             errors.Add("code", "referenceList.itemCode", "Use lower-case letters, digits, dashes, dots or underscores, such as \"llc\".");
         }
 
-        if (labels is null || labels.IsEmpty)
-        {
-            errors.Add("labels", Messages.Required);
-        }
+        errors.RequireText("labels", labels, requiredLanguages);
 
         var parent = string.IsNullOrWhiteSpace(parentCode) ? null : parentCode.Trim();
         if ((ParentListCode is null) != (parent is null))

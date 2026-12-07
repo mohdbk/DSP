@@ -98,7 +98,7 @@ internal sealed class GetListHandler(IReferenceListRepository lists) : IQueryHan
 
 public sealed record UpsertListCommand(string Code, LocalizedText Name, LocalizedText? Description, string? ParentListCode) : ICommand<ListDto>;
 
-internal sealed class UpsertListHandler(IReferenceListRepository lists, IEventBus bus, ICurrentUser user, IUnitOfWork uow, TimeProvider clock)
+internal sealed class UpsertListHandler(IReferenceListRepository lists, IEventBus bus, ICurrentUser user, IUnitOfWork uow, TimeProvider clock, LanguageSettings languages)
     : ICommandHandler<UpsertListCommand, ListDto>
 {
     public async Task<Result<ListDto>> Handle(UpsertListCommand c, CancellationToken cancellationToken)
@@ -112,7 +112,7 @@ internal sealed class UpsertListHandler(IReferenceListRepository lists, IEventBu
         ReferenceList list;
         if (await lists.GetAsync(c.Code, cancellationToken) is { } existing)
         {
-            var updated = existing.Update(c.Name, c.Description, c.ParentListCode, user.UserId, now);
+            var updated = existing.Update(c.Name, c.Description, c.ParentListCode, user.UserId, now, languages.RequiredCodes);
             if (updated.IsFailure)
             {
                 return updated.Error;
@@ -122,7 +122,7 @@ internal sealed class UpsertListHandler(IReferenceListRepository lists, IEventBu
         }
         else
         {
-            var created = ReferenceList.Create((c.Code ?? string.Empty).Trim(), c.Name, c.Description, c.ParentListCode, user.UserId, now);
+            var created = ReferenceList.Create((c.Code ?? string.Empty).Trim(), c.Name, c.Description, c.ParentListCode, user.UserId, now, languages.RequiredCodes);
             if (created.IsFailure)
             {
                 return created.Error;
@@ -141,7 +141,7 @@ internal sealed class UpsertListHandler(IReferenceListRepository lists, IEventBu
 public sealed record UpsertItemCommand(string ListCode, string Code, LocalizedText Labels, int Order, string? ParentCode, IReadOnlyDictionary<string, string>? ExternalCodes)
     : ICommand<ListDto>;
 
-internal sealed class UpsertItemHandler(IReferenceListRepository lists, IEventBus bus, ICurrentUser user, IUnitOfWork uow, TimeProvider clock)
+internal sealed class UpsertItemHandler(IReferenceListRepository lists, IEventBus bus, ICurrentUser user, IUnitOfWork uow, TimeProvider clock, LanguageSettings languages)
     : ICommandHandler<UpsertItemCommand, ListDto>
 {
     public async Task<Result<ListDto>> Handle(UpsertItemCommand c, CancellationToken cancellationToken)
@@ -158,7 +158,7 @@ internal sealed class UpsertItemHandler(IReferenceListRepository lists, IEventBu
         }
 
         var now = clock.GetUtcNow();
-        var item = list.UpsertItem(c.Code, c.Labels, c.Order, c.ParentCode, c.ExternalCodes, user.UserId, now);
+        var item = list.UpsertItem(c.Code, c.Labels, c.Order, c.ParentCode, c.ExternalCodes, user.UserId, now, languages.RequiredCodes);
         if (item.IsFailure)
         {
             return item.Error;

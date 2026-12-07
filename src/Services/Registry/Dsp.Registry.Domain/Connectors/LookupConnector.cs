@@ -41,7 +41,7 @@ public sealed partial class LookupConnector : AggregateRoot<string>
     private static partial Regex HeaderNamePattern();
 
     public static Result<LookupConnector> Create(string code, LocalizedText name, string urlTemplate, IReadOnlyDictionary<string, string>? headers, int timeoutSeconds,
-        IReadOnlyDictionary<string, string>? namePaths, IReadOnlyDictionary<string, string>? profileMapping, string actor, DateTimeOffset now)
+        IReadOnlyDictionary<string, string>? namePaths, IReadOnlyDictionary<string, string>? profileMapping, string actor, DateTimeOffset now, IReadOnlyCollection<string>? requiredLanguages = null)
     {
         if (string.IsNullOrWhiteSpace(code) || code.Length > 64 || !CodePattern().IsMatch(code))
         {
@@ -49,15 +49,15 @@ public sealed partial class LookupConnector : AggregateRoot<string>
         }
 
         var connector = new LookupConnector { Id = code, IsActive = true };
-        var updated = connector.Update(name, urlTemplate, headers, timeoutSeconds, namePaths, profileMapping, actor, now);
+        var updated = connector.Update(name, urlTemplate, headers, timeoutSeconds, namePaths, profileMapping, actor, now, requiredLanguages);
         return updated.IsFailure ? updated.Error : connector;
     }
 
     public Result Update(LocalizedText name, string urlTemplate, IReadOnlyDictionary<string, string>? headers, int timeoutSeconds,
-        IReadOnlyDictionary<string, string>? namePaths, IReadOnlyDictionary<string, string>? profileMapping, string actor, DateTimeOffset now)
+        IReadOnlyDictionary<string, string>? namePaths, IReadOnlyDictionary<string, string>? profileMapping, string actor, DateTimeOffset now, IReadOnlyCollection<string>? requiredLanguages = null)
     {
         var errors = new FieldErrors();
-        if (name is null || name.IsEmpty) errors.Add("name", Messages.Required);
+        errors.RequireText("name", name, requiredLanguages);
         var probe = (urlTemplate ?? string.Empty).Replace("{", string.Empty, StringComparison.Ordinal).Replace("}", string.Empty, StringComparison.Ordinal);
         if (!Uri.TryCreate(probe, UriKind.Absolute, out var uri) || (uri.Scheme != "https" && uri.Scheme != "http" && !uri.Scheme.StartsWith("https+http", StringComparison.Ordinal)))
             errors.Add("urlTemplate", "connector.url", "Enter a full http(s) address. Placeholders such as {identifierKey} are filled from the entity's identifiers.");

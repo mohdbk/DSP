@@ -341,7 +341,7 @@ internal sealed class ListCertificateTemplatesHandler(ICertificateTemplateReposi
 
 public sealed record SaveCertificateTemplateCommand(string Code, LocalizedText Name, string Html, PageOrientation Orientation) : ICommand<CertificateTemplateDto>;
 
-internal sealed class SaveCertificateTemplateHandler(ICertificateTemplateRepository templates, ICurrentUser user, IUnitOfWork uow, TimeProvider clock)
+internal sealed class SaveCertificateTemplateHandler(ICertificateTemplateRepository templates, ICurrentUser user, IUnitOfWork uow, TimeProvider clock, LanguageSettings languages)
     : ICommandHandler<SaveCertificateTemplateCommand, CertificateTemplateDto>
 {
     public async Task<Result<CertificateTemplateDto>> Handle(SaveCertificateTemplateCommand c, CancellationToken cancellationToken)
@@ -350,7 +350,7 @@ internal sealed class SaveCertificateTemplateHandler(ICertificateTemplateReposit
         CertificateTemplate template;
         if (await templates.GetAsync(c.Code, cancellationToken) is { } existing)
         {
-            var updated = existing.Update(c.Name, c.Html, c.Orientation, user.UserId, now);
+            var updated = existing.Update(c.Name, c.Html, c.Orientation, user.UserId, now, languages.RequiredCodes);
             if (updated.IsFailure)
             {
                 return updated.Error;
@@ -360,7 +360,7 @@ internal sealed class SaveCertificateTemplateHandler(ICertificateTemplateReposit
         }
         else
         {
-            var created = CertificateTemplate.Create(c.Code, c.Name, c.Html, c.Orientation, user.UserId, now);
+            var created = CertificateTemplate.Create(c.Code, c.Name, c.Html, c.Orientation, user.UserId, now, languages.RequiredCodes);
             if (created.IsFailure)
             {
                 return created.Error;

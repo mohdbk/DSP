@@ -29,7 +29,7 @@ public sealed partial class RestConnector : AggregateRoot<string>
     [GeneratedRegex("^[A-Za-z0-9-]{1,100}$")]
     private static partial Regex HeaderNamePattern();
 
-    public static Result<RestConnector> Create(string code, LocalizedText name, string baseUrl, IReadOnlyDictionary<string, string>? headers, int timeoutSeconds, string actor, DateTimeOffset now)
+    public static Result<RestConnector> Create(string code, LocalizedText name, string baseUrl, IReadOnlyDictionary<string, string>? headers, int timeoutSeconds, string actor, DateTimeOffset now, IReadOnlyCollection<string>? requiredLanguages = null)
     {
         if (string.IsNullOrWhiteSpace(code) || code.Length > 64 || !CodePattern().IsMatch(code))
         {
@@ -37,14 +37,14 @@ public sealed partial class RestConnector : AggregateRoot<string>
         }
 
         var connector = new RestConnector { Id = code, IsActive = true };
-        var updated = connector.Update(name, baseUrl, headers, timeoutSeconds, actor, now);
+        var updated = connector.Update(name, baseUrl, headers, timeoutSeconds, actor, now, requiredLanguages);
         return updated.IsFailure ? updated.Error : connector;
     }
 
-    public Result Update(LocalizedText name, string baseUrl, IReadOnlyDictionary<string, string>? headers, int timeoutSeconds, string actor, DateTimeOffset now)
+    public Result Update(LocalizedText name, string baseUrl, IReadOnlyDictionary<string, string>? headers, int timeoutSeconds, string actor, DateTimeOffset now, IReadOnlyCollection<string>? requiredLanguages = null)
     {
         var errors = new FieldErrors();
-        if (name is null || name.IsEmpty) errors.Add("name", Messages.Required);
+        errors.RequireText("name", name, requiredLanguages);
         if (!Uri.TryCreate(baseUrl?.Trim(), UriKind.Absolute, out var uri) || uri.Scheme is not ("https" or "http" or "https+http") || !string.IsNullOrEmpty(uri.Query))
             errors.Add("baseUrl", "connector.baseUrl", "Enter a full http(s) address without a query string.");
         if ((headers ?? new Dictionary<string, string>()).Keys.Any(k => !HeaderNamePattern().IsMatch(k))) errors.Add("headers", "connector.headers", "Header names use letters, digits and dashes.");

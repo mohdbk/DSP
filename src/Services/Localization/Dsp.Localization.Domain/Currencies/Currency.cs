@@ -34,7 +34,8 @@ public sealed partial class Currency : AggregateRoot<string>
     public bool IsDefault { get; private set; }
     public int SortOrder { get; private set; }
 
-    public static Result<Currency> Create(string code, CurrencyDetails details)
+    /// <param name="requiredLanguages">Languages the name must be given in (the required languages in the settings).</param>
+    public static Result<Currency> Create(string code, CurrencyDetails details, IReadOnlyCollection<string>? requiredLanguages = null)
     {
         code = (code ?? string.Empty).Trim().ToUpperInvariant();
         var errors = new FieldErrors();
@@ -44,12 +45,13 @@ public sealed partial class Currency : AggregateRoot<string>
         }
 
         var currency = new Currency { Id = code };
-        var applied = currency.Apply(details, errors);
+        var applied = currency.Apply(details, requiredLanguages ?? [], errors);
         return applied.IsSuccess ? currency : applied.Error;
     }
 
     /// <summary>Edits names, units, decimals, state and order. Default-ness changes only through <see cref="CurrencySet"/>.</summary>
-    public Result Update(CurrencyDetails details) => Apply(details, new FieldErrors());
+    public Result Update(CurrencyDetails details, IReadOnlyCollection<string>? requiredLanguages = null) =>
+        Apply(details, requiredLanguages ?? [], new FieldErrors());
 
     internal void SetDefault(bool isDefault)
     {
@@ -61,12 +63,18 @@ public sealed partial class Currency : AggregateRoot<string>
     }
 
     /// <summary>Checks every field before answering, so all problems are reported at once.</summary>
-    private Result Apply(CurrencyDetails d, FieldErrors errors)
+    private Result Apply(CurrencyDetails d, IReadOnlyCollection<string> requiredLanguages, FieldErrors errors)
     {
+        // The name in every required language, like the form; with none required, in at least one.
         var names = Clean(d.Names);
-        if (names.IsEmpty)
+        if (names.IsEmpty && requiredLanguages.Count == 0)
         {
             errors.Add("names", CurrencyMessages.Names);
+        }
+
+        foreach (var language in names.MissingLanguages(requiredLanguages))
+        {
+            errors.Add($"names/{language}", names.IsEmpty ? Messages.Required : Messages.TranslationMissing(language));
         }
 
         if (d.Decimals is < 0 or > 3)

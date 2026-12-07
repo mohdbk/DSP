@@ -57,7 +57,7 @@ public sealed partial class EntityType : AggregateRoot<string>
 
     public static Result<EntityType> Create(
         string code, LocalizedText name, LocalizedText? description, IReadOnlyList<EntityIdentifier> identifiers, string? profileSchema,
-        string? profileUiSchema, bool requiresVerification, IReadOnlyList<EntityRole> roles, string actor, DateTimeOffset now)
+        string? profileUiSchema, bool requiresVerification, IReadOnlyList<EntityRole> roles, string actor, DateTimeOffset now, IReadOnlyCollection<string>? requiredLanguages = null)
     {
         if (string.IsNullOrWhiteSpace(code) || code.Length > 64 || !CodePattern().IsMatch(code))
         {
@@ -65,16 +65,16 @@ public sealed partial class EntityType : AggregateRoot<string>
         }
 
         var type = new EntityType { Id = code, IsActive = true };
-        var updated = type.Update(name, description, identifiers, profileSchema, profileUiSchema, requiresVerification, roles, actor, now);
+        var updated = type.Update(name, description, identifiers, profileSchema, profileUiSchema, requiresVerification, roles, actor, now, requiredLanguages);
         return updated.IsFailure ? updated.Error : type;
     }
 
     public Result Update(
         LocalizedText name, LocalizedText? description, IReadOnlyList<EntityIdentifier> identifiers, string? profileSchema, string? profileUiSchema,
-        bool requiresVerification, IReadOnlyList<EntityRole> roles, string actor, DateTimeOffset now)
+        bool requiresVerification, IReadOnlyList<EntityRole> roles, string actor, DateTimeOffset now, IReadOnlyCollection<string>? requiredLanguages = null)
     {
         var errors = new FieldErrors();
-        if (name is null || name.IsEmpty) errors.Add("name", Messages.Required);
+        errors.RequireText("name", name, requiredLanguages);
 
         var ids = identifiers ?? [];
         if (ids.Count is 0 or > MaxIdentifiers) errors.Add("identifiers", "entityType.identifierCount", "Define 1 to {{max}} identifying fields.", ("max", MaxIdentifiers));

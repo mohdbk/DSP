@@ -177,7 +177,7 @@ public sealed record UpsertItemTypeCommand(
     IReadOnlyList<int>? ReminderDays = null, LocalizedText? ReminderTitle = null, LocalizedText? ReminderBody = null,
     IReadOnlyList<string>? HolderEntityTypes = null, string? CertificateTemplateCode = null) : ICommand<RegistryItemTypeDto>;
 
-internal sealed class UpsertItemTypeHandler(IRegistryItemTypeRepository types, ICurrentUser user, IUnitOfWork uow, TimeProvider clock)
+internal sealed class UpsertItemTypeHandler(IRegistryItemTypeRepository types, ICurrentUser user, IUnitOfWork uow, TimeProvider clock, LanguageSettings languages)
     : ICommandHandler<UpsertItemTypeCommand, RegistryItemTypeDto>
 {
     public async Task<Result<RegistryItemTypeDto>> Handle(UpsertItemTypeCommand c, CancellationToken cancellationToken)
@@ -196,7 +196,7 @@ internal sealed class UpsertItemTypeHandler(IRegistryItemTypeRepository types, I
         if (await types.GetAsync(c.Code, cancellationToken) is { } existing)
         {
             existing.SetMaxTerm(null, user.UserId, now); // re-applied below, so validity and maximum can change together
-            var updated = existing.Update(c.Name ?? LocalizedText.Empty, c.Description, prefix, c.ValidityMonths, c.Holders, user.UserId, now);
+            var updated = existing.Update(c.Name ?? LocalizedText.Empty, c.Description, prefix, c.ValidityMonths, c.Holders, user.UserId, now, languages.RequiredCodes);
             if (updated.IsFailure)
             {
                 return updated.Error;
@@ -206,7 +206,7 @@ internal sealed class UpsertItemTypeHandler(IRegistryItemTypeRepository types, I
         }
         else
         {
-            var created = RegistryItemType.Create((c.Code ?? string.Empty).Trim(), c.Name ?? LocalizedText.Empty, c.Description, prefix, c.ValidityMonths, c.Holders, user.UserId, now);
+            var created = RegistryItemType.Create((c.Code ?? string.Empty).Trim(), c.Name ?? LocalizedText.Empty, c.Description, prefix, c.ValidityMonths, c.Holders, user.UserId, now, languages.RequiredCodes);
             if (created.IsFailure)
             {
                 return created.Error;

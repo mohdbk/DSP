@@ -1,4 +1,5 @@
 using Dsp.Platform.Domain;
+using Dsp.Platform.Domain.Localization;
 
 namespace Dsp.Platform.Tests;
 
@@ -28,5 +29,26 @@ public class MessageTests
         Assert.Equal(["email", "name", "phone"], error.Details!.Keys.Order());
         Assert.Equal("No fields", error.Details["phone"][0]);
         Assert.Equal(string.Empty, error.FieldMessages!["email"][0].Key); // shown as written
+    }
+
+    [Fact]
+    public void Required_texts_follow_the_required_languages()
+    {
+        string[] required = ["ar", "en"];
+
+        var partial = new FieldErrors();
+        Assert.False(partial.RequireText("name", LocalizedText.Of(("en", "Licence")), required));
+        Assert.Equal(["name/ar"], partial.Fields);
+        Assert.Equal("validation.translationMissing", partial.ToError("X").FieldMessages!["name/ar"][0].Key);
+
+        var empty = new FieldErrors();
+        empty.RequireText("name", null, required);
+        Assert.Equal(["name/ar", "name/en"], empty.Fields.Order());
+
+        var noneRequired = new FieldErrors();
+        Assert.False(noneRequired.RequireText("name", LocalizedText.Empty, []));
+        Assert.Equal(["name"], noneRequired.Fields);
+        Assert.True(new FieldErrors().RequireText("name", LocalizedText.Of(("en", "Licence")), []));
+        Assert.True(new FieldErrors().RequireText("name", LocalizedText.Of(("en", "Licence"), ("ar", "رخصة")), required));
     }
 }

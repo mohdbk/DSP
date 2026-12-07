@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
+using Dsp.Platform.Domain.Localization;
 
 namespace Dsp.Platform.Domain;
 
@@ -66,6 +67,28 @@ public sealed class FieldErrors
     }
 
     public FieldErrors Add(string field, string key, string text, params (string Name, object? Value)[] args) => Add(field, Message.Of(key, text, args));
+
+    /// <summary>
+    /// A required text in several languages, checked as the forms check it: every required language (Localization →
+    /// Languages) must have text ("name/ar"); with no required languages, at least one. Returns whether it passed.
+    /// </summary>
+    public bool RequireText(string field, LocalizedText? text, IReadOnlyCollection<string>? requiredLanguages)
+    {
+        var value = text ?? LocalizedText.Empty;
+        var required = requiredLanguages ?? [];
+        var before = _fields.Count;
+        if (required.Count == 0 && value.IsEmpty)
+        {
+            Add(field, Messages.Required);
+        }
+
+        foreach (var language in required.Where(l => string.IsNullOrWhiteSpace(value.Values.GetValueOrDefault(l))))
+        {
+            Add($"{field}/{language}", value.IsEmpty ? Messages.Required : Messages.TranslationMissing(language));
+        }
+
+        return _fields.Count == before;
+    }
 
     /// <summary>Adds the field errors of a validation error (or its description, under <paramref name="field"/>).</summary>
     public FieldErrors Merge(Error error, string field = "")

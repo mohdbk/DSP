@@ -28,11 +28,18 @@ export function ProblemAlert({
   fields?: Record<string, SummaryField>
   focus?: boolean
 }) {
-  const { t } = useLocale()
+  const { t, languages } = useLocale()
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (error && focus) ref.current?.focus()
   }, [error, focus])
+  /** "names/ar" on a field given per language: the field's Arabic input, named with the language. */
+  const languageField = (path: string): SummaryField | undefined => {
+    const cut = path.lastIndexOf('/')
+    const parent = cut > 0 ? fields?.[path.slice(0, cut)] : undefined
+    const language = languages.find((x) => x.code === path.slice(cut + 1))
+    return parent && language ? { label: `${parent.label} (${language.nativeName})`, id: `${parent.id}-${language.code}` } : undefined
+  }
   if (!error) return null
   let detail: string | undefined
   let items: { text: string; href?: string }[] = []
@@ -40,7 +47,8 @@ export function ProblemAlert({
     detail = error.problem.detail
     if (error.problem.errors && !hideFieldErrors) {
       items = Object.entries(error.problem.errors).flatMap(([key, messages]) => {
-        const field = fields?.[key.replace(/^\//, '').replace(/\./g, '/')]
+        const path = key.replace(/^\//, '').replace(/\./g, '/')
+        const field = fields?.[path] ?? languageField(path)
         return messages.map((m) => (field ? { text: `${field.label}: ${m}`, href: `#${field.id}` } : { text: m }))
       })
       if (items.length === 1 && items[0].text === detail) items = []

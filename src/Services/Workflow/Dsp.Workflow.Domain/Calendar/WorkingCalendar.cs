@@ -80,9 +80,9 @@ public sealed class WorkingCalendar : AggregateRoot<string>
         return Result.Success();
     }
 
-    public Result<Holiday> AddHoliday(DateOnly from, DateOnly to, LocalizedText name, string actor, DateTimeOffset now)
+    public Result<Holiday> AddHoliday(DateOnly from, DateOnly to, LocalizedText name, string actor, DateTimeOffset now, IReadOnlyCollection<string>? requiredLanguages = null)
     {
-        if (CheckPeriod(from, to, name, maxDays: 31) is { } error)
+        if (CheckPeriod(from, to, name, maxDays: 31, requiredLanguages) is { } error)
         {
             return error;
         }
@@ -105,9 +105,9 @@ public sealed class WorkingCalendar : AggregateRoot<string>
     }
 
     /// <summary>Different opening hours for a period (e.g. Ramadan). Applies to days that are otherwise working days.</summary>
-    public Result<SpecialHours> AddSpecialHours(DateOnly from, DateOnly to, TimeOnly start, TimeOnly end, LocalizedText name, string actor, DateTimeOffset now)
+    public Result<SpecialHours> AddSpecialHours(DateOnly from, DateOnly to, TimeOnly start, TimeOnly end, LocalizedText name, string actor, DateTimeOffset now, IReadOnlyCollection<string>? requiredLanguages = null)
     {
-        if (CheckPeriod(from, to, name, maxDays: 62) is { } error)
+        if (CheckPeriod(from, to, name, maxDays: 62, requiredLanguages) is { } error)
         {
             return error;
         }
@@ -260,16 +260,16 @@ public sealed class WorkingCalendar : AggregateRoot<string>
         throw new InvalidOperationException("The working calendar has no working time within ten years.");
     }
 
-    private static Error? CheckPeriod(DateOnly from, DateOnly to, LocalizedText name, int maxDays)
+    private static Error? CheckPeriod(DateOnly from, DateOnly to, LocalizedText name, int maxDays, IReadOnlyCollection<string>? requiredLanguages)
     {
+        var errors = new FieldErrors();
         if (to < from || to.DayNumber - from.DayNumber > maxDays)
         {
-            return Error.Invalid("Calendar.InvalidPeriod", "to", Message.Of("calendar.period", "The last day must be on or after the first, and the period can last at most {{max}} days.", ("max", maxDays + 1)));
+            errors.Add("to", "calendar.period", "The last day must be on or after the first, and the period can last at most {{max}} days.", ("max", maxDays + 1));
         }
 
-        return name.IsEmpty
-            ? Error.Invalid("Calendar.InvalidPeriod", "name", Messages.Required)
-            : null;
+        errors.RequireText("name", name, requiredLanguages);
+        return errors.Any ? errors.ToError("Calendar.InvalidPeriod") : null;
     }
 
     private TimeZoneInfo Zone() => TryFindZone(TimeZoneId, out var z) ? z : TimeZoneInfo.Utc;

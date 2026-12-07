@@ -21,7 +21,7 @@ const blank: AdminCurrency = { code: '', names: {}, units: {}, symbol: null, dec
  * the portal and back office is formatted from these settings: the unit per language and the decimals.
  */
 export function Currencies({ canEdit }: { canEdit: boolean }) {
-  const { t, l, formatNumber, money } = useLocale()
+  const { t, l, formatNumber, money, languages } = useLocale()
   const fetcher = useCallback((query: ListQuery, signal: AbortSignal) => fetchList<AdminCurrency>('/localization/admin/currencies', query, signal), [])
   const list = useServerList<AdminCurrency>(fetcher, { prefix: 'cur.', defaults: { sort: ['sortOrder'], pageSize: 100 } })
   const [editing, setEditing] = useState<{ isNew: boolean; value: AdminCurrency }>()
@@ -29,6 +29,8 @@ export function Currencies({ canEdit }: { canEdit: boolean }) {
   const [busy, setBusy] = useState(false)
   const [saveError, setSaveError] = useState<unknown>()
   const fieldErrors = problemFieldErrors(saveError)
+  /** Server errors of a field given per language ("names/ar"), for the inputs of each language. */
+  const langErrors = (field: string) => Object.fromEntries(languages.map((x) => [x.code, fieldErrors[`${field}/${x.code}`]]))
 
   const set = (patch: Partial<AdminCurrency>) => {
     if (!editing) return
@@ -201,8 +203,8 @@ export function Currencies({ canEdit }: { canEdit: boolean }) {
                 />
                 <TextInput id="cur-order" label={t('catalog.order')} type="number" isRequired value={String(editing.value.sortOrder)} onChange={(v) => set({ sortOrder: Number(v) || 0 })} />
               </div>
-              <LField id="cur-names" label={t('currencies.names')} hint={t('currencies.namesHint')} isRequired value={editing.value.names} onChange={(names) => set({ names })} error={fieldErrors.names} />
-              <LField id="cur-units" label={t('currencies.units')} hint={t('currencies.unitsHint')} value={editing.value.units} onChange={(units) => set({ units })} error={fieldErrors.units} />
+              <LField id="cur-names" label={t('currencies.names')} hint={t('currencies.namesHint')} isRequired value={editing.value.names} onChange={(names) => set({ names })} errors={langErrors('names')} error={fieldErrors.names} />
+              <LField id="cur-units" label={t('currencies.units')} hint={t('currencies.unitsHint')} value={editing.value.units} onChange={(units) => set({ units })} errors={langErrors('units')} error={fieldErrors.units} />
               <div className="grid gap-4 md:grid-cols-3">
                 <TextInput
                   id="cur-symbol"

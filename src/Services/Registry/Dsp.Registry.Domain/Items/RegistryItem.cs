@@ -101,7 +101,7 @@ public sealed partial class RegistryItemType : AggregateRoot<string>
     private static partial Regex PrefixPattern();
 
     public static Result<RegistryItemType> Create(string code, LocalizedText name, LocalizedText? description, string numberPrefix,
-        int? validityMonths, HolderKinds holders, string actor, DateTimeOffset now)
+        int? validityMonths, HolderKinds holders, string actor, DateTimeOffset now, IReadOnlyCollection<string>? requiredLanguages = null)
     {
         var errors = new FieldErrors();
         if (string.IsNullOrWhiteSpace(code) || !CodePattern().IsMatch(code) || code.Length > 64)
@@ -110,17 +110,17 @@ public sealed partial class RegistryItemType : AggregateRoot<string>
         }
 
         var type = new RegistryItemType { Id = code ?? string.Empty, IsActive = true };
-        var updated = type.Apply(name, description, numberPrefix, validityMonths, holders, actor, now, errors);
+        var updated = type.Apply(name, description, numberPrefix, validityMonths, holders, actor, now, errors, requiredLanguages);
         return updated.IsFailure ? updated.Error : type;
     }
 
     public Result Update(LocalizedText name, LocalizedText? description, string numberPrefix, int? validityMonths, HolderKinds holders,
-        string actor, DateTimeOffset now) => Apply(name, description, numberPrefix, validityMonths, holders, actor, now, new FieldErrors());
+        string actor, DateTimeOffset now, IReadOnlyCollection<string>? requiredLanguages = null) => Apply(name, description, numberPrefix, validityMonths, holders, actor, now, new FieldErrors(), requiredLanguages);
 
     private Result Apply(LocalizedText name, LocalizedText? description, string numberPrefix, int? validityMonths, HolderKinds holders,
-        string actor, DateTimeOffset now, FieldErrors errors)
+        string actor, DateTimeOffset now, FieldErrors errors, IReadOnlyCollection<string>? requiredLanguages)
     {
-        if (name is null || name.IsEmpty) errors.Add("name", Messages.Required);
+        errors.RequireText("name", name, requiredLanguages);
         if (string.IsNullOrWhiteSpace(numberPrefix) || !PrefixPattern().IsMatch(numberPrefix)) errors.Add("numberPrefix", "itemType.prefix", "Use 2 to 10 capital letters or digits, starting with a letter.");
         if (validityMonths is < 1 or > 1200) errors.Add("validityMonths", "itemType.validity", "Use 1 to 1200 months.");
         else if (MaxTermMonths is { } max && (validityMonths is null || validityMonths > max)) errors.Add("validityMonths", "itemType.validityOverMax", "The validity cannot be longer than the maximum term. Change the maximum first.");

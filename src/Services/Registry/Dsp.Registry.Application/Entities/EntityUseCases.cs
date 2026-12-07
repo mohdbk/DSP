@@ -412,7 +412,7 @@ public sealed record UpsertEntityTypeCommand(
     JsonElement? ProfileUiSchema, bool RequiresVerification, IReadOnlyList<EntityRoleDto> Roles, bool IsActive, string? RegistrationServiceCode = null,
     string? LookupConnectorCode = null) : ICommand<EntityTypeDto>;
 
-internal sealed class UpsertEntityTypeHandler(IEntityTypeRepository types, IEntityRepository entities, ICurrentUser user, IUnitOfWork uow, TimeProvider clock)
+internal sealed class UpsertEntityTypeHandler(IEntityTypeRepository types, IEntityRepository entities, ICurrentUser user, IUnitOfWork uow, TimeProvider clock, LanguageSettings languages)
     : ICommandHandler<UpsertEntityTypeCommand, EntityTypeDto>
 {
     public async Task<Result<EntityTypeDto>> Handle(UpsertEntityTypeCommand c, CancellationToken cancellationToken)
@@ -439,7 +439,7 @@ internal sealed class UpsertEntityTypeHandler(IEntityTypeRepository types, IEnti
                 return EntityErrors.Field("roles", Message.Of("entityType.rolesInUse", "These roles are in use and cannot be removed: {{codes}}.", ("codes", string.Join(", ", removedRoles))));
             }
 
-            var updated = existing.Update(c.Name, c.Description, identifiers, schema, ui, c.RequiresVerification, roles, user.UserId, now);
+            var updated = existing.Update(c.Name, c.Description, identifiers, schema, ui, c.RequiresVerification, roles, user.UserId, now, languages.RequiredCodes);
             if (updated.IsFailure)
             {
                 return updated.Error;
@@ -449,7 +449,7 @@ internal sealed class UpsertEntityTypeHandler(IEntityTypeRepository types, IEnti
         }
         else
         {
-            var created = EntityType.Create((c.Code ?? string.Empty).Trim(), c.Name, c.Description, identifiers, schema, ui, c.RequiresVerification, roles, user.UserId, now);
+            var created = EntityType.Create((c.Code ?? string.Empty).Trim(), c.Name, c.Description, identifiers, schema, ui, c.RequiresVerification, roles, user.UserId, now, languages.RequiredCodes);
             if (created.IsFailure)
             {
                 return created.Error;
