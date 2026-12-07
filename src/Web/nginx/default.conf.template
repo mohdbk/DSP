@@ -2,6 +2,8 @@
 #   GATEWAY_UPSTREAM  where /api and /dev/token go (default http://gateway:8080)
 #   SITE_PASSWORD     optional: a site-wide password (HTTP basic auth, any user name) for pre-production
 #                     deployments; 10-site-password.sh turns it into $dsp_gate / $dsp_gate_strict (see gate.conf).
+# The gateway's address is looked up on every request (resolver.conf, written at start), not once: on platforms such
+# as Railway it changes whenever the gateway is redeployed.
 
 server {
     listen 80;
@@ -23,11 +25,13 @@ server {
     auth_basic $dsp_gate;
     auth_basic_user_file /etc/nginx/.htpasswd;
 
+    set $gateway ${GATEWAY_UPSTREAM};
+
     # Development sign-in token endpoint (served by the gateway only when dev auth is enabled). Always behind the site
     # password: it hands out sign-in tokens.
     location = /dev/token {
         auth_basic $dsp_gate_strict;
-        proxy_pass ${GATEWAY_UPSTREAM};
+        proxy_pass $gateway;
         proxy_set_header Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
@@ -35,7 +39,7 @@ server {
 
     # API gateway - path is preserved (/api/... -> gateway/api/...)
     location /api/ {
-        proxy_pass ${GATEWAY_UPSTREAM};
+        proxy_pass $gateway;
         proxy_http_version 1.1;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
